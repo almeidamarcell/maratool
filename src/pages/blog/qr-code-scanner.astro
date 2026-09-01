@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import BlogPostShell from '../../components/BlogPostShell.astro'
+import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
+
+const slug = 'qr-code-scanner'
+const seo = {
+  title: 'Scan a QR code from a screenshot or your webcam | maratool',
+  description: 'A QR code on your own screen is awkward to scan with a phone. Upload the image, paste a screenshot, or use your webcam, and read the contents in the browser.',
+  canonical: `https://maratool.com/blog/${slug}`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: 'Scan a QR code from a screenshot or your webcam',
+    image: 'https://maratool.com/og/marketing.svg',
+    datePublished: '2026-08-27',
+    dateModified: '2026-08-27',
+    author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'maratool',
+      url: 'https://maratool.com',
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
+    url: `https://maratool.com/blog/${slug}`,
+    description: 'A QR code on your own screen is awkward to scan with a phone. Upload the image, paste a screenshot, or use your webcam, and read the contents in the browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://maratool.com/blog' },
+      { '@type': 'ListItem', position: 3, name: 'Scan a QR code from a screenshot or your webcam', item: `https://maratool.com/blog/${slug}` },
+    ],
+  },
+}
+---
+<Base {...seo}>
+  <Layout>
+    <BlogPostShell
+      title="Scan a QR code from a screenshot or your webcam"
+      lead="The QR code is sitting on your laptop screen and your phone camera keeps focusing on the wrong thing. You don't need the phone at all."
+      date="August 27, 2026"
+      dateIso="2026-08-27"
+    >
+      <p>Half the QR codes people need to read are already on a screen: a ticket in an email, a two-factor setup page, a Wi-Fi code in a PDF. Pointing a phone at your own monitor is the clumsy way to handle that. The <a href="/qr-code-scanner/">QR Code Scanner</a> reads the code from the image itself. Drop the picture, paste a screenshot, or switch on your webcam for a physical code, and the decoded text lands in the panel next to it.</p>
+
+      <BlogToolEmbed slug="qr-code-scanner" title="Try it: drop a QR image or paste a screenshot" height={620} />
+
+      <h2>How it works</h2>
+      <ol>
+        <li>On the Scan image tab, drop a QR picture on the box, click Browse files, or press Ctrl or &#8984; + V to paste a screenshot from your clipboard.</li>
+        <li>For a code on paper or a product, open the Camera tab, press Start camera, and hold the code in view until it reads.</li>
+        <li>Read the result, click Copy result, or open the link when the code holds a web address.</li>
+      </ol>
+
+      <h2>What the code turns out to be</h2>
+      <p>A QR code is just a short string, and the scanner labels what it finds so you know what you are looking at. A plain <code>https://</code> address gets an Open link button. A Wi-Fi code (the ones that read <code>WIFI:T:WPA;S:...</code>) is split into the network name and password, each with its own copy button, so you can type them into a laptop that has no camera. Contact cards, calendar events, phone numbers, SMS, and map coordinates each get a badge and the raw text. The decoded value is never opened for you and never turned into a live link on its own. A scanner that auto-followed whatever a QR code contained would be a gift to anyone printing malicious codes, so the click stays yours.</p>
+
+      <h2>Nothing leaves your device</h2>
+      <p>The decoding runs in JavaScript on the page. Image bytes and camera frames are read into a canvas and scanned in place, so nothing is uploaded and there is no server that ever sees the code. Once the page has loaded it works offline. The camera turns off the moment a code is read, when you leave the tab, or when you navigate away, so the indicator light never lingers.</p>
+
+      <h2>When a code will not read</h2>
+      <p>Most failures come down to the code being too small, too soft, or too flat in contrast. Crop tighter so the code fills more of the frame, cut any glare, and keep the whole thing in view, including the pale quiet border around it that scanners rely on. Animated GIFs are read from their first frame. If you have an iPhone HEIC photo, convert it with the <a href="/heic-to-jpg/">HEIC to JPG</a> tool first, then scan the JPG.</p>
+
+      <hr class="blog-divider" />
+      <p class="blog-footer-note">The <a href="/qr-code-scanner/">QR Code Scanner</a> is free, runs locally, and never sends your data to a server. Need to make one instead? Try the <a href="/qr-code-generator/">QR Code Generator</a>. More <a href="/marketing/">marketing tools</a> at <a href="/">maratool.com</a>.</p>
+    </BlogPostShell>
+  </Layout>
+</Base>

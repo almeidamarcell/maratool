@@ -1268,6 +1268,17 @@ export const tools: Tool[] = [
     live: true,
   },
   {
+    slug: 'qr-code-scanner',
+    name: 'QR Code Scanner',
+    emoji: '📷',
+    description: 'Scan and decode a QR code from an image or your camera. Reads URLs, Wi-Fi, and text, all in the browser.',
+    category: 'Marketing',
+    subcategory: 'Builder',
+    keywords: ['qr code scanner', 'scan qr code online', 'qr code reader', 'scan qr code from image', 'read qr code from picture', 'webcam qr scanner', 'upload qr code to scan'],
+    live: true,
+    blogPost: true,
+  },
+  {
     slug: 'utm-builder',
     name: 'UTM Builder',
     emoji: '🔗',
