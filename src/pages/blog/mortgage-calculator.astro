@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro'
 import Layout from '../../components/Layout.astro'
 import BlogPostShell from '../../components/BlogPostShell.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
+import BlogVideoEmbed from '../../components/BlogVideoEmbed.astro'
 
 const slug = 'mortgage-calculator'
 const seo = {
@@ -49,6 +50,14 @@ const seo = {
       <p>Before you sign, you need to know the monthly payment and how much interest you will pay over the life of the loan. The <a href="/mortgage-calculator/">Mortgage Calculator</a> uses the standard amortization formula and shows the first 12 months of your schedule — no spreadsheet required.</p>
 
       <BlogToolEmbed slug="mortgage-calculator" title="Try it — enter loan amount, rate, and term" height={520} />
+
+      <BlogVideoEmbed
+        videoId="xOQA67SM2E8"
+        title="Watch: your mortgage payment and amortization, explained"
+        description="See how your monthly mortgage payment breaks down, how much total interest you pay, and how the amortization schedule shifts from interest to principal."
+        uploadDate="2026-09-01"
+        duration="PT5M19S"
+      />
 
       <h2>How it works</h2>
       <ol>

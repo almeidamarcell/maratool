@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro'
 import Layout from '../../components/Layout.astro'
 import BlogPostShell from '../../components/BlogPostShell.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
+import BlogVideoEmbed from '../../components/BlogVideoEmbed.astro'
 
 const slug = 'excel-formula-translator'
 const seo = {
@@ -49,6 +50,14 @@ const seo = {
       <p>Excel translates function names with the interface language. =SUM() becomes =SOMA() in Portuguese and =SUMA() in Spanish; VLOOKUP becomes PROCV and BUSCARV. Paste an English formula into a localized installation and Excel doesn't recognize the name, so it returns #NAME? and you're left guessing. The <a href="/excel-formula-translator/">Excel Formula Translator</a> is the guessing removed: all 375 function names in the three languages, searchable from any of them, click to copy.</p>
 
       <BlogToolEmbed slug="excel-formula-translator" title="Try it — search VLOOKUP, PROCV, or BUSCARV" height={640} />
+
+      <BlogVideoEmbed
+        videoId="3rcJdy4w2Cw"
+        title="Watch: translate VLOOKUP to PROCV and BUSCARV"
+        description="Excel function names change by language, so a pasted formula throws #NAME?. See how to translate VLOOKUP to PROCV and BUSCARV across 375 functions."
+        uploadDate="2026-09-01"
+        duration="PT4M2S"
+      />
 
       <h2>How it works</h2>
       <ol>
