@@ -15,6 +15,7 @@ export function createFFmpegWrapper() {
   var pending = {}
   var msgId = 0
   var logCallbacks = []
+  var progressCallbacks = []
   var worker = null
 
   function send(type, data, transfer) {
@@ -32,11 +33,14 @@ export function createFFmpegWrapper() {
     '  try {',
     '    if (msg.type === "LOAD") {',
     '      importScripts(msg.data.coreURL);',
-    '      ffmpegCore = await createFFmpegCore({',
-    '        wasmBinary: msg.data.wasmBinary,',
-    '        print: function(t) { self.postMessage({ type: "LOG", data: t }); },',
-    '        printErr: function(t) { self.postMessage({ type: "LOG", data: t }); }',
-    '      });',
+    '      ffmpegCore = await createFFmpegCore({ wasmBinary: msg.data.wasmBinary });',
+    // Do not pass print/printErr into createFFmpegCore — they are silently dropped.
+    // The core defines its own pair that forward to Module.logger, snapshots them
+    // into moduleOverrides, then re-applies that snapshot over whatever we passed.
+    // Module.logger and Module.progress default to no-ops, so setLogger/setProgress
+    // after instantiation are the only channels that deliver ffmpeg output.
+    '      ffmpegCore.setLogger(function(le) { self.postMessage({ type: "LOG", data: le && le.message ? le.message : "" }); });',
+    '      ffmpegCore.setProgress(function(pr) { self.postMessage({ type: "PROGRESS", data: pr }); });',
     '      self.postMessage({ id: msg.id, type: "OK", data: true });',
     '    } else if (msg.type === "EXEC") {',
     '      ffmpegCore.setTimeout(-1);',
@@ -67,6 +71,7 @@ export function createFFmpegWrapper() {
     _lastLogs: [],
     on: function (event, cb) {
       if (event === 'log') logCallbacks.push(cb)
+      else if (event === 'progress') progressCallbacks.push(cb)
     },
     load: async function (opts) {
       var blob = new Blob([workerCode], { type: 'text/javascript' })
@@ -76,6 +81,10 @@ export function createFFmpegWrapper() {
         var msg = e.data
         if (msg.type === 'LOG') {
           for (var i = 0; i < logCallbacks.length; i++) logCallbacks[i]({ message: msg.data })
+          return
+        }
+        if (msg.type === 'PROGRESS') {
+          for (var j = 0; j < progressCallbacks.length; j++) progressCallbacks[j](msg.data)
           return
         }
         var p = pending[msg.id]
