@@ -5,7 +5,7 @@ import ToolShell from '../components/ToolShell.astro'
 
 const seo = {
   title: 'QR Code Generator — Create styled QR codes with logos | maratool',
-  description: 'Generate custom QR codes with colors, shapes, and logos. Download as PNG or SVG. Supports URL, email, phone, WiFi, SMS, and geo content. Free, no sign-up.',
+  description: 'Free qrcode generator. Build custom QR codes with colors, shapes, and logos, download as PNG or SVG, and encode a URL, email, phone, WiFi, SMS, or geo point.',
   canonical: 'https://maratool.com/qr-code-generator',
   schema: {
     '@context': 'https://schema.org',
@@ -69,9 +69,9 @@ const faq = [
 ]
 
 const relatedTools = [
-  { slug: 'uuid-generator', name: 'Generate UUID v4 Online' },
-  { slug: 'base64', name: 'Base64 Encode / Decode' },
+  { slug: 'qr-code-scanner', name: 'QR Code Scanner — Decode a QR Code from an Image' },
   { slug: 'barcode-generator', name: 'Barcode Generator — Code128, EAN-13 & More' },
+  { slug: 'utm-builder', name: 'UTM Builder' },
 ]
 
 const breadcrumbs = [
@@ -83,7 +83,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="qr-code-generator" name="QR Code Generator" description="Generate styled QR codes with custom colors, shapes, and logos." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="qr-code-generator" name="QR Code Generator" description="Generate styled QR codes with custom colors, shapes, and logos. Every qrcode is rendered in your browser, so nothing you encode is uploaded." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container">
         <!-- Mode tabs -->
         <div class="qr-tabs">

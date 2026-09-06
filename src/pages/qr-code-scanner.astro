@@ -5,7 +5,7 @@ import ToolShell from '../components/ToolShell.astro'
 
 const seo = {
   title: 'QR Code Scanner — Scan from Image or Camera | maratool',
-  description: 'Scan a QR code from an image or with your camera, right in your browser. Drop or paste a screenshot, or point your webcam, and read the contents at once.',
+  description: 'Free qrcode scanner. Read a QR code from an image or your camera, right in the browser. Drop or paste a screenshot, or point your webcam, and decode it at once.',
   canonical: 'https://maratool.com/qr-code-scanner',
   schema: {
     '@context': 'https://schema.org',
@@ -67,7 +67,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="qr-code-scanner" name="QR Code Scanner" description="Scan a QR code from an image or with your camera, then read the decoded text, link, or Wi-Fi login. Everything runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="qr-code-scanner" name="QR Code Scanner" description="Scan a QR code from an image or with your camera, then read the decoded text, link, or Wi-Fi login. Everything runs in your browser, and no qrcode image is ever uploaded." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container qrs" id="qrs" style="min-height:520px;">
         <div class="qrs-tabs tool-tabs">
           <button class="tool-tab qrs-tab active" data-tab="image" role="tab" aria-selected="true">Scan image</button>

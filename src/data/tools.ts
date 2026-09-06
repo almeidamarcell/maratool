@@ -1264,7 +1264,7 @@ export const tools: Tool[] = [
     description: 'Generate styled QR codes with custom colors, shapes, and logos. Download as PNG or SVG.',
     category: 'Marketing',
     subcategory: 'Builder',
-    keywords: ['qr code generator', 'qr code maker', 'create qr code', 'qr code with logo', 'custom qr code', 'styled qr code'],
+    keywords: ['qr code generator', 'qrcode generator', 'qr code maker', 'qrcode maker', 'create qr code', 'create qrcode', 'qr code with logo', 'qrcode with logo', 'custom qr code', 'styled qr code', 'free qrcode generator'],
     live: true,
   },
   {
@@ -1274,7 +1274,7 @@ export const tools: Tool[] = [
     description: 'Scan and decode a QR code from an image or your camera. Reads URLs, Wi-Fi, and text, all in the browser.',
     category: 'Marketing',
     subcategory: 'Builder',
-    keywords: ['qr code scanner', 'scan qr code online', 'qr code reader', 'scan qr code from image', 'read qr code from picture', 'webcam qr scanner', 'upload qr code to scan'],
+    keywords: ['qr code scanner', 'qrcode scanner', 'scan qr code online', 'scan qrcode online', 'qr code reader', 'qrcode reader', 'scan qr code from image', 'scan qrcode from image', 'read qr code from picture', 'webcam qr scanner', 'upload qr code to scan'],
     live: true,
     blogPost: true,
   },
