@@ -235,3 +235,52 @@ describe('Astro scoping rule', () => {
     expect(offenders, `pages with scoped <style> (use <style is:global>):\n${offenders.join('\n')}`).toEqual([])
   })
 })
+
+describe('sitemap lastmod is real, not the build clock', () => {
+  // The deploy build runs on a shallow clone, so `git log` there returns no
+  // usable history and every page fell through to `new Date()`. Production
+  // shipped all 2,101 sitemap entries — plus every "Last updated" line and
+  // every schema.org dateModified — carrying one identical date that advanced
+  // on each deploy. src/data/page-lastmod.json is the committed fallback that
+  // survives the shallow clone; these tests keep it honest.
+  const snapshot = JSON.parse(readFileSync(resolve(ROOT, 'src/data/page-lastmod.json'), 'utf-8'))
+
+  test('every live tool page has a committed lastmod entry', () => {
+    const missing = liveTools
+      .map(t => t.slug)
+      .filter(slug => !snapshot[`src/pages/${slug}.astro`] && !snapshot[`src/pages/${slug}/index.astro`])
+    expect(missing, `tools absent from page-lastmod.json (run \`node scripts/gen-lastmod.mjs\`):\n${missing.join('\n')}`).toEqual([])
+  })
+
+  test('entries point at source files that still exist', () => {
+    const stale = Object.keys(snapshot).filter(file => !existsSync(resolve(ROOT, file)))
+    expect(stale, `page-lastmod.json references deleted files:\n${stale.join('\n')}`).toEqual([])
+  })
+
+  test('every date is a well-formed calendar date', () => {
+    // The snapshot is committed, so it is hand-editable, and its values go
+    // straight into <lastmod>. A malformed date there yields an invalid
+    // sitemap that Google rejects wholesale — cheaper to catch here.
+    const malformed = Object.entries(snapshot).filter(([, date]) => {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return true
+      const parsed = new Date(`${date}T00:00:00Z`)
+      return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date
+    })
+    expect(malformed, `page-lastmod.json has malformed dates:\n${malformed.map(e => e.join(' → ')).join('\n')}`).toEqual([])
+  })
+
+  test('resolver dates every sitemap-eligible page from history, not today', async () => {
+    const { createPageLastModResolver } = await import('../scripts/lib/git-lastmod.mjs')
+    const resolver = createPageLastModResolver(ROOT)
+    const today = new Date().toISOString().split('T')[0]
+    const known = new Set(Object.values(snapshot))
+
+    const dates = liveTools.map(t => resolver(`/${t.slug}/`))
+    const invented = dates.filter(d => !known.has(d))
+    expect(invented, 'resolver returned dates absent from the snapshot — it fell back to the clock').toEqual([])
+
+    // One shared date across the whole catalog is the exact production bug.
+    expect(new Set(dates).size).toBeGreaterThan(1)
+    expect(dates.filter(d => d === today).length / dates.length).toBeLessThan(0.5)
+  })
+})

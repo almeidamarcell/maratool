@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
-import { buildLastModMap } from './scripts/lib/git-lastmod.mjs'
+import { createPageLastModResolver } from './scripts/lib/git-lastmod.mjs'
 import { loadTools } from './scripts/lib/load-tools.mjs'
 
 // Staged sitemap release. Every large drop this project made (131 pages on
@@ -27,22 +27,14 @@ const CATEGORY_PAGES = [
 const SUBCATEGORY_RE = /\/(converter|pdf|text|image|color|developer|marketing|health|mockup)\/[^/]+\/$/
 
 // Single git pass shared across all sitemap entries (was one `git log -1`
-// subprocess per URL — ~900 spawns per build).
-const gitDates = buildLastModMap(process.cwd())
-const BUILD_DATE = new Date().toISOString().split('T')[0]
+// subprocess per URL — ~900 spawns per build), layered over the committed
+// src/data/page-lastmod.json so the deploy build — a shallow clone with no
+// usable git history — still emits real per-page dates instead of stamping
+// every URL with the build date.
+const pageLastMod = createPageLastModResolver(process.cwd())
 
-/**
- * Get the last git commit date for a page's source file.
- * Falls back to the current build date if the file has no git history.
- */
 function getPageLastMod(url) {
-  // Map URL path to source file
-  const path = new URL(url).pathname.replace(/\/$/, '') || '/index'
-  return (
-    gitDates.get(`src/pages${path}.astro`) ||
-    gitDates.get(`src/pages${path}/index.astro`) ||
-    BUILD_DATE
-  )
+  return pageLastMod(new URL(url).pathname)
 }
 
 export default defineConfig({
