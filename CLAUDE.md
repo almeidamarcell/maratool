@@ -202,8 +202,9 @@ npm run build        # zero errors, zero warnings
 `src/seo-invariants.test.js` enforces, across every live tool: canonical matches
 the slug, meta description is 140–160 chars, `relatedTools` slugs resolve to live
 tools (a typo there is an internal 404), no page uses a scoped `<style>`,
-`llms.txt` / `palette-tools.json` aren't stale, and every blog post has an index
-entry. Fix the invariant, don't relax the test.
+`llms.txt` / `palette-tools.json` aren't stale, every blog post has an index
+entry, and `page-lastmod.json` covers every live tool with well-formed dates
+that don't collapse to the build date. Fix the invariant, don't relax the test.
 
 CLS check: every tool container must have a `min-height` set so there's zero layout shift when the JS loads.
 
@@ -245,9 +246,22 @@ Read the real file — it is the source of truth. Two things not to undo:
   adapter emitted a `_worker.js` + `_routes.json` that returned 500 on
   `/compare/*` because nested dynamic routes weren't excluded from worker
   routing. Cloudflare Pages serves the static output directly.
-- **Sitemap `lastmod` comes from one batched `git log`** via
-  `scripts/lib/git-lastmod.mjs`. It used to spawn `git log -1` per URL (~1300
-  spawns/build, 17s); don't reintroduce per-page subprocesses.
+- **Sitemap `lastmod` comes from the committed `src/data/page-lastmod.json`**,
+  read via `scripts/lib/git-lastmod.mjs`. Two things it must keep doing:
+  - **Never date a page from the clock.** Cloudflare Pages builds from a
+    `--depth=1` clone, and on a shallow clone `git log --name-only` blames
+    every file on the one visible commit — so the map looks full and correct
+    while being uniformly stamped at HEAD. That shipped once: all 2,101
+    sitemap entries, every "Last updated" line and every `dateModified`
+    carried one date that moved forward on each deploy. `isShallowRepo()`
+    therefore *discards* the git map instead of merging it. Merging
+    reintroduces the bug exactly.
+  - **One batched `git log`.** It used to spawn `git log -1` per URL (~1300
+    spawns/build, 17s); don't reintroduce per-page subprocesses.
+
+  `prebuild` regenerates the snapshot, so it shows up in `git status` after a
+  build — commit it with the page changes, or those pages keep a stale date
+  (the deploy box cannot recompute it).
 
 ## Per-Tool Functional Specs
 
