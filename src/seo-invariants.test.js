@@ -290,7 +290,12 @@ describe('no two pages share a meta description', () => {
         // Dynamic routes build their seo block from data, so they have no
         // literal to compare and drop out here by design.
         const title = src.match(/const seo = \{[\s\S]*?\n {2}title:\s*\n?\s*'((?:[^'\\]|\\.)*)'/)
-        found.push({ file: rel, title: title ? title[1] : null, description: metaDescription(src) })
+        const propTitle = src.match(/\bmetaTitle="([^"]*)"/)
+        found.push({
+          file: rel,
+          title: title ? title[1].replace(/\\'/g, "'") : propTitle ? propTitle[1] : null,
+          description: anyMetaDescription(src),
+        })
       }
     }
     walk('src/pages')
@@ -326,6 +331,28 @@ describe('no two pages share a meta description', () => {
   test('titles are unique across every page with a literal seo block', () => {
     const dupes = dupesOf('title')
     expect(dupes, `duplicate <title> values:\n${dupes.join('\n')}`).toEqual([])
+  })
+
+  // Google renders roughly 580px of title, about 60-65 characters. Past that
+  // the tail is replaced with an ellipsis, and the tail is where these titles
+  // put the qualifier that separates them from a competitor. 81 hand-written
+  // pages ran over, up to 83 characters; exercise pages already had this
+  // budget enforced in exercise-pages.test.js.
+  test('titles fit the SERP budget', () => {
+    const MAX = 65
+    const over = pages
+      .filter(p => p.title && p.title.length > MAX)
+      .map(p => `${p.file}: ${p.title.length} — ${p.title}`)
+    expect(over, `titles over ${MAX} chars:\n${over.join('\n')}`).toEqual([])
+  })
+
+  // Tool and blog pages end "… | maratool"; the 15 short hub titles use
+  // "… — maratool". Either is fine, dropping the brand entirely is not.
+  test('every page keeps the brand suffix', () => {
+    const missing = pages
+      .filter(p => p.title && !/ [|—] maratool$/.test(p.title))
+      .map(p => `${p.file}: ${p.title}`)
+    expect(missing, `titles with no brand suffix:\n${missing.join('\n')}`).toEqual([])
   })
 })
 
