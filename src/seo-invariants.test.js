@@ -194,6 +194,19 @@ describe('blog descriptions do not restate the tool page', () => {
     expect(offenders, `blog descriptions outside 140-160:\n${offenders.join('\n')}`).toEqual([])
   })
 
+  // Both are humanizer rules CLAUDE.md requires of blog prose, and the meta
+  // description is the first prose Google shows. The 280 rewritten in #128
+  // followed them; 13 older posts had not been touched and still did not.
+  test('no blog description uses an em dash', () => {
+    const offenders = posts.filter(p => p.description.includes('—')).map(p => p.slug)
+    expect(offenders, `blog descriptions with an em dash:\n${offenders.join('\n')}`).toEqual([])
+  })
+
+  test('no blog description ends on the "no upload, no watermark" negation', () => {
+    const offenders = posts.filter(p => /no upload, no watermark/i.test(p.description)).map(p => p.slug)
+    expect(offenders, `blog descriptions with the tail negation:\n${offenders.join('\n')}`).toEqual([])
+  })
+
   test('no blog description paraphrases its own tool page', () => {
     const offenders = posts
       .filter(p => p.toolDescription)
