@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import './hash-state.js'
 import { markdownToHtml } from './markdown-to-html-core.js'
 import { htmlToMarkdown } from './html-to-md.js'
@@ -51,24 +52,14 @@ import { htmlToMarkdown } from './html-to-md.js'
     HashState.save({ tab: activeTab, md: mdInput.value, html: htmlInput.value })
   })
 
-  function copyWithFeedback(btn, text, label) {
-    if (!text) return
-    navigator.clipboard.writeText(text).then(function () {
-      btn.textContent = 'Copied!'
-      btn.classList.add('copied')
-      setTimeout(function () {
-        btn.textContent = label
-        btn.classList.remove('copied')
-      }, 2000)
-    })
-  }
-
   copyMdBtn.addEventListener('click', function () {
-    copyWithFeedback(copyMdBtn, mdOutput.value, 'Copy HTML')
+    if (!mdOutput.value) return
+    copyWithFeedback(copyMdBtn, mdOutput.value, { idle: 'Copy HTML' })
   })
 
   copyHtmlBtn.addEventListener('click', function () {
-    copyWithFeedback(copyHtmlBtn, htmlOutput.value, 'Copy Markdown')
+    if (!htmlOutput.value) return
+    copyWithFeedback(copyHtmlBtn, htmlOutput.value, { idle: 'Copy Markdown' })
   })
 
   var saved = HashState.parse()

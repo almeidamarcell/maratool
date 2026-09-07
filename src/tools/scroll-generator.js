@@ -1,3 +1,4 @@
+import { downloadBlob } from './tool-utils.js'
 (function () {
   var uploadEl = document.getElementById('sg-upload')
   var fileInput = document.getElementById('sg-file')
@@ -206,28 +207,41 @@
 
     var zip = new JSZip()
     var pending = slideCanvases.length
+    var failed = false
+
+    function reset() {
+      downloadBtn.textContent = 'Download All as ZIP'
+      downloadBtn.disabled = false
+    }
+
+    function slideDone() {
+      pending--
+      if (pending !== 0) return
+      if (failed) {
+        alert('Could not encode one or more slides — try fewer or smaller slides.')
+        reset()
+        return
+      }
+      zip.generateAsync({ type: 'blob' }).then(function (content) {
+        downloadBlob(content, 'carousel-slides.zip')
+        reset()
+      })
+    }
 
     for (var i = 0; i < slideCanvases.length; i++) {
       (function (idx) {
         slideCanvases[idx].toBlob(function (blob) {
+          // A null blob (encode OOM) used to throw inside this callback, so
+          // `pending` never hit zero and the button stayed stuck on
+          // "Generating ZIP…" forever.
+          if (!blob) { failed = true; return slideDone() }
           var reader = new FileReader()
           reader.onload = function () {
             var name = 'slide-' + String(idx + 1).padStart(2, '0') + '.png'
             zip.file(name, new Uint8Array(reader.result))
-            pending--
-            if (pending === 0) {
-              zip.generateAsync({ type: 'blob' }).then(function (content) {
-                var url = URL.createObjectURL(content)
-                var a = document.createElement('a')
-                a.href = url
-                a.download = 'carousel-slides.zip'
-                a.click()
-                URL.revokeObjectURL(url)
-                downloadBtn.textContent = 'Download All as ZIP'
-                downloadBtn.disabled = false
-              })
-            }
+            slideDone()
           }
+          reader.onerror = function () { failed = true; slideDone() }
           reader.readAsArrayBuffer(blob)
         }, 'image/png')
       })(i)

@@ -1,8 +1,13 @@
+# camera=(self), not camera=(): /qr-code-scanner/ calls getUserMedia, and a
+# blanket camera=() denies the top-level document too — the Camera tab shipped
+# dead, failing with NotAllowedError before the permission prompt appeared.
+# (self) still denies every cross-origin iframe, which is where the ad frames
+# live, so nothing is actually loosened for third parties.
 /*
   Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+  Permissions-Policy: camera=(self), microphone=(), geolocation=(), interest-cohort=()
   X-Frame-Options: SAMEORIGIN
 
 # Astro-generated hashed bundles never change — cache forever

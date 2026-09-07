@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import { splitCsv } from './csv-tools-core.js'
 
 ;(function () {
@@ -14,10 +15,7 @@ import { splitCsv } from './csv-tools-core.js'
     output.querySelectorAll('.cs-copy').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var ta = btn.closest('.csv-chunk').querySelector('textarea')
-        navigator.clipboard.writeText(ta.value).then(function () {
-          btn.textContent = 'Copied!'
-          setTimeout(function () { btn.textContent = 'Copy' }, 2000)
-        })
+        copyWithFeedback(btn, ta.value, { idle: 'Copy' })
       })
     })
   })

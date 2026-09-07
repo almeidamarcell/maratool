@@ -1,3 +1,4 @@
+import { copyText } from './tool-utils.js'
 (function () {
   var INCH_TO_MM = 25.4
 
@@ -199,7 +200,8 @@
       text = tr.getAttribute('data-in')
     }
     if (!text) return
-    navigator.clipboard.writeText(text).then(function () {
+    copyText(text).then(function (copied) {
+      if (!copied) return
       td.classList.add('copied')
       setTimeout(function () { td.classList.remove('copied') }, 2000)
     })

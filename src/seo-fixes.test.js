@@ -1,7 +1,7 @@
 // Tests for SEO audit fixes — written test-first.
 // Each describe block corresponds to a task from .context/seo-audit/ACTION-PLAN.md
 import { describe, test, expect } from 'vitest'
-import { readFileSync, existsSync, statSync } from 'fs'
+import { readFileSync, existsSync, statSync, readdirSync } from 'fs'
 import { resolve } from 'path'
 import { tools } from './data/tools.ts'
 
@@ -230,6 +230,43 @@ describe('P1.8 — Security headers configured', () => {
     if (!srcExists('public/_headers')) return
     const headers = readSrc('public/_headers')
     expect(headers).toMatch(/\/_astro\/\*[\s\S]*?Cache-Control:[^\n]*immutable/)
+  })
+
+  test('Permissions-Policy does not deny a browser API the tools actually call', () => {
+    // `camera=()` denies the top-level document, not just iframes, so the
+    // /qr-code-scanner/ Camera tab shipped dead — getUserMedia rejected with
+    // NotAllowedError before the browser ever prompted. Any feature listed
+    // with an empty allowlist has to stay unused by src/tools.
+    const headers = readSrc('public/_headers')
+    const policy = headers.match(/Permissions-Policy:\s*([^\n]+)/)[1]
+    const denied = new Set(
+      [...policy.matchAll(/([a-z-]+)=\(\s*\)/g)].map(m => m[1])
+    )
+
+    const API_BY_FEATURE = {
+      camera: /getUserMedia\s*\(\s*\{[\s\S]{0,200}?\bvideo\s*:(?!\s*false)/,
+      microphone: /getUserMedia\s*\(\s*\{[\s\S]{0,200}?\baudio\s*:(?!\s*false)/,
+      geolocation: /navigator\.geolocation\b/,
+    }
+
+    const toolFiles = []
+    const walkTools = dir => {
+      for (const entry of readdirSync(resolve(import.meta.dirname, '..', dir), { withFileTypes: true })) {
+        const rel = `${dir}/${entry.name}`
+        if (entry.isDirectory()) walkTools(rel)
+        else if (entry.name.endsWith('.js')) toolFiles.push(rel)
+      }
+    }
+    walkTools('src/tools')
+
+    const conflicts = []
+    for (const rel of toolFiles) {
+      const src = readSrc(rel)
+      for (const [feature, re] of Object.entries(API_BY_FEATURE)) {
+        if (denied.has(feature) && re.test(src)) conflicts.push(`${rel} uses ${feature}`)
+      }
+    }
+    expect(conflicts, `_headers denies features the tools call:\n${conflicts.join('\n')}`).toEqual([])
   })
 
   test('embed mode relaxes framing via Cloudflare worker', () => {

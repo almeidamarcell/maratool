@@ -1,3 +1,4 @@
+import { downloadBlob } from './tool-utils.js'
 (function () {
   var uploadEl = document.getElementById('is-upload')
   var fileInput = document.getElementById('is-file')
@@ -197,6 +198,25 @@
     var total = rows * cols
     var files = []
     var pending = total
+    var failed = false
+
+    function tileDone() {
+      pending--
+      if (pending !== 0) return
+      if (failed) {
+        alert('Could not encode one or more tiles — try a smaller image or fewer tiles.')
+        splitBtn.disabled = false
+        splitBtn.textContent = 'Split & Download ZIP'
+        return
+      }
+      // Sort by name for consistent order
+      files.sort(function (a, b) { return a.name < b.name ? -1 : 1 })
+      buildZip(files, function (zipBlob) {
+        downloadBlob(zipBlob, currentFileName + '-tiles.zip')
+        splitBtn.disabled = false
+        splitBtn.textContent = 'Split & Download ZIP'
+      })
+    }
 
     for (var r = 0; r < rows; r++) {
       for (var c = 0; c < cols; c++) {
@@ -214,26 +234,17 @@
           )
 
           canvas.toBlob(function (blob) {
+            // toBlob hands back null when the encode fails (OOM on a huge
+            // canvas). Reading null threw inside this callback, so `pending`
+            // never reached zero and the tool hung with no error.
+            if (!blob) { failed = true; return tileDone() }
             var reader = new FileReader()
             reader.onload = function () {
               var name = currentFileName + '-r' + (row + 1) + '-c' + (col + 1) + '.png'
               files.push({ name: name, data: new Uint8Array(reader.result) })
-              pending--
-              if (pending === 0) {
-                // Sort by name for consistent order
-                files.sort(function (a, b) { return a.name < b.name ? -1 : 1 })
-                buildZip(files, function (zipBlob) {
-                  var url = URL.createObjectURL(zipBlob)
-                  var a = document.createElement('a')
-                  a.href = url
-                  a.download = currentFileName + '-tiles.zip'
-                  a.click()
-                  URL.revokeObjectURL(url)
-                  splitBtn.disabled = false
-                  splitBtn.textContent = 'Split & Download ZIP'
-                })
-              }
+              tileDone()
             }
+            reader.onerror = function () { failed = true; tileDone() }
             reader.readAsArrayBuffer(blob)
           }, 'image/png')
         })(r, c)

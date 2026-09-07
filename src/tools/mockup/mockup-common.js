@@ -1,3 +1,4 @@
+import { downloadBlob } from '../tool-utils.js'
 /**
  * MockupCommon — shared utilities for all mockup tools.
  * IIFE, no imports. Attaches to window.MockupCommon.
@@ -42,12 +43,8 @@
         logging: false,
       }).then(function (canvas) {
         canvas.toBlob(function (blob) {
-          var url = URL.createObjectURL(blob)
-          var a = document.createElement('a')
-          a.href = url
-          a.download = filename || 'mockup.png'
-          a.click()
-          URL.revokeObjectURL(url)
+          if (!blob) return
+          downloadBlob(blob, filename || 'mockup.png')
         }, 'image/png')
       })
     },

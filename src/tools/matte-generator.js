@@ -1,3 +1,4 @@
+import { downloadBlob } from './tool-utils.js'
 (function () {
   var uploadEl = document.getElementById('mg-upload')
   var fileInput = document.getElementById('mg-file')
@@ -178,12 +179,8 @@
   downloadBtn.addEventListener('click', function () {
     if (!baseImg) return
     canvas.toBlob(function (blob) {
-      var url = URL.createObjectURL(blob)
-      var a = document.createElement('a')
-      a.href = url
-      a.download = 'matte.png'
-      a.click()
-      URL.revokeObjectURL(url)
+      if (!blob) return
+      downloadBlob(blob, 'matte.png')
     }, 'image/png')
   })
 })()

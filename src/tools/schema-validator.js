@@ -1,3 +1,4 @@
+import { escapeHtml } from './tool-utils.js'
 import './hash-state.js'
 import { validateJsonLd } from './schema-validator-core.js'
 
@@ -12,7 +13,7 @@ import { validateJsonLd } from './schema-validator-core.js'
     if (result.error) {
       statusEl.textContent = 'Invalid'
       statusEl.className = 'tool-stat-value sv-bad'
-      listEl.innerHTML = '<p class="sv-error">' + result.error + '</p>'
+      listEl.innerHTML = '<p class="sv-error">' + escapeHtml(result.error) + '</p>'
       return
     }
 

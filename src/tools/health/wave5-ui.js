@@ -1,3 +1,4 @@
+import { copyWithFeedback } from '../tool-utils.js'
 // Shared UI for Wave 5 calcs.
 import { serumOsmolality, correctedCalcium, correctedSodium, ironDeficitGanzoni } from './electrolytes.js'
 import { idealPaO2ByAge, pao2FiO2Ratio, classifyArds, spo2FiO2Ratio } from './ventilation.js'
@@ -154,10 +155,6 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var el = document.getElementById(btn.getAttribute('data-target'))
     if (!el || el.textContent === '—') return
-    navigator.clipboard.writeText(el.textContent).then(function () {
-      var o = btn.textContent
-      btn.textContent = 'Copied!'
-      setTimeout(function () { btn.textContent = o }, 2000)
-    })
+    copyWithFeedback(btn, el.textContent)
   })
 })

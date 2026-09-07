@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import './hash-state.js'
 // Markdown Editor — uses marked.js for full GFM support
 ;(function () {
@@ -89,24 +90,14 @@ import './hash-state.js'
   })
 
   // ── Copy buttons ──
-  function copyWithFeedback(btn, text, label) {
-    if (!text) return
-    navigator.clipboard.writeText(text).then(function () {
-      btn.textContent = 'Copied!'
-      btn.classList.add('copied')
-      setTimeout(function () {
-        btn.textContent = label
-        btn.classList.remove('copied')
-      }, 2000)
-    })
-  }
-
   copyMdBtn.addEventListener('click', function () {
-    copyWithFeedback(copyMdBtn, input.value, 'Copy Markdown')
+    if (!input.value) return
+    copyWithFeedback(copyMdBtn, input.value, { idle: 'Copy Markdown' })
   })
 
   copyHtmlBtn.addEventListener('click', function () {
-    copyWithFeedback(copyHtmlBtn, preview.innerHTML, 'Copy HTML')
+    if (!preview.innerHTML) return
+    copyWithFeedback(copyHtmlBtn, preview.innerHTML, { idle: 'Copy HTML' })
   })
 
   // ── Default content ──

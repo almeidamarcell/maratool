@@ -1,3 +1,4 @@
+import { copyWithFeedback } from '../tool-utils.js'
 import { ckdEpi2021 } from './ckd-epi.js'
 import { classifyGFR } from './cockcroft-gault.js'
 
@@ -32,11 +33,7 @@ import { classifyGFR } from './cockcroft-gault.js'
     btn.addEventListener('click', function () {
       var el = document.getElementById(btn.getAttribute('data-target'))
       if (!el || el.textContent === '—') return
-      navigator.clipboard.writeText(el.textContent).then(function () {
-        var o = btn.textContent
-        btn.textContent = 'Copied!'
-        setTimeout(function () { btn.textContent = o }, 2000)
-      })
+      copyWithFeedback(btn, el.textContent)
     })
   })
 })()

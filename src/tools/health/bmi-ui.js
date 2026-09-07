@@ -1,3 +1,4 @@
+import { copyWithFeedback } from '../tool-utils.js'
 import { calculateBMI, classifyBMI, calculateBSA } from './bmi.js'
 
 ;(function () {
@@ -42,11 +43,7 @@ import { calculateBMI, classifyBMI, calculateBSA } from './bmi.js'
       var targetId = btn.getAttribute('data-target')
       var el = document.getElementById(targetId)
       if (!el || el.textContent === '—') return
-      navigator.clipboard.writeText(el.textContent).then(function () {
-        var orig = btn.textContent
-        btn.textContent = 'Copied!'
-        setTimeout(function () { btn.textContent = orig }, 2000)
-      })
+      copyWithFeedback(btn, el.textContent)
     })
   })
 })()

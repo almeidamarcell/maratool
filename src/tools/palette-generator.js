@@ -1,3 +1,4 @@
+import { copyWithFeedback, copyText as copyToClipboard, downloadBlob } from './tool-utils.js'
 (function () {
   // ── DOM refs ──
   var generateBtn = document.getElementById('pg-generate')
@@ -448,9 +449,10 @@
         label.appendChild(hexText)
         label.addEventListener('click', function (e) {
           e.stopPropagation()
-          navigator.clipboard.writeText(c.hex.toUpperCase())
-          hexText.textContent = 'Copied!'
-          setTimeout(function () { hexText.textContent = c.hex.toUpperCase() }, 1500)
+          copyToClipboard(c.hex.toUpperCase()).then(function (copied) {
+            hexText.textContent = copied ? 'Copied!' : 'Copy failed'
+            setTimeout(function () { hexText.textContent = c.hex.toUpperCase() }, 1500)
+          })
         })
         swatch.appendChild(label)
 
@@ -510,9 +512,10 @@
         copyBtn.innerHTML = '&#128203;'
         copyBtn.title = 'Copy hex'
         copyBtn.addEventListener('click', function () {
-          navigator.clipboard.writeText(c.hex.toUpperCase())
-          copyBtn.innerHTML = '&#10003;'
-          setTimeout(function () { copyBtn.innerHTML = '&#128203;' }, 1500)
+          copyToClipboard(c.hex.toUpperCase()).then(function (copied) {
+            copyBtn.innerHTML = copied ? '&#10003;' : '&#10007;'
+            setTimeout(function () { copyBtn.innerHTML = '&#128203;' }, 1500)
+          })
         })
         actions.appendChild(copyBtn)
 
@@ -598,11 +601,7 @@
   // ── Export ──
 
   function copyText(text, btn) {
-    navigator.clipboard.writeText(text).then(function () {
-      var orig = btn.textContent
-      btn.textContent = 'Copied!'
-      setTimeout(function () { btn.textContent = orig }, 2000)
-    })
+    copyWithFeedback(btn, text)
   }
 
   exportHex.addEventListener('click', function () {
@@ -656,12 +655,8 @@
     ctx.fillText('maratool.com', canvasW - padding, canvasH - 6)
 
     canvas.toBlob(function (blob) {
-      var url = URL.createObjectURL(blob)
-      var a = document.createElement('a')
-      a.href = url
-      a.download = 'palette.png'
-      a.click()
-      URL.revokeObjectURL(url)
+      if (!blob) return
+      downloadBlob(blob, 'palette.png')
     })
   })
 

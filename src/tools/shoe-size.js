@@ -1,3 +1,4 @@
+import { copyText } from './tool-utils.js'
 import {
   footLengthToSizes,
   sizeToFootLength,
@@ -175,7 +176,8 @@ import {
     if (!card) return
     var text = card.getAttribute('data-copy')
     if (!text) return
-    navigator.clipboard.writeText(text).then(function () {
+    copyText(text).then(function (copied) {
+      if (!copied) return
       card.classList.add('is-copied')
       setTimeout(function () { card.classList.remove('is-copied') }, 1500)
     })

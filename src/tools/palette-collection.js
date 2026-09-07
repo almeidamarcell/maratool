@@ -1,3 +1,4 @@
+import { copyText as copyToClipboard } from './tool-utils.js'
 (function () {
   // ── Curated palette data ──
   var PALETTES = [
@@ -184,14 +185,15 @@
 
   // ── Copy helpers ──
   function copyText(text, el, origText) {
-    navigator.clipboard.writeText(text).then(function () {
-      el.classList.add('copied')
+    copyToClipboard(text).then(function (copied) {
+      el.classList.toggle('copied', copied)
       if (origText !== undefined) {
-        var prev = el.textContent
-        el.textContent = 'Copied!'
+        // Revert to the caller's label, not to whatever is on screen now —
+        // a second click while "Copied!" showed used to make it stick.
+        el.textContent = copied ? 'Copied!' : 'Copy failed'
         setTimeout(function () {
           el.classList.remove('copied')
-          el.textContent = prev
+          el.textContent = origText
         }, 2000)
       } else {
         setTimeout(function () { el.classList.remove('copied') }, 2000)

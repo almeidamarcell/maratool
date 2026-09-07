@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import { beautifyHtml } from './html-format-core.js'
 
 ;(function () {
@@ -8,10 +9,7 @@ import { beautifyHtml } from './html-format-core.js'
   function update() { output.textContent = beautifyHtml(input.value) }
   input.addEventListener('input', update)
   copy.addEventListener('click', function () {
-    navigator.clipboard.writeText(output.textContent).then(function () {
-      copy.textContent = 'Copied!'
-      setTimeout(function () { copy.textContent = 'Copy' }, 2000)
-    })
+    copyWithFeedback(copy, output.textContent, { idle: 'Copy' })
   })
   update()
 })()

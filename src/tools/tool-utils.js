@@ -78,6 +78,19 @@ export function readFileAsDataURL(file, onProgress) {
   })
 }
 
+// Escapes text destined for an innerHTML string. Anything that came out of a
+// user's file — a filename, a PDF's /Title, a parser's error message quoting
+// the input — is attacker-controlled: someone can hand you a PDF whose author
+// field is `<img src=x onerror=…>` and the report renders it.
+export function escapeHtml(value) {
+  return String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
 export function formatSize(bytes) {
   if (bytes < 1024) return bytes + ' B'
   if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB'

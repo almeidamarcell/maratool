@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import './hash-state.js'
 // Hash Generator — MD5 (pure JS) + SHA-1/256/512 (Web Crypto API)
 (function () {
@@ -67,14 +68,7 @@ import './hash-state.js'
 
   function setCopyBtn(btn, value) {
     btn.onclick = () => {
-      navigator.clipboard.writeText(value).then(() => {
-        btn.textContent = 'Copied!'
-        btn.classList.add('copied')
-        setTimeout(() => {
-          btn.textContent = 'Copy'
-          btn.classList.remove('copied')
-        }, 2000)
-      })
+      copyWithFeedback(btn, value, { idle: 'Copy' })
     }
   }
 

@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 (function () {
   var fontSizeInput = document.getElementById('lh-font-size')
   var ratioSlider = document.getElementById('lh-ratio')
@@ -59,15 +60,7 @@
 
   function copyText(text, btn) {
     if (!text) return
-    navigator.clipboard.writeText(text).then(function () {
-      var orig = btn.textContent
-      btn.textContent = 'Copied!'
-      btn.classList.add('copied')
-      setTimeout(function () {
-        btn.textContent = orig
-        btn.classList.remove('copied')
-      }, 2000)
-    })
+    copyWithFeedback(btn, text)
   }
 
   document.querySelectorAll('[data-lh-copy]').forEach(function (btn) {

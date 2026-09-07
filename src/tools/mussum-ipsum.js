@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import './hash-state.js'
 // Mussum Ipsum Generator
 (function () {
@@ -108,14 +109,7 @@ import './hash-state.js'
 
   copyBtn.addEventListener('click', function () {
     if (!output.value) return
-    navigator.clipboard.writeText(output.value).then(function () {
-      copyBtn.textContent = 'Copiado!'
-      copyBtn.classList.add('copied')
-      setTimeout(function () {
-        copyBtn.textContent = 'Copiar'
-        copyBtn.classList.remove('copied')
-      }, 2000)
-    })
+    copyWithFeedback(copyBtn, output.value, { idle: 'Copiar', done: 'Copiado!' })
   })
 
   // Restore from hash state

@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import { parseCurl, curlToFetch } from './curl-convert-core.js'
 
 ;(function () {
@@ -11,9 +12,6 @@ import { parseCurl, curlToFetch } from './curl-convert-core.js'
   }
   input.addEventListener('input', update)
   copy.addEventListener('click', function () {
-    navigator.clipboard.writeText(output.textContent).then(function () {
-      copy.textContent = 'Copied!'
-      setTimeout(function () { copy.textContent = 'Copy' }, 2000)
-    })
+    copyWithFeedback(copy, output.textContent, { idle: 'Copy' })
   })
 })()
