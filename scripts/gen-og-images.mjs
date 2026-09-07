@@ -129,4 +129,15 @@ for (const v of VERTICALS) {
   writeFileSync(resolve(outDir, `${v.slug}.png`), png)
 }
 
-console.log(`gen-og-images: wrote ${VERTICALS.length} SVG + PNG OG images → public/og/`)
+// Organization/publisher logo. schema.org consumers (Google's Article and
+// Organization rich results) only render .jpg/.png/.gif — the logo pointed at
+// favicon.svg, which they skip. Raster it from the same source so there is no
+// second file to keep in sync by hand.
+const logoSvg = readFileSync(resolve(ROOT, 'public/logo.svg'))
+const logoPng = await sharp(logoSvg, { density: 144 })
+  .resize(600, 600, { fit: 'contain', background: { r: 248, g: 246, b: 234, alpha: 1 } })
+  .png({ compressionLevel: 9 })
+  .toBuffer()
+writeFileSync(resolve(ROOT, 'public/logo.png'), logoPng)
+
+console.log(`gen-og-images: wrote ${VERTICALS.length} SVG + PNG OG images → public/og/, plus public/logo.png`)

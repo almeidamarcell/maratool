@@ -75,7 +75,7 @@ const orgSchema = {
   '@type': 'Organization',
   name: 'maratool',
   url: 'https://maratool.com',
-  logo: 'https://maratool.com/favicon.svg',
+  logo: 'https://maratool.com/logo.png',
   sameAs: [
     'https://marcell.com.br',
     'https://github.com/almeidamarcell/maratool',
@@ -91,6 +91,20 @@ const orgSchema = {
     contactType: 'customer support',
   },
 }
+
+// Blog posts carry BlogPosting JSON-LD but were all shipping og:type=website,
+// so Facebook/LinkedIn treated 319 articles as generic pages — no byline, no
+// publish date in the card. Derive the OG type (and the article:* dates) from
+// the schema the page already declares.
+const schemaType = String((schema as Record<string, unknown>)['@type'] ?? '')
+const isArticle = schemaType === 'BlogPosting' || schemaType === 'Article' || schemaType === 'NewsArticle'
+const articlePublished = isArticle ? (schema as Record<string, unknown>).datePublished as string | undefined : undefined
+const articleModified = isArticle
+  ? ((enrichedSchema as Record<string, unknown>).dateModified as string | undefined) ?? articlePublished
+  : undefined
+const articleAuthor = isArticle
+  ? ((schema as Record<string, unknown>).author as Record<string, unknown> | undefined)?.name as string | undefined
+  : undefined
 
 const normalizedBreadcrumb = breadcrumbSchema
   ? {
@@ -113,7 +127,7 @@ const normalizedBreadcrumb = breadcrumbSchema
     {noindex && <meta name="robots" content="noindex,follow" />}
 
     <!-- Open Graph -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={isArticle ? 'article' : 'website'} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={canonicalURL.toString()} />
     <meta property="og:title" content={title} />
@@ -123,6 +137,9 @@ const normalizedBreadcrumb = breadcrumbSchema
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:site_name" content="maratool" />
+    {articlePublished && <meta property="article:published_time" content={articlePublished} />}
+    {articleModified && <meta property="article:modified_time" content={articleModified} />}
+    {articleAuthor && <meta property="article:author" content={articleAuthor} />}
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />

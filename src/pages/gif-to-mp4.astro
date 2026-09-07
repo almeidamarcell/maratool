@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'
 import Layout from '../components/Layout.astro'
 import ToolShell from '../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../lib/breadcrumb-schema'
 
 const seo = {
   title: 'Convert GIF to MP4 Online | maratool',
@@ -55,7 +56,7 @@ const breadcrumbs = [
   { label: 'Convert GIF to MP4 Online' },
 ]
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
     <ToolShell slug="gif-to-mp4" name="Convert GIF to MP4 Online" description="Convert GIF to MP4 Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">

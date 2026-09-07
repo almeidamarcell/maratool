@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 
 const seo = {
@@ -1932,7 +1933,7 @@ const posts = [
   },
 ]
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Blog' }], seo.canonical)}>
   <Layout>
     <div class="blog-index">
       <div class="blog-index-header">

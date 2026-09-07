@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro'
 import Layout from '../../components/Layout.astro'
 import MuscleMap from '../../components/exercises/MuscleMap.astro'
 import ExerciseMedia from '../../components/exercises/ExerciseMedia.astro'
-import { exercises, relatedExercises, exerciseMetaDescription } from '../../data/exercises'
+import { exercises, relatedExercises, exerciseMetaDescription, exerciseTitle } from '../../data/exercises'
 import { exerciseDetailContent } from '../../data/exercises/detail-content'
 import type { Exercise } from '../../data/exercises'
 import type { ExerciseDetailContent } from '../../data/exercises/detail-content'
@@ -38,7 +38,7 @@ const equipLabel = ex.equipment.map(cap).join(', ')
 const description = exerciseMetaDescription(ex)
 
 const seo = {
-  title: `${ex.name} — Muscles Worked & How To | maratool`,
+  title: exerciseTitle(ex),
   description,
   canonical: `https://maratool.com/exercises/${ex.slug}/`,
   schema: {

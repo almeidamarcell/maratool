@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { blogBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import BlogPostShell from '../../components/BlogPostShell.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
@@ -13,18 +14,18 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to convert video to text online (free, no upload)',
-    image: 'https://maratool.com/og/image.svg',
+    image: 'https://maratool.com/og/image.png',
     datePublished: '2026-07-24',
     dateModified: '2026-07-24',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
-    publisher: { '@type': 'Organization', name: 'maratool', url: 'https://maratool.com' },
+    publisher: { '@type': 'Organization', name: 'maratool', url: 'https://maratool.com', logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,
     description: 'Transcribe any video or audio to text, SRT, or VTT in your browser with Whisper. Free, private, no upload, no signup.',
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={blogBreadcrumbSchema(seo.schema.headline, seo.canonical)}>
   <Layout>
     <BlogPostShell title="How to convert video to text online (free, no upload)" lead="Turn any video or audio recording into a clean transcript — plain text, SRT, or VTT — without uploading a single byte." date="July 24, 2026" dateIso="2026-07-24">
       <p>The free <a href="/video-to-text/">Video to Text</a> tool on maratool transcribes speech straight in your browser. It extracts the audio with FFmpeg and runs OpenAI's <strong>Whisper</strong> model on your own device, so private recordings stay private — nothing is uploaded, and there is no signup or watermark.</p>

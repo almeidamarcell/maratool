@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { blogBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import BlogPostShell from '../../components/BlogPostShell.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
@@ -12,7 +13,7 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to pixelate or blur areas in an image',
-    image: 'https://maratool.com/og/image.svg',
+    image: 'https://maratool.com/og/image.png',
     datePublished: '2026-06-28',
     dateModified: '2026-06-28',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -20,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://maratool.com/blog/censor-image' },
     url: 'https://maratool.com/blog/censor-image',
@@ -28,7 +29,7 @@ const seo = {
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={blogBreadcrumbSchema(seo.schema.headline, seo.canonical)}>
   <Layout>
     <BlogPostShell title="How to pixelate or blur areas in an image" lead="Draw rectangles over sensitive areas and censor them with pixelate or blur." date="June 28, 2026" dateIso="2026-06-28">
       <p>The <a href="/censor-image/">Censor Image</a> tool runs entirely in your browser.</p>

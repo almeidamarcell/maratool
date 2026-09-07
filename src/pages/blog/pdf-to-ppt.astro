@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { blogBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import BlogPostShell from '../../components/BlogPostShell.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
@@ -13,18 +14,18 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to convert a PDF to an editable PowerPoint (free, no upload)',
-    image: 'https://maratool.com/og/image.svg',
+    image: 'https://maratool.com/og/image.png',
     datePublished: '2026-08-11',
     dateModified: '2026-08-11',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
-    publisher: { '@type': 'Organization', name: 'maratool', url: 'https://maratool.com' },
+    publisher: { '@type': 'Organization', name: 'maratool', url: 'https://maratool.com', logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,
     description: 'Convert PDF to editable PowerPoint slides in your browser: real text boxes and images, not screenshots. Free, private, works with Google Slides.',
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={blogBreadcrumbSchema(seo.schema.headline, seo.canonical)}>
   <Layout>
     <BlogPostShell title="How to convert a PDF to an editable PowerPoint (free, no upload)" lead="Most free PDF to PPT converters hand you a deck of page screenshots. You can't fix a typo, you can't move anything. This one rebuilds the actual elements, in your browser." date="August 11, 2026" dateIso="2026-08-11">
       <p>Use the free <a href="/pdf-to-ppt/">PDF to PPT converter</a> on maratool. It reads the PDF with pdf.js and writes a normal <code>.pptx</code> file. Nothing gets uploaded anywhere, which also means it works on a plane.</p>

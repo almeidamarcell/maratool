@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import { toBreadcrumbSchema } from '../lib/breadcrumb-schema'
 import Layout from '../components/Layout.astro'
 
 const seo = {
@@ -30,7 +31,7 @@ const seo = {
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'About' }], seo.canonical)}>
   <Layout>
     <div class="about-page">
       <h1 class="about-title">About maratool</h1>
