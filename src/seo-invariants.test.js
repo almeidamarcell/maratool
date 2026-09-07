@@ -130,6 +130,59 @@ describe('meta descriptions', () => {
   })
 })
 
+describe('blog descriptions do not restate the tool page', () => {
+  // Every blog post shares a slug with a tool page, and 116 of the pairs had
+  // meta descriptions that were near paraphrases of each other (one hit 0.88
+  // word overlap). Two URLs describing themselves identically is how they end
+  // up competing for the same query instead of ranking as guide plus tool.
+  // 273 of the descriptions were also under 140 chars, which hands Google an
+  // excuse to write its own snippet.
+  const BLOG_DIR = resolve(ROOT, 'src/pages/blog')
+
+  function words(text) {
+    return new Set(text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3))
+  }
+
+  function jaccard(a, b) {
+    const x = words(a), y = words(b)
+    return [...x].filter(w => y.has(w)).length / new Set([...x, ...y]).size
+  }
+
+  const posts = readdirSync(BLOG_DIR)
+    .filter(f => f.endsWith('.astro') && f !== 'index.astro')
+    .map(f => {
+      const slug = f.replace('.astro', '')
+      const toolPath = resolve(ROOT, `src/pages/${slug}.astro`)
+      return {
+        slug,
+        description: metaDescription(readFileSync(resolve(BLOG_DIR, f), 'utf-8')),
+        toolDescription: existsSync(toolPath) ? metaDescription(readFileSync(toolPath, 'utf-8')) : null,
+      }
+    })
+    .filter(p => p.description)
+
+  test('the scan reaches the blog tree', () => {
+    expect(posts.length).toBeGreaterThan(300)
+    expect(posts.filter(p => p.toolDescription).length).toBeGreaterThan(280)
+  })
+
+  test('every blog description is 140-160 chars', () => {
+    const offenders = posts
+      .filter(p => p.description.length < 140 || p.description.length > 160)
+      .map(p => `${p.slug}: ${p.description.length}`)
+    expect(offenders, `blog descriptions outside 140-160:\n${offenders.join('\n')}`).toEqual([])
+  })
+
+  test('no blog description paraphrases its own tool page', () => {
+    const offenders = posts
+      .filter(p => p.toolDescription)
+      .map(p => ({ slug: p.slug, j: jaccard(p.description, p.toolDescription) }))
+      .filter(p => p.j > 0.45)
+      .map(p => `${p.slug}: ${p.j.toFixed(2)} word overlap with /${p.slug}/`)
+    expect(offenders, `blog and tool descriptions too similar:\n${offenders.join('\n')}`).toEqual([])
+  })
+})
+
 describe('structured-data images are a format Google renders', () => {
   // Google's Article/Organization rich results accept .jpg, .png and .gif —
   // not SVG. 236 BlogPosting schemas pointed `image` at /og/<vertical>.svg and
