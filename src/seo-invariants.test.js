@@ -29,6 +29,20 @@ function metaDescription(src) {
   return m ? m[1].replace(/\\'/g, "'") : null
 }
 
+// HealthCalc/ScoreCalc pages have no `seo` literal — the meta comes in as a
+// component prop. They were exempted from the length check for that reason,
+// and 89 of the 127 drifted under 140 chars while the suite stayed green.
+// Those are the pages carrying most of the site's search impressions, so read
+// the prop instead of skipping the page.
+function propMetaDescription(src) {
+  const m = src.match(/\bmetaDescription="([^"]*)"/)
+  return m ? m[1] : null
+}
+
+function anyMetaDescription(src) {
+  return metaDescription(src) ?? propMetaDescription(src)
+}
+
 function usesHealthCalc(src) {
   return /from '\.\.\/components\/(HealthCalc|ScoreCalc)\.astro'/.test(src)
 }
@@ -108,8 +122,8 @@ describe('meta descriptions', () => {
   test('every live tool page description is 140–160 chars', () => {
     const offenders = []
     for (const tool of liveTools) {
-      const desc = metaDescription(pageSrc(tool.slug))
-      if (desc === null) continue // HealthCalc pages pass meta via component props
+      const desc = anyMetaDescription(pageSrc(tool.slug))
+      if (desc === null) continue // caught by the parse test below
       if (desc.length < 140 || desc.length > 160) {
         offenders.push(`${tool.slug}: ${desc.length}`)
       }
@@ -117,16 +131,23 @@ describe('meta descriptions', () => {
     expect(offenders, `descriptions outside 140–160:\n${offenders.join('\n')}`).toEqual([])
   })
 
-  test('only HealthCalc pages are exempt from the description check', () => {
+  test('every live tool page exposes a parsable description', () => {
     // Without this, a page whose seo block stops matching the regex drops out
     // of the length check silently instead of failing.
     const unparsed = []
     for (const tool of liveTools) {
-      const src = pageSrc(tool.slug)
-      if (usesHealthCalc(src)) continue
-      if (metaDescription(src) === null) unparsed.push(tool.slug)
+      if (anyMetaDescription(pageSrc(tool.slug)) === null) unparsed.push(tool.slug)
     }
-    expect(unparsed, `pages whose seo.description could not be parsed: ${unparsed.join(', ')}`).toEqual([])
+    expect(unparsed, `pages with no parsable meta description: ${unparsed.join(', ')}`).toEqual([])
+  })
+
+  test('the HealthCalc prop form is actually being checked', () => {
+    // A floor, so a regex break cannot quietly empty the check above.
+    const viaProp = liveTools.filter(t => {
+      const src = pageSrc(t.slug)
+      return usesHealthCalc(src) && propMetaDescription(src) !== null
+    })
+    expect(viaProp.length).toBeGreaterThan(100)
   })
 })
 
