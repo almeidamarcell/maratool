@@ -77,7 +77,7 @@ export const tools: Tool[] = [
     description: 'Convert text to binary, hex, and decimal representations instantly.',
     category: 'Converter',
     subcategory: 'Format',
-    keywords: ['binary', 'text', 'hex', 'decimal', 'ascii', 'convert', 'encode'],
+    keywords: ['binary', 'text', 'hex', 'decimal', 'ascii', 'convert', 'encode', 'text to binary', 'binary to text', 'text to binary translator', 'convert text to binary online', 'binary to text converter', 'text to binary code'],
     live: true,
   },
   {
@@ -208,7 +208,7 @@ export const tools: Tool[] = [
     description: 'Change video frame rate (FPS) online — convert between 24, 30, 60 fps and more. Runs entirely in your browser.',
     category: 'Converter',
     subcategory: 'Video',
-    keywords: ['fps converter', 'change video frame rate', 'convert fps', 'video frame rate converter', '30fps to 60fps', '60fps to 24fps', 'change fps online'],
+    keywords: ['fps converter', 'change video frame rate', 'convert fps', 'video frame rate converter', '30fps to 60fps', '60fps to 24fps', 'change fps online', 'frame rate converter', 'video frame rate changer', 'frame rate changer', 'change fps of video'],
     live: true,
   },
   {
@@ -572,7 +572,7 @@ export const tools: Tool[] = [
     description: 'Generate lorem ipsum placeholder text instantly.',
     category: 'Text',
     subcategory: 'Generate',
-    keywords: ['lorem', 'ipsum', 'placeholder', 'text', 'dummy'],
+    keywords: ['lorem', 'ipsum', 'placeholder', 'text', 'dummy', 'lorem ipsum text', 'lorem ipsum generator', 'placeholder text', 'lorem ipsum copy paste', 'dummy text generator', 'lipsum generator'],
     live: true,
   },
   {
@@ -921,7 +921,7 @@ export const tools: Tool[] = [
     description: 'Generate color shades and Tailwind CSS palettes from a single hex color. Export as CSS variables, Tailwind config, or design tokens.',
     category: 'Color',
     subcategory: 'Generate',
-    keywords: ['color shades generator', 'tailwind color palette', 'generate shades from hex', 'color scale generator', 'shade generator', 'oklch palette', 'css color variables', 'design tokens'],
+    keywords: ['color shades generator', 'tailwind color palette', 'generate shades from hex', 'color scale generator', 'shade generator', 'oklch palette', 'css color variables', 'design tokens', 'color shade generator', 'css color generator', 'shades of hex', 'colour shades generator', 'generate color shades'],
     live: true,
   },
   {
@@ -1016,7 +1016,7 @@ export const tools: Tool[] = [
     description: 'Decode and inspect JWT tokens instantly — view header, payload, and signature.',
     category: 'Developer',
     subcategory: 'Crypto',
-    keywords: ['jwt', 'json web token', 'decode', 'token', 'bearer', 'auth'],
+    keywords: ['jwt', 'json web token', 'decode', 'token', 'bearer', 'auth', 'jwt decode', 'jwt token decode', 'bearer token decode', 'jwt decoder online', 'decode jwt token', 'jwt payload decoder'],
     live: true,
   },
   // ── Developer / Crypto ──
@@ -1058,7 +1058,7 @@ export const tools: Tool[] = [
     description: 'Generate a valid robots.txt file for your website. Control which bots can crawl your pages, block AI scrapers, and add your sitemap URL.',
     category: 'Developer',
     subcategory: 'Generate',
-    keywords: ['robots.txt generator', 'robots txt creator', 'robots txt maker', 'block googlebot', 'block ai crawlers', 'website robots file'],
+    keywords: ['robots.txt generator', 'robots txt creator', 'robots txt maker', 'block googlebot', 'block ai crawlers', 'website robots file', 'generate robots txt', 'create robots.txt', 'robot txt maker', 'robot txt creator', 'generate robot txt file'],
     live: true,
   },
   {
@@ -1264,7 +1264,7 @@ export const tools: Tool[] = [
     description: 'Generate styled QR codes with custom colors, shapes, and logos. Download as PNG or SVG.',
     category: 'Marketing',
     subcategory: 'Builder',
-    keywords: ['qr code generator', 'qrcode generator', 'qr code maker', 'qrcode maker', 'create qr code', 'create qrcode', 'qr code with logo', 'qrcode with logo', 'custom qr code', 'styled qr code', 'free qrcode generator'],
+    keywords: ['qr code generator', 'qrcode generator', 'qr code maker', 'qrcode maker', 'create qr code', 'create qrcode', 'qr code with logo', 'qrcode with logo', 'custom qr code', 'styled qr code', 'free qrcode generator', 'qr code with logo generator', 'qr generator with logo', 'editable qr code generator', 'qr maker with logo'],
     live: true,
   },
   {
@@ -1285,7 +1285,7 @@ export const tools: Tool[] = [
     description: 'Build UTM-tagged URLs for Google Analytics campaign tracking. Add source, medium, and campaign parameters to any link.',
     category: 'Marketing',
     subcategory: 'Builder',
-    keywords: ['utm builder', 'utm link generator', 'google analytics campaign url', 'utm parameters', 'campaign tracking url', 'utm tags'],
+    keywords: ['utm builder', 'utm link generator', 'google analytics campaign url', 'utm parameters', 'campaign tracking url', 'utm tags', 'utm generator for google', 'analytics utm generator', 'google analytics utm tracking builder'],
     live: true,
   },
   // ── Marketing / Calculator ──
@@ -1788,7 +1788,7 @@ export const tools: Tool[] = [
     description: 'Score severity of neonatal abstinence syndrome using the Finnegan scale.',
     category: 'Health',
     subcategory: 'Pediatric',
-    keywords: ['finnegan score', 'neonatal abstinence', 'nas score', 'opioid withdrawal newborn'],
+    keywords: ['finnegan score', 'neonatal abstinence', 'nas score', 'opioid withdrawal newborn', 'finnegans score'],
     live: true,
   },
   {
@@ -1996,7 +1996,7 @@ export const tools: Tool[] = [
     description: 'Calculate SpO2/FiO2 ratio and equivalence to PaO2/FiO2 for non-invasive ARDS assessment.',
     category: 'Health',
     subcategory: 'Ventilation',
-    keywords: ['spo2 fio2 ratio', 's/f ratio', 'ards non invasive', 'sf ratio'],
+    keywords: ['spo2 fio2 ratio', 's/f ratio', 'ards non invasive', 'sf ratio', 'spo2 fio2', 'spo2 to pao2 conversion', 'sf ratio ards', 'how to calculate spo2 fio2 ratio'],
     live: true,
   },
 
@@ -2048,7 +2048,7 @@ export const tools: Tool[] = [
     description: 'Ramsay scale for level of sedation assessment (1–6).',
     category: 'Health',
     subcategory: 'Scale',
-    keywords: ['ramsay scale', 'sedation scale', 'icu sedation', 'ramsay sedation'],
+    keywords: ['ramsay scale', 'sedation scale', 'icu sedation', 'ramsay sedation', 'ramsay score', 'ramsay sedation score', 'ramsay scale for sedation', 'modified ramsay sedation score', 'ramsay sedation scale'],
     live: true,
   },
   {
@@ -2078,7 +2078,7 @@ export const tools: Tool[] = [
     description: 'Canadian Cardiovascular Society (CCS) functional classification of angina pectoris.',
     category: 'Health',
     subcategory: 'Scale',
-    keywords: ['ccs angina', 'angina classification', 'canadian cardiovascular society', 'ccs grading'],
+    keywords: ['ccs angina', 'angina classification', 'canadian cardiovascular society', 'ccs grading', 'ccs classification', 'ccs classification of angina', 'ccs class angina', 'canadian cardiovascular society classification', 'angina pectoris ccs', 'ccs class 1 angina', 'angina functional class'],
     live: true,
   },
   {
@@ -2110,7 +2110,7 @@ export const tools: Tool[] = [
     description: 'Karnofsky Performance Status scale (0–100) for assessing oncology patient function.',
     category: 'Health',
     subcategory: 'Prognosis',
-    keywords: ['karnofsky score', 'karnofsky scale', 'kps calculator', 'karnofsky performance', 'oncology functional status'],
+    keywords: ['karnofsky score', 'karnofsky scale', 'kps calculator', 'karnofsky performance', 'oncology functional status', 'karnofsky performance status', 'karnofsky performance scale', 'kps score', 'karnofsky to ecog', 'karnofsky index'],
     live: true,
   },
   {
@@ -2120,7 +2120,7 @@ export const tools: Tool[] = [
     description: 'Palliative Performance Scale (PPS) for hospice and palliative care prognosis.',
     category: 'Health',
     subcategory: 'Prognosis',
-    keywords: ['palliative performance scale', 'pps scale', 'hospice prognosis', 'palliative functional'],
+    keywords: ['palliative performance scale', 'pps scale', 'hospice prognosis', 'palliative functional', 'palliative performance scale calculator', 'pps score calculator', 'pps scale calculator', 'pps calculator hospice'],
     live: true,
   },
   {
@@ -2130,7 +2130,7 @@ export const tools: Tool[] = [
     description: 'Six prognostic parameters that estimate survival in metastatic spinal disease and point toward excisional, palliative, or conservative care.',
     category: 'Health',
     subcategory: 'Prognosis',
-    keywords: ['tokuhashi score', 'spinal metastasis prognosis', 'revised tokuhashi', 'tokuhashi score calculator', 'survival prediction spinal metastases', 'tokuhashi vs tomita'],
+    keywords: ['tokuhashi score', 'spinal metastasis prognosis', 'revised tokuhashi', 'tokuhashi score calculator', 'survival prediction spinal metastases', 'tokuhashi vs tomita', 'tokuhashi', 'tokuhashi score calculator online'],
     live: true,
   },
   {
@@ -2150,7 +2150,7 @@ export const tools: Tool[] = [
     description: 'PaP score for 30-day survival probability in palliative cancer patients.',
     category: 'Health',
     subcategory: 'Prognosis',
-    keywords: ['pap score', 'palliative prognostic', 'cancer 30 day survival', 'palliative care prognosis'],
+    keywords: ['pap score', 'palliative prognostic', 'cancer 30 day survival', 'palliative care prognosis', 'pap score calculator', 'palliative prognostic score', 'pap score calculadora', 'pap score palliative care'],
     live: true,
   },
   {
@@ -2160,7 +2160,7 @@ export const tools: Tool[] = [
     description: 'Predict remaining weeks in advanced cancer from bedside findings alone: performance status, intake, edema, dyspnea at rest, and delirium. No labs needed.',
     category: 'Health',
     subcategory: 'Prognosis',
-    keywords: ['ppi calculator', 'palliative prognostic index', 'terminal cancer prognosis', 'palliative prognostic index calculator', 'survival prediction in palliative care', 'ppi vs pap score'],
+    keywords: ['ppi calculator', 'palliative prognostic index', 'terminal cancer prognosis', 'palliative prognostic index calculator', 'survival prediction in palliative care', 'ppi vs pap score', 'ppi score', 'ppi score calculator', 'ppi calculator palliative', 'prognostic index for cancer'],
     live: true,
   },
 
@@ -2172,7 +2172,7 @@ export const tools: Tool[] = [
     description: 'Calculate cumulative cigarette smoking exposure in pack-years.',
     category: 'Health',
     subcategory: 'Score',
-    keywords: ['pack year calculator', 'smoking history', 'pack years', 'carga tabagica'],
+    keywords: ['pack year calculator', 'smoking history', 'pack years', 'carga tabagica', 'smoking pack years calculator', 'copd smoking pack years', 'smoking calculator', 'cigarette pack year calculator', 'how to calculate pack years', 'pack years formula', 'pack years risk chart'],
     live: true,
   },
   {
@@ -2192,7 +2192,7 @@ export const tools: Tool[] = [
     description: 'Estimate the yearly stroke risk of non-valvular atrial fibrillation, running from roughly 1.9 percent at zero points to 18 percent at six.',
     category: 'Health',
     subcategory: 'Score',
-    keywords: ['chads2 score', 'atrial fibrillation stroke risk', 'chads2 calculator', 'stroke risk score for afib', 'chads2 vs cha2ds2-vasc', 'when to anticoagulate in atrial fibrillation'],
+    keywords: ['chads2 score', 'atrial fibrillation stroke risk', 'chads2 calculator', 'stroke risk score for afib', 'chads2 vs cha2ds2-vasc', 'when to anticoagulate in atrial fibrillation', 'chads2', 'chads2 score calculator', 'chads score of 2', 'atrial fibrillation chads2 score', 'chads2 risk score'],
     live: true,
   },
   {
@@ -2342,7 +2342,7 @@ export const tools: Tool[] = [
     description: 'Seven risk factors give a 0 to 9 stroke risk score for non-valvular atrial fibrillation, with the annual risk and the anticoagulation threshold for each sex.',
     category: 'Health',
     subcategory: 'Score',
-    keywords: ['cha2ds2 vasc', 'chads vasc calculator', 'atrial fibrillation stroke risk', 'afib anticoagulation score', 'cha2ds2-vasc score calculator online', 'stroke risk score for af'],
+    keywords: ['cha2ds2 vasc', 'chads vasc calculator', 'atrial fibrillation stroke risk', 'afib anticoagulation score', 'cha2ds2-vasc score calculator online', 'stroke risk score for af', 'cha2ds2-vasc score', 'chads vasc score', 'chadsvasc calculator', 'cha2ds2 vasc score of 2', 'calculate cha2ds2 vasc score', 'chads vasc score calculator'],
     live: true,
   },
   {
@@ -2464,7 +2464,7 @@ export const tools: Tool[] = [
     description: 'Five admission signs plus six at 48 hours give a mortality estimate for acute pancreatitis, with the score of 3 that flags severe disease.',
     category: 'Health',
     subcategory: 'Score',
-    keywords: ['ranson criteria', 'ranson score calculator', 'pancreatitis mortality', 'acute pancreatitis severity', 'ranson criteria 48 hours', 'severe pancreatitis score'],
+    keywords: ['ranson criteria', 'ranson score calculator', 'pancreatitis mortality', 'acute pancreatitis severity', 'ranson criteria 48 hours', 'severe pancreatitis score', 'ranson score', 'ranson criteria pancreatitis', 'ransons criteria', 'pancreatitis admission criteria'],
     live: true,
   },
   {
@@ -2484,7 +2484,7 @@ export const tools: Tool[] = [
     description: 'Risk of Paradoxical Embolism (RoPE) score for cryptogenic stroke with PFO.',
     category: 'Health',
     subcategory: 'Score',
-    keywords: ['rope score', 'paradoxical embolism', 'pfo cryptogenic stroke', 'rope calculator'],
+    keywords: ['rope score', 'paradoxical embolism', 'pfo cryptogenic stroke', 'rope calculator', 'rope score pfo', 'pfo score', 'rope score rechner'],
     live: true,
   },
   {
@@ -2504,7 +2504,7 @@ export const tools: Tool[] = [
     description: 'San Francisco Syncope Rule for predicting serious outcomes after syncope.',
     category: 'Health',
     subcategory: 'Score',
-    keywords: ['san francisco syncope', 'syncope rule', 'sfsr calculator', 'syncope risk'],
+    keywords: ['san francisco syncope', 'syncope rule', 'sfsr calculator', 'syncope risk', 'san francisco score', 'san francisco syncope rule'],
     live: true,
   },
   {
@@ -2634,7 +2634,7 @@ export const tools: Tool[] = [
     description: 'Pneumonia Severity Index (PSI/PORT) for mortality risk in community-acquired pneumonia.',
     category: 'Health',
     subcategory: 'Score',
-    keywords: ['psi score', 'port score', 'pneumonia severity index', 'cap mortality'],
+    keywords: ['psi score', 'port score', 'pneumonia severity index', 'cap mortality', 'psi calculadora'],
     live: true,
   },
   {
@@ -2874,7 +2874,7 @@ export const tools: Tool[] = [
     description: 'Seven admission variables (BP, BUN, sodium, age, heart rate, race, COPD) map to in-hospital mortality in acute heart failure, from under 1 percent to over 50.',
     category: 'Health',
     subcategory: 'Score',
-    keywords: ['gwtg hf risk score', 'heart failure in hospital mortality', 'gwtg-hf calculator', 'acute heart failure risk score', 'hf mortality risk calculator online', 'get with the guidelines heart failure score'],
+    keywords: ['gwtg hf risk score', 'heart failure in hospital mortality', 'gwtg-hf calculator', 'acute heart failure risk score', 'hf mortality risk calculator online', 'get with the guidelines heart failure score', 'heart failure risk score', 'heart failure score'],
     live: true,
   },
   {
