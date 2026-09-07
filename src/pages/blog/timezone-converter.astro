@@ -7,13 +7,13 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'timezone-converter'
 const seo = {
   title: 'Time zone converter — convert time between zones | maratool',
-  description: 'Convert date and time between time zones instantly. All IANA zones supported. Free, runs in your browser.',
+  description: 'Time zones shift twice a year and not on the same dates, which is what breaks meeting invites. How IANA zones and DST rules resolve a datetime.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to convert time between time zones',
-    image: 'https://maratool.com/og/converter.svg',
+    image: 'https://maratool.com/og/converter.png',
     datePublished: '2026-06-28',
     dateModified: '2026-06-28',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -21,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,

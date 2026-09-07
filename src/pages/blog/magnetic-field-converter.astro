@@ -7,13 +7,13 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'magnetic-field-converter'
 const seo = {
   title: 'Tesla to gauss converter — magnetic flux density | maratool',
-  description: 'Convert tesla, gauss, millitesla, and gamma — 1 T = 10,000 G exactly. Free browser magnetic field converter.',
+  description: 'Magnet datasheets quote gauss in the US and millitesla elsewhere, while geophysics logs nanotesla. The exact 1 T = 10,000 G bridge from SI to CGS.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to convert tesla to gauss',
-    image: 'https://maratool.com/og/converter.svg',
+    image: 'https://maratool.com/og/converter.png',
     datePublished: '2026-07-25',
     dateModified: '2026-07-25',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -21,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,

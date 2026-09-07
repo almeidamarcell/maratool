@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import './hash-state.js'
 // JWT Decoder
 (function () {
@@ -87,14 +88,7 @@ import './hash-state.js'
     btn.addEventListener('click', () => {
       const sourceId = btn.dataset.copyFrom
       const text = document.getElementById(sourceId).textContent
-      navigator.clipboard.writeText(text).then(() => {
-        btn.textContent = 'Copied!'
-        btn.classList.add('copied')
-        setTimeout(() => {
-          btn.textContent = 'Copy'
-          btn.classList.remove('copied')
-        }, 2000)
-      })
+      copyWithFeedback(btn, text, { idle: 'Copy' })
     })
   })
 })()

@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import './hash-state.js'
 import { normalizeUrl, validateUrl, buildUtmUrl } from './utm-builder-core.js'
 // UTM Builder
@@ -69,11 +70,7 @@ import { normalizeUrl, validateUrl, buildUtmUrl } from './utm-builder-core.js'
 
   function copyText(text, btn, label) {
     if (!text) return
-    navigator.clipboard.writeText(text).then(function () {
-      var original = btn.textContent
-      btn.textContent = label || 'Copied!'
-      setTimeout(function () { btn.textContent = original }, 2000)
-    })
+    copyWithFeedback(btn, text, { done: label || 'Copied!' })
   }
 
   copyBtn.addEventListener('click', function () {

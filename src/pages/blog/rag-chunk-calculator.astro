@@ -7,13 +7,13 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'rag-chunk-calculator'
 const seo = {
   title: 'RAG chunk calculator — vector chunk size | maratool',
-  description: 'Calculate RAG chunk count from token total, chunk size, and overlap. Plan vector indexing splits in your browser.',
+  description: 'Chunk size and overlap decide how many vectors a corpus becomes, which drives index cost and recall together. How to estimate before embedding.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to calculate RAG chunk count and overlap',
-    image: 'https://maratool.com/og/developer.svg',
+    image: 'https://maratool.com/og/developer.png',
     datePublished: '2026-06-28',
     dateModified: '2026-06-28',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -21,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,

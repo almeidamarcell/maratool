@@ -1,3 +1,4 @@
+import { copyText } from './tool-utils.js'
 (function () {
   var emojiData = window.__emojiData || {}
   var searchInput = document.getElementById('emoji-search')
@@ -59,26 +60,15 @@
     var btn = e.target.closest('.emoji-btn')
     if (!btn) return
     var char = btn.dataset.char
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(char).then(function () { showToast(char) }, function () {
-        toast.textContent = 'Copy failed'
-        toast.classList.add('show')
-        clearTimeout(toastTimer)
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('show')
-        }, 1500)
-      })
-    } else {
-      var ta = document.createElement('textarea')
-      ta.value = char
-      ta.style.position = 'fixed'
-      ta.style.opacity = '0'
-      document.body.appendChild(ta)
-      ta.select()
-      document.execCommand('copy')
-      document.body.removeChild(ta)
-      showToast(char)
-    }
+    copyText(char).then(function (copied) {
+      if (copied) return showToast(char)
+      toast.textContent = 'Copy failed'
+      toast.classList.add('show')
+      clearTimeout(toastTimer)
+      toastTimer = setTimeout(function () {
+        toast.classList.remove('show')
+      }, 1500)
+    })
   })
 
   tabs.forEach(function (t) {

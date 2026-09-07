@@ -1,3 +1,4 @@
+import { downloadBlob } from './tool-utils.js'
 (function () {
   var uploadEl = document.getElementById('sc-upload')
   var fileInput = document.getElementById('sc-file')
@@ -239,12 +240,8 @@
     cx.imageSmoothingQuality = 'high'
     cx.drawImage(baseImg, cropX, cropY, cropW, cropH, 0, 0, outW, outH)
     c.toBlob(function (blob) {
-      var url = URL.createObjectURL(blob)
-      var a = document.createElement('a')
-      a.href = url
-      a.download = activePreset.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png'
-      a.click()
-      URL.revokeObjectURL(url)
+      if (!blob) return
+      downloadBlob(blob, activePreset.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.png')
     }, 'image/png')
   })
 

@@ -1,3 +1,4 @@
+import { downloadBlob } from './tool-utils.js'
 (function () {
   'use strict'
 
@@ -131,13 +132,6 @@
   downloadBtn.addEventListener('click', function () {
     if (!svgString) return
     var blob = new Blob([svgString], { type: 'image/svg+xml' })
-    var url = URL.createObjectURL(blob)
-    var a = document.createElement('a')
-    a.href = url
-    a.download = 'traced-' + Date.now() + '.svg'
-    document.body.appendChild(a)
-    a.click()
-    document.body.removeChild(a)
-    URL.revokeObjectURL(url)
+    downloadBlob(blob, 'traced-' + Date.now() + '.svg')
   })
 })()

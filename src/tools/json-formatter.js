@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import './hash-state.js'
 // JSON Formatter & Validator
 (function () {
@@ -92,13 +93,6 @@ import './hash-state.js'
   copyBtn.addEventListener('click', function () {
     var text = output.textContent
     if (!text) return
-    navigator.clipboard.writeText(text).then(function () {
-      copyBtn.textContent = 'Copied!'
-      copyBtn.classList.add('copied')
-      setTimeout(function () {
-        copyBtn.textContent = 'Copy'
-        copyBtn.classList.remove('copied')
-      }, 2000)
-    })
+    copyWithFeedback(copyBtn, text, { idle: 'Copy' })
   })
 })()

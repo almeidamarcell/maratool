@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import { exercises, byMuscle, byEquipment, byCategory, byLevel, facetCounts, equipmentLabel } from '../../data/exercises'
 
@@ -96,7 +97,7 @@ const seo = {
   },
 }
 ---
-<Base {...seo} scope="hub">
+<Base {...seo} scope="hub" breadcrumbSchema={toBreadcrumbSchema([{ label: 'Home', href: '/' }, { label: 'Exercises' }], seo.canonical)}>
   <Layout scope="hub">
     <div class="exb">
       <header class="exb-head">

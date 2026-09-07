@@ -1,3 +1,4 @@
+import { escapeHtml } from './tool-utils.js'
 import './hash-state.js'
 import { loadPdfJs, readFileAsArrayBuffer, setupDropzone, formatBytes } from './pdf-common.js'
 // PDF Metadata Viewer
@@ -73,7 +74,7 @@ import { loadPdfJs, readFileAsArrayBuffer, setupDropzone, formatBytes } from './
 
       showState('result')
     } catch (e) {
-      statsGrid.innerHTML = '<div class="pm-error">Error: ' + e.message + '</div>'
+      statsGrid.innerHTML = '<div class="pm-error">Error: ' + escapeHtml(e.message) + '</div>'
       metaGrid.innerHTML = ''
       showState('result')
     }

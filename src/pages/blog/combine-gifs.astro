@@ -1,17 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { blogBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 
 const seo = {
   title: 'How to combine GIFs side by side | maratool',
-  description: 'Merge two or more GIFs into one animation — side by side or stacked. Align timing and download the combined GIF.',
+  description: 'Two GIFs rarely share a frame count, so stacking them means deciding whose timing wins. How looping gets reconciled when animations sit side by side.',
   canonical: 'https://maratool.com/blog/combine-gifs',
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to combine GIFs side by side',
-    image: 'https://maratool.com/og/image.svg',
+    image: 'https://maratool.com/og/image.png',
     datePublished: '2026-06-28',
     dateModified: '2026-06-28',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -19,7 +20,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://maratool.com/blog/combine-gifs' },
     url: 'https://maratool.com/blog/combine-gifs',
@@ -27,7 +28,7 @@ const seo = {
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={blogBreadcrumbSchema(seo.schema.headline, seo.canonical)}>
   <Layout>
     <article class="blog-post">
       <header class="blog-post-header">

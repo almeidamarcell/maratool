@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import './hash-state.js'
 import { getCharSets, generatePassword, calculateStrength } from './password-generator-core.js'
 // Password Generator
@@ -80,11 +81,7 @@ import { getCharSets, generatePassword, calculateStrength } from './password-gen
 
   copyBtn.addEventListener('click', function () {
     if (!output.value) return
-    navigator.clipboard.writeText(output.value).then(function () {
-      var orig = copyBtn.textContent
-      copyBtn.textContent = 'Copied!'
-      setTimeout(function () { copyBtn.textContent = orig }, 2000)
-    })
+    copyWithFeedback(copyBtn, output.value)
   })
 
   // Restore state

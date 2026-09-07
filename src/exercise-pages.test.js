@@ -1,7 +1,7 @@
 import { describe, test, expect } from 'vitest'
 import { readFileSync } from 'fs'
 import { resolve } from 'path'
-import { exercises, exerciseMetaDescription, MAX_META_DESCRIPTION } from './data/exercises/index.ts'
+import { exercises, exerciseMetaDescription, MAX_META_DESCRIPTION, exerciseTitle, MAX_TITLE } from './data/exercises/index.ts'
 import {
   exerciseDetailContent,
   equipmentAlternatives,
@@ -51,6 +51,40 @@ describe('exercise detail page', () => {
       if (ex.mechanic === null) continue
       expect(ex.mechanic).not.toContain(',')
     }
+  })
+})
+
+describe('exercise page titles', () => {
+  const all = exercises.map(exerciseTitle)
+
+  test('the page uses the helper, not an inline template', () => {
+    expect(page).toContain('exerciseTitle(ex)')
+    expect(page).not.toMatch(/title: `\$\{ex\.name\} —/)
+  })
+
+  test('fit the SERP title budget unless the name alone blows it', () => {
+    // 386 of 1036 titles ran past 65 chars because the suffix was fixed at 36.
+    // The only ones allowed over now are the handful whose exercise name is
+    // itself longer than the budget — slicing the name would be worse.
+    const over = all.filter(t => t.length > MAX_TITLE)
+    for (const t of over) {
+      const name = t.replace(/ \| maratool$/, '')
+      expect(`${name} | maratool`, `${t} could still have been shortened`).toBe(t)
+      expect(name.length).toBeGreaterThan(MAX_TITLE - ' | maratool'.length)
+    }
+    expect(over.length / all.length).toBeLessThan(0.02)
+  })
+
+  test('always keep the exercise name and the brand suffix', () => {
+    for (const ex of exercises) {
+      const t = exerciseTitle(ex)
+      expect(t.startsWith(ex.name)).toBe(true)
+      expect(t.endsWith(' | maratool')).toBe(true)
+    }
+  })
+
+  test('are unique across the catalog', () => {
+    expect(new Set(all).size).toBe(all.length)
   })
 })
 

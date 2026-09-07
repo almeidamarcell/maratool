@@ -7,13 +7,13 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'acceleration-converter'
 const seo = {
   title: 'Acceleration converter — m/s², g-force, ft/s² | maratool',
-  description: 'Convert m/s², g-force, ft/s², and Gal with exact NIST factors. Free browser acceleration converter.',
+  description: 'Accelerometer datasheets read g, physics problems read m/s2, and US texts read ft/s2. How standard gravity ties them together, with the exact NIST factors.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to convert m/s² to g-force',
-    image: 'https://maratool.com/og/converter.svg',
+    image: 'https://maratool.com/og/converter.png',
     datePublished: '2026-07-25',
     dateModified: '2026-07-25',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -21,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,

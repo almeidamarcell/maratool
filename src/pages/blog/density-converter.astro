@@ -7,13 +7,13 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'density-converter'
 const seo = {
   title: 'Density converter — kg/m³, g/cm³, lb/ft³ | maratool',
-  description: 'Convert kg/m³, g/cm³, lb/ft³, and lb/in³ with exact NIST-derived factors. Free browser density converter.',
+  description: 'Material datasheets quote g/cm³, HVAC work runs in kg/m³, and US structural tables use lb/ft³. How to move between them without a decimal slipping.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to convert density between kg/m³, g/cm³, and lb/ft³',
-    image: 'https://maratool.com/og/converter.svg',
+    image: 'https://maratool.com/og/converter.png',
     datePublished: '2026-07-25',
     dateModified: '2026-07-25',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -21,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,

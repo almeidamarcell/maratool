@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 ;(function () {
   var url = document.getElementById('curl-url')
   var method = document.getElementById('curl-method')
@@ -27,10 +28,7 @@
   })
 
   copyBtn.addEventListener('click', function () {
-    navigator.clipboard.writeText(output.textContent).then(function () {
-      copyBtn.textContent = 'Copied!'
-      setTimeout(function () { copyBtn.textContent = 'Copy' }, 2000)
-    })
+    copyWithFeedback(copyBtn, output.textContent, { idle: 'Copy' })
   })
   build()
 })()

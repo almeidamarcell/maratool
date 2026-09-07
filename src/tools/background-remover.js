@@ -204,8 +204,9 @@
 
     ctx.putImageData(imageData, 0, 0)
 
-    return new Promise(function (resolve) {
+    return new Promise(function (resolve, reject) {
       canvas.toBlob(function (blob) {
+        if (!blob) return reject(new Error('Could not encode the result as PNG — the image may be too large.'))
         resolve(blob)
       }, 'image/png')
     })

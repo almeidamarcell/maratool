@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'
 import Layout from '../components/Layout.astro'
 import ToolShell from '../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../lib/breadcrumb-schema'
 
 const seo = {
   title: 'Crop PDF Pages Online | maratool',
@@ -55,7 +56,7 @@ const breadcrumbs = [
   { label: 'Crop PDF Pages Online' },
 ]
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
     <ToolShell slug="crop-pdf" name="Crop PDF Pages Online" description="Draw the area to keep on the page preview, or type exact margins, then apply it to one page, a range, or the whole document. Nothing is uploaded." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:560px;" data-ui="pdf">

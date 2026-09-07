@@ -130,6 +130,184 @@ describe('meta descriptions', () => {
   })
 })
 
+describe('blog descriptions do not restate the tool page', () => {
+  // Every blog post shares a slug with a tool page, and 116 of the pairs had
+  // meta descriptions that were near paraphrases of each other (one hit 0.88
+  // word overlap). Two URLs describing themselves identically is how they end
+  // up competing for the same query instead of ranking as guide plus tool.
+  // 273 of the descriptions were also under 140 chars, which hands Google an
+  // excuse to write its own snippet.
+  const BLOG_DIR = resolve(ROOT, 'src/pages/blog')
+
+  function words(text) {
+    return new Set(text.toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).filter(w => w.length > 3))
+  }
+
+  function jaccard(a, b) {
+    const x = words(a), y = words(b)
+    return [...x].filter(w => y.has(w)).length / new Set([...x, ...y]).size
+  }
+
+  const posts = readdirSync(BLOG_DIR)
+    .filter(f => f.endsWith('.astro') && f !== 'index.astro')
+    .map(f => {
+      const slug = f.replace('.astro', '')
+      const toolPath = resolve(ROOT, `src/pages/${slug}.astro`)
+      return {
+        slug,
+        description: metaDescription(readFileSync(resolve(BLOG_DIR, f), 'utf-8')),
+        toolDescription: existsSync(toolPath) ? metaDescription(readFileSync(toolPath, 'utf-8')) : null,
+      }
+    })
+    .filter(p => p.description)
+
+  test('the scan reaches the blog tree', () => {
+    expect(posts.length).toBeGreaterThan(300)
+    expect(posts.filter(p => p.toolDescription).length).toBeGreaterThan(280)
+  })
+
+  test('every blog description is 140-160 chars', () => {
+    const offenders = posts
+      .filter(p => p.description.length < 140 || p.description.length > 160)
+      .map(p => `${p.slug}: ${p.description.length}`)
+    expect(offenders, `blog descriptions outside 140-160:\n${offenders.join('\n')}`).toEqual([])
+  })
+
+  test('no blog description paraphrases its own tool page', () => {
+    const offenders = posts
+      .filter(p => p.toolDescription)
+      .map(p => ({ slug: p.slug, j: jaccard(p.description, p.toolDescription) }))
+      .filter(p => p.j > 0.45)
+      .map(p => `${p.slug}: ${p.j.toFixed(2)} word overlap with /${p.slug}/`)
+    expect(offenders, `blog and tool descriptions too similar:\n${offenders.join('\n')}`).toEqual([])
+  })
+})
+
+describe('structured-data images are a format Google renders', () => {
+  // Google's Article/Organization rich results accept .jpg, .png and .gif —
+  // not SVG. 236 BlogPosting schemas pointed `image` at /og/<vertical>.svg and
+  // 229 pointed `publisher.logo` at favicon.svg, so every one of those posts
+  // was ineligible for the article rich result. gen-og-images.mjs emits the
+  // PNG alongside the SVG (and now logo.png too); point the schema at it.
+  const RASTER = /\.(png|jpe?g|gif)(\?|$)/i
+
+  function schemaImageUrls() {
+    const found = []
+    const walk = dir => {
+      for (const entry of readdirSync(resolve(ROOT, dir), { withFileTypes: true })) {
+        const rel = `${dir}/${entry.name}`
+        if (entry.isDirectory()) { walk(rel); continue }
+        if (!entry.name.endsWith('.astro')) continue
+        const src = readFileSync(resolve(ROOT, rel), 'utf-8')
+        for (const m of src.matchAll(/\b(?:image|logo|thumbnailUrl|contentUrl):\s*'(https:\/\/maratool\.com\/[^']+)'/g)) {
+          found.push({ file: rel, url: m[1] })
+        }
+        for (const m of src.matchAll(/\blogo:\s*\{[^}]*url:\s*'(https:\/\/maratool\.com\/[^']+)'/g)) {
+          found.push({ file: rel, url: m[1] })
+        }
+      }
+    }
+    walk('src/pages')
+    walk('src/layouts')
+    return found
+  }
+
+  const urls = schemaImageUrls()
+
+  test('the scan finds the schema image fields', () => {
+    expect(urls.length).toBeGreaterThan(200)
+  })
+
+  test('no schema image or logo points at an SVG', () => {
+    const svg = urls.filter(u => !RASTER.test(u.url)).map(u => `${u.file}: ${u.url}`)
+    expect(svg, `schema images must be PNG/JPG/GIF:\n${svg.join('\n')}`).toEqual([])
+  })
+
+  test('every referenced raster exists in public/', () => {
+    const missing = [...new Set(urls.map(u => u.url))]
+      .map(u => u.replace('https://maratool.com/', ''))
+      .filter(rel => !existsSync(resolve(ROOT, 'public', rel)))
+    expect(missing, `schema points at files that are not in public/: ${missing.join(', ')}`).toEqual([])
+  })
+})
+
+describe('a rendered breadcrumb trail also emits BreadcrumbList', () => {
+  // ToolShell renders the visible Home > Image > Animated trail from its
+  // `breadcrumbs` prop, but the JSON-LD is a separate prop on Base. 82 tool
+  // pages and 104 blog posts shipped the trail with no schema, so Google kept
+  // showing the bare URL in the SERP instead of the path.
+  test('every page passing breadcrumbs to ToolShell also passes breadcrumbSchema', () => {
+    const offenders = []
+    const walk = dir => {
+      for (const entry of readdirSync(resolve(ROOT, dir), { withFileTypes: true })) {
+        const rel = `${dir}/${entry.name}`
+        if (entry.isDirectory()) { walk(rel); continue }
+        if (!entry.name.endsWith('.astro')) continue
+        const src = readFileSync(resolve(ROOT, rel), 'utf-8')
+        if (!/breadcrumbs=\{/.test(src)) continue
+        if (!/breadcrumbSchema/.test(src)) offenders.push(rel)
+      }
+    }
+    walk('src/pages')
+    expect(offenders, `pages with a visible trail but no BreadcrumbList:\n${offenders.join('\n')}`).toEqual([])
+  })
+})
+
+describe('no two pages share a meta description', () => {
+  // A tool page and its blog post are separate URLs competing for the same
+  // query. Shipping them with byte-identical descriptions tells Google they
+  // are the same document — /open-graph-preview/ and /blog/open-graph-preview/
+  // went out that way. Titles matter for the same reason.
+  function collectSeo() {
+    const found = []
+    const walk = dir => {
+      for (const entry of readdirSync(resolve(ROOT, dir), { withFileTypes: true })) {
+        const rel = `${dir}/${entry.name}`
+        if (entry.isDirectory()) { walk(rel); continue }
+        if (!entry.name.endsWith('.astro')) continue
+        const src = readFileSync(resolve(ROOT, rel), 'utf-8')
+        // Dynamic routes build their seo block from data, so they have no
+        // literal to compare and drop out here by design.
+        const title = src.match(/const seo = \{[\s\S]*?\n {2}title:\s*\n?\s*'((?:[^'\\]|\\.)*)'/)
+        found.push({ file: rel, title: title ? title[1] : null, description: metaDescription(src) })
+      }
+    }
+    walk('src/pages')
+    return found
+  }
+
+  const pages = collectSeo()
+
+  const dupesOf = field => {
+    const seen = new Map()
+    for (const page of pages) {
+      const value = page[field]
+      if (!value) continue
+      if (!seen.has(value)) seen.set(value, [])
+      seen.get(value).push(page.file)
+    }
+    return [...seen.entries()]
+      .filter(([, files]) => files.length > 1)
+      .map(([value, files]) => `${files.join(' + ')} → ${value}`)
+  }
+
+  test('the scan actually reaches the page tree', () => {
+    // A regex that stops matching would empty this check while reporting green.
+    expect(pages.filter(p => p.description).length).toBeGreaterThan(700)
+    expect(pages.filter(p => p.title).length).toBeGreaterThan(700)
+  })
+
+  test('descriptions are unique across every page with a literal seo block', () => {
+    const dupes = dupesOf('description')
+    expect(dupes, `duplicate meta descriptions:\n${dupes.join('\n')}`).toEqual([])
+  })
+
+  test('titles are unique across every page with a literal seo block', () => {
+    const dupes = dupesOf('title')
+    expect(dupes, `duplicate <title> values:\n${dupes.join('\n')}`).toEqual([])
+  })
+})
+
 // palette-tools.json is gitignored (prebuild output), so on a fresh clone these
 // skip rather than pass — a silent early-return would report green without
 // asserting anything.

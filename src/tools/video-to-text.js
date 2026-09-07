@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import {
   validateMediaFile,
   buildAudioExtractArgs,
@@ -369,11 +370,7 @@ import { formatDuration, formatFileSize } from './fps-converter-core.js'
   })
 
   copyBtn.addEventListener('click', function () {
-    navigator.clipboard.writeText(outputArea.value).then(function () {
-      var orig = copyBtn.textContent
-      copyBtn.textContent = 'Copied!'
-      setTimeout(function () { copyBtn.textContent = orig }, 2000)
-    })
+    copyWithFeedback(copyBtn, outputArea.value)
   })
 
   downloadBtn.addEventListener('click', function () {

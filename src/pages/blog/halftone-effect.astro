@@ -1,17 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { blogBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 
 const seo = {
   title: 'How to apply a halftone effect to an image | maratool',
-  description: 'Apply halftone dot, line, or diamond patterns to images and GIFs. Black & white or colored halftone — preview and download.',
+  description: 'Halftone fakes continuous tone using dots of varying size, which is how newsprint worked. What the dot, line and diamond patterns each do to a photo.',
   canonical: 'https://maratool.com/blog/halftone-effect',
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to apply a halftone effect to an image',
-    image: 'https://maratool.com/og/image.svg',
+    image: 'https://maratool.com/og/image.png',
     datePublished: '2026-06-28',
     dateModified: '2026-06-28',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -19,7 +20,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://maratool.com/blog/halftone-effect' },
     url: 'https://maratool.com/blog/halftone-effect',
@@ -27,7 +28,7 @@ const seo = {
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={blogBreadcrumbSchema(seo.schema.headline, seo.canonical)}>
   <Layout>
     <article class="blog-post">
       <header class="blog-post-header">

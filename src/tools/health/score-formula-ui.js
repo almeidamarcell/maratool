@@ -1,3 +1,4 @@
+import { copyWithFeedback } from '../tool-utils.js'
 import {
   meldScore, meldNaScore, meldMortality, packYears, packYearRisk,
   fib4, fib4Risk, maddreyDF, maddreyRisk, nafldFibrosis, nafldRisk,
@@ -329,9 +330,6 @@ document.querySelectorAll('.copy-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const el = document.getElementById(btn.getAttribute('data-target'))
     if (!el || el.textContent === '—') return
-    navigator.clipboard.writeText(el.textContent).then(() => {
-      const o = btn.textContent; btn.textContent = 'Copied!'
-      setTimeout(() => { btn.textContent = o }, 2000)
-    })
+    copyWithFeedback(btn, el.textContent)
   })
 })

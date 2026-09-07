@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import { mergeCsv } from './csv-tools-core.js'
 
 ;(function () {
@@ -11,9 +12,6 @@ import { mergeCsv } from './csv-tools-core.js'
     try { output.value = mergeCsv([a.value, b.value]) } catch (e) { output.value = 'Error: ' + e.message }
   })
   copy.addEventListener('click', function () {
-    navigator.clipboard.writeText(output.value).then(function () {
-      copy.textContent = 'Copied!'
-      setTimeout(function () { copy.textContent = 'Copy' }, 2000)
-    })
+    copyWithFeedback(copy, output.value, { idle: 'Copy' })
   })
 })()

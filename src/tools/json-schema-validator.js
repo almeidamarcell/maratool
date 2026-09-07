@@ -1,3 +1,4 @@
+import { escapeHtml } from './tool-utils.js'
 import { validateJson } from './json-schema-validator-core.js'
 
 ;(function () {
@@ -18,7 +19,7 @@ import { validateJson } from './json-schema-validator-core.js'
           r.errors.map(function (e) { return '<li>' + e + '</li>' }).join('') + '</ul>'
       }
     } catch (e) {
-      output.innerHTML = '<span style="color:#c53030;">Parse error: ' + e.message + '</span>'
+      output.innerHTML = '<span style="color:#c53030;">Parse error: ' + escapeHtml(e.message) + '</span>'
     }
   })
 })()

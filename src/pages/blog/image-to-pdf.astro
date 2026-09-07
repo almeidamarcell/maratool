@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { blogBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import BlogPostShell from '../../components/BlogPostShell.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
@@ -13,18 +14,18 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to convert JPG images to PDF (free, no upload)',
-    image: 'https://maratool.com/og/image.svg',
+    image: 'https://maratool.com/og/image.png',
     datePublished: '2026-08-03',
     dateModified: '2026-08-03',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
-    publisher: { '@type': 'Organization', name: 'maratool', url: 'https://maratool.com' },
+    publisher: { '@type': 'Organization', name: 'maratool', url: 'https://maratool.com', logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,
     description: 'Combine JPG, PNG, or WebP images into a single PDF in your browser — reorder pages, pick A4 or fit-to-image, and keep full quality.',
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={blogBreadcrumbSchema(seo.schema.headline, seo.canonical)}>
   <Layout>
     <BlogPostShell title="How to convert JPG images to PDF (free, no upload)" lead="Combine JPG, PNG, or WebP images into a single PDF right in your browser — no upload, no watermark, no signup." date="August 3, 2026" dateIso="2026-08-03">
       <p>Need to turn a stack of photos or scans into one document? The free <a href="/image-to-pdf/">JPG to PDF Converter</a> on maratool builds the PDF entirely in your browser — your images never leave your device.</p>

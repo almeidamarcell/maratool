@@ -1,17 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { blogBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 
 const seo = {
   title: 'How to add rounded corners to images and GIFs | maratool',
-  description: 'Add rounded corners or circle crop to images and animated GIFs. Pick radius and background color, then download.',
+  description: 'Rounded corners need transparency, so the output has to be PNG or the corners come back white. How radius and background color interact here.',
   canonical: 'https://maratool.com/blog/round-corners',
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to add rounded corners to images and GIFs',
-    image: 'https://maratool.com/og/image.svg',
+    image: 'https://maratool.com/og/image.png',
     datePublished: '2026-06-28',
     dateModified: '2026-06-28',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -19,7 +20,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://maratool.com/blog/round-corners' },
     url: 'https://maratool.com/blog/round-corners',
@@ -27,7 +28,7 @@ const seo = {
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={blogBreadcrumbSchema(seo.schema.headline, seo.canonical)}>
   <Layout>
     <article class="blog-post">
       <header class="blog-post-header">

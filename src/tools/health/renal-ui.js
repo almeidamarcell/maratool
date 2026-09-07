@@ -1,3 +1,4 @@
+import { copyWithFeedback } from '../tool-utils.js'
 // Shared UI hooks for all Renal calculators on individual pages.
 // Each page binds a subset of these via DOM element presence.
 import {
@@ -103,10 +104,6 @@ document.querySelectorAll('.copy-btn').forEach(function (btn) {
   btn.addEventListener('click', function () {
     var el = document.getElementById(btn.getAttribute('data-target'))
     if (!el || el.textContent === '—') return
-    navigator.clipboard.writeText(el.textContent).then(function () {
-      var o = btn.textContent
-      btn.textContent = 'Copied!'
-      setTimeout(function () { btn.textContent = o }, 2000)
-    })
+    copyWithFeedback(btn, el.textContent)
   })
 })

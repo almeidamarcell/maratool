@@ -1,3 +1,4 @@
+import { downloadBlob } from './tool-utils.js'
 import { isHeic, getOutputExtension, getTargetDimension, stripExtension } from './image-converter-core.js'
 
 ;(function () {
@@ -181,12 +182,7 @@ import { isHeic, getOutputExtension, getTargetDimension, stripExtension } from '
 
     canvas.toBlob(function (blob) {
       if (!blob) return
-      var url = URL.createObjectURL(blob)
-      var a = document.createElement('a')
-      a.href = url
-      a.download = currentFileName + '.' + extension
-      a.click()
-      URL.revokeObjectURL(url)
+      downloadBlob(blob, currentFileName + '.' + extension)
     }, fmt, quality)
   }
 

@@ -1,3 +1,4 @@
+import { downloadBlob } from './tool-utils.js'
 (function () {
   var widthInput = document.getElementById('pg-width')
   var heightInput = document.getElementById('pg-height')
@@ -55,12 +56,7 @@
     var h = getHeight()
     canvas.toBlob(function (blob) {
       if (!blob) return
-      var url = URL.createObjectURL(blob)
-      var a = document.createElement('a')
-      a.href = url
-      a.download = 'placeholder-' + w + 'x' + h + '.png'
-      a.click()
-      URL.revokeObjectURL(url)
+      downloadBlob(blob, 'placeholder-' + w + 'x' + h + '.png')
     }, 'image/png')
   }
 

@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import './hash-state.js'
 import { convertXmlToJson } from './xml-to-json-core.js'
 // XML to JSON Converter
@@ -25,11 +26,7 @@ import { convertXmlToJson } from './xml-to-json-core.js'
   if (copyBtn) {
     copyBtn.addEventListener('click', function () {
       if (!jsonOutput.value) return
-      navigator.clipboard.writeText(jsonOutput.value).then(function () {
-        var orig = copyBtn.textContent
-        copyBtn.textContent = 'Copied!'
-        setTimeout(function () { copyBtn.textContent = orig }, 2000)
-      })
+      copyWithFeedback(copyBtn, jsonOutput.value)
     })
   }
 

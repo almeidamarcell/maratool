@@ -1,18 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { blogBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import BlogPostShell from '../../components/BlogPostShell.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 
 const seo = {
   title: 'How to invert colors in an image or GIF | maratool',
-  description: 'Invert or negate colors in images and animated GIFs. Full inversion or per-channel control. Preview and download instantly.',
+  description: 'Inverting subtracts each channel from 255, which is why skin tones go blue and pale text turns readable. What per-channel control adds on top of that.',
   canonical: 'https://maratool.com/blog/invert-colors',
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to invert colors in an image or GIF',
-    image: 'https://maratool.com/og/image.svg',
+    image: 'https://maratool.com/og/image.png',
     datePublished: '2026-06-28',
     dateModified: '2026-06-28',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -20,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://maratool.com/blog/invert-colors' },
     url: 'https://maratool.com/blog/invert-colors',
@@ -28,7 +29,7 @@ const seo = {
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={blogBreadcrumbSchema(seo.schema.headline, seo.canonical)}>
   <Layout>
     <BlogPostShell title="How to invert colors in an image or GIF" lead="Create a negative or channel-specific color inversion." date="June 28, 2026" dateIso="2026-06-28">
       <p>The <a href="/invert-colors/">Invert Colors</a> tool runs entirely in your browser.</p>

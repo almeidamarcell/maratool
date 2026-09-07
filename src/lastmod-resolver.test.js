@@ -79,6 +79,11 @@ describe('isShallowRepo', () => {
     git(['init', '-q'])
     git(['config', 'user.email', 'test@example.com'])
     git(['config', 'user.name', 'Test'])
+    // The throwaway repo inherits ~/.gitconfig. With commit.gpgsign=true and an
+    // external signer (1Password, gpg-agent), `git commit` blocks forever
+    // waiting for an approval prompt nobody can answer from a test runner.
+    git(['config', 'commit.gpgsign', 'false'])
+    git(['config', 'tag.gpgsign', 'false'])
     writeFileSync(resolve(origin, 'a.txt'), 'one')
     git(['add', '-A'])
     git(['commit', '-qm', 'first'])

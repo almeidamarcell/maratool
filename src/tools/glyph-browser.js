@@ -1,3 +1,4 @@
+import { copyText } from './tool-utils.js'
 (function () {
   var CATEGORIES = [
     { name: 'Arrows', ranges: [[0x2190, 0x21FF]] },
@@ -194,28 +195,13 @@
     }
   }
 
-  function showToast(text) {
-    toast.textContent = text + ' Copied!'
+  function showToast(text, copied) {
+    toast.textContent = copied === false ? 'Copy failed' : text + ' Copied!'
     toast.classList.add('show')
     clearTimeout(toastTimer)
     toastTimer = setTimeout(function () {
       toast.classList.remove('show')
     }, 1500)
-  }
-
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text)
-    }
-    var ta = document.createElement('textarea')
-    ta.value = text
-    ta.style.position = 'fixed'
-    ta.style.opacity = '0'
-    document.body.appendChild(ta)
-    ta.select()
-    document.execCommand('copy')
-    document.body.removeChild(ta)
-    return Promise.resolve()
   }
 
   // Event: click character in grid
@@ -225,7 +211,7 @@
     var code = parseInt(btn.dataset.code)
     showDetail(code)
     var ch = String.fromCodePoint(code)
-    copyText(ch).then(function () { showToast(ch) })
+    copyText(ch).then(function (copied) { showToast(ch, copied) })
   })
 
   // Event: click tab
@@ -243,7 +229,8 @@
     if (!el) return
     var text = el.textContent
     if (text === '\u2014') return
-    copyText(text).then(function () {
+    copyText(text).then(function (copied) {
+      if (!copied) return
       el.classList.add('copied')
       setTimeout(function () { el.classList.remove('copied') }, 2000)
     })

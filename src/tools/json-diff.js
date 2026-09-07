@@ -1,3 +1,4 @@
+import { escapeHtml } from './tool-utils.js'
 ;(function () {
   var left = document.getElementById('jd-left')
   var right = document.getElementById('jd-right')
@@ -25,7 +26,7 @@
       var a = JSON.parse(left.value || '{}')
       var b = JSON.parse(right.value || '{}')
     } catch (e) {
-      output.innerHTML = '<span class="jd-error">Invalid JSON: ' + e.message + '</span>'
+      output.innerHTML = '<span class="jd-error">Invalid JSON: ' + escapeHtml(e.message) + '</span>'
       return
     }
     var keysA = flattenKeys(a)

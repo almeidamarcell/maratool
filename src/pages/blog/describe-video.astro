@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { blogBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import BlogPostShell from '../../components/BlogPostShell.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
@@ -13,18 +14,18 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to describe a video with AI, frame by frame (free, no upload)',
-    image: 'https://maratool.com/og/converter.svg',
+    image: 'https://maratool.com/og/converter.png',
     datePublished: '2026-07-25',
     dateModified: '2026-07-25',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
-    publisher: { '@type': 'Organization', name: 'maratool', url: 'https://maratool.com' },
+    publisher: { '@type': 'Organization', name: 'maratool', url: 'https://maratool.com', logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,
     description: 'Turn what happens on screen into timestamped text. An in-browser AI model describes every second of your video — free, private, exports TXT, VTT, SRT.',
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={blogBreadcrumbSchema(seo.schema.headline, seo.canonical)}>
   <Layout>
     <BlogPostShell title="How to describe a video with AI, frame by frame (free, no upload)" lead="Transcription tells you what was said. This tells you what was shown — a timestamped text description of every second of a video, generated on your own device." date="July 25, 2026" dateIso="2026-07-25">
       <p>The free <a href="/describe-video/">Describe Video with AI</a> tool on maratool samples a frame from your video at a fixed interval and runs each frame through a vision AI model directly in your browser. The result is a scene-by-scene transcript of the visuals — nothing is uploaded, and there is no signup or watermark.</p>

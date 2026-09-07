@@ -1,3 +1,4 @@
+import { escapeHtml } from './tool-utils.js'
 import { auditJwt } from './jwt-security-core.js'
 
 ;(function () {
@@ -9,13 +10,13 @@ import { auditJwt } from './jwt-security-core.js'
     var r = auditJwt(input.value)
     if (r.error) {
       risk.textContent = '—'
-      issues.innerHTML = '<li class="error-state">' + r.error + '</li>'
+      issues.innerHTML = '<li class="error-state">' + escapeHtml(r.error) + '</li>'
       return
     }
     risk.textContent = r.risk.toUpperCase()
     issues.innerHTML = r.issues.length
       ? r.issues.map(function (i) {
-        return '<li><strong>' + i.severity + '</strong> — ' + i.message + '</li>'
+        return '<li><strong>' + escapeHtml(i.severity) + '</strong> — ' + escapeHtml(i.message) + '</li>'
       }).join('')
       : '<li>No security issues detected.</li>'
   }

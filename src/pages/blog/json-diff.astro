@@ -7,13 +7,13 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'json-diff'
 const seo = {
   title: 'JSON diff — compare two JSON objects online | maratool',
-  description: 'Compare two JSON documents and highlight added, removed, and changed keys. Free JSON diff tool.',
+  description: 'Two API responses look identical until a nested key quietly changes type. How flattening to dot-notation paths makes the actual difference visible.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to compare two JSON objects and find differences',
-    image: 'https://maratool.com/og/text.svg',
+    image: 'https://maratool.com/og/text.png',
     datePublished: '2026-06-28',
     dateModified: '2026-06-28',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -21,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,

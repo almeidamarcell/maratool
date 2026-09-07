@@ -1,3 +1,4 @@
+import { copyWithFeedback } from '../tool-utils.js'
 // Generic runtime for categorical-score health calculators.
 //
 // On a page with a `<script type="application/json" id="score-spec">` block,
@@ -78,11 +79,7 @@ function init() {
     btn.addEventListener('click', () => {
       const el = document.getElementById(btn.getAttribute('data-target'))
       if (!el || el.textContent === '—') return
-      navigator.clipboard.writeText(el.textContent).then(() => {
-        const o = btn.textContent
-        btn.textContent = 'Copied!'
-        setTimeout(() => { btn.textContent = o }, 2000)
-      })
+      copyWithFeedback(btn, el.textContent)
     })
   })
 }

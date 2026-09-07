@@ -7,7 +7,7 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'sort-lines'
 const seo = {
   title: 'How to sort lines alphabetically online (and why item10 comes first) | maratool',
-  description: 'Alphabetize a list, sort it numerically or by length, and use natural sort so item2 lands before item10 instead of after it.',
+  description: 'Plain alphabetical sorting puts item10 before item2, because it compares character by character. What natural sort does differently with digits.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
@@ -21,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,

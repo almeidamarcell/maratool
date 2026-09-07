@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 (function () {
   var val = document.getElementById('mpg-value')
   var unit = document.getElementById('mpg-unit')
@@ -50,14 +51,6 @@
 
   copyBtn.addEventListener('click', function () {
     if (!summary) return
-    navigator.clipboard.writeText(summary).then(function () {
-      var orig = copyBtn.textContent
-      copyBtn.textContent = 'Copied!'
-      copyBtn.classList.add('copied')
-      setTimeout(function () {
-        copyBtn.textContent = orig
-        copyBtn.classList.remove('copied')
-      }, 2000)
-    })
+    copyWithFeedback(copyBtn, summary)
   })
 })()

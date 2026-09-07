@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro'
+import { blogBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import Layout from '../../components/Layout.astro'
 import BlogPostShell from '../../components/BlogPostShell.astro'
 import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
@@ -13,18 +14,18 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to rearrange, rotate and delete PDF pages online',
-    image: 'https://maratool.com/og/image.svg',
+    image: 'https://maratool.com/og/image.png',
     datePublished: '2026-08-03',
     dateModified: '2026-08-03',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
-    publisher: { '@type': 'Organization', name: 'maratool', url: 'https://maratool.com' },
+    publisher: { '@type': 'Organization', name: 'maratool', url: 'https://maratool.com', logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' } },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,
     description: 'Reorder, rotate, and delete PDF pages in your browser — drag thumbnails, turn sideways scans upright, and drop pages you don\'t need.',
   },
 }
 ---
-<Base {...seo}>
+<Base {...seo} breadcrumbSchema={blogBreadcrumbSchema(seo.schema.headline, seo.canonical)}>
   <Layout>
     <BlogPostShell title="How to rearrange, rotate and delete PDF pages online" lead="Drag PDF pages into a new order, rotate the sideways ones, and delete what you don't need — all in your browser, no upload." date="August 3, 2026" dateIso="2026-08-03">
       <p>The free <a href="/organize-pdf/">Rearrange PDF Pages</a> tool on maratool shows every page as a thumbnail so you can fix the order, rotation, and page selection visually. Rendering uses pdf.js and editing uses pdf-lib — both run locally, so the file never leaves your device.</p>

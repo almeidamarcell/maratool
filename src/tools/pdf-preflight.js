@@ -1,3 +1,4 @@
+import { escapeHtml } from './tool-utils.js'
 import { loadPdfJs, readFileAsArrayBuffer, setupDropzone, formatBytes } from './pdf-common.js'
 
 ;(function () {
@@ -217,12 +218,14 @@ import { loadPdfJs, readFileAsArrayBuffer, setupDropzone, formatBytes } from './
     }
   }
 
+  // label and value both carry text lifted straight out of the uploaded PDF
+  // (filename, /Title, /Author, font names), so neither can go in raw.
   function row(severity, label, value) {
     var iconMap = { pass: '\u2705', warn: '\u26A0\uFE0F', fail: '\u274C', info: '\u2139\uFE0F' }
     return '<div class="pf-row">' +
       '<span class="pf-icon ' + severity + '">' + iconMap[severity] + '</span>' +
-      '<span class="pf-label">' + label + '</span>' +
-      '<span class="pf-value">' + value + '</span>' +
+      '<span class="pf-label">' + escapeHtml(label) + '</span>' +
+      '<span class="pf-value">' + escapeHtml(value) + '</span>' +
       '</div>'
   }
 })()

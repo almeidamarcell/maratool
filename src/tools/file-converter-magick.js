@@ -68,8 +68,11 @@ export async function svgToPngBlob(file) {
     canvas.height = img.naturalHeight || 512
     var ctx = canvas.getContext('2d')
     ctx.drawImage(img, 0, 0)
-    return await new Promise(function (resolve) {
-      canvas.toBlob(function (b) { resolve(b) }, 'image/png')
+    return await new Promise(function (resolve, reject) {
+      canvas.toBlob(function (b) {
+        if (!b) return reject(new Error('Could not rasterise the SVG — it may be too large.'))
+        resolve(b)
+      }, 'image/png')
     })
   } finally {
     URL.revokeObjectURL(url)

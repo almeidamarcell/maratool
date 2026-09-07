@@ -109,6 +109,31 @@ export function exerciseMetaDescription(ex: Exercise): string {
   return (space > 0 ? cut.slice(0, space) : cut).replace(/[\s,;:.(–—-]+$/, '') + '.'
 }
 
+/**
+ * Page title for an exercise page.
+ *
+ * Google truncates the SERP title around 60 characters, and 386 of these ran
+ * past 65 — up to 110 — because the fixed suffix "— Muscles Worked & How To |
+ * maratool" is 36 characters on its own. What got cut was always the tail, so
+ * long names lost the qualifier and short names were fine. Drop suffix clauses
+ * the way exerciseMetaDescription drops sentence clauses: the exercise name is
+ * the part that has to survive, and a title under the limit is one Google
+ * shows verbatim instead of rewriting.
+ */
+export const MAX_TITLE = 60
+
+export function exerciseTitle(ex: Exercise): string {
+  const candidates = [
+    `${ex.name} — Muscles Worked & How To | maratool`,
+    `${ex.name} — Muscles Worked | maratool`,
+    `${ex.name} — How To | maratool`,
+    `${ex.name} | maratool`,
+  ]
+  // The last candidate is the floor: a name long enough to blow past the limit
+  // on its own still keeps the brand suffix rather than being sliced.
+  return candidates.find(c => c.length <= MAX_TITLE) ?? candidates[candidates.length - 1]
+}
+
 /** Counts per facet value, sorted desc — used for hub filter chips. */
 export function facetCounts(group: Record<string, Exercise[]>): { value: string; count: number }[] {
   return Object.entries(group)

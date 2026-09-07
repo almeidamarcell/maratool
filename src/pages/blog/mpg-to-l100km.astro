@@ -7,13 +7,13 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'mpg-to-l100km'
 const seo = {
   title: 'MPG to L/100km converter — fuel economy | maratool',
-  description: 'Convert US MPG, UK MPG, L/100km, and km/L instantly. Free browser fuel economy converter with exact factors.',
+  description: 'MPG counts distance per unit of fuel and L/100km counts fuel per distance, so they run in opposite directions. Why you cannot convert them linearly.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to convert MPG to L/100km (fuel economy)',
-    image: 'https://maratool.com/og/converter.svg',
+    image: 'https://maratool.com/og/converter.png',
     datePublished: '2026-07-25',
     dateModified: '2026-07-25',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -21,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,

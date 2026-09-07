@@ -1,3 +1,4 @@
+import { copyWithFeedback } from './tool-utils.js'
 import { extractJsonFromText } from './llm-json-extract-core.js'
 
 ;(function () {
@@ -27,10 +28,7 @@ import { extractJsonFromText } from './llm-json-extract-core.js'
       btn.addEventListener('click', function () {
         var i = Number(btn.getAttribute('data-i'))
         var text = blocks.querySelectorAll('pre')[i].textContent
-        navigator.clipboard.writeText(text).then(function () {
-          btn.textContent = 'Copied!'
-          setTimeout(function () { btn.textContent = 'Copy' }, 2000)
-        })
+        copyWithFeedback(btn, text, { idle: 'Copy' })
       })
     })
   }

@@ -216,19 +216,7 @@ import {
         ;(function (s, btn) {
           btn.addEventListener('click', function () {
             var text = getShadeValue(s)
-            navigator.clipboard.writeText(text).then(function () {
-              btn.textContent = 'Copied!'
-              btn.classList.add('copied')
-              setTimeout(function () {
-                btn.textContent = 'Copy'
-                btn.classList.remove('copied')
-              }, 1500)
-            }).catch(function () {
-              btn.textContent = 'Copy failed'
-              setTimeout(function () {
-                btn.textContent = 'Copy'
-              }, 1500)
-            })
+            copyWithFeedback(btn, text, { idle: 'Copy' })
           })
         })(shade, copyBtn)
 

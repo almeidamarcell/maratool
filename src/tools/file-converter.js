@@ -17,7 +17,6 @@ import {
 } from './document-converter-core.js'
 import { initPandoc, convertDocument, zipWithMedia } from './document-converter-pandoc.js'
 import { initMagick, convertImage, svgToPngBlob, getImageMimeType } from './file-converter-magick.js'
-import { convertWithFfmpeg } from './file-converter-ffmpeg.js'
 
 ;(function () {
   'use strict'
@@ -33,6 +32,7 @@ import { convertWithFfmpeg } from './file-converter-ffmpeg.js'
     pandocReady: false,
     magickReady: false,
     ffmpegReady: false,
+    previewUrl: null,
   }
 
   var els = {}
@@ -51,6 +51,13 @@ import { convertWithFfmpeg } from './file-converter-ffmpeg.js'
     els.engine.style.display = name === 'engine' ? '' : 'none'
     els.progress.style.display = name === 'progress' ? '' : 'none'
     els.workspace.style.display = name === 'workspace' ? '' : 'none'
+  }
+
+  function clearPreviewUrl() {
+    if (!state.previewUrl) return
+    URL.revokeObjectURL(state.previewUrl)
+    state.previewUrl = null
+    if (els.previewImg) els.previewImg.removeAttribute('src')
   }
 
   function formatLabel(ext) {
@@ -134,6 +141,7 @@ import { convertWithFfmpeg } from './file-converter-ffmpeg.js'
     populateOutputSelect()
     els.download.disabled = true
     els.previewWrap.style.display = 'none'
+    clearPreviewUrl()
     state.resultBlob = null
     state.resultText = null
     setStatus('')
@@ -203,13 +211,14 @@ import { convertWithFfmpeg } from './file-converter-ffmpeg.js'
           els.previewWrap.style.display = ''
           els.previewHtml.style.display = 'none'
           els.previewText.style.display = 'none'
-          var imgUrl = URL.createObjectURL(state.resultBlob)
-          var prevImg = els.previewImg
-          prevImg.src = imgUrl
-          prevImg.style.display = ''
+          clearPreviewUrl()
+          state.previewUrl = URL.createObjectURL(state.resultBlob)
+          els.previewImg.src = state.previewUrl
+          els.previewImg.style.display = ''
         }
       } else if (state.engine === 'ffmpeg') {
-        state.resultBlob = await convertWithFfmpeg(
+        var ffRunMod = await import('./file-converter-ffmpeg.js')
+        state.resultBlob = await ffRunMod.convertWithFfmpeg(
           state.file,
           state.inputExt,
           state.outputExt,
@@ -251,6 +260,7 @@ import { convertWithFfmpeg } from './file-converter-ffmpeg.js'
     els.fileInput.value = ''
     els.download.disabled = true
     els.previewWrap.style.display = 'none'
+    clearPreviewUrl()
     setStatus('')
     showPanel('dropzone')
   }

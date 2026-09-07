@@ -1,3 +1,4 @@
+import { escapeHtml } from './tool-utils.js'
 import './hash-state.js'
 import { loadPdfJs, readFileAsArrayBuffer, setupDropzone, formatBytes } from './pdf-common.js'
 // PDF Accessibility Checker
@@ -104,7 +105,7 @@ import { loadPdfJs, readFileAsArrayBuffer, setupDropzone, formatBytes } from './
 
       showState('result')
     } catch (e) {
-      checklistEl.innerHTML = '<div class="pac-error">Error: ' + e.message + '</div>'
+      checklistEl.innerHTML = '<div class="pac-error">Error: ' + escapeHtml(e.message) + '</div>'
       summaryEl.textContent = ''
       showState('result')
     }

@@ -1,3 +1,4 @@
+import { copyText } from './tool-utils.js'
 (function () {
   // ── Color conversion helpers ──
   function hexToRgb(hex) {
@@ -221,20 +222,13 @@
 
       ;(function (hex, cardEl) {
         cardEl.addEventListener('click', function () {
-          navigator.clipboard.writeText(hex).then(function () {
-            cardEl.classList.add('copied')
-            var hexEl = cardEl.querySelector('.chg-swatch-hex')
-            var orig = hexEl.textContent
-            hexEl.textContent = 'Copied!'
+          var hexEl = cardEl.querySelector('.chg-swatch-hex')
+          var orig = hexEl.textContent
+          copyText(hex).then(function (copied) {
+            cardEl.classList.toggle('copied', copied)
+            hexEl.textContent = copied ? 'Copied!' : 'Copy failed'
             setTimeout(function () {
               cardEl.classList.remove('copied')
-              hexEl.textContent = orig
-            }, 2000)
-          }).catch(function () {
-            var hexEl = cardEl.querySelector('.chg-swatch-hex')
-            var orig = hexEl.textContent
-            hexEl.textContent = 'Copy failed'
-            setTimeout(function () {
               hexEl.textContent = orig
             }, 2000)
           })

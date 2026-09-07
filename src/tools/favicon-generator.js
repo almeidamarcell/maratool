@@ -14,6 +14,7 @@
 
   var sizes = [16, 32, 48, 180, 192, 512]
   var generated = {} // { size: { canvas, blob } }
+  var sourceUrl = null // object URL for SVG uploads, revoked before each new one
 
   // ── CRC32 ──
 
@@ -40,9 +41,16 @@
 
   // ── File handling ──
 
+  function releaseSourceUrl() {
+    if (!sourceUrl) return
+    URL.revokeObjectURL(sourceUrl)
+    sourceUrl = null
+  }
+
   function handleFile(file) {
     if (!file) return
     if (!file.type.match(/^image\/(png|jpeg|svg\+xml)$/)) return
+    releaseSourceUrl()
 
     var reader = new FileReader()
     reader.onload = function () {
@@ -53,7 +61,8 @@
       }
       if (file.type === 'image/svg+xml') {
         var blob = new Blob([reader.result], { type: 'image/svg+xml' })
-        img.src = URL.createObjectURL(blob)
+        sourceUrl = URL.createObjectURL(blob)
+        img.src = sourceUrl
       } else {
         img.src = reader.result
       }
@@ -73,6 +82,8 @@
   }
 
   function reset() {
+    releaseSourceUrl()
+    sourceImg.removeAttribute('src')
     uploadEl.style.display = 'block'
     sourceEl.style.display = 'none'
     sizesEl.style.display = 'none'

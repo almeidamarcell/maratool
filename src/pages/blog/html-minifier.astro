@@ -7,13 +7,13 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'html-minifier'
 const seo = {
   title: 'HTML minifier — compress HTML online | maratool',
-  description: 'Minify HTML by removing comments and extra whitespace. Paste HTML and copy compressed output. Runs in browser.',
+  description: 'Whitespace between HTML tags is not always safe to drop, because inline elements read it as a space. What a minifier can strip and what it has to keep.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to minify HTML online',
-    image: 'https://maratool.com/og/developer.svg',
+    image: 'https://maratool.com/og/developer.png',
     datePublished: '2026-06-28',
     dateModified: '2026-06-28',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -21,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,

@@ -291,8 +291,11 @@ export function initImageTool(config) {
   }
 
   function toBlobAsync(cv, mime, quality) {
-    return new Promise(function (resolve) {
-      cv.toBlob(function (b) { resolve(b) }, mime, quality)
+    return new Promise(function (resolve, reject) {
+      cv.toBlob(function (b) {
+        if (!b) return reject(new Error('Could not encode the image — it may be too large.'))
+        resolve(b)
+      }, mime, quality)
     })
   }
 

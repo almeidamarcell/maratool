@@ -41,7 +41,14 @@ export function getStaticPaths() {
     },
   }
 
-  return subs.map(sub => {
+  // Skip subcategories with no live tools. 'Comments' and 'Stories' are
+  // declared in subcategoryOrderByCategory ahead of the tools that will fill
+  // them, and they were shipping as /mockup/comments/ and /mockup/stories/ —
+  // pages whose only content is "No tools in this category yet", in the
+  // sitemap, with zero internal links pointing at them. Google reads an empty
+  // category page as thin content. Nothing is removed here: the moment a tool
+  // declares that subcategory, its page builds again on its own.
+  return subs.filter(sub => (catTools[sub] ?? []).some(t => t.live)).map(sub => {
     // Normalize subcategory name to slug (lowercase + dashes for spaces)
     const slug = sub.toLowerCase().replace(/\s+/g, '-')
     const meta = descriptions[slug] ?? {

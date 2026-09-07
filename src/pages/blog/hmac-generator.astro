@@ -7,13 +7,13 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'hmac-generator'
 const seo = {
   title: 'HMAC generator — SHA-256 & SHA-512 online | maratool',
-  description: 'Generate HMAC signatures with SHA-256, SHA-384, or SHA-512. Message and secret key — runs in your browser.',
+  description: 'An HMAC proves a webhook payload came from someone holding the shared secret. How a keyed hash differs from a plain SHA-256 of the same message.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: 'How to generate HMAC signatures online',
-    image: 'https://maratool.com/og/developer.svg',
+    image: 'https://maratool.com/og/developer.png',
     datePublished: '2026-06-28',
     dateModified: '2026-06-28',
     author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
@@ -21,7 +21,7 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-      logo: { '@type': 'ImageObject', url: 'https://maratool.com/favicon.svg' },
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,

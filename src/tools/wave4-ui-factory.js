@@ -456,7 +456,15 @@ async function initChecksum({ fn }) {
   const root = document.getElementById('w4-root')
   root.innerHTML = `<textarea id="txt" class="tool-textarea" rows="4"></textarea>`
   const out = document.getElementById('w4-out')
-  async function update() { const r = await fn(document.getElementById('txt').value); out.textContent = r.hex || r.error || '' }
+  // Hashing is async, so an earlier keystroke can resolve last and overwrite
+  // the newer digest.
+  let updateSeq = 0
+  async function update() {
+    const seq = ++updateSeq
+    const r = await fn(document.getElementById('txt').value)
+    if (seq !== updateSeq) return
+    out.textContent = r.hex || r.error || ''
+  }
   document.getElementById('txt').addEventListener('input', update)
 }
 
