@@ -58,10 +58,10 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="mng-to-gif" name="Convert MNG to GIF Online" description="Convert MNG to GIF Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="mng-to-gif" name="Convert MNG to GIF Online" description="MNG is a dead animation format that almost no viewer opens today. Drop the old file in and get a standard GIF, 480 pixels wide at 10 fps." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
-          <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />
+          <input type="file" id="ef-file-input" accept="video/x-mng,.mng" hidden />
           <p>Drop a file or click to upload</p>
         </div>
         <div id="ef-settings" hidden>

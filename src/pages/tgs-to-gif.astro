@@ -58,10 +58,10 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="tgs-to-gif" name="Telegram Sticker TGS to GIF" description="Telegram Sticker TGS to GIF. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="tgs-to-gif" name="Telegram Sticker TGS to GIF" description="Telegram animated stickers ship as .tgs Lottie files that almost nothing else opens. Drop one in and get a shareable GIF back." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
-          <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />
+          <input type="file" id="ef-file-input" accept="application/x-tgsticker,.tgs" hidden />
           <p>Drop a file or click to upload</p>
         </div>
         <div id="ef-settings" hidden>
