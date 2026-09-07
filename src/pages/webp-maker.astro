@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why build a WebP instead of a GIF?', acceptedAnswer: { '@type': 'Answer', text: 'Smaller files and full color. The same sequence typically lands under half the size, and gradients do not band the way a 256-color palette makes them.' } },
+      { '@type': 'Question', name: 'Does it loop forever?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the output is written to loop endlessly, which is what an inline animation almost always wants.' } },
+      { '@type': 'Question', name: 'What frame delay should I use?', acceptedAnswer: { '@type': 'Answer', text: '100 milliseconds gives 10 fps and reads as smooth for most content. Drop to 40 for fluid motion, or push past 200 for a slideshow feel.' } },
+      { '@type': 'Question', name: 'Should the images be the same size?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The canvas is set by the first frame and the rest are fitted to it, so mismatched dimensions produce scaling you did not ask for.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the images that make up the animation.',
+  'Set the frame delay.',
+  'Download the looping animated WebP.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why build a WebP instead of a GIF?', a: 'Smaller files and full color. The same sequence typically lands under half the size, and gradients do not band the way a 256-color palette makes them.' },
+  { q: 'Does it loop forever?', a: 'Yes, the output is written to loop endlessly, which is what an inline animation almost always wants.' },
+  { q: 'What frame delay should I use?', a: '100 milliseconds gives 10 fps and reads as smooth for most content. Drop to 40 for fluid motion, or push past 200 for a slideshow feel.' },
+  { q: 'Should the images be the same size?', a: 'Yes. The canvas is set by the first frame and the rest are fitted to it, so mismatched dimensions produce scaling you did not ask for.' },
 ]
 
 const relatedTools = [

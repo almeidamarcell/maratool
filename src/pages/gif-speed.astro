@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How does the percentage work?', acceptedAnswer: { '@type': 'Answer', text: 'It is relative to the current speed. 200 plays twice as fast, 50 plays at half pace, and 100 leaves the animation exactly as it was.' } },
+      { '@type': 'Question', name: 'Are any pixels re-encoded?', acceptedAnswer: { '@type': 'Answer', text: 'No. Only the per-frame delay values are rewritten, so the picture is untouched and the file size barely moves.' } },
+      { '@type': 'Question', name: 'Why does a very fast setting look choppy?', acceptedAnswer: { '@type': 'Answer', text: 'Because delays hit a floor. Most players clamp anything under about 20 milliseconds, so past a point the animation stops getting faster and starts dropping smoothness.' } },
+      { '@type': 'Question', name: 'Can I slow it down a lot?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, but long delays make the motion read as a slideshow rather than an animation. Below about 25 percent, interpolating new frames would serve you better.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want retimed.',
+  'Enter a speed percentage, above 100 to speed up.',
+  'Click Process and download the retimed loop.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How does the percentage work?', a: 'It is relative to the current speed. 200 plays twice as fast, 50 plays at half pace, and 100 leaves the animation exactly as it was.' },
+  { q: 'Are any pixels re-encoded?', a: 'No. Only the per-frame delay values are rewritten, so the picture is untouched and the file size barely moves.' },
+  { q: 'Why does a very fast setting look choppy?', a: 'Because delays hit a floor. Most players clamp anything under about 20 milliseconds, so past a point the animation stops getting faster and starts dropping smoothness.' },
+  { q: 'Can I slow it down a lot?', a: 'Yes, but long delays make the motion read as a slideshow rather than an animation. Below about 25 percent, interpolating new frames would serve you better.' },
 ]
 
 const relatedTools = [

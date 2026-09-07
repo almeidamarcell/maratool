@@ -518,8 +518,20 @@ describe('sitemap lastmod is real, not the build clock', () => {
     const invented = dates.filter(d => !known.has(d))
     expect(invented, 'resolver returned dates absent from the snapshot — it fell back to the clock').toEqual([])
 
-    // One shared date across the whole catalog is the exact production bug.
-    expect(new Set(dates).size).toBeGreaterThan(1)
-    expect(dates.filter(d => d === today).length / dates.length).toBeLessThan(0.5)
+    // The production bug collapses every page onto HEAD's date: one distinct
+    // value, 100% of pages dated today, nothing old left. Assert against that
+    // shape directly. The previous form capped today's share at 50%, which a
+    // release that legitimately edits half the catalog in one day also trips —
+    // and the branch that added this comment did exactly that. Each clause
+    // below still fails outright under the shallow-clone map.
+    const share = d => dates.filter(x => x === d).length / dates.length
+    const monthAgo = Date.now() - 30 * 864e5
+
+    expect(new Set(dates).size, 'every page shares one date — the git map came from a shallow clone').toBeGreaterThan(4)
+    expect(share(today), 'the whole catalog is dated today').toBeLessThan(0.9)
+    expect(
+      dates.filter(x => Date.parse(`${x}T00:00:00Z`) < monthAgo).length / dates.length,
+      'no page kept a date older than a month — history was discarded',
+    ).toBeGreaterThan(0.15)
   })
 })

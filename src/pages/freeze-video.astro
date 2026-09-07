@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Where does the freeze go?', acceptedAnswer: { '@type': 'Answer', text: 'At the timestamp you enter, in seconds from the start. The frame at that point is held for the pause duration, then the clip carries on from where it stopped.' } },
+      { '@type': 'Question', name: 'Does the audio keep playing during the hold?', acceptedAnswer: { '@type': 'Answer', text: 'No. The audio is held with the picture, so the pause is silent. If you need music to continue under a freeze, add the track afterwards.' } },
+      { '@type': 'Question', name: 'How long is the clip afterwards?', acceptedAnswer: { '@type': 'Answer', text: 'The original length plus the pause. A 20 second video with a 3 second freeze exports at 23 seconds.' } },
+      { '@type': 'Question', name: 'Can I add more than one freeze?', acceptedAnswer: { '@type': 'Answer', text: 'One per pass. Run the export through again with a new timestamp to stack a second hold, remembering the first freeze shifted everything after it.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop an MP4, WebM or MOV clip.',
+  'Set the timestamp to freeze at and how long the pause lasts.',
+  'Click Process and download the MP4.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Where does the freeze go?', a: 'At the timestamp you enter, in seconds from the start. The frame at that point is held for the pause duration, then the clip carries on from where it stopped.' },
+  { q: 'Does the audio keep playing during the hold?', a: 'No. The audio is held with the picture, so the pause is silent. If you need music to continue under a freeze, add the track afterwards.' },
+  { q: 'How long is the clip afterwards?', a: 'The original length plus the pause. A 20 second video with a 3 second freeze exports at 23 seconds.' },
+  { q: 'Can I add more than one freeze?', a: 'One per pass. Run the export through again with a new timestamp to stack a second hold, remembering the first freeze shifted everything after it.' },
 ]
 
 const relatedTools = [

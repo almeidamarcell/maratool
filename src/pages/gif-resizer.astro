@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How do I keep the proportions?', acceptedAnswer: { '@type': 'Answer', text: 'Enter a width and leave the height field empty. Height is then derived from the original ratio, so nothing gets stretched.' } },
+      { '@type': 'Question', name: 'Does resizing hurt quality?', acceptedAnswer: { '@type': 'Answer', text: 'Scaling down is nearly free and usually looks cleaner. Scaling up resamples the existing pixels, so a small GIF made large goes soft.' } },
+      { '@type': 'Question', name: 'Is the animation preserved?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Every frame is scaled by the same amount and the per-frame delays carry over, so the loop plays at its original speed.' } },
+      { '@type': 'Question', name: 'How much smaller does the file get?', acceptedAnswer: { '@type': 'Answer', text: 'Roughly with the pixel count. Halving the width and height quarters the pixels and typically takes 60 to 75 percent off the file.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you need at a different size.',
+  'Enter a new width, leaving height blank to keep the ratio.',
+  'Click Process and download the resized loop.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How do I keep the proportions?', a: 'Enter a width and leave the height field empty. Height is then derived from the original ratio, so nothing gets stretched.' },
+  { q: 'Does resizing hurt quality?', a: 'Scaling down is nearly free and usually looks cleaner. Scaling up resamples the existing pixels, so a small GIF made large goes soft.' },
+  { q: 'Is the animation preserved?', a: 'Yes. Every frame is scaled by the same amount and the per-frame delays carry over, so the loop plays at its original speed.' },
+  { q: 'How much smaller does the file get?', a: 'Roughly with the pixel count. Halving the width and height quarters the pixels and typically takes 60 to 75 percent off the file.' },
 ]
 
 const relatedTools = [

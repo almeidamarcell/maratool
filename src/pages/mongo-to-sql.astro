@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'How do nested documents become columns?', acceptedAnswer: { '@type': 'Answer', text: 'They are flattened into dotted or underscored column names, since a relational table has no nested type. Deeply nested data usually wants its own table instead.' } },
+      { '@type': 'Question', name: 'What happens to arrays?', acceptedAnswer: { '@type': 'Answer', text: 'There is no clean single-table answer. Short arrays can be serialised into one column; anything you need to query belongs in a child table with a foreign key.' } },
+      { '@type': 'Question', name: 'What about documents with different fields?', acceptedAnswer: { '@type': 'Answer', text: 'That is the real difficulty in this migration. The union of all fields becomes the column list, and documents missing a field get NULL.' } },
+      { '@type': 'Question', name: 'Does it handle ObjectId and dates?', acceptedAnswer: { '@type': 'Answer', text: 'ObjectId becomes a string column and BSON dates become SQL timestamps, which are the mappings almost every migration ends up choosing.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the MongoDB documents.',
+  'Review how nested fields map to columns.',
+  'Copy the SQL output.',
+]
+const faq = [
+  { q: 'How do nested documents become columns?', a: 'They are flattened into dotted or underscored column names, since a relational table has no nested type. Deeply nested data usually wants its own table instead.' },
+  { q: 'What happens to arrays?', a: 'There is no clean single-table answer. Short arrays can be serialised into one column; anything you need to query belongs in a child table with a foreign key.' },
+  { q: 'What about documents with different fields?', a: 'That is the real difficulty in this migration. The union of all fields becomes the column list, and documents missing a field get NULL.' },
+  { q: 'Does it handle ObjectId and dates?', a: 'ObjectId becomes a string column and BSON dates become SQL timestamps, which are the mappings almost every migration ends up choosing.' },
+]
 const relatedTools = [{ slug: 'csv-to-sql', name: 'Convert CSV to SQL INSERT Statements' }, { slug: 'sql-insert-generator', name: 'sql-insert-generator' }, { slug: 'json-formatter', name: 'json-formatter' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="mongo-to-sql" name="Convert MongoDB JSON to SQL" description="Convert MongoDB JSON to SQL. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="mongo-to-sql" name="Convert MongoDB JSON to SQL" description="Translate MongoDB documents into relational rows, mapping nested fields to columns so a collection can be loaded into a SQL table." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="mongo-sql">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

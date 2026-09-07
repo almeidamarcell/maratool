@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why choose APNG over GIF here?', acceptedAnswer: { '@type': 'Answer', text: '24-bit color and a real alpha channel. Video frames are photographic, and a 256-color palette is exactly where GIF looks worst, with visible banding on any gradient.' } },
+      { '@type': 'Question', name: 'How big will the file be?', acceptedAnswer: { '@type': 'Answer', text: 'Large. APNG stores frames losslessly, so a few seconds at a decent width runs to megabytes. Keep the range short and the width modest.' } },
+      { '@type': 'Question', name: 'What width should I use?', acceptedAnswer: { '@type': 'Answer', text: '480 pixels covers most inline uses. Going wider multiplies the byte count fast, since every frame is stored at full quality.' } },
+      { '@type': 'Question', name: 'Should I use WebP instead?', acceptedAnswer: { '@type': 'Answer', text: 'For the web, usually yes. Animated WebP has the same browser support and lands far smaller. Pick APNG when you specifically need lossless frames.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the clip you want as an animated PNG.',
+  'Set start, end, frame rate and width.',
+  'Download the .apng file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why choose APNG over GIF here?', a: '24-bit color and a real alpha channel. Video frames are photographic, and a 256-color palette is exactly where GIF looks worst, with visible banding on any gradient.' },
+  { q: 'How big will the file be?', a: 'Large. APNG stores frames losslessly, so a few seconds at a decent width runs to megabytes. Keep the range short and the width modest.' },
+  { q: 'What width should I use?', a: '480 pixels covers most inline uses. Going wider multiplies the byte count fast, since every frame is stored at full quality.' },
+  { q: 'Should I use WebP instead?', a: 'For the web, usually yes. Animated WebP has the same browser support and lands far smaller. Pick APNG when you specifically need lossless frames.' },
 ]
 
 const relatedTools = [

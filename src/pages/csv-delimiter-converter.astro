@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why does Excel mangle my CSV?', acceptedAnswer: { '@type': 'Answer', text: 'Because it uses the list separator from your system locale. In much of Europe that is a semicolon, so a comma separated file lands entirely in column A.' } },
+      { '@type': 'Question', name: 'Which delimiter should I use?', acceptedAnswer: { '@type': 'Answer', text: 'Semicolon for European Excel, tab for anything that has to survive being pasted between apps, and comma when the consumer is a script rather than a spreadsheet.' } },
+      { '@type': 'Question', name: 'What about values that contain the delimiter?', acceptedAnswer: { '@type': 'Answer', text: 'They stay quoted, and quoting is adjusted for the new delimiter so a comma inside a field does not split it once you switch to semicolons.' } },
+      { '@type': 'Question', name: 'Is TSV safer than CSV?', acceptedAnswer: { '@type': 'Answer', text: 'Often, since tabs rarely appear inside data values while commas appear constantly. The trade is that tabs are invisible, which makes hand editing harder.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the CSV and pick its current delimiter.',
+  'Choose the delimiter you need.',
+  'Copy the converted file.',
+]
+const faq = [
+  { q: 'Why does Excel mangle my CSV?', a: 'Because it uses the list separator from your system locale. In much of Europe that is a semicolon, so a comma separated file lands entirely in column A.' },
+  { q: 'Which delimiter should I use?', a: 'Semicolon for European Excel, tab for anything that has to survive being pasted between apps, and comma when the consumer is a script rather than a spreadsheet.' },
+  { q: 'What about values that contain the delimiter?', a: 'They stay quoted, and quoting is adjusted for the new delimiter so a comma inside a field does not split it once you switch to semicolons.' },
+  { q: 'Is TSV safer than CSV?', a: 'Often, since tabs rarely appear inside data values while commas appear constantly. The trade is that tabs are invisible, which makes hand editing harder.' },
+]
 const relatedTools = [{ slug: 'csv-cleaner', name: 'csv-cleaner' }, { slug: 'csv-to-json', name: 'csv-to-json' }, { slug: 'csv-merge', name: 'csv-merge' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="csv-delimiter-converter" name="CSV Delimiter Converter" description="CSV Delimiter Converter. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="csv-delimiter-converter" name="CSV Delimiter Converter" description="Switch a file between commas, semicolons, tabs and pipes, for when Excel in a European locale refuses to open a comma separated file correctly." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="delimiter">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

@@ -49,14 +49,14 @@ maratool.com is a growing collection of 537 free tools that run in the browser u
 - [ISO 8601 Date Formatter](https://maratool.com/iso8601-formatter): Parse and format ISO 8601 dates. Convert between ISO strings, local datetime, and Unix timestamps.
 - [ISO Week Number Calculator](https://maratool.com/week-number-calculator): Find the ISO week number for any date. See week start, week end, and year-week label.
 - [Convert EPUB to PDF Online](https://maratool.com/epub-converter): Convert EPUB e-books to PDF, HTML, or plain text. Preview chapters and download — runs in your browser, no upload.
-- [Business Days Calculator](https://maratool.com/business-days-calculator): Business Days Calculator. Free, instant, runs in your browser.
-- [Working Hours Calculator](https://maratool.com/working-hours-calculator): Working Hours Calculator. Free, instant, runs in your browser.
-- [Countdown to Date Calculator](https://maratool.com/countdown-generator): Countdown to Date Calculator. Free, instant, runs in your browser.
-- [Excel to CSV Converter Online](https://maratool.com/excel-to-csv): Excel to CSV Converter Online. Free, instant, runs in your browser.
-- [CSV to Excel Converter Online](https://maratool.com/csv-to-excel): CSV to Excel Converter Online. Free, instant, runs in your browser.
-- [CSV Delimiter Converter](https://maratool.com/csv-delimiter-converter): CSV Delimiter Converter. Free, instant, runs in your browser.
-- [CSV Column Mapper & Renamer](https://maratool.com/csv-column-mapper): CSV Column Mapper & Renamer. Free, instant, runs in your browser.
-- [Transpose CSV Online](https://maratool.com/csv-transpose): Transpose CSV Online. Free, instant, runs in your browser.
+- [Business Days Calculator](https://maratool.com/business-days-calculator): Count the working days between two dates, skipping weekends, so a five day SLA or a 30 day payment term lands on the right calendar day.
+- [Working Hours Calculator](https://maratool.com/working-hours-calculator): Add up hours worked from start and end times across a week, subtracting breaks, so a timesheet total is arithmetic rather than guesswork.
+- [Countdown to Date Calculator](https://maratool.com/countdown-generator): Pick a target date and see exactly how many days, hours and minutes are left, useful for a launch, a deadline or a contract renewal.
+- [Excel to CSV Converter Online](https://maratool.com/excel-to-csv): Upload an .xlsx file or paste a table copied out of a sheet and get plain CSV rows back, with the formatting and formulas left behind.
+- [CSV to Excel Converter Online](https://maratool.com/csv-to-excel): Turn CSV rows into a file Excel opens with the columns already split, avoiding the import wizard and the mangled dates it usually produces.
+- [CSV Delimiter Converter](https://maratool.com/csv-delimiter-converter): Switch a file between commas, semicolons, tabs and pipes, for when Excel in a European locale refuses to open a comma separated file correctly.
+- [CSV Column Mapper & Renamer](https://maratool.com/csv-column-mapper): Rename and reorder CSV headers to match the columns an importer expects, so a spreadsheet from one system loads into another without hand editing.
+- [Transpose CSV Online](https://maratool.com/csv-transpose): Flip rows into columns and columns into rows, for when data arrives the wrong way round for the chart or the import you need it for.
 - [Convert GIF to MP4 Online](https://maratool.com/gif-to-mp4): Turn an animated GIF into an MP4 a fraction of the size, which is the format Twitter, Discord, and most CMS uploads actually prefer.
 - [Video to APNG Converter Online](https://maratool.com/video-to-apng): Pick a clip range, frame rate, and width, then export it as an animated PNG with lossless color and real alpha instead of GIF dithering.
 - [Video to WebP Converter Online](https://maratool.com/video-to-webp): Trim a clip range, set frame rate and output width, and export animated WebP. Sharper than a GIF at a fraction of the bytes for web embeds.
@@ -184,40 +184,40 @@ maratool.com is a growing collection of 537 free tools that run in the browser u
 - [HTML Beautifier — Format HTML Online](https://maratool.com/html-beautifier): Beautify and indent pasted HTML for readability. Format messy markup instantly. Free, runs in your browser.
 - [CSS Minifier Online](https://maratool.com/css-minifier): Minify CSS stylesheets online. Remove comments and whitespace from pasted CSS. Free browser minifier.
 - [URL Parser — Decode URL Components](https://maratool.com/url-parser): Parse URLs into protocol, host, path, query, and hash components. Paste any URL for instant breakdown.
-- [Vision Image Token Estimator](https://maratool.com/vision-token-estimator): Vision Image Token Estimator. Free, instant, runs in your browser.
-- [JSON Schema Generator from JSON](https://maratool.com/json-schema-generator): JSON Schema Generator from JSON. Free, instant, runs in your browser.
-- [Clean Up Markdown Text Online](https://maratool.com/markdown-cleanup): Clean Up Markdown Text Online. Free, instant, runs in your browser.
-- [Compare Two Prompts — Prompt Diff](https://maratool.com/prompt-diff): Compare Two Prompts — Prompt Diff. Free, instant, runs in your browser.
-- [Compare Prompt Versions](https://maratool.com/prompt-version-compare): Compare Prompt Versions. Free, instant, runs in your browser.
-- [Format AI Output — JSON & Markdown](https://maratool.com/ai-output-formatter): Format AI Output — JSON & Markdown. Free, instant, runs in your browser.
-- [SQL Query Builder — SELECT Generator](https://maratool.com/sql-query-builder): SQL Query Builder — SELECT Generator. Free, instant, runs in your browser.
-- [Convert CSV to SQL INSERT Statements](https://maratool.com/csv-to-sql): Convert CSV to SQL INSERT Statements. Free, instant, runs in your browser.
-- [Convert SQL INSERT to CSV](https://maratool.com/sql-to-csv): Convert SQL INSERT to CSV. Free, instant, runs in your browser.
-- [ER Diagram Generator from Schema](https://maratool.com/er-diagram-generator): ER Diagram Generator from Schema. Free, instant, runs in your browser.
-- [Convert MongoDB JSON to SQL](https://maratool.com/mongo-to-sql): Convert MongoDB JSON to SQL. Free, instant, runs in your browser.
-- [HTTP Request Builder — Raw & cURL](https://maratool.com/http-request-builder): HTTP Request Builder — Raw & cURL. Free, instant, runs in your browser.
-- [API Mock JSON Response Generator](https://maratool.com/api-mock-response-generator): API Mock JSON Response Generator. Free, instant, runs in your browser.
-- [Webhook Payload Inspector](https://maratool.com/webhook-payload-inspector): Webhook Payload Inspector. Free, instant, runs in your browser.
-- [Compare Two Hashes Online](https://maratool.com/hash-compare): Compare Two Hashes Online. Free, instant, runs in your browser.
-- [Checksum Calculator — SHA-256 & More](https://maratool.com/checksum-calculator): Checksum Calculator — SHA-256 & More. Free, instant, runs in your browser.
-- [SSL Certificate Decoder — Paste PEM](https://maratool.com/ssl-certificate-decoder): SSL Certificate Decoder — Paste PEM. Free, instant, runs in your browser.
-- [CSR Generator — RSA Key Pair](https://maratool.com/csr-generator): CSR Generator — RSA Key Pair. Free, instant, runs in your browser.
-- [PEM Decoder — Parse PEM Blocks](https://maratool.com/pem-decoder): PEM Decoder — Parse PEM Blocks. Free, instant, runs in your browser.
-- [Certificate Expiration Checker](https://maratool.com/certificate-expiration-checker): Certificate Expiration Checker. Free, instant, runs in your browser.
-- [HTML Preview Online](https://maratool.com/html-preview): HTML Preview Online. Free, instant, runs in your browser.
-- [CSS Beautifier Online](https://maratool.com/css-beautifier): CSS Beautifier Online. Free, instant, runs in your browser.
-- [JavaScript Minifier Online](https://maratool.com/js-minifier): JavaScript Minifier Online. Free, instant, runs in your browser.
-- [HTML Structure Validator](https://maratool.com/html-validator): HTML Structure Validator. Free, instant, runs in your browser.
-- [CSS Grid Generator](https://maratool.com/css-grid-generator): CSS Grid Generator. Free, instant, runs in your browser.
-- [Flexbox CSS Generator](https://maratool.com/flexbox-generator): Flexbox CSS Generator. Free, instant, runs in your browser.
-- [SVG Viewer & Editor Online](https://maratool.com/svg-editor): SVG Viewer & Editor Online. Free, instant, runs in your browser.
-- [CSV Diff — Compare Two CSV Files](https://maratool.com/csv-diff): CSV Diff — Compare Two CSV Files. Free, instant, runs in your browser.
-- [XML Validator Online](https://maratool.com/xml-validator): XML Validator Online. Free, instant, runs in your browser.
-- [YAML Validator Online](https://maratool.com/yaml-validator): YAML Validator Online. Free, instant, runs in your browser.
-- [TOML to JSON Converter](https://maratool.com/toml-converter): TOML to JSON Converter. Free, instant, runs in your browser.
-- [XML Formatter Online](https://maratool.com/xml-formatter): XML Formatter Online. Free, instant, runs in your browser.
-- [JSON Flatten — Nested to Dot Notation](https://maratool.com/json-flatten): JSON Flatten — Nested to Dot Notation. Free, instant, runs in your browser.
-- [JSON Path Tester Online](https://maratool.com/json-path-tester): JSON Path Tester Online. Free, instant, runs in your browser.
+- [Vision Image Token Estimator](https://maratool.com/vision-token-estimator): Estimate how many tokens an image costs a vision model from its dimensions, so a batch of screenshots does not surprise you on the bill.
+- [JSON Schema Generator from JSON](https://maratool.com/json-schema-generator): Infer a JSON Schema from a sample document, giving you types, required fields and nested structures as a draft to tighten by hand.
+- [Clean Up Markdown Text Online](https://maratool.com/markdown-cleanup): Fix the damage pasted Markdown picks up: smart quotes, non-breaking spaces, inconsistent list markers and headings stuck to the paragraph above.
+- [Compare Two Prompts — Prompt Diff](https://maratool.com/prompt-diff): Put two prompts side by side and see exactly which words changed, so you know what you actually varied before blaming the model for the difference.
+- [Compare Prompt Versions](https://maratool.com/prompt-version-compare): Track a prompt across revisions and see what each edit changed, which is the only way to attribute an output shift to the edit that caused it.
+- [Format AI Output — JSON & Markdown](https://maratool.com/ai-output-formatter): Paste the JSON or Markdown a model handed back with its stray prose, code fences and trailing commas, and get a clean, indented block out.
+- [SQL Query Builder — SELECT Generator](https://maratool.com/sql-query-builder): Assemble a SELECT from tables, columns, joins and conditions and read the SQL it produces, which is a faster way to learn joins than staring at syntax.
+- [Convert CSV to SQL INSERT Statements](https://maratool.com/csv-to-sql): Turn a CSV into INSERT statements with a table name you choose, quoting strings and leaving numbers bare so the script runs as written.
+- [Convert SQL INSERT to CSV](https://maratool.com/sql-to-csv): Pull the values out of a block of INSERT statements and get CSV rows back, for when a dump is all you have and you need the data in a spreadsheet.
+- [ER Diagram Generator from Schema](https://maratool.com/er-diagram-generator): Paste a schema and get an entity relationship diagram back, with the foreign keys drawn as the links between tables rather than left in the DDL.
+- [Convert MongoDB JSON to SQL](https://maratool.com/mongo-to-sql): Translate MongoDB documents into relational rows, mapping nested fields to columns so a collection can be loaded into a SQL table.
+- [HTTP Request Builder — Raw & cURL](https://maratool.com/http-request-builder): Assemble a request from method, URL, headers and body, then take it away as a raw HTTP message or as a cURL command ready to paste in a terminal.
+- [API Mock JSON Response Generator](https://maratool.com/api-mock-response-generator): Describe the shape you want and get a JSON response body to point a client at, so front-end work can start before the real endpoint exists.
+- [Webhook Payload Inspector](https://maratool.com/webhook-payload-inspector): Paste a webhook body and see it parsed into a readable tree, with the headers and signature fields separated from the event data.
+- [Compare Two Hashes Online](https://maratool.com/hash-compare): Paste two hashes and get a straight match or no match, instead of squinting at 64 hex characters and trusting your eyes.
+- [Checksum Calculator — SHA-256 & More](https://maratool.com/checksum-calculator): Hash a file or a string with MD5, SHA-1, SHA-256 or SHA-512 and compare it against a published checksum to confirm the download arrived intact.
+- [SSL Certificate Decoder — Paste PEM](https://maratool.com/ssl-certificate-decoder): Paste a certificate and read the subject, issuer, validity window, subject alternative names and key details in plain text.
+- [CSR Generator — RSA Key Pair](https://maratool.com/csr-generator): Generate an RSA key pair and the matching certificate signing request in your browser, with the private key never leaving the page.
+- [PEM Decoder — Parse PEM Blocks](https://maratool.com/pem-decoder): Decode a PEM block and read what is inside it: certificate subject and dates, key parameters, or the fields of a signing request.
+- [Certificate Expiration Checker](https://maratool.com/certificate-expiration-checker): Paste a PEM certificate and see the not-before and not-after dates, plus how many days are left, before a renewal quietly slips past.
+- [HTML Preview Online](https://maratool.com/html-preview): Paste HTML and see it rendered next to the source, so you can check a fragment or an email template without saving a file and reloading.
+- [CSS Beautifier Online](https://maratool.com/css-beautifier): Paste minified or badly indented CSS and get it back with one declaration per line, consistent indentation and the braces where you expect them.
+- [JavaScript Minifier Online](https://maratool.com/js-minifier): Strip comments, whitespace and line breaks out of JavaScript to cut the bytes a browser has to download, without touching what the code does.
+- [HTML Structure Validator](https://maratool.com/html-validator): Check markup for unclosed tags, badly nested elements and misplaced block content, the structural errors browsers silently paper over.
+- [CSS Grid Generator](https://maratool.com/css-grid-generator): Set columns, rows and gap visually and copy the grid-template-columns and grid-template-rows rules straight into your stylesheet.
+- [Flexbox CSS Generator](https://maratool.com/flexbox-generator): Set justify-content, align-items, direction and wrap against a live preview and copy the flexbox rules once the layout looks right.
+- [SVG Viewer & Editor Online](https://maratool.com/svg-editor): Open an SVG, see it rendered next to its markup, and edit the paths, fills and viewBox with the preview updating as you change the code.
+- [CSV Diff — Compare Two CSV Files](https://maratool.com/csv-diff): Paste two CSV files side by side and see which rows were added, removed or changed, instead of scanning two spreadsheets by eye.
+- [XML Validator Online](https://maratool.com/xml-validator): Check XML is well formed, catching unclosed tags, mismatched element names and stray characters that break a parser before it reads any content.
+- [YAML Validator Online](https://maratool.com/yaml-validator): Check YAML parses, and catch the indentation and tab errors that make a config file fail at deploy time rather than at the moment you saved it.
+- [TOML to JSON Converter](https://maratool.com/toml-converter): Convert TOML config into JSON and back, for when a tool wants one format and your config lives in the other.
+- [XML Formatter Online](https://maratool.com/xml-formatter): Paste flattened or badly indented XML and get it back with each element on its own line and nesting you can actually follow.
+- [JSON Flatten — Nested to Dot Notation](https://maratool.com/json-flatten): Turn a deeply nested object into flat dot-notation keys, the shape config loaders, feature flags and spreadsheets all expect.
+- [JSON Path Tester Online](https://maratool.com/json-path-tester): Run a JSONPath expression against your own document and see the matches highlighted, so you can get the selector right before it goes into code.
 - [HTML Escape and Unescape Online](https://maratool.com/html-escape): Escape HTML special characters to entities or decode them back, covering named, decimal, and hexadecimal references without touching innerHTML.
 - [Random Number Generator](https://maratool.com/random-number-generator): Pick random numbers in any range using the browser cryptographic random source. Integers or decimals, with or without repeats.
 - [Slug Generator — Convert a Title to a URL Slug](https://maratool.com/slug-generator): Turn a headline into a URL-safe slug: accents folded to ASCII, punctuation dropped, optional stop-word removal, and truncation on a word boundary.
@@ -360,7 +360,7 @@ maratool.com is a growing collection of 537 free tools that run in the browser u
 - [A/B Test Significance Calculator](https://maratool.com/ab-test-calculator): Calculate A/B test statistical significance. Enter control and variant visitors and conversions to see p-value, lift, and significance.
 - [Calculate Campaign ROI Online](https://maratool.com/campaign-roi-calculator): Calculate marketing campaign ROI, ROAS, and profit. Enter revenue and ad spend for instant results.
 - [Calculate CAC and LTV Online](https://maratool.com/cac-ltv-calculator): Calculate customer acquisition cost, lifetime value, LTV:CAC ratio, and payback period for your marketing funnel.
-- [YouTube Timestamp Link Generator](https://maratool.com/youtube-timestamp-generator): YouTube Timestamp Link Generator. Free, instant, runs in your browser.
+- [YouTube Timestamp Link Generator](https://maratool.com/youtube-timestamp-generator): Turn a time into a YouTube link that starts playing there, and build the chapter list a description needs for chapters to appear on the player.
 
 ### Mockup
 - [Fake WhatsApp Chat Generator](https://maratool.com/whatsapp-chat-mockup): Create realistic WhatsApp chat screenshots. Edit messages inline, toggle dark mode, download as PNG.
@@ -521,10 +521,10 @@ maratool.com is a growing collection of 537 free tools that run in the browser u
 - [Grade Calculator — Weighted Average](https://maratool.com/grade-calculator): Calculate weighted course grade from assignment scores and weights. See your overall percentage instantly.
 - [Final Grade Calculator — Score Needed](https://maratool.com/final-grade-calculator): Calculate the final exam score you need to reach your target course grade. Enter current grade and final weight.
 - [Reading Level Calculator — Flesch-Kincaid](https://maratool.com/reading-level-calculator): Estimate reading grade level with Flesch-Kincaid. Paste text to see grade level, reading ease, and word count.
-- [Citation Generator — APA & MLA](https://maratool.com/citation-generator): Citation Generator — APA & MLA. Free, instant, runs in your browser.
-- [Flashcard Formatter — Q&A to Markdown](https://maratool.com/flashcard-formatter): Flashcard Formatter — Q&A to Markdown. Free, instant, runs in your browser.
-- [APA to MLA Citation Converter](https://maratool.com/apa-mla-converter): APA to MLA Citation Converter. Free, instant, runs in your browser.
-- [Roman Numeral Converter](https://maratool.com/roman-numeral-converter): Roman Numeral Converter. Free, instant, runs in your browser.
+- [Citation Generator — APA & MLA](https://maratool.com/citation-generator): Fill in author, title, publisher and date and get a formatted reference in APA or MLA, punctuation and italics already in the right places.
+- [Flashcard Formatter — Q&A to Markdown](https://maratool.com/flashcard-formatter): Turn a list of questions and answers into Markdown that Anki, Obsidian or Notion will read as cards rather than as one undifferentiated block.
+- [APA to MLA Citation Converter](https://maratool.com/apa-mla-converter): Paste a reference formatted in APA and get the MLA version back, with author order, title case and the date position all moved to where MLA puts them.
+- [Roman Numeral Converter](https://maratool.com/roman-numeral-converter): Convert numbers to Roman numerals and back, following the subtractive rules so 4 comes out as IV and 1994 as MCMXCIV rather than as a row of ones.
 - [Excel Formula Translator](https://maratool.com/excel-formula-translator): Translate Excel function names between English, Portuguese, and Spanish. Search 375 functions — VLOOKUP is PROCV in pt-BR, BUSCARV in Spanish.
 
 ### Finance
@@ -536,9 +536,9 @@ maratool.com is a growing collection of 537 free tools that run in the browser u
 - [Inflation Calculator — Purchasing Power Over Time](https://maratool.com/inflation-calculator): See how inflation erodes purchasing power. Enter an amount and year range using historical US CPI data.
 - [Stock Average Price Calculator — Cost Basis](https://maratool.com/stock-average-calculator): Calculate weighted average share price across multiple purchases. Enter shares and price per lot.
 - [Dollar Cost Averaging Calculator](https://maratool.com/dca-calculator): Model dollar-cost averaging with recurring investments. See average cost per share and total invested.
-- [DCF Calculator — Discounted Cash Flow NPV](https://maratool.com/dcf-calculator): DCF Calculator — Discounted Cash Flow NPV. Free, instant, runs in your browser.
-- [Position Size Calculator — Risk per Trade](https://maratool.com/position-size-calculator): Position Size Calculator — Risk per Trade. Free, instant, runs in your browser.
-- [Crypto Profit Calculator](https://maratool.com/crypto-profit-calculator): Crypto Profit Calculator. Free, instant, runs in your browser.
+- [DCF Calculator — Discounted Cash Flow NPV](https://maratool.com/dcf-calculator): Discount a stream of future cash flows back to today at a rate you choose, and see the net present value plus what each year contributes.
+- [Position Size Calculator — Risk per Trade](https://maratool.com/position-size-calculator): Work back from the money you are willing to lose and your stop distance to the position size that risks exactly that and no more.
+- [Crypto Profit Calculator](https://maratool.com/crypto-profit-calculator): Enter buy price, sell price and position size to see profit, loss and percentage return, with fees taken off both ends of the trade.
 - [Simple Interest Calculator](https://maratool.com/simple-interest-calculator): Calculate simple interest with I = P·r·t. Enter principal, rate, and time in years, months, or days — compare against annual compounding.
 - [Credit Card Interest Calculator](https://maratool.com/credit-card-interest-calculator): See how long paying off a credit card takes and what it costs. Compare your monthly payment against minimum payments at your APR.
 - [Loan Payoff Calculator](https://maratool.com/loan-payoff-calculator): Find your loan payoff date and what extra monthly payments save — months cut and interest saved, side by side with your current plan.
@@ -560,12 +560,12 @@ maratool.com is a growing collection of 537 free tools that run in the browser u
 - [Invoice Due Date Calculator](https://maratool.com/invoice-due-date-calculator): Calculate invoice due dates from issue date and payment terms. Net 30, Net 60, or custom days.
 - [Shopify Discount Calculator — Stacked Discounts](https://maratool.com/shopify-discount-calculator): Calculate final price after stacked Shopify discounts. Enter original price and multiple discount percentages.
 - [GTIN Validator — EAN-13 & UPC Check Digit](https://maratool.com/gtin-validator): Validate GTIN, EAN-13, and UPC barcodes. Verify check digits and format. Free, runs in your browser.
-- [Generate Invoice Numbers Online](https://maratool.com/invoice-number-generator): Generate Invoice Numbers Online. Free, instant, runs in your browser.
-- [Generate Purchase Order Online](https://maratool.com/purchase-order-generator): Generate Purchase Order Online. Free, instant, runs in your browser.
-- [Generate Business Name Ideas](https://maratool.com/business-name-generator): Generate Business Name Ideas. Free, instant, runs in your browser.
-- [Currency Margin Calculator](https://maratool.com/currency-margin-calculator): Currency Margin Calculator. Free, instant, runs in your browser.
-- [Shipping Cost Calculator](https://maratool.com/shipping-calculator): Shipping Cost Calculator. Free, instant, runs in your browser.
-- [SKU Generator Online](https://maratool.com/sku-generator): SKU Generator Online. Free, instant, runs in your browser.
+- [Generate Invoice Numbers Online](https://maratool.com/invoice-number-generator): Produce a sequence of invoice numbers with a prefix, a year segment and zero padding, so the numbering stays consistent and sortable.
+- [Generate Purchase Order Online](https://maratool.com/purchase-order-generator): Fill in supplier, line items and totals and get a purchase order you can send, with the PO number and dates laid out where a supplier expects them.
+- [Generate Business Name Ideas](https://maratool.com/business-name-generator): Feed it a word or two about what you do and get name candidates back, so you have a list to react to instead of a blank page.
+- [Currency Margin Calculator](https://maratool.com/currency-margin-calculator): Work out the selling price that survives an exchange rate, a payment processor cut and the margin you actually want to keep on a cross-border sale.
+- [Shipping Cost Calculator](https://maratool.com/shipping-calculator): Estimate a shipping charge from weight, dimensions and destination, including the dimensional weight carriers bill when a box is light but bulky.
+- [SKU Generator Online](https://maratool.com/sku-generator): Build SKU codes from attributes such as category, colour and size, using a consistent segment order so a code stays readable across a catalogue.
 
 ## About
 

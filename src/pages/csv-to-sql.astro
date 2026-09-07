@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'How are column names derived?', acceptedAnswer: { '@type': 'Answer', text: 'From the header row, in order. Rename them first with the CSV column mapper if they do not match the columns in your table.' } },
+      { '@type': 'Question', name: 'Are values quoted correctly?', acceptedAnswer: { '@type': 'Answer', text: 'Strings are quoted and internal quotes escaped; numbers are left bare so they are not inserted into a numeric column as text.' } },
+      { '@type': 'Question', name: 'Are empty cells inserted as NULL?', acceptedAnswer: { '@type': 'Answer', text: 'An empty field becomes NULL rather than an empty string, which is usually what you want but is worth checking against your schema\'s constraints.' } },
+      { '@type': 'Question', name: 'Should I run this against production?', acceptedAnswer: { '@type': 'Answer', text: 'Review the output first and run it inside a transaction. A generated script is a starting point, not something to paste straight into a live database.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the CSV, header row included.',
+  'Enter the target table name.',
+  'Copy the generated INSERT statements.',
+]
+const faq = [
+  { q: 'How are column names derived?', a: 'From the header row, in order. Rename them first with the CSV column mapper if they do not match the columns in your table.' },
+  { q: 'Are values quoted correctly?', a: 'Strings are quoted and internal quotes escaped; numbers are left bare so they are not inserted into a numeric column as text.' },
+  { q: 'Are empty cells inserted as NULL?', a: 'An empty field becomes NULL rather than an empty string, which is usually what you want but is worth checking against your schema\'s constraints.' },
+  { q: 'Should I run this against production?', a: 'Review the output first and run it inside a transaction. A generated script is a starting point, not something to paste straight into a live database.' },
+]
 const relatedTools = [{ slug: 'sql-insert-generator', name: 'sql-insert-generator' }, { slug: 'csv-to-json', name: 'csv-to-json' }, { slug: 'sql-to-csv', name: 'Convert SQL INSERT to CSV' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="csv-to-sql" name="Convert CSV to SQL INSERT Statements" description="Convert CSV to SQL INSERT Statements. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="csv-to-sql" name="Convert CSV to SQL INSERT Statements" description="Turn a CSV into INSERT statements with a table name you choose, quoting strings and leaving numbers bare so the script runs as written." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="csv-to-sql">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

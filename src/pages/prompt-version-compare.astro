@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'How is this different from a plain diff?', acceptedAnswer: { '@type': 'Answer', text: 'It is built around a chain of revisions rather than two texts, so you can walk a prompt through its history and see which step introduced a change.' } },
+      { '@type': 'Question', name: 'Why track prompt versions?', acceptedAnswer: { '@type': 'Answer', text: 'Because prompt edits behave like code changes without the safety net. Without a history, a regression cannot be attributed to the edit that caused it.' } },
+      { '@type': 'Question', name: 'What should I record alongside each version?', acceptedAnswer: { '@type': 'Answer', text: 'The date, what you were trying to fix, and how the outputs changed. The diff shows what moved; only your note explains why you moved it.' } },
+      { '@type': 'Question', name: 'Should prompts live in version control?', acceptedAnswer: { '@type': 'Answer', text: 'Ideally yes, in the repo next to the code that sends them. This tool is for the exploratory phase before a prompt settles down enough to commit.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste each version of the prompt in order.',
+  'Compare consecutive revisions.',
+  'Read what each edit changed.',
+]
+const faq = [
+  { q: 'How is this different from a plain diff?', a: 'It is built around a chain of revisions rather than two texts, so you can walk a prompt through its history and see which step introduced a change.' },
+  { q: 'Why track prompt versions?', a: 'Because prompt edits behave like code changes without the safety net. Without a history, a regression cannot be attributed to the edit that caused it.' },
+  { q: 'What should I record alongside each version?', a: 'The date, what you were trying to fix, and how the outputs changed. The diff shows what moved; only your note explains why you moved it.' },
+  { q: 'Should prompts live in version control?', a: 'Ideally yes, in the repo next to the code that sends them. This tool is for the exploratory phase before a prompt settles down enough to commit.' },
+]
 const relatedTools = [{ slug: 'prompt-diff', name: 'Compare Two Prompts — Prompt Diff' }, { slug: 'prompt-variable-tester', name: 'prompt-variable-tester' }, { slug: 'ai-model-comparison', name: 'ai-model-comparison' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="prompt-version-compare" name="Compare Prompt Versions" description="Compare Prompt Versions. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="prompt-version-compare" name="Compare Prompt Versions" description="Track a prompt across revisions and see what each edit changed, which is the only way to attribute an output shift to the edit that caused it." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="prompt-version">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

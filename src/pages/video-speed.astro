@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What does the multiplier do to length?', acceptedAnswer: { '@type': 'Answer', text: 'It divides it. A 60 second clip at 4x runs 15 seconds; the same clip at 0.25x runs four minutes.' } },
+      { '@type': 'Question', name: 'Does the audio pitch change?', acceptedAnswer: { '@type': 'Answer', text: 'No. The audio is time-stretched rather than resampled, so voices stay at their own pitch even at 2x.' } },
+      { '@type': 'Question', name: 'Why does extreme slow motion look juddery?', acceptedAnswer: { '@type': 'Answer', text: 'Because there are no extra frames to show. Slowing 30 fps footage to a quarter speed leaves roughly 7 distinct frames per second; smooth slow motion needs a high frame rate source.' } },
+      { '@type': 'Question', name: 'Is 4x enough for a timelapse?', acceptedAnswer: { '@type': 'Answer', text: 'For tidying a long take, yes. A real timelapse needs a much bigger factor, so extract frames at an interval and rebuild them with the images to video tool.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the clip you want faster or slower.',
+  'Enter a speed multiplier between 0.25 and 4.',
+  'Click Process and download the retimed MP4.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What does the multiplier do to length?', a: 'It divides it. A 60 second clip at 4x runs 15 seconds; the same clip at 0.25x runs four minutes.' },
+  { q: 'Does the audio pitch change?', a: 'No. The audio is time-stretched rather than resampled, so voices stay at their own pitch even at 2x.' },
+  { q: 'Why does extreme slow motion look juddery?', a: 'Because there are no extra frames to show. Slowing 30 fps footage to a quarter speed leaves roughly 7 distinct frames per second; smooth slow motion needs a high frame rate source.' },
+  { q: 'Is 4x enough for a timelapse?', a: 'For tidying a long take, yes. A real timelapse needs a much bigger factor, so extract frames at an interval and rebuild them with the images to video tool.' },
 ]
 
 const relatedTools = [

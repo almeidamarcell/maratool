@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What is MNG?', acceptedAnswer: { '@type': 'Answer', text: 'Multiple-image Network Graphics, the animated companion to PNG from the late 1990s. Mozilla dropped support in 2003 and nothing picked it back up.' } },
+      { '@type': 'Question', name: 'Why convert instead of just opening it?', acceptedAnswer: { '@type': 'Answer', text: 'Because almost nothing opens it. No current browser renders MNG, and most image viewers do not recognise the format at all.' } },
+      { '@type': 'Question', name: 'Is any quality lost?', acceptedAnswer: { '@type': 'Answer', text: 'MNG can carry more colors than GIF, so the palette is reduced to 256 on the way out. For the flat graphics MNG was mostly used for, the difference is small.' } },
+      { '@type': 'Question', name: 'Should I use APNG instead?', acceptedAnswer: { '@type': 'Answer', text: 'If you control the destination, yes. APNG is the direct successor to MNG, keeps full color, and every current browser plays it.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the old .mng file.',
+  'Wait for the decode.',
+  'Download the GIF, 480 pixels wide at 10 fps.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What is MNG?', a: 'Multiple-image Network Graphics, the animated companion to PNG from the late 1990s. Mozilla dropped support in 2003 and nothing picked it back up.' },
+  { q: 'Why convert instead of just opening it?', a: 'Because almost nothing opens it. No current browser renders MNG, and most image viewers do not recognise the format at all.' },
+  { q: 'Is any quality lost?', a: 'MNG can carry more colors than GIF, so the palette is reduced to 256 on the way out. For the flat graphics MNG was mostly used for, the difference is small.' },
+  { q: 'Should I use APNG instead?', a: 'If you control the destination, yes. APNG is the direct successor to MNG, keeps full color, and every current browser plays it.' },
 ]
 
 const relatedTools = [

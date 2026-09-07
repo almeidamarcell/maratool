@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What kinds of error does it catch?', acceptedAnswer: { '@type': 'Answer', text: 'Structural ones: unclosed tags, elements closed in the wrong order, and block content inside elements that only accept inline children.' } },
+      { '@type': 'Question', name: 'Why does my page look fine if it is invalid?', acceptedAnswer: { '@type': 'Answer', text: 'Because browsers recover aggressively. They guess at what you meant and usually guess right, but two browsers can guess differently, which is where the odd bug comes from.' } },
+      { '@type': 'Question', name: 'Does it check accessibility?', acceptedAnswer: { '@type': 'Answer', text: 'No, that is a separate question. Valid markup is a prerequisite for accessible markup, not a substitute for checking labels, roles and contrast.' } },
+      { '@type': 'Question', name: 'Is this the same as the W3C validator?', acceptedAnswer: { '@type': 'Answer', text: 'It covers the structural errors that matter in practice and runs locally. The W3C service is more exhaustive and is worth running before a release.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the HTML you want checked.',
+  'Read the reported structural problems.',
+  'Fix the nesting and re-check.',
+]
+const faq = [
+  { q: 'What kinds of error does it catch?', a: 'Structural ones: unclosed tags, elements closed in the wrong order, and block content inside elements that only accept inline children.' },
+  { q: 'Why does my page look fine if it is invalid?', a: 'Because browsers recover aggressively. They guess at what you meant and usually guess right, but two browsers can guess differently, which is where the odd bug comes from.' },
+  { q: 'Does it check accessibility?', a: 'No, that is a separate question. Valid markup is a prerequisite for accessible markup, not a substitute for checking labels, roles and contrast.' },
+  { q: 'Is this the same as the W3C validator?', a: 'It covers the structural errors that matter in practice and runs locally. The W3C service is more exhaustive and is worth running before a release.' },
+]
 const relatedTools = [{ slug: 'html-beautifier', name: 'html-beautifier' }, { slug: 'html-minifier', name: 'html-minifier' }, { slug: 'schema-validator', name: 'schema-validator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="html-validator" name="HTML Structure Validator" description="HTML Structure Validator. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="html-validator" name="HTML Structure Validator" description="Check markup for unclosed tags, badly nested elements and misplaced block content, the structural errors browsers silently paper over." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="html-validator">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

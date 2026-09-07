@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What is the difference between letterbox and crop?', acceptedAnswer: { '@type': 'Answer', text: 'Letterbox keeps the whole picture and pads the leftover space with white. Crop fills the frame edge to edge and discards whatever falls outside it.' } },
+      { '@type': 'Question', name: 'Which ratio do I need for each platform?', acceptedAnswer: { '@type': 'Answer', text: '16:9 for YouTube and desktop video, 1:1 for a feed post, 4:5 for the taller Instagram portrait slot, and 9:16 for stories and reels.' } },
+      { '@type': 'Question', name: 'Does the image get resampled?', acceptedAnswer: { '@type': 'Answer', text: 'Only the parts that change. Letterbox adds pixels around the original; crop removes them. Neither rescales what is left, so sharpness is preserved.' } },
+      { '@type': 'Question', name: 'Can I pad with a color other than white?', acceptedAnswer: { '@type': 'Answer', text: 'Not here, letterbox padding is white. If you need a different backdrop, use the matte generator, which takes a color and a border width.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the photo you want reshaped.',
+  'Pick a ratio preset or type your own, then choose letterbox or crop.',
+  'Download the reshaped image.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What is the difference between letterbox and crop?', a: 'Letterbox keeps the whole picture and pads the leftover space with white. Crop fills the frame edge to edge and discards whatever falls outside it.' },
+  { q: 'Which ratio do I need for each platform?', a: '16:9 for YouTube and desktop video, 1:1 for a feed post, 4:5 for the taller Instagram portrait slot, and 9:16 for stories and reels.' },
+  { q: 'Does the image get resampled?', a: 'Only the parts that change. Letterbox adds pixels around the original; crop removes them. Neither rescales what is left, so sharpness is preserved.' },
+  { q: 'Can I pad with a color other than white?', a: 'Not here, letterbox padding is white. If you need a different backdrop, use the matte generator, which takes a color and a border width.' },
 ]
 
 const relatedTools = [

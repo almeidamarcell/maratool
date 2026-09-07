@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Where does the damage come from?', acceptedAnswer: { '@type': 'Answer', text: 'Pasting through a word processor or a chat client. They substitute curly quotes, insert non-breaking spaces, and turn hyphens into dashes, none of which Markdown expects.' } },
+      { '@type': 'Question', name: 'Why do non-breaking spaces matter?', acceptedAnswer: { '@type': 'Answer', text: 'Because they look identical to a normal space and break things that depend on one: list indentation, code fences, and anything that splits on whitespace.' } },
+      { '@type': 'Question', name: 'Does it normalise list markers?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Mixed asterisks, hyphens and plus signs are unified, which matters because some parsers start a new list when the marker changes mid-sequence.' } },
+      { '@type': 'Question', name: 'Will it change my actual words?', acceptedAnswer: { '@type': 'Answer', text: 'No. Only the invisible characters and the structural markers are touched, so the prose comes out exactly as you wrote it.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the Markdown that came out wrong.',
+  'The cleaned version appears alongside.',
+  'Copy the tidied text.',
+]
+const faq = [
+  { q: 'Where does the damage come from?', a: 'Pasting through a word processor or a chat client. They substitute curly quotes, insert non-breaking spaces, and turn hyphens into dashes, none of which Markdown expects.' },
+  { q: 'Why do non-breaking spaces matter?', a: 'Because they look identical to a normal space and break things that depend on one: list indentation, code fences, and anything that splits on whitespace.' },
+  { q: 'Does it normalise list markers?', a: 'Yes. Mixed asterisks, hyphens and plus signs are unified, which matters because some parsers start a new list when the marker changes mid-sequence.' },
+  { q: 'Will it change my actual words?', a: 'No. Only the invisible characters and the structural markers are touched, so the prose comes out exactly as you wrote it.' },
+]
 const relatedTools = [{ slug: 'markdown-converter', name: 'markdown-converter' }, { slug: 'markdown-editor', name: 'markdown-editor' }, { slug: 'reading-time', name: 'reading-time' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="markdown-cleanup" name="Clean Up Markdown Text Online" description="Clean Up Markdown Text Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="markdown-cleanup" name="Clean Up Markdown Text Online" description="Fix the damage pasted Markdown picks up: smart quotes, non-breaking spaces, inconsistent list markers and headings stuck to the paragraph above." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <label class="tool-label" for="w4-in">Input</label>
         <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>

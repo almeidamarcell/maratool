@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'How much smaller does it get?', acceptedAnswer: { '@type': 'Answer', text: 'Comments and indentation usually account for a third of a readable source file, and gzip on top of minification does most of the remaining work.' } },
+      { '@type': 'Question', name: 'Does minifying change behaviour?', acceptedAnswer: { '@type': 'Answer', text: 'It should not. Whitespace and comments carry no meaning in JavaScript, so the minified code runs the same. Test the output before it ships regardless.' } },
+      { '@type': 'Question', name: 'Should I minify by hand or in the build?', acceptedAnswer: { '@type': 'Answer', text: 'In the build. A one-off paste is fine for a snippet, but anything that ships needs to be minified from source every time rather than maintained in two forms.' } },
+      { '@type': 'Question', name: 'What about source maps?', acceptedAnswer: { '@type': 'Answer', text: 'Not produced here. A build tool generates them, and you want one for anything you will need to debug in production.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the JavaScript you want smaller.',
+  'The minified output appears alongside.',
+  'Copy the compressed code.',
+]
+const faq = [
+  { q: 'How much smaller does it get?', a: 'Comments and indentation usually account for a third of a readable source file, and gzip on top of minification does most of the remaining work.' },
+  { q: 'Does minifying change behaviour?', a: 'It should not. Whitespace and comments carry no meaning in JavaScript, so the minified code runs the same. Test the output before it ships regardless.' },
+  { q: 'Should I minify by hand or in the build?', a: 'In the build. A one-off paste is fine for a snippet, but anything that ships needs to be minified from source every time rather than maintained in two forms.' },
+  { q: 'What about source maps?', a: 'Not produced here. A build tool generates them, and you want one for anything you will need to debug in production.' },
+]
 const relatedTools = [{ slug: 'html-minifier', name: 'html-minifier' }, { slug: 'css-minifier', name: 'css-minifier' }, { slug: 'json-formatter', name: 'json-formatter' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="js-minifier" name="JavaScript Minifier Online" description="JavaScript Minifier Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="js-minifier" name="JavaScript Minifier Online" description="Strip comments, whitespace and line breaks out of JavaScript to cut the bytes a browser has to download, without touching what the code does." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <label class="tool-label" for="w4-in">Input</label>
         <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>

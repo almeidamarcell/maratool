@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What is a .tgs file?', acceptedAnswer: { '@type': 'Answer', text: 'A gzipped Lottie animation, which is vector JSON rather than pixels. That is how Telegram stickers stay a few kilobytes while animating smoothly.' } },
+      { '@type': 'Question', name: 'How do I get the .tgs off Telegram?', acceptedAnswer: { '@type': 'Answer', text: 'On desktop, right-click the sticker and save it. The mobile apps generally only offer to save a flattened image, so the desktop client is the reliable route.' } },
+      { '@type': 'Question', name: 'Does converting lose the vector quality?', acceptedAnswer: { '@type': 'Answer', text: 'It rasterises to a fixed size, so the result no longer scales without blurring. That is the cost of a format anything can open.' } },
+      { '@type': 'Question', name: 'Can I keep the transparency?', acceptedAnswer: { '@type': 'Answer', text: 'Only partly. GIF has a single transparent index, so soft anti-aliased sticker edges pick up a fringe. Convert to APNG or WebP if the edges matter.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the .tgs sticker file from Telegram.',
+  'Wait for the Lottie decode.',
+  'Download the GIF.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What is a .tgs file?', a: 'A gzipped Lottie animation, which is vector JSON rather than pixels. That is how Telegram stickers stay a few kilobytes while animating smoothly.' },
+  { q: 'How do I get the .tgs off Telegram?', a: 'On desktop, right-click the sticker and save it. The mobile apps generally only offer to save a flattened image, so the desktop client is the reliable route.' },
+  { q: 'Does converting lose the vector quality?', a: 'It rasterises to a fixed size, so the result no longer scales without blurring. That is the cost of a format anything can open.' },
+  { q: 'Can I keep the transparency?', a: 'Only partly. GIF has a single transparent index, so soft anti-aliased sticker edges pick up a fringe. Convert to APNG or WebP if the edges matter.' },
 ]
 
 const relatedTools = [

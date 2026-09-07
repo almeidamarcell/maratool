@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Does it run the JavaScript in my HTML?', acceptedAnswer: { '@type': 'Answer', text: 'The preview renders markup and styles. Treat it as a layout check rather than a full sandbox for scripted behaviour.' } },
+      { '@type': 'Question', name: 'Can I preview an email template?', acceptedAnswer: { '@type': 'Answer', text: 'For a rough look, yes. Email clients apply their own quirks, notably Outlook\'s rendering engine, so a template that looks right here still needs testing in the real clients.' } },
+      { '@type': 'Question', name: 'Do external stylesheets load?', acceptedAnswer: { '@type': 'Answer', text: 'Links to remote assets resolve as the browser normally would. Inline your styles if you want the preview to be self-contained.' } },
+      { '@type': 'Question', name: 'Is anything sent to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. The markup is rendered locally, so pasting an internal template does not put it anywhere you would not want it.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste your HTML into the source panel.',
+  'The rendered result appears beside it.',
+  'Edit and watch the preview follow.',
+]
+const faq = [
+  { q: 'Does it run the JavaScript in my HTML?', a: 'The preview renders markup and styles. Treat it as a layout check rather than a full sandbox for scripted behaviour.' },
+  { q: 'Can I preview an email template?', a: 'For a rough look, yes. Email clients apply their own quirks, notably Outlook\'s rendering engine, so a template that looks right here still needs testing in the real clients.' },
+  { q: 'Do external stylesheets load?', a: 'Links to remote assets resolve as the browser normally would. Inline your styles if you want the preview to be self-contained.' },
+  { q: 'Is anything sent to a server?', a: 'No. The markup is rendered locally, so pasting an internal template does not put it anywhere you would not want it.' },
+]
 const relatedTools = [{ slug: 'html-beautifier', name: 'html-beautifier' }, { slug: 'html-minifier', name: 'html-minifier' }, { slug: 'markdown-converter', name: 'markdown-converter' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="html-preview" name="HTML Preview Online" description="HTML Preview Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="html-preview" name="HTML Preview Online" description="Paste HTML and see it rendered next to the source, so you can check a fragment or an email template without saving a file and reloading." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:560px;">
         <label class="tool-label" for="w4-in">HTML</label>
         <textarea id="w4-in" class="tool-textarea" rows="8" placeholder="<h1>Hello</h1>"></textarea>

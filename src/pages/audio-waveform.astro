@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What are the output dimensions?', acceptedAnswer: { '@type': 'Answer', text: '1200 by 200 pixels, a 6:1 strip. That shape sits above a player or inside a podcast episode card without pushing the rest of the page down.' } },
+      { '@type': 'Question', name: 'Is it the real waveform or a decoration?', acceptedAnswer: { '@type': 'Answer', text: 'It is drawn from the decoded audio samples, so peaks and quiet passages line up with what you hear. It is not a random pattern.' } },
+      { '@type': 'Question', name: 'Does it have a transparent background?', acceptedAnswer: { '@type': 'Answer', text: 'No, the PNG ships with a solid background. If you need it to sit over artwork, drop the background out afterwards in any image editor.' } },
+      { '@type': 'Question', name: 'Can I use it for an audiogram?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, that is the common use. Export the strip here, then composite it over your artwork in a video editor and let the playhead move across it.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop an audio file to read its samples.',
+  'Click Process to render the waveform.',
+  'Download the 1200 by 200 pixel PNG.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What are the output dimensions?', a: '1200 by 200 pixels, a 6:1 strip. That shape sits above a player or inside a podcast episode card without pushing the rest of the page down.' },
+  { q: 'Is it the real waveform or a decoration?', a: 'It is drawn from the decoded audio samples, so peaks and quiet passages line up with what you hear. It is not a random pattern.' },
+  { q: 'Does it have a transparent background?', a: 'No, the PNG ships with a solid background. If you need it to sit over artwork, drop the background out afterwards in any image editor.' },
+  { q: 'Can I use it for an audiogram?', a: 'Yes, that is the common use. Export the strip here, then composite it over your artwork in a video editor and let the playhead move across it.' },
 ]
 
 const relatedTools = [

@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What if the two GIFs are different lengths?', acceptedAnswer: { '@type': 'Answer', text: 'The shorter one loops. Both keep playing until the longer animation finishes, so neither side freezes part way through the result.' } },
+      { '@type': 'Question', name: 'Do they need to be the same height?', acceptedAnswer: { '@type': 'Answer', text: 'Not required, but it helps. Side by side, mismatched heights leave empty space; matching the dimensions first gives the cleanest join.' } },
+      { '@type': 'Question', name: 'Can I combine more than two?', acceptedAnswer: { '@type': 'Answer', text: 'Two per pass. Combine the first pair, then feed that result back in with a third GIF to build up a row or a grid.' } },
+      { '@type': 'Question', name: 'Which timing wins?', acceptedAnswer: { '@type': 'Answer', text: 'Each GIF keeps its own per-frame delays, so a fast animation stays fast next to a slow one rather than being retimed to match.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop two animated GIFs.',
+  'Choose side by side or stacked.',
+  'Click Process and download the combined loop.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What if the two GIFs are different lengths?', a: 'The shorter one loops. Both keep playing until the longer animation finishes, so neither side freezes part way through the result.' },
+  { q: 'Do they need to be the same height?', a: 'Not required, but it helps. Side by side, mismatched heights leave empty space; matching the dimensions first gives the cleanest join.' },
+  { q: 'Can I combine more than two?', a: 'Two per pass. Combine the first pair, then feed that result back in with a third GIF to build up a row or a grid.' },
+  { q: 'Which timing wins?', a: 'Each GIF keeps its own per-frame delays, so a fast animation stays fast next to a slow one rather than being retimed to match.' },
 ]
 
 const relatedTools = [

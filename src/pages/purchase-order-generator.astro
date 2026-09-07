@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What has to be on a purchase order?', acceptedAnswer: { '@type': 'Answer', text: 'A unique PO number, both parties\' details, the date, itemised quantities and prices, the total, and the delivery and payment terms.' } },
+      { '@type': 'Question', name: 'Why does the PO number matter so much?', acceptedAnswer: { '@type': 'Answer', text: 'It is the reference that ties the order to the delivery note and the invoice. Without it, accounts payable cannot match three documents and payment stalls.' } },
+      { '@type': 'Question', name: 'Is a PO a contract?', acceptedAnswer: { '@type': 'Answer', text: 'Once the supplier accepts it, generally yes. That is why the terms on it need to be the terms you meant, not a placeholder nobody read.' } },
+      { '@type': 'Question', name: 'How is it different from an invoice?', acceptedAnswer: { '@type': 'Answer', text: 'A PO is the buyer asking for goods; an invoice is the seller asking for money. The PO comes first and the invoice should reference it.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Enter supplier details and the PO number.',
+  'Add the line items with quantities and prices.',
+  'Generate and download the purchase order.',
+]
+const faq = [
+  { q: 'What has to be on a purchase order?', a: 'A unique PO number, both parties\' details, the date, itemised quantities and prices, the total, and the delivery and payment terms.' },
+  { q: 'Why does the PO number matter so much?', a: 'It is the reference that ties the order to the delivery note and the invoice. Without it, accounts payable cannot match three documents and payment stalls.' },
+  { q: 'Is a PO a contract?', a: 'Once the supplier accepts it, generally yes. That is why the terms on it need to be the terms you meant, not a placeholder nobody read.' },
+  { q: 'How is it different from an invoice?', a: 'A PO is the buyer asking for goods; an invoice is the seller asking for money. The PO comes first and the invoice should reference it.' },
+]
 const relatedTools = [{ slug: 'invoice-number-generator', name: 'Generate Invoice Numbers Online' }, { slug: 'pricing-calculator', name: 'pricing-calculator' }, { slug: 'profit-margin-calculator', name: 'profit-margin-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="purchase-order-generator" name="Generate Purchase Order Online" description="Generate Purchase Order Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="purchase-order-generator" name="Generate Purchase Order Online" description="Fill in supplier, line items and totals and get a purchase order you can send, with the PO number and dates laid out where a supplier expects them." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="purchase-order">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

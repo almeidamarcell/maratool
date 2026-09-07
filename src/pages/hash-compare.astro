@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why not compare them by eye?', acceptedAnswer: { '@type': 'Answer', text: 'Because a 64 character hex string is exactly the kind of thing eyes skim. A single transposed character is the failure this is meant to catch.' } },
+      { '@type': 'Question', name: 'Is the comparison case sensitive?', acceptedAnswer: { '@type': 'Answer', text: 'No. Hex digests are the same value whether they are printed upper or lower case, so casing differences do not count as a mismatch.' } },
+      { '@type': 'Question', name: 'What if whitespace got copied in?', acceptedAnswer: { '@type': 'Answer', text: 'Leading and trailing whitespace is trimmed, which is the usual damage from copying a checksum out of a terminal or a release page.' } },
+      { '@type': 'Question', name: 'What does a mismatch actually tell me?', acceptedAnswer: { '@type': 'Answer', text: 'That the two files are not identical. It does not say which one is wrong, so check you are comparing against the checksum for the right version first.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the first hash.',
+  'Paste the second one to check against.',
+  'Read the match or no match result.',
+]
+const faq = [
+  { q: 'Why not compare them by eye?', a: 'Because a 64 character hex string is exactly the kind of thing eyes skim. A single transposed character is the failure this is meant to catch.' },
+  { q: 'Is the comparison case sensitive?', a: 'No. Hex digests are the same value whether they are printed upper or lower case, so casing differences do not count as a mismatch.' },
+  { q: 'What if whitespace got copied in?', a: 'Leading and trailing whitespace is trimmed, which is the usual damage from copying a checksum out of a terminal or a release page.' },
+  { q: 'What does a mismatch actually tell me?', a: 'That the two files are not identical. It does not say which one is wrong, so check you are comparing against the checksum for the right version first.' },
+]
 const relatedTools = [{ slug: 'hash-generator', name: 'hash-generator' }, { slug: 'hash-identifier', name: 'hash-identifier' }, { slug: 'hmac-generator', name: 'hmac-generator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="hash-compare" name="Compare Two Hashes Online" description="Compare Two Hashes Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="hash-compare" name="Compare Two Hashes Online" description="Paste two hashes and get a straight match or no match, instead of squinting at 64 hex characters and trusting your eyes." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="hash-compare">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

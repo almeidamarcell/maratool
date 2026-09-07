@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What does the flattened form look like?', acceptedAnswer: { '@type': 'Answer', text: 'One key per leaf value, joined with dots: a.b.c rather than three levels of nesting. Arrays get numeric segments, so items.0.name.' } },
+      { '@type': 'Question', name: 'What is it useful for?', acceptedAnswer: { '@type': 'Answer', text: 'Config systems, feature flag stores and spreadsheets all want flat key-value pairs. So does a diff, since flat keys make it obvious which leaf changed.' } },
+      { '@type': 'Question', name: 'Can I go back to nested?', acceptedAnswer: { '@type': 'Answer', text: 'The mapping is reversible as long as no key contains a literal dot. Keys with dots in them are the one case where the round trip is ambiguous.' } },
+      { '@type': 'Question', name: 'How are empty objects handled?', acceptedAnswer: { '@type': 'Answer', text: 'An empty object or array has no leaves, so it produces no keys. That is worth knowing if you flatten, edit and expect to rebuild the exact original.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the nested JSON document.',
+  'The dot-notation version appears alongside.',
+  'Copy the flattened keys.',
+]
+const faq = [
+  { q: 'What does the flattened form look like?', a: 'One key per leaf value, joined with dots: a.b.c rather than three levels of nesting. Arrays get numeric segments, so items.0.name.' },
+  { q: 'What is it useful for?', a: 'Config systems, feature flag stores and spreadsheets all want flat key-value pairs. So does a diff, since flat keys make it obvious which leaf changed.' },
+  { q: 'Can I go back to nested?', a: 'The mapping is reversible as long as no key contains a literal dot. Keys with dots in them are the one case where the round trip is ambiguous.' },
+  { q: 'How are empty objects handled?', a: 'An empty object or array has no leaves, so it produces no keys. That is worth knowing if you flatten, edit and expect to rebuild the exact original.' },
+]
 const relatedTools = [{ slug: 'json-formatter', name: 'json-formatter' }, { slug: 'json-path-tester', name: 'JSON Path Tester Online' }, { slug: 'json-diff', name: 'json-diff' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="json-flatten" name="JSON Flatten — Nested to Dot Notation" description="JSON Flatten — Nested to Dot Notation. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="json-flatten" name="JSON Flatten — Nested to Dot Notation" description="Turn a deeply nested object into flat dot-notation keys, the shape config loaders, feature flags and spreadsheets all expect." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <label class="tool-label" for="w4-in">Input</label>
         <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>

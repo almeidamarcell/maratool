@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why is AVIF so much smaller?', acceptedAnswer: { '@type': 'Answer', text: 'It uses AV1, a video codec, so it stores the difference between frames. GIF and APNG both write whole frames, which is why they are an order of magnitude larger.' } },
+      { '@type': 'Question', name: 'Does it play in browsers?', acceptedAnswer: { '@type': 'Answer', text: 'Chrome, Firefox and Safari all render animated AVIF. Outside the browser support is thin, so it is a web format rather than a share-anywhere one.' } },
+      { '@type': 'Question', name: 'Why does encoding take a while?', acceptedAnswer: { '@type': 'Answer', text: 'AV1 encoding is genuinely expensive, and this runs in your browser rather than on a server. Shorter ranges and lower frame rates finish considerably faster.' } },
+      { '@type': 'Question', name: 'When should I just use MP4?', acceptedAnswer: { '@type': 'Answer', text: 'For anything with sound, or longer than a few seconds. AVIF earns its place for short silent loops that need to sit in an img tag.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the clip you want as animated AVIF.',
+  'Set start, end, frame rate and width.',
+  'Download the .avif file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why is AVIF so much smaller?', a: 'It uses AV1, a video codec, so it stores the difference between frames. GIF and APNG both write whole frames, which is why they are an order of magnitude larger.' },
+  { q: 'Does it play in browsers?', a: 'Chrome, Firefox and Safari all render animated AVIF. Outside the browser support is thin, so it is a web format rather than a share-anywhere one.' },
+  { q: 'Why does encoding take a while?', a: 'AV1 encoding is genuinely expensive, and this runs in your browser rather than on a server. Shorter ranges and lower frame rates finish considerably faster.' },
+  { q: 'When should I just use MP4?', a: 'For anything with sound, or longer than a few seconds. AVIF earns its place for short silent loops that need to sit in an img tag.' },
 ]
 
 const relatedTools = [

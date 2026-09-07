@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What makes a good invoice number format?', acceptedAnswer: { '@type': 'Answer', text: 'A short prefix, the year, and a zero-padded counter. INV-2026-0042 sorts correctly, reads unambiguously, and survives being typed into a bank transfer reference.' } },
+      { '@type': 'Question', name: 'Why pad with zeros?', acceptedAnswer: { '@type': 'Answer', text: 'So the numbers sort correctly as text. Without padding, invoice 10 files before invoice 9 in every folder listing and every spreadsheet sort.' } },
+      { '@type': 'Question', name: 'Can I restart the counter each year?', acceptedAnswer: { '@type': 'Answer', text: 'That is what the year segment is for. Including it lets the counter reset without ever producing a duplicate across years.' } },
+      { '@type': 'Question', name: 'Are gaps in the sequence a problem?', acceptedAnswer: { '@type': 'Answer', text: 'In several tax jurisdictions, yes. Auditors read a missing number as a deleted invoice, so cancel rather than delete and keep the sequence unbroken.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Set a prefix, starting number and padding.',
+  'Choose how many to generate.',
+  'Copy the sequence.',
+]
+const faq = [
+  { q: 'What makes a good invoice number format?', a: 'A short prefix, the year, and a zero-padded counter. INV-2026-0042 sorts correctly, reads unambiguously, and survives being typed into a bank transfer reference.' },
+  { q: 'Why pad with zeros?', a: 'So the numbers sort correctly as text. Without padding, invoice 10 files before invoice 9 in every folder listing and every spreadsheet sort.' },
+  { q: 'Can I restart the counter each year?', a: 'That is what the year segment is for. Including it lets the counter reset without ever producing a duplicate across years.' },
+  { q: 'Are gaps in the sequence a problem?', a: 'In several tax jurisdictions, yes. Auditors read a missing number as a deleted invoice, so cancel rather than delete and keep the sequence unbroken.' },
+]
 const relatedTools = [{ slug: 'invoice-due-date-calculator', name: 'invoice-due-date-calculator' }, { slug: 'purchase-order-generator', name: 'Generate Purchase Order Online' }, { slug: 'profit-margin-calculator', name: 'profit-margin-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="invoice-number-generator" name="Generate Invoice Numbers Online" description="Generate Invoice Numbers Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="invoice-number-generator" name="Generate Invoice Numbers Online" description="Produce a sequence of invoice numbers with a prefix, a year segment and zero padding, so the numbering stays consistent and sortable." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="invoice-number">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

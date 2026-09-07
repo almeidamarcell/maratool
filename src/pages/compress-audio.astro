@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What bitrate should I pick?', acceptedAnswer: { '@type': 'Answer', text: '96 kbps is transparent enough for speech. Music wants 128 as a floor and 192 if it will be listened to on anything better than phone speakers.' } },
+      { '@type': 'Question', name: 'How much smaller does the file get?', acceptedAnswer: { '@type': 'Answer', text: 'Roughly in proportion to the bitrate. Going from 320 to 96 kbps takes about two thirds off, so a 40 MB podcast episode lands near 12 MB.' } },
+      { '@type': 'Question', name: 'Does re-encoding lose quality?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, and it compounds. The source has already been through one lossy pass, so compress from the highest quality copy you have rather than from an earlier export.' } },
+      { '@type': 'Question', name: 'Can I make a file larger by raising the bitrate?', acceptedAnswer: { '@type': 'Answer', text: 'The file grows but the quality does not. Detail discarded by the first encode is gone, so encoding a 96 kbps source at 320 only wastes space.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the audio file you want smaller.',
+  'Set a target bitrate in kbps.',
+  'Click Process and download the re-encoded file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What bitrate should I pick?', a: '96 kbps is transparent enough for speech. Music wants 128 as a floor and 192 if it will be listened to on anything better than phone speakers.' },
+  { q: 'How much smaller does the file get?', a: 'Roughly in proportion to the bitrate. Going from 320 to 96 kbps takes about two thirds off, so a 40 MB podcast episode lands near 12 MB.' },
+  { q: 'Does re-encoding lose quality?', a: 'Yes, and it compounds. The source has already been through one lossy pass, so compress from the highest quality copy you have rather than from an earlier export.' },
+  { q: 'Can I make a file larger by raising the bitrate?', a: 'The file grows but the quality does not. Detail discarded by the first encode is gone, so encoding a 96 kbps source at 320 only wastes space.' },
 ]
 
 const relatedTools = [

@@ -46,10 +46,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'How do I convert an SVG to PNG without Illustrator?', a: 'Paste the markup or drop the file here, type the pixel size you want, and download. The browser rasterizes the vector on a canvas, so no design app and no upload is involved.' },
-  { q: 'Will the PNG look blurry at 2x or 3x?', a: 'No. The multiplier resizes the canvas <em>before</em> drawing, so the vector is rasterized at the final resolution rather than upscaled after the fact. A 512&times;512 logo at 3x is a real 1536&times;1536 PNG.' },
-  { q: 'Why does my SVG have no size?', a: 'An SVG with no <code>width</code>, <code>height</code>, or <code>viewBox</code> has no intrinsic size, and a browser draws it as a zero pixel image. The tool falls back to 512&times;512, tells you it did, and lets you type any size instead.' },
-  { q: 'Can I keep the transparent background?', a: 'Yes, and that is the default. PNG carries an alpha channel, so anything the SVG leaves uncovered stays transparent. Switch to white when the target cannot handle alpha.' },
+  { q: 'How do I convert an SVG to PNG without Illustrator?', a: 'Paste the SVG markup or drop the file on this page, type the pixel size you want, and click Download PNG. The browser rasterizes the vector on a canvas, so no design app and no upload is involved.' },
+  { q: 'Will the PNG look blurry at 2x or 3x?', a: 'No. The multipliers change the canvas size before drawing, so the vector is rasterized at the final resolution instead of being scaled up afterwards. A 512 by 512 export at 3x is a genuine 1536 by 1536 image.' },
+  { q: 'Why does my SVG have no size?', a: 'An SVG with no width, height, or viewBox attribute has no intrinsic size, so a browser would draw it as a zero pixel image. When that happens the tool falls back to 512 by 512 and says so, and you can type any size you want instead.' },
+  { q: 'Can I keep the transparent background?', a: 'Yes, and it is the default. PNG supports alpha, so whatever the SVG leaves uncovered stays transparent. Switch the background to white when the target is a JPEG-style context or a slide deck that shows dark artwork on dark.' },
 ]
 
 const relatedTools = [

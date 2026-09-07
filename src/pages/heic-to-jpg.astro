@@ -46,10 +46,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'Why are my iPhone photos HEIC instead of JPG?', a: 'HEIC has been the default camera format on iPhone since iOS 11 in 2017, because it stores about the same picture in half the bytes of a JPEG. To stop it at the source: Settings &rarr; Camera &rarr; Formats &rarr; Most Compatible.' },
-  { q: 'Why will Windows not open a HEIC file?', a: 'Windows 10 and 11 ship without the HEVC extension that decodes HEIC, and Microsoft charges for it in the Store. That paid codec is the whole reason this search exists. Here the decoding happens in JavaScript, so nothing gets installed.' },
-  { q: 'Can I convert several HEIC files at once?', a: 'Yes. Drop a folder of photos and each one is decoded in turn with a progress bar. Every result has its own download button, plus a Download all for the batch.' },
-  { q: 'Are my photos uploaded anywhere?', a: 'No. The decoder is a WebAssembly build running inside the page, so the photo bytes never leave your device.' },
+  { q: 'Why are my iPhone photos HEIC instead of JPG?', a: 'HEIC has been the default camera format on iPhone since iOS 11 in 2017. Apple picked it because it stores roughly the same picture in about half the bytes of a JPEG. To stop it at the source, open Settings, then Camera, then Formats, and choose Most Compatible.' },
+  { q: 'Why will Windows not open a HEIC file?', a: 'Windows 10 and 11 ship without the HEVC video extension that decodes HEIC, and Microsoft charges for it in the Store. That paid codec is the reason most people end up converting instead. This page decodes HEIC in JavaScript, so nothing has to be installed.' },
+  { q: 'Can I convert several HEIC files at once?', a: 'Yes. Drop a whole folder of photos and every file is decoded in turn, with a progress bar showing which one is running. Each result gets its own download button, and Download all saves the batch in one click.' },
+  { q: 'Are my photos uploaded anywhere?', a: 'No. The HEIC decoder is a WebAssembly build that runs inside the page, so the photo bytes stay on your device. After the page and decoder load, the conversion itself works offline.' },
 ]
 
 const relatedTools = [

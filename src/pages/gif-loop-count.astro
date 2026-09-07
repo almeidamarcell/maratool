@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What does a loop count of 0 mean?', acceptedAnswer: { '@type': 'Answer', text: 'Infinite. It is the value in the Netscape application extension block that tells a player to keep repeating, and it is the default most GIF encoders write.' } },
+      { '@type': 'Question', name: 'How do I make a GIF play only once?', acceptedAnswer: { '@type': 'Answer', text: 'Enter 1. The animation runs through a single time and stops on the last frame, which is how a reveal or a punchline usually wants to end.' } },
+      { '@type': 'Question', name: 'Do all players honor the count?', acceptedAnswer: { '@type': 'Answer', text: 'Browsers do. Some chat clients and preview panes restart the animation on their own schedule and ignore the block entirely, so treat it as a strong hint.' } },
+      { '@type': 'Question', name: 'Is anything re-encoded?', acceptedAnswer: { '@type': 'Answer', text: 'No. Only the header block that carries the count is rewritten, so the frames and their timing come out byte for byte as they went in.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF whose repeat count you want to change.',
+  'Enter a loop count, 0 for infinite and 1 to play once.',
+  'Click Process and download the GIF.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What does a loop count of 0 mean?', a: 'Infinite. It is the value in the Netscape application extension block that tells a player to keep repeating, and it is the default most GIF encoders write.' },
+  { q: 'How do I make a GIF play only once?', a: 'Enter 1. The animation runs through a single time and stops on the last frame, which is how a reveal or a punchline usually wants to end.' },
+  { q: 'Do all players honor the count?', a: 'Browsers do. Some chat clients and preview panes restart the animation on their own schedule and ignore the block entirely, so treat it as a strong hint.' },
+  { q: 'Is anything re-encoded?', a: 'No. Only the header block that carries the count is rewritten, so the frames and their timing come out byte for byte as they went in.' },
 ]
 
 const relatedTools = [

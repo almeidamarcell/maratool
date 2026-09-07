@@ -46,9 +46,9 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'Is this random number generator actually random?', a: 'It uses <code>crypto.getRandomValues</code>, the browser cryptographic random source, instead of <code>Math.random</code>. Values are drawn with rejection sampling so every number in the range is equally likely.' },
-  { q: 'Why not just use Math.random with a modulo?', a: 'Modulo folds a power-of-two range onto an arbitrary one, which leaves the low end slightly more likely than the high end. Rejection sampling throws away the leftover draws instead, so the bias disappears.' },
-  { q: 'How do I generate numbers with no repeats?', a: 'Untick "allow duplicates". The generator then draws without replacement. Ask for more numbers than the range holds, say 10 unique values between 1 and 5, and it tells you instead of hanging.' },
+  { q: 'Is this random number generator actually random?', a: 'It uses crypto.getRandomValues, the browser cryptographic random source, instead of Math.random. Values are drawn with rejection sampling so every number in the range is equally likely.' },
+  { q: 'Why not just use Math.random with a modulo?', a: 'Modulo folds a power-of-two range onto an arbitrary one, which leaves the low end of the range slightly more likely than the high end. Rejection sampling throws away the leftover draws instead, so the bias disappears.' },
+  { q: 'How do I generate numbers with no repeats?', a: 'Untick "allow duplicates". The generator then draws without replacement. If you ask for more numbers than the range holds, such as 10 unique values between 1 and 5, it tells you instead of hanging.' },
   { q: 'Can I generate random decimals instead of whole numbers?', a: 'Yes. Switch the mode to decimal and set how many places you want, up to 10. Each value is drawn uniformly across the range at that precision.' },
 ]
 

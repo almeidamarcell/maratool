@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What happens to formulas?', acceptedAnswer: { '@type': 'Answer', text: 'The computed values come across, not the formulas. CSV has no concept of a formula, so what you get is the numbers the sheet was showing.' } },
+      { '@type': 'Question', name: 'Which sheet is used?', acceptedAnswer: { '@type': 'Answer', text: 'The first one in the workbook. Move the sheet you want to the front, or copy its cells and paste them here instead of uploading the file.' } },
+      { '@type': 'Question', name: 'Does formatting survive?', acceptedAnswer: { '@type': 'Answer', text: 'No. Colours, merged cells and number formats are presentation, and CSV carries none of it. A merged cell contributes its value once and leaves the rest empty.' } },
+      { '@type': 'Question', name: 'Is the file uploaded anywhere?', acceptedAnswer: { '@type': 'Answer', text: 'No, the workbook is parsed in the page. Worth knowing, because a spreadsheet is usually the least sanitised copy of whatever data it holds.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Upload an .xlsx file, or paste a copied table.',
+  'Check the parsed rows.',
+  'Copy or download the CSV.',
+]
+const faq = [
+  { q: 'What happens to formulas?', a: 'The computed values come across, not the formulas. CSV has no concept of a formula, so what you get is the numbers the sheet was showing.' },
+  { q: 'Which sheet is used?', a: 'The first one in the workbook. Move the sheet you want to the front, or copy its cells and paste them here instead of uploading the file.' },
+  { q: 'Does formatting survive?', a: 'No. Colours, merged cells and number formats are presentation, and CSV carries none of it. A merged cell contributes its value once and leaves the rest empty.' },
+  { q: 'Is the file uploaded anywhere?', a: 'No, the workbook is parsed in the page. Worth knowing, because a spreadsheet is usually the least sanitised copy of whatever data it holds.' },
+]
 const relatedTools = [{ slug: 'csv-cleaner', name: 'csv-cleaner' }, { slug: 'csv-to-json', name: 'csv-to-json' }, { slug: 'csv-to-excel', name: 'CSV to Excel Converter Online' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="excel-to-csv" name="Excel to CSV Converter Online" description="Excel to CSV Converter Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="excel-to-csv" name="Excel to CSV Converter Online" description="Upload an .xlsx file or paste a table copied out of a sheet and get plain CSV rows back, with the formatting and formulas left behind." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <label class="tool-label" for="w4-file">Upload .xlsx or paste HTML table / CSV</label>
         <input type="file" id="w4-file" class="tool-input" accept=".xlsx,.xls,.csv,.html" />

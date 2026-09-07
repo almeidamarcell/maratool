@@ -39,8 +39,8 @@ const howTo = [
 const faq = [
   { q: 'What can it actually repair?', a: 'A missing or truncated trailer, junk before the header or after the terminator, a missing or malformed Netscape loop block, frames with a zero or absurd delay, and a missing colour table. Frames whose pixel data was cut off get dropped and everything before them is kept.' },
   { q: 'Why will my GIF not animate?', a: 'Usually a missing Netscape looping block, or delays of zero that leave viewers guessing at a frame rate. The scan names which one it is, and the rebuilt file gets a real loop block and sane delays.' },
-  { q: 'What if the file cannot be recovered?', a: 'You get the specific reason: it is a PNG with a .gif name, the header stops after six bytes, the first frame never finished downloading. Never a generic "invalid file".' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Very large GIFs are scaled down to fit browser memory, and the tool tells you when that happens.' },
+  { q: 'What if the file cannot be recovered?', a: 'You get the specific reason: it is a PNG with a .gif name, the header stops after six bytes, the first frame never finished downloading. Never a generic invalid file message.' },
+  { q: 'Is there a file size limit?', a: 'GIF tools: up to 50 MB. Very large GIFs are scaled down to fit browser memory.' },
 ]
 
 const relatedTools = [

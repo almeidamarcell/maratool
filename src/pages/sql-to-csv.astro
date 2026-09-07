@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Where do the column names come from?', acceptedAnswer: { '@type': 'Answer', text: 'The column list in the INSERT statement. Statements written without one produce positional columns, since the names simply are not in the text.' } },
+      { '@type': 'Question', name: 'Does it handle multi-row inserts?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. An INSERT with several parenthesised value groups is expanded into one CSV row per group.' } },
+      { '@type': 'Question', name: 'What happens to NULL?', acceptedAnswer: { '@type': 'Answer', text: 'It becomes an empty field, which is the CSV convention. That does mean a genuine empty string and a NULL look the same in the output.' } },
+      { '@type': 'Question', name: 'Are escaped quotes handled?', acceptedAnswer: { '@type': 'Answer', text: 'Doubled single quotes inside a string are unescaped back to one, so O\'\'Brien in the SQL comes out as O\'Brien in the CSV.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste a block of INSERT statements.',
+  'The values are parsed into rows.',
+  'Copy or download the CSV.',
+]
+const faq = [
+  { q: 'Where do the column names come from?', a: 'The column list in the INSERT statement. Statements written without one produce positional columns, since the names simply are not in the text.' },
+  { q: 'Does it handle multi-row inserts?', a: 'Yes. An INSERT with several parenthesised value groups is expanded into one CSV row per group.' },
+  { q: 'What happens to NULL?', a: 'It becomes an empty field, which is the CSV convention. That does mean a genuine empty string and a NULL look the same in the output.' },
+  { q: 'Are escaped quotes handled?', a: 'Doubled single quotes inside a string are unescaped back to one, so O\'\'Brien in the SQL comes out as O\'Brien in the CSV.' },
+]
 const relatedTools = [{ slug: 'csv-to-sql', name: 'Convert CSV to SQL INSERT Statements' }, { slug: 'csv-to-json', name: 'csv-to-json' }, { slug: 'sql-insert-generator', name: 'sql-insert-generator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="sql-to-csv" name="Convert SQL INSERT to CSV" description="Convert SQL INSERT to CSV. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="sql-to-csv" name="Convert SQL INSERT to CSV" description="Pull the values out of a block of INSERT statements and get CSV rows back, for when a dump is all you have and you need the data in a spreadsheet." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <label class="tool-label" for="w4-in">Input</label>
         <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>

@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How do I know which seconds to enter?', acceptedAnswer: { '@type': 'Answer', text: 'Play the GIF and count from the start. If you need exact frame positions, split it with the GIF to frames tool first and count frames against the delay.' } },
+      { '@type': 'Question', name: 'Are the kept frames re-encoded?', acceptedAnswer: { '@type': 'Answer', text: 'The frames you keep are written out as they were, so the picture quality of the trimmed section matches the original.' } },
+      { '@type': 'Question', name: 'What happens to the loop?', acceptedAnswer: { '@type': 'Answer', text: 'The trimmed section becomes the new loop and repeats on its own. There is no gap or pause where the removed frames used to be.' } },
+      { '@type': 'Question', name: 'Can I cut out a middle section and keep both ends?', acceptedAnswer: { '@type': 'Answer', text: 'Not in one pass. Cut each end separately, then join the two results with the GIF combine tool.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want shortened.',
+  'Enter the start and end time in seconds.',
+  'Click Process and download the trimmed loop.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How do I know which seconds to enter?', a: 'Play the GIF and count from the start. If you need exact frame positions, split it with the GIF to frames tool first and count frames against the delay.' },
+  { q: 'Are the kept frames re-encoded?', a: 'The frames you keep are written out as they were, so the picture quality of the trimmed section matches the original.' },
+  { q: 'What happens to the loop?', a: 'The trimmed section becomes the new loop and repeats on its own. There is no gap or pause where the removed frames used to be.' },
+  { q: 'Can I cut out a middle section and keep both ends?', a: 'Not in one pass. Cut each end separately, then join the two results with the GIF combine tool.' },
 ]
 
 const relatedTools = [

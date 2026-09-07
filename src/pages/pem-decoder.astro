@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What can be inside a PEM block?', acceptedAnswer: { '@type': 'Answer', text: 'Certificates, public and private keys, and certificate signing requests. The BEGIN line names which one, and the body is base64-encoded DER.' } },
+      { '@type': 'Question', name: 'Is it safe to paste a private key here?', acceptedAnswer: { '@type': 'Answer', text: 'The decoding happens in the page and nothing is transmitted. Even so, treat any private key you paste into any browser tab as worth rotating afterwards.' } },
+      { '@type': 'Question', name: 'Why is the base64 not human readable?', acceptedAnswer: { '@type': 'Answer', text: 'Because it wraps DER, a binary encoding. Base64 only makes it safe to paste into text; decoding the DER underneath is what produces readable fields.' } },
+      { '@type': 'Question', name: 'What is the difference between PEM and DER?', acceptedAnswer: { '@type': 'Answer', text: 'Same data, different container. DER is the raw binary; PEM is that binary base64-encoded with header and footer lines so it survives copy and paste.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the PEM block, BEGIN and END lines included.',
+  'The decoded fields are listed.',
+  'Read the subject, dates or key parameters.',
+]
+const faq = [
+  { q: 'What can be inside a PEM block?', a: 'Certificates, public and private keys, and certificate signing requests. The BEGIN line names which one, and the body is base64-encoded DER.' },
+  { q: 'Is it safe to paste a private key here?', a: 'The decoding happens in the page and nothing is transmitted. Even so, treat any private key you paste into any browser tab as worth rotating afterwards.' },
+  { q: 'Why is the base64 not human readable?', a: 'Because it wraps DER, a binary encoding. Base64 only makes it safe to paste into text; decoding the DER underneath is what produces readable fields.' },
+  { q: 'What is the difference between PEM and DER?', a: 'Same data, different container. DER is the raw binary; PEM is that binary base64-encoded with header and footer lines so it survives copy and paste.' },
+]
 const relatedTools = [{ slug: 'ssl-certificate-decoder', name: 'SSL Certificate Decoder — Paste PEM' }, { slug: 'csr-generator', name: 'CSR Generator — RSA Key Pair' }, { slug: 'certificate-expiration-checker', name: 'Certificate Expiration Checker' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="pem-decoder" name="PEM Decoder — Parse PEM Blocks" description="PEM Decoder — Parse PEM Blocks. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="pem-decoder" name="PEM Decoder — Parse PEM Blocks" description="Decode a PEM block and read what is inside it: certificate subject and dates, key parameters, or the fields of a signing request." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="pem-decode">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

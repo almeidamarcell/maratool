@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What does the viewBox actually do?', acceptedAnswer: { '@type': 'Answer', text: 'It defines the coordinate system the shapes are drawn in. Width and height set the display size; the viewBox decides how the drawing maps into it.' } },
+      { '@type': 'Question', name: 'Why is my SVG blank?', acceptedAnswer: { '@type': 'Answer', text: 'Most often a viewBox that does not contain the shapes, or a fill of none with no stroke. Both render as an empty box at the right dimensions.' } },
+      { '@type': 'Question', name: 'Can I edit paths by hand?', acceptedAnswer: { '@type': 'Answer', text: 'You can, and it is worth learning the letters: M moves, L lines, C curves, Z closes. Lowercase versions are relative to the previous point.' } },
+      { '@type': 'Question', name: 'How do I make it smaller?', acceptedAnswer: { '@type': 'Answer', text: 'Reduce path precision, drop editor metadata, and remove unused defs. Illustrator and Figma exports routinely carry several times the bytes they need.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Open or paste the SVG markup.',
+  'Edit paths, fills or the viewBox.',
+  'Copy or download the edited SVG.',
+]
+const faq = [
+  { q: 'What does the viewBox actually do?', a: 'It defines the coordinate system the shapes are drawn in. Width and height set the display size; the viewBox decides how the drawing maps into it.' },
+  { q: 'Why is my SVG blank?', a: 'Most often a viewBox that does not contain the shapes, or a fill of none with no stroke. Both render as an empty box at the right dimensions.' },
+  { q: 'Can I edit paths by hand?', a: 'You can, and it is worth learning the letters: M moves, L lines, C curves, Z closes. Lowercase versions are relative to the previous point.' },
+  { q: 'How do I make it smaller?', a: 'Reduce path precision, drop editor metadata, and remove unused defs. Illustrator and Figma exports routinely carry several times the bytes they need.' },
+]
 const relatedTools = [{ slug: 'svg-optimizer', name: 'svg-optimizer' }, { slug: 'favicon-generator', name: 'favicon-generator' }, { slug: 'html-preview', name: 'HTML Preview Online' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="svg-editor" name="SVG Viewer & Editor Online" description="SVG Viewer & Editor Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="svg-editor" name="SVG Viewer & Editor Online" description="Open an SVG, see it rendered next to its markup, and edit the paths, fills and viewBox with the preview updating as you change the code." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:560px;">
         <textarea id="w4-in" class="tool-textarea" rows="8" placeholder="<svg ...></svg>"></textarea>
         <iframe id="w4-preview" title="SVG preview" style="width:100%;min-height:240px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;margin-top:1rem;"></iframe>

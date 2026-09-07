@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Are the names available to register?', acceptedAnswer: { '@type': 'Answer', text: 'Not checked here. Take any candidate you like to a domain registrar and your national company register before getting attached to it.' } },
+      { '@type': 'Question', name: 'What makes a name worth keeping?', acceptedAnswer: { '@type': 'Answer', text: 'It survives being said out loud over the phone, it does not need spelling twice, and it is not one letter away from a competitor.' } },
+      { '@type': 'Question', name: 'Should I match the domain exactly?', acceptedAnswer: { '@type': 'Answer', text: 'It helps but it is no longer decisive. Plenty of well-known companies sit on a modified domain because the exact match was taken years ago.' } },
+      { '@type': 'Question', name: 'Can I generate more than one round?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, and it is worth doing. Change the seed words rather than re-running the same input, since a different angle produces a genuinely different list.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Type a word or two describing what you do.',
+  'Review the generated name candidates.',
+  'Copy the ones worth checking for availability.',
+]
+const faq = [
+  { q: 'Are the names available to register?', a: 'Not checked here. Take any candidate you like to a domain registrar and your national company register before getting attached to it.' },
+  { q: 'What makes a name worth keeping?', a: 'It survives being said out loud over the phone, it does not need spelling twice, and it is not one letter away from a competitor.' },
+  { q: 'Should I match the domain exactly?', a: 'It helps but it is no longer decisive. Plenty of well-known companies sit on a modified domain because the exact match was taken years ago.' },
+  { q: 'Can I generate more than one round?', a: 'Yes, and it is worth doing. Change the seed words rather than re-running the same input, since a different angle produces a genuinely different list.' },
+]
 const relatedTools = [{ slug: 'pricing-calculator', name: 'pricing-calculator' }, { slug: 'profit-margin-calculator', name: 'profit-margin-calculator' }, { slug: 'break-even-calculator', name: 'break-even-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="business-name-generator" name="Generate Business Name Ideas" description="Generate Business Name Ideas. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="business-name-generator" name="Generate Business Name Ideas" description="Feed it a word or two about what you do and get name candidates back, so you have a list to react to instead of a blank page." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="business-names">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How much smaller is AVIF than GIF?', acceptedAnswer: { '@type': 'Answer', text: 'For the same motion, commonly five to ten times smaller. AVIF uses AV1 inter-frame compression, so it stores the difference between frames instead of whole frames.' } },
+      { '@type': 'Question', name: 'Is animated AVIF widely supported?', acceptedAnswer: { '@type': 'Answer', text: 'Chrome, Firefox and Safari all play it. The holdouts are outside the browser: most chat apps, email clients and CMS uploaders still expect a GIF or an MP4.' } },
+      { '@type': 'Question', name: 'Does it keep transparency?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, AVIF carries a full alpha channel, so frames with soft or partial transparency composite properly instead of picking up the fringe GIF gives them.' } },
+      { '@type': 'Question', name: 'What if my images are different sizes?', acceptedAnswer: { '@type': 'Answer', text: 'Match them before uploading. Mixed dimensions produce a canvas sized to the first frame, with the rest scaled to fit, which is rarely what you want.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the images that make up the animation, in order.',
+  'Set the frame delay.',
+  'Click Process and download the animated AVIF.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How much smaller is AVIF than GIF?', a: 'For the same motion, commonly five to ten times smaller. AVIF uses AV1 inter-frame compression, so it stores the difference between frames instead of whole frames.' },
+  { q: 'Is animated AVIF widely supported?', a: 'Chrome, Firefox and Safari all play it. The holdouts are outside the browser: most chat apps, email clients and CMS uploaders still expect a GIF or an MP4.' },
+  { q: 'Does it keep transparency?', a: 'Yes, AVIF carries a full alpha channel, so frames with soft or partial transparency composite properly instead of picking up the fringe GIF gives them.' },
+  { q: 'What if my images are different sizes?', a: 'Match them before uploading. Mixed dimensions produce a canvas sized to the first frame, with the rest scaled to fit, which is rarely what you want.' },
 ]
 
 const relatedTools = [

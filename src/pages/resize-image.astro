@@ -46,10 +46,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'How do I resize an image to an exact size in pixels?', a: 'Type the width you need. With the ratio lock on, the height follows. Turn the lock off to set both numbers yourself.' },
-  { q: 'How do I resize an image without stretching it?', a: 'Leave the aspect-ratio lock on. It derives the second dimension from the original proportions.' },
-  { q: 'Does resizing reduce quality?', a: 'Shrinking stays sharp. Enlarging past the original size softens edges, since the extra pixels are interpolated.' },
-  { q: 'Is my image uploaded to a server?', a: 'No. Everything is drawn on a canvas in your browser.' },
+  { q: 'How do I resize an image to an exact size in pixels?', a: 'Drop the image, type the width you need, and the height follows automatically while the ratio lock is on. Turn the lock off to type both numbers independently, then download.' },
+  { q: 'How do I resize an image without stretching it?', a: 'Keep the aspect-ratio lock enabled. It recomputes the other side from the original proportions, so the picture never squashes. Stretching only happens when the lock is off and the two numbers disagree with the source ratio.' },
+  { q: 'Does resizing reduce image quality?', a: 'Shrinking discards pixels and the result stays sharp. Enlarging invents pixels and softens edges, so going past the original size is a trade-off. The estimated output size updates as you change the numbers.' },
+  { q: 'Is the image uploaded anywhere?', a: 'No. The file is decoded and redrawn with the Canvas API inside your browser. Nothing is sent to a server, so it also works with the network off once the page has loaded.' },
 ]
 
 const relatedTools = [

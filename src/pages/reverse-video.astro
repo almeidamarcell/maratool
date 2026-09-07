@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Is the audio reversed too?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, both streams are reversed together so the soundtrack stays with the picture. Speech comes out as the familiar backwards babble.' } },
+      { '@type': 'Question', name: 'Why does it take longer than reversing a GIF?', acceptedAnswer: { '@type': 'Answer', text: 'Because video is compressed across frames. Reversing means decoding the whole clip, flipping the order, and encoding it again from scratch.' } },
+      { '@type': 'Question', name: 'Is there a length limit?', acceptedAnswer: { '@type': 'Answer', text: 'Practically, memory. The whole clip is decoded in the page, so a couple of minutes is comfortable and a long recording may fail on a phone.' } },
+      { '@type': 'Question', name: 'Does quality drop?', acceptedAnswer: { '@type': 'Answer', text: 'One re-encode, so slightly. Reverse from the highest quality source you have rather than from a clip that has already been through an export.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop an MP4, WebM or MOV clip.',
+  'Click Process and wait for the re-encode.',
+  'Download the reversed MP4.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Is the audio reversed too?', a: 'Yes, both streams are reversed together so the soundtrack stays with the picture. Speech comes out as the familiar backwards babble.' },
+  { q: 'Why does it take longer than reversing a GIF?', a: 'Because video is compressed across frames. Reversing means decoding the whole clip, flipping the order, and encoding it again from scratch.' },
+  { q: 'Is there a length limit?', a: 'Practically, memory. The whole clip is decoded in the page, so a couple of minutes is comfortable and a long recording may fail on a phone.' },
+  { q: 'Does quality drop?', a: 'One re-encode, so slightly. Reverse from the highest quality source you have rather than from a clip that has already been through an export.' },
 ]
 
 const relatedTools = [

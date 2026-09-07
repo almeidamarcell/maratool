@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why go backwards to GIF?', acceptedAnswer: { '@type': 'Answer', text: 'Compatibility. Older forum software, some email clients and a few chat apps still only render GIF, and that is where the file has to end up.' } },
+      { '@type': 'Question', name: 'How much bigger is the GIF?', acceptedAnswer: { '@type': 'Answer', text: 'Commonly two to five times. GIF writes whole palette-indexed frames with no inter-frame prediction, so all of WebP\'s savings are given back.' } },
+      { '@type': 'Question', name: 'What happens to the color?', acceptedAnswer: { '@type': 'Answer', text: 'It is reduced to a 256-entry palette and dithered. Photographic frames show it first, as banding across skies and skin tones.' } },
+      { '@type': 'Question', name: 'Is there a better fallback than GIF?', acceptedAnswer: { '@type': 'Answer', text: 'MP4, if the destination takes video. It is smaller than both and every platform plays it, but it will not sit in an img tag.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the animated .webp file.',
+  'Wait for the WebP frames to be decoded.',
+  'Download the GIF, 480 pixels wide at 10 fps.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why go backwards to GIF?', a: 'Compatibility. Older forum software, some email clients and a few chat apps still only render GIF, and that is where the file has to end up.' },
+  { q: 'How much bigger is the GIF?', a: 'Commonly two to five times. GIF writes whole palette-indexed frames with no inter-frame prediction, so all of WebP\'s savings are given back.' },
+  { q: 'What happens to the color?', a: 'It is reduced to a 256-entry palette and dithered. Photographic frames show it first, as banding across skies and skin tones.' },
+  { q: 'Is there a better fallback than GIF?', a: 'MP4, if the destination takes video. It is smaller than both and every platform plays it, but it will not sit in an img tag.' },
 ]
 
 const relatedTools = [

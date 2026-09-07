@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What is an MVIMG file?', acceptedAnswer: { '@type': 'Answer', text: 'A JPEG from an Android phone with a short MP4 appended after the image data. The still and the clip live in one file, which is why the file size looks odd for a photo.' } },
+      { '@type': 'Question', name: 'Where do I find these on my phone?', acceptedAnswer: { '@type': 'Answer', text: 'In the camera roll, saved as MVIMG_ or with motion photo turned on. Copy the original file rather than a shared copy, since sharing usually strips the video half.' } },
+      { '@type': 'Question', name: 'Why a GIF and not a video?', acceptedAnswer: { '@type': 'Answer', text: 'Because a GIF plays inline anywhere. If you want the clip at full quality, extract it as MP4 instead and keep the original frame rate.' } },
+      { '@type': 'Question', name: 'What if nothing is extracted?', acceptedAnswer: { '@type': 'Answer', text: 'The file probably has no motion half, either because the feature was off or because a share or edit stripped it. Check the original in the camera roll.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the MVIMG or motion photo JPEG.',
+  'Wait for the embedded clip to be extracted.',
+  'Download the GIF.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What is an MVIMG file?', a: 'A JPEG from an Android phone with a short MP4 appended after the image data. The still and the clip live in one file, which is why the file size looks odd for a photo.' },
+  { q: 'Where do I find these on my phone?', a: 'In the camera roll, saved as MVIMG_ or with motion photo turned on. Copy the original file rather than a shared copy, since sharing usually strips the video half.' },
+  { q: 'Why a GIF and not a video?', a: 'Because a GIF plays inline anywhere. If you want the clip at full quality, extract it as MP4 instead and keep the original frame rate.' },
+  { q: 'What if nothing is extracted?', a: 'The file probably has no motion half, either because the feature was off or because a share or edit stripped it. Check the original in the camera roll.' },
 ]
 
 const relatedTools = [

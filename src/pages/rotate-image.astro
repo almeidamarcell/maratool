@@ -46,10 +46,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'How do I rotate a photo 90 degrees?', a: 'Click Rotate left or Rotate right. Each click is a quarter turn, and the preview updates right away.' },
-  { q: 'Can I straighten a crooked horizon?', a: 'Yes. The slider runs from -180 to 180 in one-degree steps, so small corrections are easy.' },
-  { q: 'Why is the output bigger than the original?', a: 'A rotated rectangle needs a larger bounding box. The canvas grows to fit it so the corners are never clipped.' },
-  { q: 'Does rotating re-compress the image?', a: 'JPEG and WebP re-encode once. Pick PNG if you want a lossless file.' },
+  { q: 'How do I rotate a photo 90 degrees?', a: 'Drop the photo, then click Rotate left or Rotate right. Each click turns the image a quarter turn and the preview updates immediately. Click twice, or use the 180 button, to flip it end over end.' },
+  { q: 'Can I straighten a crooked photo by a few degrees?', a: 'Yes. The angle slider covers -180 to 180 in one-degree steps, so a horizon that leans by three degrees can be corrected with a small nudge. The corners are filled rather than cropped.' },
+  { q: 'Why does the image get bigger after rotating?', a: 'A rectangle turned at an angle needs a larger bounding box or the corners would be cut off. The output canvas is sized to that bounding box, so the new width and height are larger than the original at any angle that is not a multiple of 90.' },
+  { q: 'Does rotating re-compress the photo?', a: 'Saving as JPEG or WebP re-encodes the pixels once. Choose PNG for a lossless file if the image will be edited again afterwards.' },
 ]
 
 const relatedTools = [

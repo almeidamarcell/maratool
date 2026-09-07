@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What is the difference between justify-content and align-items?', acceptedAnswer: { '@type': 'Answer', text: 'Justify works along the main axis, align across it. Switch flex-direction to column and the two swap which way they push, which is the usual source of confusion.' } },
+      { '@type': 'Question', name: 'Why does align-items: center not center anything?', acceptedAnswer: { '@type': 'Answer', text: 'Usually because the container has no height beyond its content, so the cross axis is already exactly as tall as the items. Give it a height and the centering appears.' } },
+      { '@type': 'Question', name: 'When do I need flex-wrap?', acceptedAnswer: { '@type': 'Answer', text: 'As soon as the items could overflow. Without wrap they shrink past the point of readability instead of moving to a second line.' } },
+      { '@type': 'Question', name: 'Should I use gap or margins?', acceptedAnswer: { '@type': 'Answer', text: 'Gap. It is supported in every current browser for flexbox and avoids the trailing margin on the last item that margins always leave you cleaning up.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Set direction, justify, align and wrap.',
+  'Watch the preview update.',
+  'Copy the flexbox CSS.',
+]
+const faq = [
+  { q: 'What is the difference between justify-content and align-items?', a: 'Justify works along the main axis, align across it. Switch flex-direction to column and the two swap which way they push, which is the usual source of confusion.' },
+  { q: 'Why does align-items: center not center anything?', a: 'Usually because the container has no height beyond its content, so the cross axis is already exactly as tall as the items. Give it a height and the centering appears.' },
+  { q: 'When do I need flex-wrap?', a: 'As soon as the items could overflow. Without wrap they shrink past the point of readability instead of moving to a second line.' },
+  { q: 'Should I use gap or margins?', a: 'Gap. It is supported in every current browser for flexbox and avoids the trailing margin on the last item that margins always leave you cleaning up.' },
+]
 const relatedTools = [{ slug: 'css-grid-generator', name: 'CSS Grid Generator' }, { slug: 'css-minifier', name: 'css-minifier' }, { slug: 'line-height-calculator', name: 'line-height-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="flexbox-generator" name="Flexbox CSS Generator" description="Flexbox CSS Generator. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="flexbox-generator" name="Flexbox CSS Generator" description="Set justify-content, align-items, direction and wrap against a live preview and copy the flexbox rules once the layout looks right." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="flexbox">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

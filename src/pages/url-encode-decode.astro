@@ -46,10 +46,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'What is the difference between encodeURI and encodeURIComponent?', a: 'encodeURIComponent escapes reserved characters like & = ? / # so a value survives being dropped into a query string. encodeURI leaves them alone because they are URL syntax, which is what you want when encoding a whole URL.' },
-  { q: 'Why do I get URIError: URI malformed when decoding?', a: 'A % must be followed by two hex digits and multi-byte sequences must be complete. %E0%A4%A is a truncated three-byte sequence, so decodeURIComponent throws. This page shows the error instead of failing silently.' },
-  { q: 'How are spaces encoded in a URL?', a: 'As %20 by both functions. The + sign only means space in form-encoded bodies, so + and %20 are not interchangeable inside a path.' },
-  { q: 'Does this handle emoji and accented characters?', a: 'Yes. Text is UTF-8 encoded first, so é becomes %C3%A9. Everything runs in your browser and nothing is uploaded.' },
+  { q: 'What is the difference between encodeURI and encodeURIComponent?', a: 'encodeURIComponent escapes the reserved characters : / ? # [ ] @ $ & + , ; = as well as spaces, so it is the right choice for one query-string value or one path segment. encodeURI leaves those reserved characters alone because they are part of the URL syntax, so it is the right choice when you are encoding an entire URL and want it to stay clickable.' },
+  { q: 'Why do I get URIError: URI malformed when decoding?', a: 'decodeURIComponent throws when a percent sign is not followed by two hex digits, or when a multi-byte UTF-8 sequence is cut short. Decoding %E0%A4%A fails because the three-byte sequence is missing its last byte. This tool catches the error and tells you where the encoding is broken instead of returning nothing.' },
+  { q: 'How are spaces encoded in a URL?', a: 'Both encodeURI and encodeURIComponent turn a space into %20. The plus sign is only a space inside application/x-www-form-urlencoded form bodies and query strings written by HTML forms, so + and %20 are not interchangeable in a path.' },
+  { q: 'Does this handle emoji and accented characters?', a: 'Yes. Text is encoded as UTF-8 first, so é becomes %C3%A9 and a rocket emoji becomes %F0%9F%9A%80. Decoding reverses it. Nothing is sent to a server, so tokens and signed URLs stay on your machine.' },
 ]
 
 const relatedTools = [

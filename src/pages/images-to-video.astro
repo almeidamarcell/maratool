@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How long will each photo show?', acceptedAnswer: { '@type': 'Answer', text: 'It follows from the frame rate. At 1 fps each image holds for a second; at 0.5 fps, two seconds. Pick the rate from how long you want each slide up.' } },
+      { '@type': 'Question', name: 'Do the images need to be the same size?', acceptedAnswer: { '@type': 'Answer', text: 'They should be. Video needs one canvas size, so mixed dimensions are scaled to fit the first image and can end up letterboxed.' } },
+      { '@type': 'Question', name: 'Can I add music?', acceptedAnswer: { '@type': 'Answer', text: 'Not in this pass. Render the slideshow here, then use the add audio to video tool to lay a track over it.' } },
+      { '@type': 'Question', name: 'What resolution does it export?', acceptedAnswer: { '@type': 'Answer', text: 'It follows the first image, so start from photos at the size you want the video. Upscaling afterwards will not put back detail the source did not have.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the photos and drag them into order.',
+  'Set the frame rate.',
+  'Render and download the MP4 slideshow.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How long will each photo show?', a: 'It follows from the frame rate. At 1 fps each image holds for a second; at 0.5 fps, two seconds. Pick the rate from how long you want each slide up.' },
+  { q: 'Do the images need to be the same size?', a: 'They should be. Video needs one canvas size, so mixed dimensions are scaled to fit the first image and can end up letterboxed.' },
+  { q: 'Can I add music?', a: 'Not in this pass. Render the slideshow here, then use the add audio to video tool to lay a track over it.' },
+  { q: 'What resolution does it export?', a: 'It follows the first image, so start from photos at the size you want the video. Upscaling afterwards will not put back detail the source did not have.' },
 ]
 
 const relatedTools = [

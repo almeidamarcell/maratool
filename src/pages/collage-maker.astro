@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What layouts are available?', acceptedAnswer: { '@type': 'Answer', text: 'A horizontal strip, a vertical stack, and a 2x2 grid. The gap between cells is adjustable, including zero for a flush edge-to-edge join.' } },
+      { '@type': 'Question', name: 'Do the photos need to be the same size?', acceptedAnswer: { '@type': 'Answer', text: 'No. Each cell is sized to fit its image, so mixed dimensions work. Photos of similar proportions still give the tidiest result.' } },
+      { '@type': 'Question', name: 'How many photos can I add?', acceptedAnswer: { '@type': 'Answer', text: 'The strip and stack take as many as you drop. The grid uses four, so the first four in the order you added them are the ones that get placed.' } },
+      { '@type': 'Question', name: 'What format is the export?', acceptedAnswer: { '@type': 'Answer', text: 'A single PNG at the combined dimensions of the layout. Nothing is uploaded; the canvas is composited in the page and saved from there.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop two or more photos.',
+  'Pick strip, stack or 2x2 grid and set the gap.',
+  'Download the arrangement as one image.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What layouts are available?', a: 'A horizontal strip, a vertical stack, and a 2x2 grid. The gap between cells is adjustable, including zero for a flush edge-to-edge join.' },
+  { q: 'Do the photos need to be the same size?', a: 'No. Each cell is sized to fit its image, so mixed dimensions work. Photos of similar proportions still give the tidiest result.' },
+  { q: 'How many photos can I add?', a: 'The strip and stack take as many as you drop. The grid uses four, so the first four in the order you added them are the ones that get placed.' },
+  { q: 'What format is the export?', a: 'A single PNG at the combined dimensions of the layout. Nothing is uploaded; the canvas is composited in the page and saved from there.' },
 ]
 
 const relatedTools = [

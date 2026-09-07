@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why does column order matter?', acceptedAnswer: { '@type': 'Answer', text: 'Because plenty of importers are positional rather than name-based, so a file with the right headers in the wrong order silently loads data into the wrong fields.' } },
+      { '@type': 'Question', name: 'Does renaming touch the data rows?', acceptedAnswer: { '@type': 'Answer', text: 'No, only the header line changes. Reordering moves each column\'s values with it, so rows stay intact.' } },
+      { '@type': 'Question', name: 'Can I drop a column entirely?', acceptedAnswer: { '@type': 'Answer', text: 'Remove it from the mapping and it is left out of the output, which is the usual way to strip a field an importer rejects.' } },
+      { '@type': 'Question', name: 'What about the header casing?', acceptedAnswer: { '@type': 'Answer', text: 'Rename to exactly what the target expects. Many importers match case-sensitively, so Email and email are not the same field to them.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the CSV with its existing headers.',
+  'Rename and reorder the columns.',
+  'Copy the remapped CSV.',
+]
+const faq = [
+  { q: 'Why does column order matter?', a: 'Because plenty of importers are positional rather than name-based, so a file with the right headers in the wrong order silently loads data into the wrong fields.' },
+  { q: 'Does renaming touch the data rows?', a: 'No, only the header line changes. Reordering moves each column\'s values with it, so rows stay intact.' },
+  { q: 'Can I drop a column entirely?', a: 'Remove it from the mapping and it is left out of the output, which is the usual way to strip a field an importer rejects.' },
+  { q: 'What about the header casing?', a: 'Rename to exactly what the target expects. Many importers match case-sensitively, so Email and email are not the same field to them.' },
+]
 const relatedTools = [{ slug: 'csv-cleaner', name: 'csv-cleaner' }, { slug: 'csv-remove-duplicates', name: 'csv-remove-duplicates' }, { slug: 'csv-transpose', name: 'Transpose CSV Online' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="csv-column-mapper" name="CSV Column Mapper & Renamer" description="CSV Column Mapper & Renamer. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="csv-column-mapper" name="CSV Column Mapper & Renamer" description="Rename and reorder CSV headers to match the columns an importer expects, so a spreadsheet from one system loads into another without hand editing." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="column-mapper">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

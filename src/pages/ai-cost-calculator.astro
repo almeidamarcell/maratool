@@ -41,9 +41,9 @@ const seo = {
 
 const howTo = ['Select the AI model and enter input and output token counts.', 'Or paste text and click "Count from text" to estimate input tokens.', 'See input cost, output cost, and total per request instantly.']
 const faq = [
-  { q: 'How is AI API cost calculated?', a: 'Cost = (input tokens ÷ 1M × input price) + (output tokens ÷ 1M × output price).' },
-  { q: 'Are these prices up to date?', a: 'Pricing reflects published API rates as of early 2026. Always verify on the official pricing page.' },
-  { q: 'Can I count tokens from text?', a: 'Yes. Paste text and click "Count from text" to estimate input tokens.' },
+  { q: 'How is AI API cost calculated?', a: 'Cost = (input tokens ÷ 1,000,000 × input price) + (output tokens ÷ 1,000,000 × output price). Input and output tokens are priced separately by most providers.' },
+  { q: 'Are these prices up to date?', a: 'Pricing reflects published API rates as of early 2026. Provider prices change — always verify on the official pricing page before budgeting.' },
+  { q: 'Can I count tokens from text?', a: 'Yes. Paste text in the optional field and click "Count from text" to estimate input tokens, then adjust output tokens manually.' },
   { q: 'Is my data sent to a server?', a: 'No. All calculations happen in your browser.' },
 ]
 const relatedTools = [

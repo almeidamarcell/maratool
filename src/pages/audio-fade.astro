@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why do I have to enter the total duration?', acceptedAnswer: { '@type': 'Answer', text: 'The fade out is positioned by counting back from the end, so the tool needs to know where the end is. Enter the track length in seconds and the tail lands correctly.' } },
+      { '@type': 'Question', name: 'What fade lengths sound natural?', acceptedAnswer: { '@type': 'Answer', text: 'One second in and two out is a safe default for music. For speech, half a second at each end is enough to kill the click without swallowing the first word.' } },
+      { '@type': 'Question', name: 'Is the fade linear or curved?', acceptedAnswer: { '@type': 'Answer', text: 'Linear in amplitude, which is what ffmpeg\'s afade applies by default. It reads as a slightly fast start to the fade out compared with a logarithmic curve.' } },
+      { '@type': 'Question', name: 'Can I fade only one end?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Set the side you do not want to zero and it is skipped, so you can drop a hard cut at the start while still easing out at the finish.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop an MP3, WAV, M4A or the audio track of a video.',
+  'Set fade in, fade out, and the total duration in seconds.',
+  'Click Process and download the faded file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why do I have to enter the total duration?', a: 'The fade out is positioned by counting back from the end, so the tool needs to know where the end is. Enter the track length in seconds and the tail lands correctly.' },
+  { q: 'What fade lengths sound natural?', a: 'One second in and two out is a safe default for music. For speech, half a second at each end is enough to kill the click without swallowing the first word.' },
+  { q: 'Is the fade linear or curved?', a: 'Linear in amplitude, which is what ffmpeg\'s afade applies by default. It reads as a slightly fast start to the fade out compared with a logarithmic curve.' },
+  { q: 'Can I fade only one end?', a: 'Yes. Set the side you do not want to zero and it is skipped, so you can drop a hard cut at the start while still easing out at the finish.' },
 ]
 
 const relatedTools = [

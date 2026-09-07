@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What makes a good SKU?', acceptedAnswer: { '@type': 'Answer', text: 'Short, readable, and built from a fixed segment order so a human can decode it. TSH-BLK-L beats a random string when someone is reading it off a shelf.' } },
+      { '@type': 'Question', name: 'Should the SKU contain the price?', acceptedAnswer: { '@type': 'Answer', text: 'No. Prices change and SKUs should not, otherwise you end up with two codes for the same physical item and a broken stock count.' } },
+      { '@type': 'Question', name: 'How long should a SKU be?', acceptedAnswer: { '@type': 'Answer', text: 'Under about twelve characters. Longer codes get truncated in marketplace listings and mistyped when someone reads them aloud.' } },
+      { '@type': 'Question', name: 'Should I avoid certain characters?', acceptedAnswer: { '@type': 'Answer', text: 'Yes: letters and digits that look alike, notably O and 0, I and 1. They cause errors wherever a code is read by eye or typed by hand.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Enter the attributes each code should carry.',
+  'Set the segment order and separator.',
+  'Copy the generated SKUs.',
+]
+const faq = [
+  { q: 'What makes a good SKU?', a: 'Short, readable, and built from a fixed segment order so a human can decode it. TSH-BLK-L beats a random string when someone is reading it off a shelf.' },
+  { q: 'Should the SKU contain the price?', a: 'No. Prices change and SKUs should not, otherwise you end up with two codes for the same physical item and a broken stock count.' },
+  { q: 'How long should a SKU be?', a: 'Under about twelve characters. Longer codes get truncated in marketplace listings and mistyped when someone reads them aloud.' },
+  { q: 'Should I avoid certain characters?', a: 'Yes: letters and digits that look alike, notably O and 0, I and 1. They cause errors wherever a code is read by eye or typed by hand.' },
+]
 const relatedTools = [{ slug: 'barcode-generator', name: 'barcode-generator' }, { slug: 'gtin-validator', name: 'gtin-validator' }, { slug: 'amazon-fee-calculator', name: 'amazon-fee-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="sku-generator" name="SKU Generator Online" description="SKU Generator Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="sku-generator" name="SKU Generator Online" description="Build SKU codes from attributes such as category, colour and size, using a consistent segment order so a code stays readable across a catalogue." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="sku">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How do I find the timestamps?', acceptedAnswer: { '@type': 'Answer', text: 'Play the file in any player and note the position in seconds. The tool takes plain numbers, so 90 for a minute and a half, not a formatted timestamp.' } },
+      { '@type': 'Question', name: 'Is the cut sample accurate?', acceptedAnswer: { '@type': 'Answer', text: 'It is accurate to the frame boundary of the source codec. For MP3 that can shift the edit by a few milliseconds, which is inaudible in speech.' } },
+      { '@type': 'Question', name: 'Can I keep several sections?', acceptedAnswer: { '@type': 'Answer', text: 'One range per run. For multiple excerpts, cut each in turn and then join the results with the audio merge tool.' } },
+      { '@type': 'Question', name: 'Does it re-encode the whole file?', acceptedAnswer: { '@type': 'Answer', text: 'Only the section you keep is written out, so a 20 second clip from an hour-long recording processes in seconds rather than minutes.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop an MP3, WAV or FLAC file.',
+  'Enter the start and end time in seconds.',
+  'Click Process and download just that section.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How do I find the timestamps?', a: 'Play the file in any player and note the position in seconds. The tool takes plain numbers, so 90 for a minute and a half, not a formatted timestamp.' },
+  { q: 'Is the cut sample accurate?', a: 'It is accurate to the frame boundary of the source codec. For MP3 that can shift the edit by a few milliseconds, which is inaudible in speech.' },
+  { q: 'Can I keep several sections?', a: 'One range per run. For multiple excerpts, cut each in turn and then join the results with the audio merge tool.' },
+  { q: 'Does it re-encode the whole file?', a: 'Only the section you keep is written out, so a 20 second clip from an hour-long recording processes in seconds rather than minutes.' },
 ]
 
 const relatedTools = [

@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why does model output not parse as JSON?', acceptedAnswer: { '@type': 'Answer', text: 'Usually three things: a wrapping code fence, a sentence of explanation before or after the object, and a trailing comma. All three are stripped here before parsing.' } },
+      { '@type': 'Question', name: 'Does it fix genuinely broken JSON?', acceptedAnswer: { '@type': 'Answer', text: 'It fixes the common formatting damage. If keys are unquoted or a brace is missing entirely, it reports the parse error rather than guessing at what you meant.' } },
+      { '@type': 'Question', name: 'What does it do with Markdown?', acceptedAnswer: { '@type': 'Answer', text: 'Normalises heading levels, list markers and indentation, and removes the stray fence markers models leave when they nest a code block inside a response.' } },
+      { '@type': 'Question', name: 'Is my prompt output sent anywhere?', acceptedAnswer: { '@type': 'Answer', text: 'No. Parsing and formatting run in the page, which matters when the output you are cleaning up contains customer data or internal text.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the raw block a model returned.',
+  'The cleaned JSON or Markdown appears as you type.',
+  'Copy the formatted result.',
+]
+const faq = [
+  { q: 'Why does model output not parse as JSON?', a: 'Usually three things: a wrapping code fence, a sentence of explanation before or after the object, and a trailing comma. All three are stripped here before parsing.' },
+  { q: 'Does it fix genuinely broken JSON?', a: 'It fixes the common formatting damage. If keys are unquoted or a brace is missing entirely, it reports the parse error rather than guessing at what you meant.' },
+  { q: 'What does it do with Markdown?', a: 'Normalises heading levels, list markers and indentation, and removes the stray fence markers models leave when they nest a code block inside a response.' },
+  { q: 'Is my prompt output sent anywhere?', a: 'No. Parsing and formatting run in the page, which matters when the output you are cleaning up contains customer data or internal text.' },
+]
 const relatedTools = [{ slug: 'llm-json-extractor', name: 'llm-json-extractor' }, { slug: 'json-formatter', name: 'json-formatter' }, { slug: 'markdown-cleanup', name: 'Clean Up Markdown Text Online' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="ai-output-formatter" name="Format AI Output — JSON & Markdown" description="Format AI Output — JSON & Markdown. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="ai-output-formatter" name="Format AI Output — JSON & Markdown" description="Paste the JSON or Markdown a model handed back with its stray prose, code fences and trailing commas, and get a clean, indented block out." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <div id="w4-root"></div>
         <label class="tool-label" for="w4-in">AI output</label>

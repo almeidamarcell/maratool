@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How do I get the MOV off my iPhone?', acceptedAnswer: { '@type': 'Answer', text: 'Share the Live Photo to a Mac or a cloud folder and the paired video comes with it. Sharing it to most chat apps flattens it to a still first.' } },
+      { '@type': 'Question', name: 'Why is the output only 10 fps?', acceptedAnswer: { '@type': 'Answer', text: 'To keep the GIF a reasonable size. A Live Photo is about three seconds; at the original frame rate the GIF would be several times larger for motion nobody notices.' } },
+      { '@type': 'Question', name: 'Is the audio kept?', acceptedAnswer: { '@type': 'Answer', text: 'No. GIF has no audio track, so the sound recorded with the Live Photo is dropped. Convert to MP4 instead if you need it.' } },
+      { '@type': 'Question', name: 'Does this work with Android motion photos?', acceptedAnswer: { '@type': 'Answer', text: 'Use the MVIMG tool for those. Android stores the clip inside the JPEG rather than as a separate MOV, so it needs different extraction.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the MOV from an iPhone Live Photo.',
+  'Wait for the decode.',
+  'Download the GIF at 480 pixels wide, 10 fps.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How do I get the MOV off my iPhone?', a: 'Share the Live Photo to a Mac or a cloud folder and the paired video comes with it. Sharing it to most chat apps flattens it to a still first.' },
+  { q: 'Why is the output only 10 fps?', a: 'To keep the GIF a reasonable size. A Live Photo is about three seconds; at the original frame rate the GIF would be several times larger for motion nobody notices.' },
+  { q: 'Is the audio kept?', a: 'No. GIF has no audio track, so the sound recorded with the Live Photo is dropped. Convert to MP4 instead if you need it.' },
+  { q: 'Does this work with Android motion photos?', a: 'Use the MVIMG tool for those. Android stores the clip inside the JPEG rather than as a separate MOV, so it needs different extraction.' },
 ]
 
 const relatedTools = [

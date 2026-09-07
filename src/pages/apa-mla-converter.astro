@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What actually changes between APA and MLA?', acceptedAnswer: { '@type': 'Answer', text: 'Author names go from initials to full first names, the date moves from after the author to near the end, and the title switches from sentence case to title case.' } },
+      { '@type': 'Question', name: 'Does it handle every source type?', acceptedAnswer: { '@type': 'Answer', text: 'Books, journal articles and web pages convert reliably. Unusual sources such as datasets or court filings differ enough between the styles to need checking by hand.' } },
+      { '@type': 'Question', name: 'Which editions does it follow?', acceptedAnswer: { '@type': 'Answer', text: 'APA 7th edition and MLA 9th edition, the ones currently required by most institutions. Older editions differ mainly in how they treat URLs and DOIs.' } },
+      { '@type': 'Question', name: 'Should I check the result?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Automatic conversion depends on the input being correctly formatted APA to begin with, so a malformed source produces a malformed target.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste a reference formatted in APA.',
+  'The MLA version updates as you type.',
+  'Copy the converted citation.',
+]
+const faq = [
+  { q: 'What actually changes between APA and MLA?', a: 'Author names go from initials to full first names, the date moves from after the author to near the end, and the title switches from sentence case to title case.' },
+  { q: 'Does it handle every source type?', a: 'Books, journal articles and web pages convert reliably. Unusual sources such as datasets or court filings differ enough between the styles to need checking by hand.' },
+  { q: 'Which editions does it follow?', a: 'APA 7th edition and MLA 9th edition, the ones currently required by most institutions. Older editions differ mainly in how they treat URLs and DOIs.' },
+  { q: 'Should I check the result?', a: 'Yes. Automatic conversion depends on the input being correctly formatted APA to begin with, so a malformed source produces a malformed target.' },
+]
 const relatedTools = [{ slug: 'citation-generator', name: 'Citation Generator — APA & MLA' }, { slug: 'reading-level-calculator', name: 'reading-level-calculator' }, { slug: 'grade-calculator', name: 'grade-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="apa-mla-converter" name="APA to MLA Citation Converter" description="APA to MLA Citation Converter. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="apa-mla-converter" name="APA to MLA Citation Converter" description="Paste a reference formatted in APA and get the MLA version back, with author order, title case and the date position all moved to where MLA puts them." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="apa-mla">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

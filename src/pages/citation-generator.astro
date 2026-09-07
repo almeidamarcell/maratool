@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Which styles are supported?', acceptedAnswer: { '@type': 'Answer', text: 'APA 7th edition and MLA 9th edition. Between them they cover most coursework requirements in the sciences and the humanities.' } },
+      { '@type': 'Question', name: 'What if a field is missing?', acceptedAnswer: { '@type': 'Answer', text: 'Leave it empty and the reference is built without it, following the style\'s rule for that case, such as moving the title forward when there is no author.' } },
+      { '@type': 'Question', name: 'Does it format in-text citations too?', acceptedAnswer: { '@type': 'Answer', text: 'The output is the reference list entry. In-text form follows from it: author and year for APA, author and page for MLA.' } },
+      { '@type': 'Question', name: 'Do I still need to check it?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Automatic formatting is only as good as what you type, and edge cases such as corporate authors or edited collections are worth eyeballing.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Enter author, title, publisher and date.',
+  'Pick APA or MLA.',
+  'Copy the formatted reference.',
+]
+const faq = [
+  { q: 'Which styles are supported?', a: 'APA 7th edition and MLA 9th edition. Between them they cover most coursework requirements in the sciences and the humanities.' },
+  { q: 'What if a field is missing?', a: 'Leave it empty and the reference is built without it, following the style\'s rule for that case, such as moving the title forward when there is no author.' },
+  { q: 'Does it format in-text citations too?', a: 'The output is the reference list entry. In-text form follows from it: author and year for APA, author and page for MLA.' },
+  { q: 'Do I still need to check it?', a: 'Yes. Automatic formatting is only as good as what you type, and edge cases such as corporate authors or edited collections are worth eyeballing.' },
+]
 const relatedTools = [{ slug: 'apa-mla-converter', name: 'APA to MLA Citation Converter' }, { slug: 'reading-level-calculator', name: 'reading-level-calculator' }, { slug: 'grade-calculator', name: 'grade-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="citation-generator" name="Citation Generator — APA & MLA" description="Citation Generator — APA & MLA. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="citation-generator" name="Citation Generator — APA & MLA" description="Fill in author, title, publisher and date and get a formatted reference in APA or MLA, punctuation and italics already in the right places." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="citation">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

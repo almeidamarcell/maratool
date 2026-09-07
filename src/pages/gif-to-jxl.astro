@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How much smaller is JPEG XL?', acceptedAnswer: { '@type': 'Answer', text: 'Commonly several times smaller than the same GIF, because JXL has modern entropy coding and is not stuck with a 256-color palette per frame.' } },
+      { '@type': 'Question', name: 'Can browsers display JXL?', acceptedAnswer: { '@type': 'Answer', text: 'Safari does. Chrome and Firefox need a flag or do not support it at all, so JXL is a storage and archive format today rather than something to put on a page.' } },
+      { '@type': 'Question', name: 'Is the conversion lossless?', acceptedAnswer: { '@type': 'Answer', text: 'The color already lost to GIF quantisation is not recovered, but the encode preserves what the GIF holds rather than throwing more away.' } },
+      { '@type': 'Question', name: 'What should I use for the web instead?', acceptedAnswer: { '@type': 'Answer', text: 'MP4 for anything long, or WebP if you need a single animated image file that every current browser will render.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want stored as JPEG XL.',
+  'Wait for the JPEG XL encode.',
+  'Download the .jxl file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How much smaller is JPEG XL?', a: 'Commonly several times smaller than the same GIF, because JXL has modern entropy coding and is not stuck with a 256-color palette per frame.' },
+  { q: 'Can browsers display JXL?', a: 'Safari does. Chrome and Firefox need a flag or do not support it at all, so JXL is a storage and archive format today rather than something to put on a page.' },
+  { q: 'Is the conversion lossless?', a: 'The color already lost to GIF quantisation is not recovered, but the encode preserves what the GIF holds rather than throwing more away.' },
+  { q: 'What should I use for the web instead?', a: 'MP4 for anything long, or WebP if you need a single animated image file that every current browser will render.' },
 ]
 
 const relatedTools = [

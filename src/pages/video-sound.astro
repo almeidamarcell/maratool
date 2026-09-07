@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What if the audio is longer than the video?', acceptedAnswer: { '@type': 'Answer', text: 'The track is cut at the end of the picture. Trim the audio first, or set a later start offset, if you want a specific section to play.' } },
+      { '@type': 'Question', name: 'What if it is shorter?', acceptedAnswer: { '@type': 'Answer', text: 'The remainder of the video plays silent. There is no automatic loop, so extend or merge the audio beforehand if you need it to cover the whole clip.' } },
+      { '@type': 'Question', name: 'Does it replace existing audio?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the new track becomes the audio. To keep both, mix them into a single file first with the audio merge tool.' } },
+      { '@type': 'Question', name: 'Why can I offset the start?', acceptedAnswer: { '@type': 'Answer', text: 'To line the sound up with the picture. Music that should drop on a cut, or narration that starts after a title card, both need the track pushed later.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the silent clip and the audio track.',
+  'Set the volume and where the sound starts.',
+  'Click Process and download the MP4.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What if the audio is longer than the video?', a: 'The track is cut at the end of the picture. Trim the audio first, or set a later start offset, if you want a specific section to play.' },
+  { q: 'What if it is shorter?', a: 'The remainder of the video plays silent. There is no automatic loop, so extend or merge the audio beforehand if you need it to cover the whole clip.' },
+  { q: 'Does it replace existing audio?', a: 'Yes, the new track becomes the audio. To keep both, mix them into a single file first with the audio merge tool.' },
+  { q: 'Why can I offset the start?', a: 'To line the sound up with the picture. Music that should drop on a cut, or narration that starts after a title card, both need the track pushed later.' },
 ]
 
 const relatedTools = [

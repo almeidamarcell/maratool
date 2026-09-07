@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why not just rename the file to .xlsx?', acceptedAnswer: { '@type': 'Answer', text: 'Because that is a lie about the format and Excel will refuse it. The contents have to be written in something Excel actually parses.' } },
+      { '@type': 'Question', name: 'Will my dates survive?', acceptedAnswer: { '@type': 'Answer', text: 'Better than through the import wizard, which reinterprets them against your locale. Check any column that could be read as either day-month or month-day.' } },
+      { '@type': 'Question', name: 'What about leading zeros?', acceptedAnswer: { '@type': 'Answer', text: 'Values such as postcodes and product codes lose leading zeros when Excel guesses them as numbers. Formatting the column as text before pasting is the reliable fix.' } },
+      { '@type': 'Question', name: 'Does the file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. The conversion is done in the page, which matters because a CSV export is usually the least redacted copy of your data.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste or drop the CSV rows.',
+  'Check the parsed column split.',
+  'Download the Excel-compatible file.',
+]
+const faq = [
+  { q: 'Why not just rename the file to .xlsx?', a: 'Because that is a lie about the format and Excel will refuse it. The contents have to be written in something Excel actually parses.' },
+  { q: 'Will my dates survive?', a: 'Better than through the import wizard, which reinterprets them against your locale. Check any column that could be read as either day-month or month-day.' },
+  { q: 'What about leading zeros?', a: 'Values such as postcodes and product codes lose leading zeros when Excel guesses them as numbers. Formatting the column as text before pasting is the reliable fix.' },
+  { q: 'Does the file get uploaded?', a: 'No. The conversion is done in the page, which matters because a CSV export is usually the least redacted copy of your data.' },
+]
 const relatedTools = [{ slug: 'excel-to-csv', name: 'Excel to CSV Converter Online' }, { slug: 'csv-cleaner', name: 'csv-cleaner' }, { slug: 'csv-merge', name: 'csv-merge' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="csv-to-excel" name="CSV to Excel Converter Online" description="CSV to Excel Converter Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="csv-to-excel" name="CSV to Excel Converter Online" description="Turn CSV rows into a file Excel opens with the columns already split, avoiding the import wizard and the mangled dates it usually produces." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <label class="tool-label" for="w4-in">CSV input</label>
         <textarea id="w4-in" class="tool-textarea" rows="8" placeholder="name,score&#10;Ada,95"></textarea>

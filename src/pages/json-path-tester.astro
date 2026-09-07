@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What does $ mean in a JSONPath?', acceptedAnswer: { '@type': 'Answer', text: 'The root of the document. Every expression starts there, so $.users[0].name reads as the name of the first user.' } },
+      { '@type': 'Question', name: 'How do I match every item in an array?', acceptedAnswer: { '@type': 'Answer', text: 'Use the wildcard: $.users[*].email returns the email of every user rather than one at a position.' } },
+      { '@type': 'Question', name: 'What is the .. operator for?', acceptedAnswer: { '@type': 'Answer', text: 'Recursive descent. $..id finds every id at any depth, which is the quickest way to pull one field out of a deeply nested response.' } },
+      { '@type': 'Question', name: 'Do all JSONPath implementations agree?', acceptedAnswer: { '@type': 'Answer', text: 'Not entirely. Filter expressions and some edge cases differ between libraries, so verify an expression against the library your code actually uses.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste your JSON document.',
+  'Type a JSONPath expression.',
+  'See the matching values highlighted.',
+]
+const faq = [
+  { q: 'What does $ mean in a JSONPath?', a: 'The root of the document. Every expression starts there, so $.users[0].name reads as the name of the first user.' },
+  { q: 'How do I match every item in an array?', a: 'Use the wildcard: $.users[*].email returns the email of every user rather than one at a position.' },
+  { q: 'What is the .. operator for?', a: 'Recursive descent. $..id finds every id at any depth, which is the quickest way to pull one field out of a deeply nested response.' },
+  { q: 'Do all JSONPath implementations agree?', a: 'Not entirely. Filter expressions and some edge cases differ between libraries, so verify an expression against the library your code actually uses.' },
+]
 const relatedTools = [{ slug: 'json-formatter', name: 'json-formatter' }, { slug: 'json-flatten', name: 'JSON Flatten — Nested to Dot Notation' }, { slug: 'json-diff', name: 'json-diff' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="json-path-tester" name="JSON Path Tester Online" description="JSON Path Tester Online. Free, instant, runs in your browser." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="json-path-tester" name="JSON Path Tester Online" description="Run a JSONPath expression against your own document and see the matches highlighted, so you can get the selector right before it goes into code." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <div id="w4-root"></div>
         <label class="tool-label" for="w4-in">JSON input</label>

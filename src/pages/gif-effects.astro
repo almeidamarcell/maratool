@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Which effects are available?', acceptedAnswer: { '@type': 'Answer', text: 'Grayscale, sepia, invert and blur. Each is applied to every frame, so the treatment is consistent for the whole loop.' } },
+      { '@type': 'Question', name: 'Is the animation preserved?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Frame order and per-frame delays are untouched; only the pixel values change, so the loop plays exactly as it did before.' } },
+      { '@type': 'Question', name: 'Can I stack two effects?', acceptedAnswer: { '@type': 'Answer', text: 'Run the output through again. Grayscale followed by blur, for instance, gives a soft monochrome look that neither setting produces on its own.' } },
+      { '@type': 'Question', name: 'Why did my file size change?', acceptedAnswer: { '@type': 'Answer', text: 'Grayscale and sepia shrink the palette, which usually makes the file smaller. Blur smooths detail and often shrinks it further; invert tends to leave it about the same.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want recolored.',
+  'Pick grayscale, sepia, invert or blur.',
+  'Click Process and download the recolored animation.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Which effects are available?', a: 'Grayscale, sepia, invert and blur. Each is applied to every frame, so the treatment is consistent for the whole loop.' },
+  { q: 'Is the animation preserved?', a: 'Yes. Frame order and per-frame delays are untouched; only the pixel values change, so the loop plays exactly as it did before.' },
+  { q: 'Can I stack two effects?', a: 'Run the output through again. Grayscale followed by blur, for instance, gives a soft monochrome look that neither setting produces on its own.' },
+  { q: 'Why did my file size change?', a: 'Grayscale and sepia shrink the palette, which usually makes the file smaller. Blur smooths detail and often shrinks it further; invert tends to leave it about the same.' },
 ]
 
 const relatedTools = [
