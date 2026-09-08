@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Do I get one file or one per page?', acceptedAnswer: { '@type': 'Answer', text: 'One JPG per page, numbered in document order, so you can pick out the pages you need rather than splitting a combined image afterwards.' } },
+      { '@type': 'Question', name: 'Why is text a bit soft?', acceptedAnswer: { '@type': 'Answer', text: 'JPG is lossy and smears hard edges, which is exactly what type is made of. For pages with text or line art, PDF to PNG keeps the edges crisp.' } },
+      { '@type': 'Question', name: 'Can I choose the resolution?', acceptedAnswer: { '@type': 'Answer', text: 'Pages render at a fixed scale chosen to stay readable without producing enormous files. For print resolution, export PNG and resample it afterwards.' } },
+      { '@type': 'Question', name: 'Does it work on a scanned PDF?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. A scan is already images inside a PDF wrapper, so the render just hands those pages back as JPGs.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the PDF whose pages you need as images.',
+  'Type a page range, or leave it blank for every page.',
+  'Save the pages as separate JPG files.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Do I get one file or one per page?', a: 'One JPG per page, numbered in document order, so you can pick out the pages you need rather than splitting a combined image afterwards.' },
+  { q: 'Why is text a bit soft?', a: 'JPG is lossy and smears hard edges, which is exactly what type is made of. For pages with text or line art, PDF to PNG keeps the edges crisp.' },
+  { q: 'Can I choose the resolution?', a: 'Pages render at a fixed scale chosen to stay readable without producing enormous files. For print resolution, export PNG and resample it afterwards.' },
+  { q: 'Does it work on a scanned PDF?', a: 'Yes. A scan is already images inside a PDF wrapper, so the render just hands those pages back as JPGs.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="pdf-to-jpg" name="PDF to JPG Converter Online" description="PDF to JPG Converter Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="pdf-to-jpg" name="PDF to JPG Converter Online" description="Render document pages as JPG images. Type a page range or leave the box blank for everything, then save the pages as separate files." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;" data-ui="pdf-to-jpg">
         <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
         <div id="ez-root" data-slug="pdf-to-jpg"></div>

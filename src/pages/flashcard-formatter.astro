@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What format does Anki want?', acceptedAnswer: { '@type': 'Answer', text: 'One card per line with a consistent separator between front and back, usually a tab or a semicolon, which the import dialog then maps to fields.' } },
+      { '@type': 'Question', name: 'Can I use this for Obsidian or Notion?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Both read Markdown, so the question as a heading and the answer beneath it gives you cards that survive as readable notes too.' } },
+      { '@type': 'Question', name: 'What if an answer runs to several lines?', acceptedAnswer: { '@type': 'Answer', text: 'Keep each card on one line and use a line break marker your app understands, since most importers treat a newline as the end of a record.' } },
+      { '@type': 'Question', name: 'Does it check my cards are any good?', acceptedAnswer: { '@type': 'Answer', text: 'No. Formatting is mechanical; whether a card tests one idea rather than five is the part that decides if the deck works.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste your questions and answers.',
+  'Pick the separator your app expects.',
+  'Copy the formatted cards.',
+]
+const faq = [
+  { q: 'What format does Anki want?', a: 'One card per line with a consistent separator between front and back, usually a tab or a semicolon, which the import dialog then maps to fields.' },
+  { q: 'Can I use this for Obsidian or Notion?', a: 'Yes. Both read Markdown, so the question as a heading and the answer beneath it gives you cards that survive as readable notes too.' },
+  { q: 'What if an answer runs to several lines?', a: 'Keep each card on one line and use a line break marker your app understands, since most importers treat a newline as the end of a record.' },
+  { q: 'Does it check my cards are any good?', a: 'No. Formatting is mechanical; whether a card tests one idea rather than five is the part that decides if the deck works.' },
+]
 const relatedTools = [{ slug: 'markdown-table-generator', name: 'markdown-table-generator' }, { slug: 'markdown-editor', name: 'markdown-editor' }, { slug: 'reading-time', name: 'reading-time' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="flashcard-formatter" name="Flashcard Formatter — Q&A to Markdown" description="Flashcard Formatter — Q&A to Markdown. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="flashcard-formatter" name="Flashcard Formatter — Q&A to Markdown" description="Turn a list of questions and answers into Markdown that Anki, Obsidian or Notion will read as cards rather than as one undifferentiated block." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <label class="tool-label" for="w4-in">Input</label>
         <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>

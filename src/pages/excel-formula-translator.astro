@@ -4,7 +4,7 @@ import Layout from '../components/Layout.astro'
 import ToolShell from '../components/ToolShell.astro'
 
 const seo = {
-  title: 'Excel Formula Translator — English, Portuguese, Spanish | maratool',
+  title: 'Excel Formula Translator — EN, PT & ES | maratool',
   description: 'Translate Excel function names between English, Portuguese, and Spanish. Search 375 functions — VLOOKUP is PROCV in Portuguese, BUSCARV in Spanish.',
   canonical: 'https://maratool.com/excel-formula-translator',
   schema: {
@@ -46,9 +46,9 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'Why does my Excel formula show a #NAME? error?', a: 'Excel localizes function names. Typing =SUM() in a Portuguese installation fails because the function is called SOMA there. Translate the name and the formula works. Watch the logicals too: TRUE/FALSE become VERDADEIRO/FALSO in Portuguese and VERDADERO/FALSO in Spanish.' },
+  { q: 'Why does my Excel formula show a #NAME? error?', a: 'Excel localizes function names. Typing =SUM() in a Portuguese installation fails because the function is called SOMA there. Translate the name and the formula works.' },
   { q: 'What is VLOOKUP in Portuguese and Spanish?', a: 'VLOOKUP is PROCV in Portuguese (Brazil) and BUSCARV in Spanish. The modern XLOOKUP is PROCX and BUSCARX.' },
-  { q: 'Do I need to translate formulas when opening a foreign spreadsheet?', a: 'No. Excel stores formulas in a language-neutral format and displays them in your installation language. Translation is only needed when typing or pasting formula text from a tutorial or forum in another language.' },
+  { q: 'Do I need to translate formulas when opening a foreign spreadsheet?', a: 'No. Excel stores formulas in a language-neutral format and displays them in your installation language. Translation is only needed when typing or pasting formula text.' },
   { q: 'Do these translations work in Google Sheets?', a: 'Mostly yes. Google Sheets uses nearly the same localized names as Excel for the classic functions, though some newer functions differ between the two apps.' }
 ]
 

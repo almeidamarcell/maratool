@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why is the output a MOV?', acceptedAnswer: { '@type': 'Answer', text: 'A Live Photo is a still paired with a short QuickTime movie. Handing Photos a MOV is what lets it treat the animation as a Live Photo instead of a video file.' } },
+      { '@type': 'Question', name: 'How do I set it as a wallpaper?', acceptedAnswer: { '@type': 'Answer', text: 'Save the MOV to Photos, open it, and choose Use as Wallpaper. Lock screen playback needs the long-press gesture, which only works on Live Photos.' } },
+      { '@type': 'Question', name: 'Does it work on Android?', acceptedAnswer: { '@type': 'Answer', text: 'Live Photos are an Apple format. On Android the file is just a normal MOV clip, which plays fine but will not animate on the lock screen.' } },
+      { '@type': 'Question', name: 'Does the loop stay smooth?', acceptedAnswer: { '@type': 'Answer', text: 'It plays through once per press rather than looping. GIFs that read as a continuous cycle work best when the first and last frames already match.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want on your iPhone lock screen.',
+  'Wait for the MOV encode.',
+  'Download the file and save it to Photos on your iPhone.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why is the output a MOV?', a: 'A Live Photo is a still paired with a short QuickTime movie. Handing Photos a MOV is what lets it treat the animation as a Live Photo instead of a video file.' },
+  { q: 'How do I set it as a wallpaper?', a: 'Save the MOV to Photos, open it, and choose Use as Wallpaper. Lock screen playback needs the long-press gesture, which only works on Live Photos.' },
+  { q: 'Does it work on Android?', a: 'Live Photos are an Apple format. On Android the file is just a normal MOV clip, which plays fine but will not animate on the lock screen.' },
+  { q: 'Does the loop stay smooth?', a: 'It plays through once per press rather than looping. GIFs that read as a continuous cycle work best when the first and last frames already match.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="gif-to-livephoto" name="GIF to Live Photo Converter" description="GIF to Live Photo Converter. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="gif-to-livephoto" name="GIF to Live Photo Converter" description="Turn an animated GIF into a MOV clip the iPhone Photos app accepts as a Live Photo, wallpaper and lock screen included." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
           <input type="file" id="ef-file-input" accept="image/gif" hidden />

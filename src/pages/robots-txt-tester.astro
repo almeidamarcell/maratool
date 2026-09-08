@@ -47,10 +47,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'Can this fetch live robots.txt?', a: 'No. Paste the file contents — browsers block cross-origin fetches.' },
-  { q: 'How do I get robots.txt?', a: 'Open yoursite.com/robots.txt in a browser and copy the text.' },
-  { q: 'Which bots are supported?', a: 'Enter any User-agent string (Googlebot, Bingbot, or * for all).' },
-  { q: 'Need to create robots.txt?', a: 'Use the <a href="/robots-txt-generator/">Robots.txt Generator</a>.' },
+  { q: 'Can this fetch my live robots.txt?', a: 'No. Paste the contents of your robots.txt file. Browsers cannot fetch files from arbitrary domains due to CORS.' },
+  { q: 'How do I get my robots.txt?', a: 'Visit yoursite.com/robots.txt in a browser and copy the text, or copy from your server/CMS.' },
+  { q: 'Which crawler rules are tested?', a: 'Enter a User-agent (e.g. Googlebot or *). The tester matches rules for that agent and falls back to * rules.' },
+  { q: 'Does this match Google exactly?', a: 'It uses longest-match Allow/Disallow logic similar to Google. Edge cases may differ — verify in Google Search Console for production sites.' },
 ]
 
 const relatedTools = [

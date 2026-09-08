@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Should I use JPG or PNG for a frame?', acceptedAnswer: { '@type': 'Answer', text: 'JPG if the frame is photographic and you want a small file. PNG if there is text, a chart or an overlay in shot, where JPG artefacts show around the edges.' } },
+      { '@type': 'Question', name: 'How do I export a whole sequence?', acceptedAnswer: { '@type': 'Answer', text: 'Set an interval instead of a single timestamp and a frame is taken at each step, numbered in order, rather than just one still.' } },
+      { '@type': 'Question', name: 'Does it re-compress the frame?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, once, into JPG. The frame came out of a compressed video, so there is a second lossy pass. PNG avoids it if that matters.' } },
+      { '@type': 'Question', name: 'Can I pull the thumbnail a platform picked?', acceptedAnswer: { '@type': 'Answer', text: 'No, that is chosen by the platform, not stored in your file. Scrub to the moment you want and export that instead.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the video you want a still from.',
+  'Enter the timestamp, or set an interval for a sequence.',
+  'Download the JPG or the whole set.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Should I use JPG or PNG for a frame?', a: 'JPG if the frame is photographic and you want a small file. PNG if there is text, a chart or an overlay in shot, where JPG artefacts show around the edges.' },
+  { q: 'How do I export a whole sequence?', a: 'Set an interval instead of a single timestamp and a frame is taken at each step, numbered in order, rather than just one still.' },
+  { q: 'Does it re-compress the frame?', a: 'Yes, once, into JPG. The frame came out of a compressed video, so there is a second lossy pass. PNG avoids it if that matters.' },
+  { q: 'Can I pull the thumbnail a platform picked?', a: 'No, that is chosen by the platform, not stored in your file. Scrub to the moment you want and export that instead.' },
 ]
 
 const relatedTools = [

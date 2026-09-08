@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Does speeding it up raise the pitch?', acceptedAnswer: { '@type': 'Answer', text: 'No. The atempo filter stretches time and leaves pitch alone, so a lecture at 1.5x still sounds like the same person rather than a chipmunk.' } },
+      { '@type': 'Question', name: 'What is the useful range?', acceptedAnswer: { '@type': 'Answer', text: 'Roughly 0.5x to 2x in one pass. Beyond that the time-stretch starts to smear consonants, and the artefacts are more distracting than the time saved.' } },
+      { '@type': 'Question', name: 'Does the file get shorter?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, proportionally. A 60 minute recording at 1.5x comes out at 40 minutes, and the file size drops by about the same fraction.' } },
+      { '@type': 'Question', name: 'Can I slow something down to transcribe it?', acceptedAnswer: { '@type': 'Answer', text: 'That is what values below 1 are for. Around 0.75x is usually enough to catch a fast speaker without the audio starting to sound underwater.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the audio file you want retimed.',
+  'Enter a speed multiplier, for example 1.5 or 0.75.',
+  'Click Process and download the retimed track.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Does speeding it up raise the pitch?', a: 'No. The atempo filter stretches time and leaves pitch alone, so a lecture at 1.5x still sounds like the same person rather than a chipmunk.' },
+  { q: 'What is the useful range?', a: 'Roughly 0.5x to 2x in one pass. Beyond that the time-stretch starts to smear consonants, and the artefacts are more distracting than the time saved.' },
+  { q: 'Does the file get shorter?', a: 'Yes, proportionally. A 60 minute recording at 1.5x comes out at 40 minutes, and the file size drops by about the same fraction.' },
+  { q: 'Can I slow something down to transcribe it?', a: 'That is what values below 1 are for. Around 0.75x is usually enough to catch a fast speaker without the audio starting to sound underwater.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="audio-speed" name="Change Audio Speed Online" description="Change Audio Speed Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="audio-speed" name="Change Audio Speed Online" description="Speed a track up or slow it down, then download the retimed file. Built for lecture recordings, practice loops, and audiobook pacing." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
           <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />

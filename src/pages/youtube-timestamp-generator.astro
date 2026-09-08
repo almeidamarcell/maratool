@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'How does the start time get into a URL?', acceptedAnswer: { '@type': 'Answer', text: 'As a t parameter in seconds, so t=90 begins at a minute and a half. The 1m30s form works too and is easier to read.' } },
+      { '@type': 'Question', name: 'Why are my chapters not showing on the video?', acceptedAnswer: { '@type': 'Answer', text: 'YouTube needs at least three timestamps, the first at 00:00, and each chapter at least ten seconds long. Miss any of those and it silently shows none.' } },
+      { '@type': 'Question', name: 'What format do chapters go in?', acceptedAnswer: { '@type': 'Answer', text: 'One per line in the description, timestamp first then the title, in ascending order. The 00:00 line is mandatory as the first entry.' } },
+      { '@type': 'Question', name: 'Does a timestamped link work in a comment?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, and YouTube renders a bare timestamp in a comment as a link automatically. The full URL form is what you need when sharing off-platform.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the YouTube URL.',
+  'Enter the time you want it to start.',
+  'Copy the timestamped link or the chapter list.',
+]
+const faq = [
+  { q: 'How does the start time get into a URL?', a: 'As a t parameter in seconds, so t=90 begins at a minute and a half. The 1m30s form works too and is easier to read.' },
+  { q: 'Why are my chapters not showing on the video?', a: 'YouTube needs at least three timestamps, the first at 00:00, and each chapter at least ten seconds long. Miss any of those and it silently shows none.' },
+  { q: 'What format do chapters go in?', a: 'One per line in the description, timestamp first then the title, in ascending order. The 00:00 line is mandatory as the first entry.' },
+  { q: 'Does a timestamped link work in a comment?', a: 'Yes, and YouTube renders a bare timestamp in a comment as a link automatically. The full URL form is what you need when sharing off-platform.' },
+]
 const relatedTools = [{ slug: 'social-media-cropper', name: 'social-media-cropper' }, { slug: 'video-to-gif', name: 'video-to-gif' }, { slug: 'trim-video', name: 'trim-video' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="youtube-timestamp-generator" name="YouTube Timestamp Link Generator" description="YouTube Timestamp Link Generator. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="youtube-timestamp-generator" name="YouTube Timestamp Link Generator" description="Turn a time into a YouTube link that starts playing there, and build the chapter list a description needs for chapters to appear on the player." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="youtube-timestamp">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

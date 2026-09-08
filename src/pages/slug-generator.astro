@@ -46,10 +46,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'What is a URL slug?', a: 'The readable segment of a URL that names one page, like url-slug-guide in example.com/blog/url-slug-guide. Lowercase, hyphen-separated, and free of characters that need percent-encoding.' },
-  { q: 'How do accented characters become plain letters?', a: 'NFD normalization splits é into e plus a combining accent, then the combining marks in U+0300 to U+036F are stripped. Letters with no decomposition are mapped by hand, so ß becomes ss.' },
-  { q: 'Should a slug use hyphens or underscores?', a: 'Hyphens. Google reads a hyphen as a word separator and an underscore as a joiner, so red-shoes ranks as two words while red_shoes reads as one token.' },
-  { q: 'How long should a URL slug be?', a: 'Three to five words, around 50 to 60 characters. The max length setting cuts at the last whole word that fits, never mid-word.' },
+  { q: 'What is a URL slug?', a: 'A slug is the human-readable part of a URL that identifies one page, usually the last segment: in example.com/blog/url-slug-guide the slug is url-slug-guide. Slugs are lowercase, use hyphens between words, and avoid characters that would need percent-encoding.' },
+  { q: 'How do accented characters become plain letters?', a: 'The text is normalized to NFD, which splits é into e plus a combining acute accent, and then every combining mark in the U+0300 to U+036F range is removed. Characters with no decomposition are mapped by hand, so ß becomes ss and ø becomes o rather than disappearing.' },
+  { q: 'Should a slug use hyphens or underscores?', a: 'Hyphens. Google treats a hyphen as a word separator and an underscore as a word joiner, so red_shoes reads as one token while red-shoes reads as two words. Underscores are still useful for file names and database keys, which is why both options are here.' },
+  { q: 'How long should a URL slug be?', a: 'Three to five words, roughly 50 to 60 characters, is a common target. Set the max length field and the slug is cut at the last whole word that fits rather than in the middle of one, so you never ship a slug ending in a half word.' },
 ]
 
 const relatedTools = [

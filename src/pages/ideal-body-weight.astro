@@ -5,7 +5,7 @@ import ToolShell from '../components/ToolShell.astro'
 import References from '../components/References.astro'
 
 const seo = {
-  title: 'Ideal Body Weight Calculator (Devine, Robinson, Miller, Hamwi) | maratool',
+  title: 'Ideal Body Weight Calculator — Devine & Robinson | maratool',
   description: 'Calculate ideal body weight by height and sex using the Devine, Robinson, Miller, and Hamwi formulas. Compare all four results instantly in your browser.',
   canonical: 'https://maratool.com/ideal-body-weight',
   schema: {
@@ -37,10 +37,10 @@ const seo = {
 
 const howTo = ['Enter height in centimeters.', 'Select biological sex.', 'All four formulas update instantly.']
 const faq = [
-  { q: 'What is the Devine formula?', a: 'Men: IBW (kg) = 50 + 2.3 × (height in inches − 60). Women: IBW (kg) = 45.5 + 2.3 × (height in inches − 60). Most commonly used for drug dosing.' },
-  { q: 'Why are there multiple IBW formulas?', a: 'Different formulas were derived for different populations and clinical use cases. Devine is the most widely used in pharmacy, Robinson and Miller produce slightly different estimates, and Hamwi is the oldest of the four.' },
-  { q: 'Is IBW the same as healthy weight?', a: 'No. IBW is a mathematical estimate used primarily for drug dosing. BMI is more commonly used to assess healthy weight ranges.' },
-  { q: 'What is the minimum height for these formulas?', a: 'Defined for height > 60 inches (152.4 cm). Below that, results are not meaningful.' },
+  { q: 'What is the Devine formula for ideal body weight?', a: 'Men: IBW (kg) = 50 + 2.3 × (height in inches − 60). Women: IBW (kg) = 45.5 + 2.3 × (height in inches − 60). The Devine formula is most commonly used for drug dosing calculations.' },
+  { q: 'Why are there multiple IBW formulas?', a: 'Different formulas (Devine, Robinson, Miller, Hamwi) were derived for different populations and use cases. They produce slightly different values; the Devine formula is the most widely used in clinical pharmacy.' },
+  { q: 'Is IBW the same as ideal weight for health?', a: 'No. IBW formulas are mathematical estimates derived in the 1970s–80s, primarily for drug dosing. BMI is more commonly used to assess healthy weight ranges.' },
+  { q: 'What is the minimum height for these formulas?', a: 'The classical IBW formulas are defined for height > 60 inches (152.4 cm). Below that, they yield non-meaningful values and other height-based methods should be used.' },
 ]
 const relatedTools = [
   { slug: 'bmi-calculator', name: 'BMI Calculator' },

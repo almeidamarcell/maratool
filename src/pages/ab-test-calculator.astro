@@ -4,7 +4,7 @@ import Layout from '../components/Layout.astro'
 import ToolShell from '../components/ToolShell.astro'
 
 const seo = {
-  title: 'A/B Test Significance Calculator — Check if results are real | maratool',
+  title: 'A/B Test Significance Calculator | maratool',
   description: 'Calculate A/B test statistical significance instantly. Enter control and variant visitors and conversions to see p-value, lift, and significance. Free.',
   canonical: 'https://maratool.com/ab-test-calculator',
   schema: {
@@ -41,10 +41,10 @@ const seo = {
 
 const howTo = ['Enter visitor and conversion counts for your control (A) and variant (B).', 'Select your confidence level (95% is standard).', 'Check whether the result is statistically significant and review the lift.']
 const faq = [
-  { q: 'What is statistical significance?', a: 'It tells you whether the difference between conversion rates is likely real or random noise. p < 0.05 at 95% confidence is the standard threshold.' },
-  { q: 'What p-value should I use?', a: '95% confidence (p < 0.05) is standard. Use 99% for high-stakes decisions.' },
-  { q: 'What is lift?', a: 'Lift is the relative improvement of the variant over the control. 2% → 2.5% = +25% lift.' },
-  { q: 'How many visitors do I need?', a: 'Depends on baseline conversion rate and minimum detectable effect. Lower rates need larger samples.' },
+  { q: 'What is statistical significance in A/B testing?', a: 'Statistical significance tells you whether the difference between your control and variant conversion rates is likely real or just random noise. A p-value below 0.05 (at 95% confidence) means there is less than a 5% chance the result is due to chance.' },
+  { q: 'What p-value should I use?', a: '95% confidence (p < 0.05) is the industry standard. For high-stakes decisions, use 99% confidence (p < 0.01). For exploratory tests, 90% may be acceptable.' },
+  { q: 'What is lift?', a: 'Lift is the relative improvement of the variant over the control. If control converts at 2% and variant at 2.5%, lift is +25%.' },
+  { q: 'How many visitors do I need for A/B testing?', a: 'It depends on your baseline conversion rate and the minimum detectable effect. Lower conversion rates and smaller expected improvements require larger sample sizes.' },
 ]
 const relatedTools = [
   { slug: 'campaign-roi-calculator', name: 'Campaign ROI Calculator' },

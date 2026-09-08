@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How is this different from reversing?', acceptedAnswer: { '@type': 'Answer', text: 'Reversing replaces the animation with its mirror. Ping pong keeps the original and adds the reverse after it, so the loop runs forward then back.' } },
+      { '@type': 'Question', name: 'Why does the seam look smooth?', acceptedAnswer: { '@type': 'Answer', text: 'Because the loop turns around on the last frame rather than cutting back to the first. There is no jump, which is the whole point of a boomerang.' } },
+      { '@type': 'Question', name: 'Does the file double in size?', acceptedAnswer: { '@type': 'Answer', text: 'Close to it, since the frame count doubles. Trimming the source before the ping pong pass keeps the result manageable.' } },
+      { '@type': 'Question', name: 'What footage works best?', acceptedAnswer: { '@type': 'Answer', text: 'Motion that has somewhere to return to: a door opening, a wave, a jump. Continuous travel in one direction looks odd played back.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want as a boomerang.',
+  'Click Process to append the reversed frames.',
+  'Download the ping pong loop.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How is this different from reversing?', a: 'Reversing replaces the animation with its mirror. Ping pong keeps the original and adds the reverse after it, so the loop runs forward then back.' },
+  { q: 'Why does the seam look smooth?', a: 'Because the loop turns around on the last frame rather than cutting back to the first. There is no jump, which is the whole point of a boomerang.' },
+  { q: 'Does the file double in size?', a: 'Close to it, since the frame count doubles. Trimming the source before the ping pong pass keeps the result manageable.' },
+  { q: 'What footage works best?', a: 'Motion that has somewhere to return to: a door opening, a wave, a jump. Continuous travel in one direction looks odd played back.' },
 ]
 
 const relatedTools = [

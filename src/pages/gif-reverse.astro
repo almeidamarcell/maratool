@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Does the timing survive the reverse?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Each frame keeps its own delay and travels with it, so a loop with a long pause on one frame still pauses there, just at the mirrored position.' } },
+      { '@type': 'Question', name: 'How do I make a boomerang instead?', acceptedAnswer: { '@type': 'Answer', text: 'Use the ping pong tool, which appends the reversed copy to the original so the animation runs forward then back in a single loop.' } },
+      { '@type': 'Question', name: 'Does the file size change?', acceptedAnswer: { '@type': 'Answer', text: 'Almost not at all. The same frames are written in the opposite order, so any difference comes from how well neighbouring frames compress against each other.' } },
+      { '@type': 'Question', name: 'Will it look odd if the GIF is not symmetrical?', acceptedAnswer: { '@type': 'Answer', text: 'Motion that obeys gravity or reads left to right gives itself away when reversed. Abstract or looping motion reverses without anyone noticing.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want playing backwards.',
+  'Click Process to flip the frame order.',
+  'Download the reversed animation.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Does the timing survive the reverse?', a: 'Yes. Each frame keeps its own delay and travels with it, so a loop with a long pause on one frame still pauses there, just at the mirrored position.' },
+  { q: 'How do I make a boomerang instead?', a: 'Use the ping pong tool, which appends the reversed copy to the original so the animation runs forward then back in a single loop.' },
+  { q: 'Does the file size change?', a: 'Almost not at all. The same frames are written in the opposite order, so any difference comes from how well neighbouring frames compress against each other.' },
+  { q: 'Will it look odd if the GIF is not symmetrical?', a: 'Motion that obeys gravity or reads left to right gives itself away when reversed. Abstract or looping motion reverses without anyone noticing.' },
 ]
 
 const relatedTools = [

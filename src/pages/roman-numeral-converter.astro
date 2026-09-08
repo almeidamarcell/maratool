@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why is 4 written IV rather than IIII?', acceptedAnswer: { '@type': 'Answer', text: 'Subtractive notation: a smaller symbol before a larger one is subtracted. IIII does appear on clock faces, but IV is the standard form everywhere else.' } },
+      { '@type': 'Question', name: 'What is the largest number it handles?', acceptedAnswer: { '@type': 'Answer', text: '3999, which is MMMCMXCIX. Standard Roman numerals have no symbol above M, so larger values need the overline notation that is rarely used today.' } },
+      { '@type': 'Question', name: 'Is there a zero?', acceptedAnswer: { '@type': 'Answer', text: 'No. Roman numerals have no symbol for zero and no way to write one, which is a large part of why positional arithmetic took over.' } },
+      { '@type': 'Question', name: 'Which subtractions are allowed?', acceptedAnswer: { '@type': 'Answer', text: 'Only IV, IX, XL, XC, CD and CM. You cannot write IL for 49; it is XLIX, because the subtracted symbol must be one or two steps below.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Type an Arabic number or a Roman numeral.',
+  'The conversion appears immediately.',
+  'Copy the result.',
+]
+const faq = [
+  { q: 'Why is 4 written IV rather than IIII?', a: 'Subtractive notation: a smaller symbol before a larger one is subtracted. IIII does appear on clock faces, but IV is the standard form everywhere else.' },
+  { q: 'What is the largest number it handles?', a: '3999, which is MMMCMXCIX. Standard Roman numerals have no symbol above M, so larger values need the overline notation that is rarely used today.' },
+  { q: 'Is there a zero?', a: 'No. Roman numerals have no symbol for zero and no way to write one, which is a large part of why positional arithmetic took over.' },
+  { q: 'Which subtractions are allowed?', a: 'Only IV, IX, XL, XC, CD and CM. You cannot write IL for 49; it is XLIX, because the subtracted symbol must be one or two steps below.' },
+]
 const relatedTools = [{ slug: 'base-converter', name: 'base-converter' }, { slug: 'percentage-calculator', name: 'percentage-calculator' }, { slug: 'unit-converter', name: 'unit-converter' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="roman-numeral-converter" name="Roman Numeral Converter" description="Roman Numeral Converter. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="roman-numeral-converter" name="Roman Numeral Converter" description="Convert numbers to Roman numerals and back, following the subtractive rules so 4 comes out as IV and 1994 as MCMXCIV rather than as a row of ones." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="roman">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

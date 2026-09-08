@@ -41,10 +41,10 @@ const seo = {
 
 const howTo = ['Drop or select a JPG, PNG, or WebP image.', 'Adjust quality, scale, output format, and EXIF strip.', 'Compare side by side, see savings %, and download.']
 const faq = [
-  { q: 'How do I compress a JPG online?', a: 'Drop your image, adjust settings, compress, compare side by side, download.' },
-  { q: 'Does this strip EXIF?', a: 'Yes by default — canvas re-encode removes GPS and camera metadata.' },
-  { q: 'Is my image uploaded to a server?', a: 'No. Compression uses Canvas in your browser.' },
-  { q: 'What formats are supported?', a: 'Input: JPEG, PNG, WebP, GIF, BMP. Output: JPEG, PNG, or WebP.' },
+  { q: 'How do I compress a JPG online?', a: 'Drop your JPG, adjust quality and scale, click Compress. Compare original vs compressed side by side, then download.' },
+  { q: 'Does this strip EXIF metadata?', a: 'Yes. Re-encoding on canvas removes GPS, camera, and other EXIF data by default. Uncheck "Strip EXIF" to keep metadata when possible.' },
+  { q: 'Is my image uploaded to a server?', a: 'No. Compression uses the Canvas API in your browser. Your image never leaves your device.' },
+  { q: 'What image formats are supported?', a: 'Input: JPEG, PNG, WebP, GIF, and BMP. Output: JPEG, PNG, or WebP.' },
 ]
 const relatedTools = [
   { slug: 'image-converter', name: 'Image Converter — HEIC to PNG, PNG to JPEG, WebP' },

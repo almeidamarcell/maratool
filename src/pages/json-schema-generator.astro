@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'How good is an inferred schema?', acceptedAnswer: { '@type': 'Answer', text: 'It is a correct starting point, not a finished contract. Types and structure come out right; constraints such as formats, ranges and enums have to be added by you.' } },
+      { '@type': 'Question', name: 'Are all fields marked required?', acceptedAnswer: { '@type': 'Answer', text: 'Fields present in the sample are treated as required, which is usually too strict. Go through and relax the ones that are genuinely optional.' } },
+      { '@type': 'Question', name: 'What about a field that is sometimes null?', acceptedAnswer: { '@type': 'Answer', text: 'One sample cannot show that. Feed in a document that includes the null case, or widen the type by hand afterwards.' } },
+      { '@type': 'Question', name: 'Which draft does it target?', acceptedAnswer: { '@type': 'Answer', text: 'A widely supported draft that current validators accept. If your tooling pins a specific version, check the $schema line matches before using it.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste a representative JSON document.',
+  'A schema is inferred from its shape.',
+  'Copy the schema and tighten it by hand.',
+]
+const faq = [
+  { q: 'How good is an inferred schema?', a: 'It is a correct starting point, not a finished contract. Types and structure come out right; constraints such as formats, ranges and enums have to be added by you.' },
+  { q: 'Are all fields marked required?', a: 'Fields present in the sample are treated as required, which is usually too strict. Go through and relax the ones that are genuinely optional.' },
+  { q: 'What about a field that is sometimes null?', a: 'One sample cannot show that. Feed in a document that includes the null case, or widen the type by hand afterwards.' },
+  { q: 'Which draft does it target?', a: 'A widely supported draft that current validators accept. If your tooling pins a specific version, check the $schema line matches before using it.' },
+]
 const relatedTools = [{ slug: 'json-schema-validator', name: 'json-schema-validator' }, { slug: 'json-formatter', name: 'json-formatter' }, { slug: 'llm-json-extractor', name: 'llm-json-extractor' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="json-schema-generator" name="JSON Schema Generator from JSON" description="JSON Schema Generator from JSON. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="json-schema-generator" name="JSON Schema Generator from JSON" description="Infer a JSON Schema from a sample document, giving you types, required fields and nested structures as a draft to tighten by hand." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <label class="tool-label" for="w4-in">Input</label>
         <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>

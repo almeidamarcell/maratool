@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What do not-before and not-after mean?', acceptedAnswer: { '@type': 'Answer', text: 'The window the certificate is valid for. Not-before is when it starts being accepted, not-after is the moment browsers begin rejecting it.' } },
+      { '@type': 'Question', name: 'Where do I get the PEM text?', acceptedAnswer: { '@type': 'Answer', text: 'From your certificate file, or by running openssl s_client against the host and copying the block between BEGIN and END CERTIFICATE.' } },
+      { '@type': 'Question', name: 'Does this check the certificate is trusted?', acceptedAnswer: { '@type': 'Answer', text: 'No, it reads the dates in the certificate itself. Chain validation and revocation status are separate questions this does not answer.' } },
+      { '@type': 'Question', name: 'When should I renew?', acceptedAnswer: { '@type': 'Answer', text: 'Thirty days out is the usual trigger, and it is what most automated renewals use. It leaves room for a failed renewal without an outage.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the PEM certificate block.',
+  'The validity window is parsed and displayed.',
+  'Read the days remaining before expiry.',
+]
+const faq = [
+  { q: 'What do not-before and not-after mean?', a: 'The window the certificate is valid for. Not-before is when it starts being accepted, not-after is the moment browsers begin rejecting it.' },
+  { q: 'Where do I get the PEM text?', a: 'From your certificate file, or by running openssl s_client against the host and copying the block between BEGIN and END CERTIFICATE.' },
+  { q: 'Does this check the certificate is trusted?', a: 'No, it reads the dates in the certificate itself. Chain validation and revocation status are separate questions this does not answer.' },
+  { q: 'When should I renew?', a: 'Thirty days out is the usual trigger, and it is what most automated renewals use. It leaves room for a failed renewal without an outage.' },
+]
 const relatedTools = [{ slug: 'ssl-certificate-decoder', name: 'SSL Certificate Decoder — Paste PEM' }, { slug: 'pem-decoder', name: 'PEM Decoder — Parse PEM Blocks' }, { slug: 'unix-timestamp', name: 'unix-timestamp' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="certificate-expiration-checker" name="Certificate Expiration Checker" description="Certificate Expiration Checker. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="certificate-expiration-checker" name="Certificate Expiration Checker" description="Paste a PEM certificate and see the not-before and not-after dates, plus how many days are left, before a renewal quietly slips past." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="cert-expiry">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

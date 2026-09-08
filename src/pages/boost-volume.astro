@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How many decibels should I add?', acceptedAnswer: { '@type': 'Answer', text: '6 dB is about a doubling in perceived loudness and is a safe first try. Push to 12 only if the source was recorded very far from the microphone.' } },
+      { '@type': 'Question', name: 'Will it clip if I go too far?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Gain is applied straight to the samples, so anything that crosses full scale is flattened and turns into crackle. Back off and re-run if you hear it.' } },
+      { '@type': 'Question', name: 'Does boosting also raise the background noise?', acceptedAnswer: { '@type': 'Answer', text: 'It raises everything by the same amount, hiss included. If the room noise becomes obvious, run the recording through the noise removal tool first.' } },
+      { '@type': 'Question', name: 'Can I use a negative value to make it quieter?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Enter a negative gain and the track is attenuated, which is useful when one file in a set is far louder than the rest.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the quiet recording.',
+  'Set the gain in decibels, 6 dB roughly doubles perceived loudness.',
+  'Click Process and download the louder file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How many decibels should I add?', a: '6 dB is about a doubling in perceived loudness and is a safe first try. Push to 12 only if the source was recorded very far from the microphone.' },
+  { q: 'Will it clip if I go too far?', a: 'Yes. Gain is applied straight to the samples, so anything that crosses full scale is flattened and turns into crackle. Back off and re-run if you hear it.' },
+  { q: 'Does boosting also raise the background noise?', a: 'It raises everything by the same amount, hiss included. If the room noise becomes obvious, run the recording through the noise removal tool first.' },
+  { q: 'Can I use a negative value to make it quieter?', a: 'Yes. Enter a negative gain and the track is attenuated, which is useful when one file in a set is far louder than the rest.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="boost-volume" name="Boost Audio Volume Online" description="Boost Audio Volume Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="boost-volume" name="Boost Audio Volume Online" description="Amplify a quiet recording by a set number of decibels and download the louder file, so an interview taken at arms length becomes audible." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
           <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />

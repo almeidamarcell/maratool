@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How does stabilisation work?', acceptedAnswer: { '@type': 'Answer', text: 'Motion is tracked between frames to estimate how the camera moved, then each frame is shifted along a smoothed version of that path so the jitter cancels out.' } },
+      { '@type': 'Question', name: 'Why does the picture get slightly cropped?', acceptedAnswer: { '@type': 'Answer', text: 'Because shifting a frame exposes empty edges. Zooming in a little hides them, which is why stabilised footage is always a touch tighter than the original.' } },
+      { '@type': 'Question', name: 'Why does it take two passes?', acceptedAnswer: { '@type': 'Answer', text: 'The first pass measures the motion across the whole clip, the second applies the correction. The path cannot be smoothed until the whole trajectory is known.' } },
+      { '@type': 'Question', name: 'What footage will it not fix?', acceptedAnswer: { '@type': 'Answer', text: 'Rolling shutter wobble and motion blur. Both are baked into the pixels of each frame, and no amount of repositioning removes them.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the shaky handheld clip.',
+  'Click Process and wait for the motion analysis.',
+  'Download the stabilised MP4.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How does stabilisation work?', a: 'Motion is tracked between frames to estimate how the camera moved, then each frame is shifted along a smoothed version of that path so the jitter cancels out.' },
+  { q: 'Why does the picture get slightly cropped?', a: 'Because shifting a frame exposes empty edges. Zooming in a little hides them, which is why stabilised footage is always a touch tighter than the original.' },
+  { q: 'Why does it take two passes?', a: 'The first pass measures the motion across the whole clip, the second applies the correction. The path cannot be smoothed until the whole trajectory is known.' },
+  { q: 'What footage will it not fix?', a: 'Rolling shutter wobble and motion blur. Both are baked into the pixels of each frame, and no amount of repositioning removes them.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="video-stabilizer" name="Video Stabilizer Online" description="Video Stabilizer Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="video-stabilizer" name="Video Stabilizer Online" description="Take the jitter out of handheld footage. Motion is tracked across frames and the clip is re-rendered along a steadier path, no tripod required." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;" data-ui="video-stabilizer">
         <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
         <div id="ez-root" data-slug="video-stabilizer"></div>

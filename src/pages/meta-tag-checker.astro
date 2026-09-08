@@ -47,10 +47,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'Can I enter a URL instead of pasting HTML?', a: 'No. Browsers cannot fetch other sites\' HTML from client-side JavaScript. Paste page source from View Source (Ctrl+U / Cmd+Option+U), your CMS, or a saved file.' },
-  { q: 'What does it check?', a: 'Title length, meta description, canonical, Open Graph basics, and Twitter Card — with pass/warning/error for each.' },
-  { q: 'Is my HTML uploaded?', a: 'No. Everything runs locally in your browser.' },
-  { q: 'Need to create tags instead?', a: 'Use the <a href="/meta-tag-generator/">Meta Tag Generator</a> to build tags from scratch.' },
+  { q: 'Can I enter a URL instead of pasting HTML?', a: 'No. Browsers block websites from fetching other sites\' HTML (CORS). Paste the page source from View Source (Ctrl+U), your CMS, or a saved file.' },
+  { q: 'What does the meta tag checker analyze?', a: 'Title length, meta description, canonical URL, Open Graph tags, and Twitter Card tags — with pass, warning, and error levels.' },
+  { q: 'Is my HTML sent to a server?', a: 'No. Parsing and analysis run entirely in your browser.' },
+  { q: 'How is this different from the meta tag generator?', a: 'The generator creates tags from scratch. The checker audits existing HTML and flags SEO issues.' },
 ]
 
 const relatedTools = [

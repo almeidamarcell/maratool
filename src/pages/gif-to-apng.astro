@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What do I gain by moving to APNG?', acceptedAnswer: { '@type': 'Answer', text: '24-bit color instead of a 256-entry palette, and a full alpha channel instead of one transparent index. Gradients stop banding and soft edges stop fringing.' } },
+      { '@type': 'Question', name: 'Will the file be bigger?', acceptedAnswer: { '@type': 'Answer', text: 'For photographic content usually yes, because more color is being stored. For flat graphics APNG often wins, and either way the edges come out cleaner.' } },
+      { '@type': 'Question', name: 'Does APNG play everywhere a GIF does?', acceptedAnswer: { '@type': 'Answer', text: 'In browsers, yes. Outside them the support is patchier: several chat apps and older image viewers show only the first frame.' } },
+      { '@type': 'Question', name: 'Does converting recover colors the GIF lost?', acceptedAnswer: { '@type': 'Answer', text: 'No. The GIF was already quantised to 256 colors and that information is gone. APNG preserves what is left rather than restoring the original.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want carried over to APNG.',
+  'Wait for the encode.',
+  'Download the .apng file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What do I gain by moving to APNG?', a: '24-bit color instead of a 256-entry palette, and a full alpha channel instead of one transparent index. Gradients stop banding and soft edges stop fringing.' },
+  { q: 'Will the file be bigger?', a: 'For photographic content usually yes, because more color is being stored. For flat graphics APNG often wins, and either way the edges come out cleaner.' },
+  { q: 'Does APNG play everywhere a GIF does?', a: 'In browsers, yes. Outside them the support is patchier: several chat apps and older image viewers show only the first frame.' },
+  { q: 'Does converting recover colors the GIF lost?', a: 'No. The GIF was already quantised to 256 colors and that information is gone. APNG preserves what is left rather than restoring the original.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="gif-to-apng" name="Convert GIF to APNG Online" description="Convert GIF to APNG Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="gif-to-apng" name="Convert GIF to APNG Online" description="Move an animation to APNG when 256 colors and hard-edged transparency are not enough. APNG carries full alpha and 24-bit color per frame." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
           <input type="file" id="ef-file-input" accept="image/gif" hidden />

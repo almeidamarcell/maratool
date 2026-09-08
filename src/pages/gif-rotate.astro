@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What angles can I use?', acceptedAnswer: { '@type': 'Answer', text: '90, 180 and 270 degrees, plus horizontal and vertical mirroring. Arbitrary angles would need padding and leave empty corners, so they are not offered.' } },
+      { '@type': 'Question', name: 'Do the dimensions swap?', acceptedAnswer: { '@type': 'Answer', text: 'At 90 and 270 they do, so a 480 by 270 landscape loop comes back as 270 by 480 portrait. At 180 and for mirrors the dimensions stay put.' } },
+      { '@type': 'Question', name: 'Does every frame rotate together?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the transform is applied uniformly, so the animation stays in sync and no frame ends up facing a different way from its neighbours.' } },
+      { '@type': 'Question', name: 'Is quality lost?', acceptedAnswer: { '@type': 'Answer', text: 'No. Right-angle rotation and mirroring move whole pixels around without resampling, so the output is pixel identical to the input, just reoriented.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF that is facing the wrong way.',
+  'Enter 90, 180 or 270 degrees, or pick a mirror.',
+  'Click Process and download the rotated loop.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What angles can I use?', a: '90, 180 and 270 degrees, plus horizontal and vertical mirroring. Arbitrary angles would need padding and leave empty corners, so they are not offered.' },
+  { q: 'Do the dimensions swap?', a: 'At 90 and 270 they do, so a 480 by 270 landscape loop comes back as 270 by 480 portrait. At 180 and for mirrors the dimensions stay put.' },
+  { q: 'Does every frame rotate together?', a: 'Yes, the transform is applied uniformly, so the animation stays in sync and no frame ends up facing a different way from its neighbours.' },
+  { q: 'Is quality lost?', a: 'No. Right-angle rotation and mirroring move whole pixels around without resampling, so the output is pixel identical to the input, just reoriented.' },
 ]
 
 const relatedTools = [

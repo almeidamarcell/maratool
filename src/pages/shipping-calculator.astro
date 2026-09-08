@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What is dimensional weight?', acceptedAnswer: { '@type': 'Answer', text: 'A billed weight derived from the box size rather than the scale. Carriers charge on whichever is greater, so a light bulky parcel costs like a heavy one.' } },
+      { '@type': 'Question', name: 'How is dimensional weight worked out?', acceptedAnswer: { '@type': 'Answer', text: 'Length times width times height, divided by a divisor the carrier publishes. The divisor differs between carriers and between domestic and international services.' } },
+      { '@type': 'Question', name: 'Why is my quote different from the carrier\'s?', acceptedAnswer: { '@type': 'Answer', text: 'Fuel surcharges, residential delivery fees and customs handling all get added at booking. Treat this as a planning figure rather than a final price.' } },
+      { '@type': 'Question', name: 'How do I cut shipping cost?', acceptedAnswer: { '@type': 'Answer', text: 'Use a smaller box. Because of dimensional weight, taking two centimetres off every side often saves more than removing packaging weight.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Enter the parcel weight and dimensions.',
+  'Pick the destination.',
+  'Read the estimated cost, dimensional weight included.',
+]
+const faq = [
+  { q: 'What is dimensional weight?', a: 'A billed weight derived from the box size rather than the scale. Carriers charge on whichever is greater, so a light bulky parcel costs like a heavy one.' },
+  { q: 'How is dimensional weight worked out?', a: 'Length times width times height, divided by a divisor the carrier publishes. The divisor differs between carriers and between domestic and international services.' },
+  { q: 'Why is my quote different from the carrier\'s?', a: 'Fuel surcharges, residential delivery fees and customs handling all get added at booking. Treat this as a planning figure rather than a final price.' },
+  { q: 'How do I cut shipping cost?', a: 'Use a smaller box. Because of dimensional weight, taking two centimetres off every side often saves more than removing packaging weight.' },
+]
 const relatedTools = [{ slug: 'amazon-fee-calculator', name: 'amazon-fee-calculator' }, { slug: 'etsy-fee-calculator', name: 'etsy-fee-calculator' }, { slug: 'shopify-discount-calculator', name: 'shopify-discount-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="shipping-calculator" name="Shipping Cost Calculator" description="Shipping Cost Calculator. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="shipping-calculator" name="Shipping Cost Calculator" description="Estimate a shipping charge from weight, dimensions and destination, including the dimensional weight carriers bill when a box is light but bulky." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="shipping">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

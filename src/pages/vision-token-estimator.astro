@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why does an image cost tokens at all?', acceptedAnswer: { '@type': 'Answer', text: 'Because it is cut into tiles and each tile is encoded into the same context the text uses. More pixels means more tiles means more tokens.' } },
+      { '@type': 'Question', name: 'Does resizing an image down save money?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, and it is the single biggest lever. Images above the model\'s tile grid get downscaled anyway, so sending a 4000 pixel screenshot buys nothing.' } },
+      { '@type': 'Question', name: 'What does the detail setting change?', acceptedAnswer: { '@type': 'Answer', text: 'Low detail uses a single coarse pass at a fixed low cost. High detail adds the tile grid on top, which is where the count grows with the dimensions.' } },
+      { '@type': 'Question', name: 'How accurate is the estimate?', acceptedAnswer: { '@type': 'Answer', text: 'It follows the published tiling rules, so it is close. Providers change the scheme occasionally, so check against a real invoice before budgeting a large batch.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Enter the image width and height.',
+  'Pick the detail level.',
+  'Read the estimated token count.',
+]
+const faq = [
+  { q: 'Why does an image cost tokens at all?', a: 'Because it is cut into tiles and each tile is encoded into the same context the text uses. More pixels means more tiles means more tokens.' },
+  { q: 'Does resizing an image down save money?', a: 'Yes, and it is the single biggest lever. Images above the model\'s tile grid get downscaled anyway, so sending a 4000 pixel screenshot buys nothing.' },
+  { q: 'What does the detail setting change?', a: 'Low detail uses a single coarse pass at a fixed low cost. High detail adds the tile grid on top, which is where the count grows with the dimensions.' },
+  { q: 'How accurate is the estimate?', a: 'It follows the published tiling rules, so it is close. Providers change the scheme occasionally, so check against a real invoice before budgeting a large batch.' },
+]
 const relatedTools = [{ slug: 'ai-token-calculator', name: 'ai-token-calculator' }, { slug: 'context-window-calculator', name: 'context-window-calculator' }, { slug: 'ai-cost-calculator', name: 'ai-cost-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="vision-token-estimator" name="Vision Image Token Estimator" description="Vision Image Token Estimator. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="vision-token-estimator" name="Vision Image Token Estimator" description="Estimate how many tokens an image costs a vision model from its dimensions, so a batch of screenshots does not surprise you on the bill." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="vision-tokens">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

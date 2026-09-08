@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What happens to APNG transparency?', acceptedAnswer: { '@type': 'Answer', text: 'GIF only supports one fully transparent index, so semi-transparent pixels have to be resolved. Soft edges that faded out in the APNG come back with a visible fringe.' } },
+      { '@type': 'Question', name: 'Why is the output 480 pixels wide?', acceptedAnswer: { '@type': 'Answer', text: 'It is the width that keeps a GIF small enough to post while staying readable. The source aspect ratio is preserved, so height follows from your original.' } },
+      { '@type': 'Question', name: 'Do I lose frames in the conversion?', acceptedAnswer: { '@type': 'Answer', text: 'The frame sequence is kept, but timing is resampled to 10 fps. An APNG authored at 30 fps will play back with roughly one frame in three.' } },
+      { '@type': 'Question', name: 'Can I convert the other direction?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the GIF to APNG tool does that and is the better direction to travel: you gain color depth and alpha rather than giving them up.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop an .apng file, or a PNG that carries animation frames.',
+  'Wait for the decode to finish.',
+  'Download the GIF, 480 pixels wide at 10 fps.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What happens to APNG transparency?', a: 'GIF only supports one fully transparent index, so semi-transparent pixels have to be resolved. Soft edges that faded out in the APNG come back with a visible fringe.' },
+  { q: 'Why is the output 480 pixels wide?', a: 'It is the width that keeps a GIF small enough to post while staying readable. The source aspect ratio is preserved, so height follows from your original.' },
+  { q: 'Do I lose frames in the conversion?', a: 'The frame sequence is kept, but timing is resampled to 10 fps. An APNG authored at 30 fps will play back with roughly one frame in three.' },
+  { q: 'Can I convert the other direction?', a: 'Yes, the GIF to APNG tool does that and is the better direction to travel: you gain color depth and alpha rather than giving them up.' },
 ]
 
 const relatedTools = [
@@ -58,10 +58,10 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="apng-to-gif" name="Convert APNG to GIF Online" description="Convert APNG to GIF Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="apng-to-gif" name="Convert APNG to GIF Online" description="APNG keeps full color and alpha, but plenty of apps only read GIF. Decode the animated PNG and download a 480 pixel wide GIF at 10 fps." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
-          <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />
+          <input type="file" id="ef-file-input" accept="image/apng,image/png,.apng" hidden />
           <p>Drop a file or click to upload</p>
         </div>
         <div id="ef-settings" hidden>

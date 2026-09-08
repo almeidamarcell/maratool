@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What exactly gets shuffled?', acceptedAnswer: { '@type': 'Answer', text: 'The frame order. Every frame keeps its own delay, so the rhythm of the original survives while the sequence is scrambled.' } },
+      { '@type': 'Question', name: 'Is the result different each run?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the order is drawn fresh each time. Run it a few times and keep the pass that lands best.' } },
+      { '@type': 'Question', name: 'Does it work on a two-frame GIF?', acceptedAnswer: { '@type': 'Answer', text: 'Technically, but there is only one alternative order, so the effect is a swap rather than a shuffle. It needs a dozen or more frames to look glitchy.' } },
+      { '@type': 'Question', name: 'Does the file size change?', acceptedAnswer: { '@type': 'Answer', text: 'Barely. The same frames are written in a different order, though inter-frame compression works less well on a scrambled sequence, so it can grow slightly.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF whose frame order you want scrambled.',
+  'Click Process to shuffle the frame order.',
+  'Download the scrambled animation.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What exactly gets shuffled?', a: 'The frame order. Every frame keeps its own delay, so the rhythm of the original survives while the sequence is scrambled.' },
+  { q: 'Is the result different each run?', a: 'Yes, the order is drawn fresh each time. Run it a few times and keep the pass that lands best.' },
+  { q: 'Does it work on a two-frame GIF?', a: 'Technically, but there is only one alternative order, so the effect is a swap rather than a shuffle. It needs a dozen or more frames to look glitchy.' },
+  { q: 'Does the file size change?', a: 'Barely. The same frames are written in a different order, though inter-frame compression works less well on a scrambled sequence, so it can grow slightly.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="gif-randomize" name="Shuffle GIF Frames Online" description="Shuffle GIF Frames Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="gif-randomize" name="Shuffle GIF Frames Online" description="Scramble the frame order for a glitchy remix of an animation. Each frame keeps its own delay, only the sequence gets shuffled." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ga-dropzone tool-dropzone" id="ga-dropzone">
           <input type="file" id="ga-file-input" accept="image/gif" hidden />

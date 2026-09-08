@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What exactly gets removed?', acceptedAnswer: { '@type': 'Answer', text: 'The whole EXIF block: GPS coordinates, camera make and model, lens, exposure settings, capture timestamp, and any serial number the camera wrote.' } },
+      { '@type': 'Question', name: 'Are the pixels changed?', acceptedAnswer: { '@type': 'Answer', text: 'The image is redrawn to a fresh canvas, so it is re-encoded. Visually it is the same picture; byte for byte it is a new file with no metadata attached.' } },
+      { '@type': 'Question', name: 'Do social networks not strip this already?', acceptedAnswer: { '@type': 'Answer', text: 'Most do on upload, but not all, and it does not help with a file you send by email, message or cloud link. Strip it before it leaves your machine.' } },
+      { '@type': 'Question', name: 'Can I check what was in there first?', acceptedAnswer: { '@type': 'Answer', text: 'Use the EXIF viewer to read the metadata, then come back here to remove it. Worth doing once so you know what your camera has been recording.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the photo whose metadata you want gone.',
+  'Click Process to redraw it without the EXIF block.',
+  'Download the stripped image.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What exactly gets removed?', a: 'The whole EXIF block: GPS coordinates, camera make and model, lens, exposure settings, capture timestamp, and any serial number the camera wrote.' },
+  { q: 'Are the pixels changed?', a: 'The image is redrawn to a fresh canvas, so it is re-encoded. Visually it is the same picture; byte for byte it is a new file with no metadata attached.' },
+  { q: 'Do social networks not strip this already?', a: 'Most do on upload, but not all, and it does not help with a file you send by email, message or cloud link. Strip it before it leaves your machine.' },
+  { q: 'Can I check what was in there first?', a: 'Use the EXIF viewer to read the metadata, then come back here to remove it. Worth doing once so you know what your camera has been recording.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="exif-remover" name="Remove EXIF Metadata from Images" description="Remove EXIF Metadata from Images. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="exif-remover" name="Remove EXIF Metadata from Images" description="Redraw a photo without its EXIF block, dropping GPS coordinates, camera model, and capture time before you post it. The pixels stay untouched." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;" data-ui="exif-remover">
         <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
         <div id="ez-root" data-slug="exif-remover"></div>

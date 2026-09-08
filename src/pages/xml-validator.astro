@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What does well formed mean?', acceptedAnswer: { '@type': 'Answer', text: 'Every tag closes, tags nest without overlapping, there is exactly one root element, and reserved characters are escaped. It is the minimum a parser needs.' } },
+      { '@type': 'Question', name: 'Is well formed the same as valid?', acceptedAnswer: { '@type': 'Answer', text: 'No. Well formed is about syntax; valid means it also conforms to a DTD or an XSD schema. A document can be perfectly well formed and still wrong.' } },
+      { '@type': 'Question', name: 'Why does an ampersand break my XML?', acceptedAnswer: { '@type': 'Answer', text: 'Because & starts an entity reference. A bare ampersand in text has to be written &amp; or the parser stops at that character.' } },
+      { '@type': 'Question', name: 'Does the position it reports mean the error is there?', acceptedAnswer: { '@type': 'Answer', text: 'It is where the parser gave up, which is often after the real mistake. An unclosed tag is usually reported at the point something else closed unexpectedly.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the XML you want checked.',
+  'Read any parse errors and their positions.',
+  'Fix and re-check.',
+]
+const faq = [
+  { q: 'What does well formed mean?', a: 'Every tag closes, tags nest without overlapping, there is exactly one root element, and reserved characters are escaped. It is the minimum a parser needs.' },
+  { q: 'Is well formed the same as valid?', a: 'No. Well formed is about syntax; valid means it also conforms to a DTD or an XSD schema. A document can be perfectly well formed and still wrong.' },
+  { q: 'Why does an ampersand break my XML?', a: 'Because & starts an entity reference. A bare ampersand in text has to be written &amp; or the parser stops at that character.' },
+  { q: 'Does the position it reports mean the error is there?', a: 'It is where the parser gave up, which is often after the real mistake. An unclosed tag is usually reported at the point something else closed unexpectedly.' },
+]
 const relatedTools = [{ slug: 'xml-to-json', name: 'xml-to-json' }, { slug: 'xml-formatter', name: 'XML Formatter Online' }, { slug: 'sitemap-validator', name: 'sitemap-validator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="xml-validator" name="XML Validator Online" description="XML Validator Online. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="xml-validator" name="XML Validator Online" description="Check XML is well formed, catching unclosed tags, mismatched element names and stray characters that break a parser before it reads any content." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <label class="tool-label" for="w4-in">Input</label>
         <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>

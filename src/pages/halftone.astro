@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What does the density setting change?', acceptedAnswer: { '@type': 'Answer', text: 'The dot grid spacing. Coarse grids give big, punchy dots that read as a print effect; fine grids approach a normal grayscale image at a distance.' } },
+      { '@type': 'Question', name: 'Is this a real halftone screen?', acceptedAnswer: { '@type': 'Answer', text: 'It is the same idea newspapers used: tone is represented by dot size on a regular grid. It is a raster effect rather than a print separation, so it is for looks.' } },
+      { '@type': 'Question', name: 'Will it print well?', acceptedAnswer: { '@type': 'Answer', text: 'For a poster or zine, yes, and the coarse settings hold up better than a plain grayscale photo on cheap paper. Preview at final size before committing.' } },
+      { '@type': 'Question', name: 'Does it work on any photo?', acceptedAnswer: { '@type': 'Answer', text: 'High contrast subjects work best. A flat, low contrast image turns into an even field of dots with little shape left.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the photo you want redrawn as dots.',
+  'Set the dot density.',
+  'Download the halftone image.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What does the density setting change?', a: 'The dot grid spacing. Coarse grids give big, punchy dots that read as a print effect; fine grids approach a normal grayscale image at a distance.' },
+  { q: 'Is this a real halftone screen?', a: 'It is the same idea newspapers used: tone is represented by dot size on a regular grid. It is a raster effect rather than a print separation, so it is for looks.' },
+  { q: 'Will it print well?', a: 'For a poster or zine, yes, and the coarse settings hold up better than a plain grayscale photo on cheap paper. Preview at final size before committing.' },
+  { q: 'Does it work on any photo?', a: 'High contrast subjects work best. A flat, low contrast image turns into an even field of dots with little shape left.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="halftone" name="Halftone Image Effect Online" description="Halftone Image Effect Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="halftone" name="Halftone Image Effect Online" description="Redraw a photo as black dots on white, the way newspapers used to print pictures. Dial the dot density from coarse and punchy to fine and subtle." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;" data-ui="halftone">
         <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
         <div id="ez-root" data-slug="halftone"></div>

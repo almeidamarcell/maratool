@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Does this add detail that was not there?', acceptedAnswer: { '@type': 'Answer', text: 'No. It resamples with a smoothing filter, which makes the enlargement clean rather than blocky, but it cannot invent texture the original never captured.' } },
+      { '@type': 'Question', name: 'How far can I push it?', acceptedAnswer: { '@type': 'Answer', text: 'Four times linear, which is sixteen times the pixel count. Past roughly 200 percent, softness in the source becomes the limiting factor rather than the algorithm.' } },
+      { '@type': 'Question', name: 'Why does my upscaled photo look soft?', acceptedAnswer: { '@type': 'Answer', text: 'Because the detail ceiling is set by the original. Scanning or re-shooting at a higher resolution will always beat enlarging a small file after the fact.' } },
+      { '@type': 'Question', name: 'Is this the same as AI upscaling?', acceptedAnswer: { '@type': 'Answer', text: 'No. This is classic resampling and it runs instantly in the page. AI models hallucinate plausible detail, which looks sharper but is not what the camera saw.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the photo you want bigger.',
+  'Set the scale percentage, up to 400 percent.',
+  'Check the preview, then download the upscaled image.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Does this add detail that was not there?', a: 'No. It resamples with a smoothing filter, which makes the enlargement clean rather than blocky, but it cannot invent texture the original never captured.' },
+  { q: 'How far can I push it?', a: 'Four times linear, which is sixteen times the pixel count. Past roughly 200 percent, softness in the source becomes the limiting factor rather than the algorithm.' },
+  { q: 'Why does my upscaled photo look soft?', a: 'Because the detail ceiling is set by the original. Scanning or re-shooting at a higher resolution will always beat enlarging a small file after the fact.' },
+  { q: 'Is this the same as AI upscaling?', a: 'No. This is classic resampling and it runs instantly in the page. AI models hallucinate plausible detail, which looks sharper but is not what the camera saw.' },
 ]
 
 const relatedTools = [

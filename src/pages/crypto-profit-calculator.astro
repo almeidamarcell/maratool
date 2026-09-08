@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why include fees on both sides?', acceptedAnswer: { '@type': 'Answer', text: 'Because you pay to enter and to exit. On a thin margin, two rounds of exchange fees can be most of the difference between a gain and a loss.' } },
+      { '@type': 'Question', name: 'Does this account for tax?', acceptedAnswer: { '@type': 'Answer', text: 'No. Treatment varies by country and by how long you held, so the figure here is pre-tax and should be handed to whoever does your return.' } },
+      { '@type': 'Question', name: 'What does the percentage return mean?', acceptedAnswer: { '@type': 'Answer', text: 'Profit divided by what you put in, fees included. It is the number to compare across trades of different sizes, since absolute profit says nothing about efficiency.' } },
+      { '@type': 'Question', name: 'Can I model a loss?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Enter a sell price below your buy price and the result comes back negative, with the fees making the loss slightly larger than the price gap alone.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Enter buy price, sell price and quantity.',
+  'Add the fees on each side.',
+  'Read the profit and percentage return.',
+]
+const faq = [
+  { q: 'Why include fees on both sides?', a: 'Because you pay to enter and to exit. On a thin margin, two rounds of exchange fees can be most of the difference between a gain and a loss.' },
+  { q: 'Does this account for tax?', a: 'No. Treatment varies by country and by how long you held, so the figure here is pre-tax and should be handed to whoever does your return.' },
+  { q: 'What does the percentage return mean?', a: 'Profit divided by what you put in, fees included. It is the number to compare across trades of different sizes, since absolute profit says nothing about efficiency.' },
+  { q: 'Can I model a loss?', a: 'Yes. Enter a sell price below your buy price and the result comes back negative, with the fees making the loss slightly larger than the price gap alone.' },
+]
 const relatedTools = [{ slug: 'roi-calculator', name: 'roi-calculator' }, { slug: 'dca-calculator', name: 'dca-calculator' }, { slug: 'stock-average-calculator', name: 'stock-average-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="crypto-profit-calculator" name="Crypto Profit Calculator" description="Crypto Profit Calculator. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="crypto-profit-calculator" name="Crypto Profit Calculator" description="Enter buy price, sell price and position size to see profit, loss and percentage return, with fees taken off both ends of the trade." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="crypto-profit">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

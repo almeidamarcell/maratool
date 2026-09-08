@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What is the difference between an inner and a left join?', acceptedAnswer: { '@type': 'Answer', text: 'Inner keeps only rows matched on both sides. Left keeps every row from the left table, filling the right side with NULL where there is no match.' } },
+      { '@type': 'Question', name: 'Why did my join multiply the row count?', acceptedAnswer: { '@type': 'Answer', text: 'Because the join key is not unique on one side. Each left row pairs with every match, so a one-to-many join returns the many count, not the one.' } },
+      { '@type': 'Question', name: 'Where do conditions go, WHERE or ON?', acceptedAnswer: { '@type': 'Answer', text: 'Filters on the left table go in WHERE. A filter on the right table of a left join must go in ON, or the NULLs get filtered out and the join behaves as inner.' } },
+      { '@type': 'Question', name: 'Is the generated SQL portable?', acceptedAnswer: { '@type': 'Answer', text: 'It sticks to standard syntax, which runs on Postgres, MySQL and SQLite. Vendor-specific functions and dialect quirks are yours to add.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Pick the tables and columns you want.',
+  'Add joins and where conditions.',
+  'Copy the generated SELECT statement.',
+]
+const faq = [
+  { q: 'What is the difference between an inner and a left join?', a: 'Inner keeps only rows matched on both sides. Left keeps every row from the left table, filling the right side with NULL where there is no match.' },
+  { q: 'Why did my join multiply the row count?', a: 'Because the join key is not unique on one side. Each left row pairs with every match, so a one-to-many join returns the many count, not the one.' },
+  { q: 'Where do conditions go, WHERE or ON?', a: 'Filters on the left table go in WHERE. A filter on the right table of a left join must go in ON, or the NULLs get filtered out and the join behaves as inner.' },
+  { q: 'Is the generated SQL portable?', a: 'It sticks to standard syntax, which runs on Postgres, MySQL and SQLite. Vendor-specific functions and dialect quirks are yours to add.' },
+]
 const relatedTools = [{ slug: 'sql-formatter', name: 'sql-formatter' }, { slug: 'sql-create-table-generator', name: 'sql-create-table-generator' }, { slug: 'csv-to-sql', name: 'Convert CSV to SQL INSERT Statements' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="sql-query-builder" name="SQL Query Builder — SELECT Generator" description="SQL Query Builder — SELECT Generator. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="sql-query-builder" name="SQL Query Builder — SELECT Generator" description="Assemble a SELECT from tables, columns, joins and conditions and read the SQL it produces, which is a faster way to learn joins than staring at syntax." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="sql-query">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

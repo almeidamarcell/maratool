@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How does it make the GIF longer?', acceptedAnswer: { '@type': 'Answer', text: 'By repeating the existing frame sequence until the target length is reached. No frames are invented, so the motion is identical, it just loops more times.' } },
+      { '@type': 'Question', name: 'What if the target is not a whole number of loops?', acceptedAnswer: { '@type': 'Answer', text: 'The last repetition is cut where the target lands, so a 3 second loop extended to 10 seconds gives three full passes and a partial fourth.' } },
+      { '@type': 'Question', name: 'Does the file size grow with the duration?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, roughly linearly, because each repeat writes the frames again. A 10x extension gives you something close to a 10x file.' } },
+      { '@type': 'Question', name: 'Why not just set the loop count instead?', acceptedAnswer: { '@type': 'Answer', text: 'Loop count is a player hint that some contexts ignore, and it cannot give a fixed running time. Baking the repeats in guarantees the duration.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want to run longer.',
+  'Enter the target duration in seconds.',
+  'Click Process and download the extended loop.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How does it make the GIF longer?', a: 'By repeating the existing frame sequence until the target length is reached. No frames are invented, so the motion is identical, it just loops more times.' },
+  { q: 'What if the target is not a whole number of loops?', a: 'The last repetition is cut where the target lands, so a 3 second loop extended to 10 seconds gives three full passes and a partial fourth.' },
+  { q: 'Does the file size grow with the duration?', a: 'Yes, roughly linearly, because each repeat writes the frames again. A 10x extension gives you something close to a 10x file.' },
+  { q: 'Why not just set the loop count instead?', a: 'Loop count is a player hint that some contexts ignore, and it cannot give a fixed running time. Baking the repeats in guarantees the duration.' },
 ]
 
 const relatedTools = [

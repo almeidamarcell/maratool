@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'When is a data URI worth it?', acceptedAnswer: { '@type': 'Answer', text: 'For small assets: icons, a 1x1 spacer, a tiny background pattern. It saves a request, which matters most on a page that would otherwise fetch a dozen of them.' } },
+      { '@type': 'Question', name: 'Why does the string get so long?', acceptedAnswer: { '@type': 'Answer', text: 'Base64 encodes three bytes into four characters, so the text is about a third larger than the file. A 40 KB image becomes roughly 54 KB of markup.' } },
+      { '@type': 'Question', name: 'Does it hurt caching?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, which is the main cost. An inlined image is re-downloaded with the page every time instead of being cached on its own, so it is the wrong choice above a few kilobytes.' } },
+      { '@type': 'Question', name: 'Can I inline an SVG this way?', acceptedAnswer: { '@type': 'Answer', text: 'You can, though for SVG a URL-encoded data URI is smaller than base64, and pasting the SVG markup straight into the HTML is usually smaller still.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop a PNG, JPG, SVG or WebP.',
+  'Copy the generated data URI.',
+  'Paste it into a CSS background or an img src.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'When is a data URI worth it?', a: 'For small assets: icons, a 1x1 spacer, a tiny background pattern. It saves a request, which matters most on a page that would otherwise fetch a dozen of them.' },
+  { q: 'Why does the string get so long?', a: 'Base64 encodes three bytes into four characters, so the text is about a third larger than the file. A 40 KB image becomes roughly 54 KB of markup.' },
+  { q: 'Does it hurt caching?', a: 'Yes, which is the main cost. An inlined image is re-downloaded with the page every time instead of being cached on its own, so it is the wrong choice above a few kilobytes.' },
+  { q: 'Can I inline an SVG this way?', a: 'You can, though for SVG a URL-encoded data URI is smaller than base64, and pasting the SVG markup straight into the HTML is usually smaller still.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="image-to-datauri" name="Image to Data URI Converter" description="Image to Data URI Converter. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="image-to-datauri" name="Image to Data URI Converter" description="Encode a PNG, JPG, SVG, or WebP as a base64 data URI you can paste straight into a CSS background or an img src. One less HTTP request." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;" data-ui="image-to-datauri">
         <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
         <div id="ez-root" data-slug="image-to-datauri"></div>

@@ -4,7 +4,7 @@ import Layout from '../components/Layout.astro'
 import ToolShell from '../components/ToolShell.astro'
 
 const seo = {
-  title: 'AI Token Counter — Count tokens for GPT, Claude & Gemini | maratool',
+  title: 'AI Token Counter — GPT, Claude & Gemini | maratool',
   description: 'Count AI tokens for GPT-4o, Claude, and Gemini instantly. Paste text and see estimated token count, word count, and character count. Free, runs in your browser.',
   canonical: 'https://maratool.com/ai-token-calculator',
   schema: {
@@ -41,10 +41,10 @@ const seo = {
 
 const howTo = ['Select the AI model you plan to use.', 'Paste or type your prompt or text into the box.', 'Token count, word count, and character count update instantly.']
 const faq = [
-  { q: 'How are AI tokens counted?', a: 'This tool estimates tokens using character and word counts calibrated per model. GPT models average ~4 characters per token. For exact counts, use the provider API tokenizer.' },
-  { q: 'Why does token count matter?', a: 'LLM APIs charge per token. Knowing your prompt size helps you stay within context limits and estimate costs.' },
-  { q: 'Which models are supported?', a: 'GPT-4o, GPT-4o mini, GPT-4, GPT-3.5 Turbo, Claude Sonnet, Claude Opus, Gemini Pro, and Llama 3.' },
-  { q: 'Is my text sent to a server?', a: 'No. Token counting runs entirely in your browser.' },
+  { q: 'How are AI tokens counted?', a: 'This tool estimates tokens using character and word counts calibrated per model. GPT models average ~4 characters per token; Claude models use a slightly different ratio. For exact counts, use the provider API tokenizer.' },
+  { q: 'Why does token count matter?', a: 'LLM APIs charge per token. Knowing your prompt size helps you stay within context limits and estimate costs before sending a request.' },
+  { q: 'Which models are supported?', a: 'GPT-4o, GPT-4o mini, GPT-4, GPT-3.5 Turbo, Claude Sonnet, Claude Opus, Gemini Pro, and Llama 3. Select a model to apply its tokenization estimate.' },
+  { q: 'Is my text sent to a server?', a: 'No. Token counting runs entirely in your browser. Your text never leaves your device.' },
 ]
 const relatedTools = [
   { slug: 'ai-cost-calculator', name: 'AI API Cost Calculator' },

@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why PNG rather than JPG?', acceptedAnswer: { '@type': 'Answer', text: 'PNG is lossless, so text edges, tables and line art stay sharp. JPG puts a halo around high contrast edges, which is most of what a document page contains.' } },
+      { '@type': 'Question', name: 'Are the files bigger?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, often several times. That is the trade for keeping edges clean. For photographic pages with no type, JPG is the better choice.' } },
+      { '@type': 'Question', name: 'Does transparency come through?', acceptedAnswer: { '@type': 'Answer', text: 'Pages render onto a white background, matching how the document prints, rather than leaving the page background transparent.' } },
+      { '@type': 'Question', name: 'Can I convert only one page?', acceptedAnswer: { '@type': 'Answer', text: 'Type that page number in the range box. Leaving it blank renders the whole document, which on a long PDF takes a while and uses a lot of memory.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the PDF you want rendered losslessly.',
+  'Type a page range, or leave it blank for all pages.',
+  'Save the pages as separate PNG files.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why PNG rather than JPG?', a: 'PNG is lossless, so text edges, tables and line art stay sharp. JPG puts a halo around high contrast edges, which is most of what a document page contains.' },
+  { q: 'Are the files bigger?', a: 'Yes, often several times. That is the trade for keeping edges clean. For photographic pages with no type, JPG is the better choice.' },
+  { q: 'Does transparency come through?', a: 'Pages render onto a white background, matching how the document prints, rather than leaving the page background transparent.' },
+  { q: 'Can I convert only one page?', a: 'Type that page number in the range box. Leaving it blank renders the whole document, which on a long PDF takes a while and uses a lot of memory.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="pdf-to-png" name="PDF to PNG Converter Online" description="PDF to PNG Converter Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="pdf-to-png" name="PDF to PNG Converter Online" description="Render document pages as lossless PNGs, which keeps text edges and line art sharp where JPG would smear them. Export one page or all of them." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;" data-ui="pdf-to-png">
         <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
         <div id="ez-root" data-slug="pdf-to-png"></div>

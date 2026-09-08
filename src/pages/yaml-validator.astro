@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why are tabs a problem in YAML?', acceptedAnswer: { '@type': 'Answer', text: 'The spec forbids them for indentation. An editor that inserts a tab produces a file that looks correctly aligned and fails to parse, which is the classic YAML afternoon.' } },
+      { '@type': 'Question', name: 'Why did my value become true?', acceptedAnswer: { '@type': 'Answer', text: 'YAML 1.1 reads yes, no, on and off as booleans. A country code of NO and a version number of 1.10 are both famous casualties. Quote anything ambiguous.' } },
+      { '@type': 'Question', name: 'What is the difference between a list and a map here?', acceptedAnswer: { '@type': 'Answer', text: 'A dash starts a list item; a key with a colon starts a map entry. Mixing them at the same indentation level is the other common parse failure.' } },
+      { '@type': 'Question', name: 'Does valid YAML mean my config is correct?', acceptedAnswer: { '@type': 'Answer', text: 'Only that it parses. Whether the keys are the ones your tool expects is a schema question this does not answer.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the YAML you want checked.',
+  'Read the parse result or the error position.',
+  'Fix the indentation and re-check.',
+]
+const faq = [
+  { q: 'Why are tabs a problem in YAML?', a: 'The spec forbids them for indentation. An editor that inserts a tab produces a file that looks correctly aligned and fails to parse, which is the classic YAML afternoon.' },
+  { q: 'Why did my value become true?', a: 'YAML 1.1 reads yes, no, on and off as booleans. A country code of NO and a version number of 1.10 are both famous casualties. Quote anything ambiguous.' },
+  { q: 'What is the difference between a list and a map here?', a: 'A dash starts a list item; a key with a colon starts a map entry. Mixing them at the same indentation level is the other common parse failure.' },
+  { q: 'Does valid YAML mean my config is correct?', a: 'Only that it parses. Whether the keys are the ones your tool expects is a schema question this does not answer.' },
+]
 const relatedTools = [{ slug: 'yaml-to-json', name: 'yaml-to-json' }, { slug: 'json-formatter', name: 'json-formatter' }, { slug: 'toml-converter', name: 'TOML to JSON Converter' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="yaml-validator" name="YAML Validator Online" description="YAML Validator Online. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="yaml-validator" name="YAML Validator Online" description="Check YAML parses, and catch the indentation and tab errors that make a config file fail at deploy time rather than at the moment you saved it." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <label class="tool-label" for="w4-in">Input</label>
         <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>

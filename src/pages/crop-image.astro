@@ -46,10 +46,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'How do I crop to an exact size?', a: 'Type the width and height into the numeric fields. The selection box redraws to match, and you can drag it into place.' },
-  { q: 'Can I lock the crop to a square or 16:9?', a: 'Yes. Pick a ratio from the menu and the box keeps that shape while you drag a corner.' },
-  { q: 'Does cropping lose quality?', a: 'The kept pixels are copied at full resolution. Save as PNG if you want no re-encoding at all.' },
-  { q: 'Is my photo uploaded to a server?', a: 'No. The crop happens on a canvas in your browser.' },
+  { q: 'How do I crop an image to an exact size?', a: 'Type the width and height you want into the numeric fields under the preview. The selection box redraws to match, and you can then drag it to the part of the photo you want to keep.' },
+  { q: 'Can I crop to a square or a 16:9 ratio?', a: 'Yes. Pick 1:1, 4:3, 16:9, or 3:2 from the ratio menu. The selection then keeps that shape while you drag a corner handle. Choose Free to crop to any shape.' },
+  { q: 'Does cropping lose quality?', a: 'The kept pixels are copied at full resolution, so nothing is scaled or blurred. Saving as JPEG re-encodes the crop, which is why PNG is offered for a lossless result.' },
+  { q: 'Is my photo uploaded to a server?', a: 'No. The image is decoded and cropped with the Canvas API on your own device, and the file never leaves the browser tab.' },
 ]
 
 const relatedTools = [

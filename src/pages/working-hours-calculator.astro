@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'How do I handle a shift past midnight?', acceptedAnswer: { '@type': 'Answer', text: 'Enter it as ending the following day. Treating 22:00 to 06:00 as a same-day range gives a negative span, which is the usual timesheet error.' } },
+      { '@type': 'Question', name: 'Should unpaid breaks be deducted?', acceptedAnswer: { '@type': 'Answer', text: 'If they are unpaid, yes, and most jurisdictions require a break to be logged once a shift passes a threshold. Enter it so the total reflects paid time.' } },
+      { '@type': 'Question', name: 'Why decimal hours rather than minutes?', acceptedAnswer: { '@type': 'Answer', text: 'Because payroll multiplies by an hourly rate. Seven hours forty five minutes is 7.75, not 7.45, and that mistake shows up in a lot of hand-built timesheets.' } },
+      { '@type': 'Question', name: 'Does it work out overtime?', acceptedAnswer: { '@type': 'Answer', text: 'It gives you the total. Overtime thresholds and multipliers vary by contract and country, so apply your own rule to the number it produces.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Enter start and end times for each day.',
+  'Subtract the break lengths.',
+  'Read the daily and weekly totals.',
+]
+const faq = [
+  { q: 'How do I handle a shift past midnight?', a: 'Enter it as ending the following day. Treating 22:00 to 06:00 as a same-day range gives a negative span, which is the usual timesheet error.' },
+  { q: 'Should unpaid breaks be deducted?', a: 'If they are unpaid, yes, and most jurisdictions require a break to be logged once a shift passes a threshold. Enter it so the total reflects paid time.' },
+  { q: 'Why decimal hours rather than minutes?', a: 'Because payroll multiplies by an hourly rate. Seven hours forty five minutes is 7.75, not 7.45, and that mistake shows up in a lot of hand-built timesheets.' },
+  { q: 'Does it work out overtime?', a: 'It gives you the total. Overtime thresholds and multipliers vary by contract and country, so apply your own rule to the number it produces.' },
+]
 const relatedTools = [{ slug: 'salary-converter', name: 'salary-converter' }, { slug: 'contractor-rate-calculator', name: 'contractor-rate-calculator' }, { slug: 'business-days-calculator', name: 'Business Days Calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="working-hours-calculator" name="Working Hours Calculator" description="Working Hours Calculator. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="working-hours-calculator" name="Working Hours Calculator" description="Add up hours worked from start and end times across a week, subtracting breaks, so a timesheet total is arithmetic rather than guesswork." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="working-hours">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

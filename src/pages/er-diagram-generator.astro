@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What input does it expect?', acceptedAnswer: { '@type': 'Answer', text: 'Table definitions with their columns and foreign keys. The relationships come from the foreign keys, so a schema without them produces boxes and no lines.' } },
+      { '@type': 'Question', name: 'What do the crow\'s feet mean?', acceptedAnswer: { '@type': 'Answer', text: 'The many end of a relationship. A line with a single mark at one end and a fork at the other reads as one row on the left to many on the right.' } },
+      { '@type': 'Question', name: 'Will it show junction tables sensibly?', acceptedAnswer: { '@type': 'Answer', text: 'They appear as their own entity with two relationships, which is what they are. Many-to-many is not drawn as a single line because the database does not store it that way.' } },
+      { '@type': 'Question', name: 'Why bother diagramming an existing database?', acceptedAnswer: { '@type': 'Answer', text: 'Because the shape of the joins is the thing nobody can hold in their head past about eight tables, and it is exactly what a new person needs on day one.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste your schema or table definitions.',
+  'The entities and relationships are drawn.',
+  'Save or screenshot the diagram.',
+]
+const faq = [
+  { q: 'What input does it expect?', a: 'Table definitions with their columns and foreign keys. The relationships come from the foreign keys, so a schema without them produces boxes and no lines.' },
+  { q: 'What do the crow\'s feet mean?', a: 'The many end of a relationship. A line with a single mark at one end and a fork at the other reads as one row on the left to many on the right.' },
+  { q: 'Will it show junction tables sensibly?', a: 'They appear as their own entity with two relationships, which is what they are. Many-to-many is not drawn as a single line because the database does not store it that way.' },
+  { q: 'Why bother diagramming an existing database?', a: 'Because the shape of the joins is the thing nobody can hold in their head past about eight tables, and it is exactly what a new person needs on day one.' },
+]
 const relatedTools = [{ slug: 'sql-create-table-generator', name: 'sql-create-table-generator' }, { slug: 'sql-formatter', name: 'sql-formatter' }, { slug: 'mongo-to-sql', name: 'Convert MongoDB JSON to SQL' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="er-diagram-generator" name="ER Diagram Generator from Schema" description="ER Diagram Generator from Schema. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="er-diagram-generator" name="ER Diagram Generator from Schema" description="Paste a schema and get an entity relationship diagram back, with the foreign keys drawn as the links between tables rather than left in the DDL." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="er-diagram">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

@@ -29,6 +29,20 @@ function metaDescription(src) {
   return m ? m[1].replace(/\\'/g, "'") : null
 }
 
+// HealthCalc/ScoreCalc pages have no `seo` literal — the meta comes in as a
+// component prop. They were exempted from the length check for that reason,
+// and 89 of the 127 drifted under 140 chars while the suite stayed green.
+// Those are the pages carrying most of the site's search impressions, so read
+// the prop instead of skipping the page.
+function propMetaDescription(src) {
+  const m = src.match(/\bmetaDescription="([^"]*)"/)
+  return m ? m[1] : null
+}
+
+function anyMetaDescription(src) {
+  return metaDescription(src) ?? propMetaDescription(src)
+}
+
 function usesHealthCalc(src) {
   return /from '\.\.\/components\/(HealthCalc|ScoreCalc)\.astro'/.test(src)
 }
@@ -108,8 +122,8 @@ describe('meta descriptions', () => {
   test('every live tool page description is 140–160 chars', () => {
     const offenders = []
     for (const tool of liveTools) {
-      const desc = metaDescription(pageSrc(tool.slug))
-      if (desc === null) continue // HealthCalc pages pass meta via component props
+      const desc = anyMetaDescription(pageSrc(tool.slug))
+      if (desc === null) continue // caught by the parse test below
       if (desc.length < 140 || desc.length > 160) {
         offenders.push(`${tool.slug}: ${desc.length}`)
       }
@@ -117,16 +131,23 @@ describe('meta descriptions', () => {
     expect(offenders, `descriptions outside 140–160:\n${offenders.join('\n')}`).toEqual([])
   })
 
-  test('only HealthCalc pages are exempt from the description check', () => {
+  test('every live tool page exposes a parsable description', () => {
     // Without this, a page whose seo block stops matching the regex drops out
     // of the length check silently instead of failing.
     const unparsed = []
     for (const tool of liveTools) {
-      const src = pageSrc(tool.slug)
-      if (usesHealthCalc(src)) continue
-      if (metaDescription(src) === null) unparsed.push(tool.slug)
+      if (anyMetaDescription(pageSrc(tool.slug)) === null) unparsed.push(tool.slug)
     }
-    expect(unparsed, `pages whose seo.description could not be parsed: ${unparsed.join(', ')}`).toEqual([])
+    expect(unparsed, `pages with no parsable meta description: ${unparsed.join(', ')}`).toEqual([])
+  })
+
+  test('the HealthCalc prop form is actually being checked', () => {
+    // A floor, so a regex break cannot quietly empty the check above.
+    const viaProp = liveTools.filter(t => {
+      const src = pageSrc(t.slug)
+      return usesHealthCalc(src) && propMetaDescription(src) !== null
+    })
+    expect(viaProp.length).toBeGreaterThan(100)
   })
 })
 
@@ -171,6 +192,19 @@ describe('blog descriptions do not restate the tool page', () => {
       .filter(p => p.description.length < 140 || p.description.length > 160)
       .map(p => `${p.slug}: ${p.description.length}`)
     expect(offenders, `blog descriptions outside 140-160:\n${offenders.join('\n')}`).toEqual([])
+  })
+
+  // Both are humanizer rules CLAUDE.md requires of blog prose, and the meta
+  // description is the first prose Google shows. The 280 rewritten in #128
+  // followed them; 13 older posts had not been touched and still did not.
+  test('no blog description uses an em dash', () => {
+    const offenders = posts.filter(p => p.description.includes('—')).map(p => p.slug)
+    expect(offenders, `blog descriptions with an em dash:\n${offenders.join('\n')}`).toEqual([])
+  })
+
+  test('no blog description ends on the "no upload, no watermark" negation', () => {
+    const offenders = posts.filter(p => /no upload, no watermark/i.test(p.description)).map(p => p.slug)
+    expect(offenders, `blog descriptions with the tail negation:\n${offenders.join('\n')}`).toEqual([])
   })
 
   test('no blog description paraphrases its own tool page', () => {
@@ -269,7 +303,12 @@ describe('no two pages share a meta description', () => {
         // Dynamic routes build their seo block from data, so they have no
         // literal to compare and drop out here by design.
         const title = src.match(/const seo = \{[\s\S]*?\n {2}title:\s*\n?\s*'((?:[^'\\]|\\.)*)'/)
-        found.push({ file: rel, title: title ? title[1] : null, description: metaDescription(src) })
+        const propTitle = src.match(/\bmetaTitle="([^"]*)"/)
+        found.push({
+          file: rel,
+          title: title ? title[1].replace(/\\'/g, "'") : propTitle ? propTitle[1] : null,
+          description: anyMetaDescription(src),
+        })
       }
     }
     walk('src/pages')
@@ -305,6 +344,28 @@ describe('no two pages share a meta description', () => {
   test('titles are unique across every page with a literal seo block', () => {
     const dupes = dupesOf('title')
     expect(dupes, `duplicate <title> values:\n${dupes.join('\n')}`).toEqual([])
+  })
+
+  // Google renders roughly 580px of title, about 60-65 characters. Past that
+  // the tail is replaced with an ellipsis, and the tail is where these titles
+  // put the qualifier that separates them from a competitor. 81 hand-written
+  // pages ran over, up to 83 characters; exercise pages already had this
+  // budget enforced in exercise-pages.test.js.
+  test('titles fit the SERP budget', () => {
+    const MAX = 65
+    const over = pages
+      .filter(p => p.title && p.title.length > MAX)
+      .map(p => `${p.file}: ${p.title.length} — ${p.title}`)
+    expect(over, `titles over ${MAX} chars:\n${over.join('\n')}`).toEqual([])
+  })
+
+  // Tool and blog pages end "… | maratool"; the 15 short hub titles use
+  // "… — maratool". Either is fine, dropping the brand entirely is not.
+  test('every page keeps the brand suffix', () => {
+    const missing = pages
+      .filter(p => p.title && !/ [|—] maratool$/.test(p.title))
+      .map(p => `${p.file}: ${p.title}`)
+    expect(missing, `titles with no brand suffix:\n${missing.join('\n')}`).toEqual([])
   })
 })
 
@@ -457,8 +518,20 @@ describe('sitemap lastmod is real, not the build clock', () => {
     const invented = dates.filter(d => !known.has(d))
     expect(invented, 'resolver returned dates absent from the snapshot — it fell back to the clock').toEqual([])
 
-    // One shared date across the whole catalog is the exact production bug.
-    expect(new Set(dates).size).toBeGreaterThan(1)
-    expect(dates.filter(d => d === today).length / dates.length).toBeLessThan(0.5)
+    // The production bug collapses every page onto HEAD's date: one distinct
+    // value, 100% of pages dated today, nothing old left. Assert against that
+    // shape directly. The previous form capped today's share at 50%, which a
+    // release that legitimately edits half the catalog in one day also trips —
+    // and the branch that added this comment did exactly that. Each clause
+    // below still fails outright under the shallow-clone map.
+    const share = d => dates.filter(x => x === d).length / dates.length
+    const monthAgo = Date.now() - 30 * 864e5
+
+    expect(new Set(dates).size, 'every page shares one date — the git map came from a shallow clone').toBeGreaterThan(4)
+    expect(share(today), 'the whole catalog is dated today').toBeLessThan(0.9)
+    expect(
+      dates.filter(x => Date.parse(`${x}T00:00:00Z`) < monthAgo).length / dates.length,
+      'no page kept a date older than a month — history was discarded',
+    ).toBeGreaterThan(0.15)
   })
 })

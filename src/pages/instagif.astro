@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why does it have to be square?', acceptedAnswer: { '@type': 'Answer', text: 'It does not have to be, but 1:1 is the safest feed shape. A non-square animation gets cropped by the platform, and you have no say in where.' } },
+      { '@type': 'Question', name: 'What size should I export?', acceptedAnswer: { '@type': 'Answer', text: '480 by 480 is a good balance. Going much larger inflates the GIF without a visible gain, since the feed downsamples anyway.' } },
+      { '@type': 'Question', name: 'Does Instagram accept GIF uploads?', acceptedAnswer: { '@type': 'Answer', text: 'Not directly in the feed. Convert to MP4 after squaring it, or post through a tool that handles the conversion for you.' } },
+      { '@type': 'Question', name: 'Will the crop cut off my subject?', acceptedAnswer: { '@type': 'Answer', text: 'The frame is resized to the square you set rather than centre-cropped, so nothing is lost, though a very wide loop will look squashed. Crop it first if the shape is extreme.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want to post.',
+  'Set the square size in pixels, 480 is a good default.',
+  'Download the square loop.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why does it have to be square?', a: 'It does not have to be, but 1:1 is the safest feed shape. A non-square animation gets cropped by the platform, and you have no say in where.' },
+  { q: 'What size should I export?', a: '480 by 480 is a good balance. Going much larger inflates the GIF without a visible gain, since the feed downsamples anyway.' },
+  { q: 'Does Instagram accept GIF uploads?', a: 'Not directly in the feed. Convert to MP4 after squaring it, or post through a tool that handles the conversion for you.' },
+  { q: 'Will the crop cut off my subject?', a: 'The frame is resized to the square you set rather than centre-cropped, so nothing is lost, though a very wide loop will look squashed. Crop it first if the shape is extreme.' },
 ]
 
 const relatedTools = [

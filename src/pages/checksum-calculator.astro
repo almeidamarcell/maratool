@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Which algorithm should I compare against?', acceptedAnswer: { '@type': 'Answer', text: 'Whichever the publisher listed. SHA-256 is the current default; MD5 and SHA-1 still appear on older download pages and are fine for detecting corruption.' } },
+      { '@type': 'Question', name: 'Is MD5 still safe to use?', acceptedAnswer: { '@type': 'Answer', text: 'For spotting a truncated or corrupted download, yes. For proving a file was not tampered with, no, since MD5 collisions are cheap to produce.' } },
+      { '@type': 'Question', name: 'Does the file leave my machine?', acceptedAnswer: { '@type': 'Answer', text: 'No. The digest is computed in the page with the Web Crypto API, so a large or confidential file is never uploaded anywhere.' } },
+      { '@type': 'Question', name: 'Why does my checksum not match?', acceptedAnswer: { '@type': 'Answer', text: 'Most often an interrupted download, or comparing against the checksum of a different release. Re-download and check you are on the right version line.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Drop a file or paste text.',
+  'Read the MD5, SHA-1, SHA-256 and SHA-512 digests.',
+  'Compare against the published checksum.',
+]
+const faq = [
+  { q: 'Which algorithm should I compare against?', a: 'Whichever the publisher listed. SHA-256 is the current default; MD5 and SHA-1 still appear on older download pages and are fine for detecting corruption.' },
+  { q: 'Is MD5 still safe to use?', a: 'For spotting a truncated or corrupted download, yes. For proving a file was not tampered with, no, since MD5 collisions are cheap to produce.' },
+  { q: 'Does the file leave my machine?', a: 'No. The digest is computed in the page with the Web Crypto API, so a large or confidential file is never uploaded anywhere.' },
+  { q: 'Why does my checksum not match?', a: 'Most often an interrupted download, or comparing against the checksum of a different release. Re-download and check you are on the right version line.' },
+]
 const relatedTools = [{ slug: 'hash-generator', name: 'hash-generator' }, { slug: 'hmac-generator', name: 'hmac-generator' }, { slug: 'hash-compare', name: 'Compare Two Hashes Online' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="checksum-calculator" name="Checksum Calculator — SHA-256 & More" description="Checksum Calculator — SHA-256 & More. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="checksum-calculator" name="Checksum Calculator — SHA-256 & More" description="Hash a file or a string with MD5, SHA-1, SHA-256 or SHA-512 and compare it against a published checksum to confirm the download arrived intact." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="checksum">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

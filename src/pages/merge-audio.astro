@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Is silence added between tracks?', acceptedAnswer: { '@type': 'Answer', text: 'No. The files are joined end to end exactly as they are, so if you want a gap, add it to the source files before merging.' } },
+      { '@type': 'Question', name: 'Can I mix formats in one merge?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. MP3, WAV and OGG can be queued together and are decoded to a common format before being written out as one file.' } },
+      { '@type': 'Question', name: 'Does it re-encode everything?', acceptedAnswer: { '@type': 'Answer', text: 'The output is a single encode, so tracks that were already compressed go through one more pass. Merge from the highest quality sources you have.' } },
+      { '@type': 'Question', name: 'What if the tracks have different volumes?', acceptedAnswer: { '@type': 'Answer', text: 'They keep their own levels, so a quiet file stays quiet next to a loud one. Even them out with the boost volume tool before merging.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the MP3, WAV or OGG files.',
+  'Drag them into the order you want.',
+  'Click Process and download the single track.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Is silence added between tracks?', a: 'No. The files are joined end to end exactly as they are, so if you want a gap, add it to the source files before merging.' },
+  { q: 'Can I mix formats in one merge?', a: 'Yes. MP3, WAV and OGG can be queued together and are decoded to a common format before being written out as one file.' },
+  { q: 'Does it re-encode everything?', a: 'The output is a single encode, so tracks that were already compressed go through one more pass. Merge from the highest quality sources you have.' },
+  { q: 'What if the tracks have different volumes?', a: 'They keep their own levels, so a quiet file stays quiet next to a loud one. Even them out with the boost volume tool before merging.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="merge-audio" name="Merge Audio Files Online" description="Merge Audio Files Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="merge-audio" name="Merge Audio Files Online" description="Line up MP3, WAV, or OGG tracks in whatever order you want and stitch them into a single file with no silence dropped in between." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;" data-ui="merge-audio">
         <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
         <div id="ez-root" data-slug="merge-audio"></div>

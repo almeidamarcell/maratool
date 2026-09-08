@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How much smaller is the MP4?', acceptedAnswer: { '@type': 'Answer', text: 'Typically five to twenty times, because H.264 stores the difference between frames while GIF writes a full palette-indexed image for each one.' } },
+      { '@type': 'Question', name: 'Why do platforms prefer MP4?', acceptedAnswer: { '@type': 'Answer', text: 'Bandwidth. Twitter and Discord already convert uploaded GIFs to video on their side, so handing them an MP4 skips a re-encode and keeps the quality you chose.' } },
+      { '@type': 'Question', name: 'Does the MP4 loop?', acceptedAnswer: { '@type': 'Answer', text: 'Not by itself. Looping is a player attribute, so add the loop attribute on a video tag, or rely on the platform, which usually loops short clips.' } },
+      { '@type': 'Question', name: 'Is there audio?', acceptedAnswer: { '@type': 'Answer', text: 'No, GIF has no audio track so the MP4 comes out silent. Add a track afterwards with the add audio to video tool if you need one.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want as video.',
+  'Wait for the H.264 encode.',
+  'Download the MP4.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How much smaller is the MP4?', a: 'Typically five to twenty times, because H.264 stores the difference between frames while GIF writes a full palette-indexed image for each one.' },
+  { q: 'Why do platforms prefer MP4?', a: 'Bandwidth. Twitter and Discord already convert uploaded GIFs to video on their side, so handing them an MP4 skips a re-encode and keeps the quality you chose.' },
+  { q: 'Does the MP4 loop?', a: 'Not by itself. Looping is a player attribute, so add the loop attribute on a video tag, or rely on the platform, which usually loops short clips.' },
+  { q: 'Is there audio?', a: 'No, GIF has no audio track so the MP4 comes out silent. Add a track afterwards with the add audio to video tool if you need one.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="gif-to-mp4" name="Convert GIF to MP4 Online" description="Convert GIF to MP4 Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="gif-to-mp4" name="Convert GIF to MP4 Online" description="Turn an animated GIF into an MP4 a fraction of the size, which is the format Twitter, Discord, and most CMS uploads actually prefer." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
           <input type="file" id="ef-file-input" accept="image/gif" hidden />

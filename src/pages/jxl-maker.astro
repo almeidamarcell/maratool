@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What is JPEG XL good at?', acceptedAnswer: { '@type': 'Answer', text: 'Very high compression with optional lossless mode, plus it can re-encode existing JPEGs without a second quality loss. It was designed to replace JPEG, PNG and GIF at once.' } },
+      { '@type': 'Question', name: 'Can I put a JXL on a website?', acceptedAnswer: { '@type': 'Answer', text: 'Not reliably yet. Safari renders it; Chrome and Firefox do not without a flag. Treat it as an archive format and serve WebP or AVIF to visitors.' } },
+      { '@type': 'Question', name: 'Can I animate a single image?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Supply one photo and pick a motion, and the frames are generated from it rather than from a sequence you upload.' } },
+      { '@type': 'Question', name: 'How does it compare with AVIF?', acceptedAnswer: { '@type': 'Answer', text: 'AVIF usually wins on very low bitrates; JXL holds detail better at high quality and encodes faster. For the web today, AVIF has the broader support.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the frames, or one photo to animate.',
+  'Set the frame delay.',
+  'Download the animated .jxl file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What is JPEG XL good at?', a: 'Very high compression with optional lossless mode, plus it can re-encode existing JPEGs without a second quality loss. It was designed to replace JPEG, PNG and GIF at once.' },
+  { q: 'Can I put a JXL on a website?', a: 'Not reliably yet. Safari renders it; Chrome and Firefox do not without a flag. Treat it as an archive format and serve WebP or AVIF to visitors.' },
+  { q: 'Can I animate a single image?', a: 'Yes. Supply one photo and pick a motion, and the frames are generated from it rather than from a sequence you upload.' },
+  { q: 'How does it compare with AVIF?', a: 'AVIF usually wins on very low bitrates; JXL holds detail better at high quality and encodes faster. For the web today, AVIF has the broader support.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="jxl-maker" name="Animated JXL Maker Online" description="Animated JXL Maker Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="jxl-maker" name="Animated JXL Maker Online" description="Assemble a set of images into an animated JPEG XL, or animate one photo with zoom and pan motion. Set the frame delay, then download the file." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;" data-ui="jxl-maker">
         <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
         <div id="ez-root" data-slug="jxl-maker"></div>

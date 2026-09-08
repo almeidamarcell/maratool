@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why encode frames as JPEG XL?', acceptedAnswer: { '@type': 'Answer', text: 'Photo-quality stills at a fraction of PNG\'s size, with lossless mode available. For archiving a lot of frames it is the most efficient option here.' } },
+      { '@type': 'Question', name: 'Can I view a .jxl file?', acceptedAnswer: { '@type': 'Answer', text: 'Safari and macOS Preview open them. On Windows and Linux you will likely need a viewer with JXL support, or convert to PNG first.' } },
+      { '@type': 'Question', name: 'What frame rate should I pick?', acceptedAnswer: { '@type': 'Answer', text: 'Lower than the source unless you need every frame. 15 fps halves the output of 30 fps footage while keeping the motion legible.' } },
+      { '@type': 'Question', name: 'Is this for the web?', acceptedAnswer: { '@type': 'Answer', text: 'Not yet. Chrome and Firefox do not render JXL without a flag, so serve WebP or AVIF to visitors and keep JXL for storage.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the footage you want stored as JPEG XL.',
+  'Set the frame rate to sample at.',
+  'Download the JPEG XL output.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why encode frames as JPEG XL?', a: 'Photo-quality stills at a fraction of PNG\'s size, with lossless mode available. For archiving a lot of frames it is the most efficient option here.' },
+  { q: 'Can I view a .jxl file?', a: 'Safari and macOS Preview open them. On Windows and Linux you will likely need a viewer with JXL support, or convert to PNG first.' },
+  { q: 'What frame rate should I pick?', a: 'Lower than the source unless you need every frame. 15 fps halves the output of 30 fps footage while keeping the motion legible.' },
+  { q: 'Is this for the web?', a: 'Not yet. Chrome and Firefox do not render JXL without a flag, so serve WebP or AVIF to visitors and keep JXL for storage.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="video-to-jxl" name="Video to JXL Converter Online" description="Video to JXL Converter Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="video-to-jxl" name="Video to JXL Converter Online" description="Encode video frames as JPEG XL instead of PNG or JPG, for photo quality stills at a fraction of the file size. Accepts MP4, WebM, and MOV." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
           <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />

@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How much does WebP save over GIF?', acceptedAnswer: { '@type': 'Answer', text: 'Usually more than half, often much more. WebP allows lossy frames and inter-frame prediction, neither of which GIF has.' } },
+      { '@type': 'Question', name: 'Do browsers support animated WebP?', acceptedAnswer: { '@type': 'Answer', text: 'All current ones do, including Safari since version 14. It is the safest single-file animated format for the web today.' } },
+      { '@type': 'Question', name: 'Is the frame timing preserved?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, per-frame delays carry over, so the animation plays at the same pace. Frame count is unchanged too.' } },
+      { '@type': 'Question', name: 'When should I still use GIF?', acceptedAnswer: { '@type': 'Answer', text: 'When the destination will not take anything else. Email clients and some older forum software still only render GIF for inline animation.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want re-encoded.',
+  'Wait for the WebP encode.',
+  'Download the animated .webp file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How much does WebP save over GIF?', a: 'Usually more than half, often much more. WebP allows lossy frames and inter-frame prediction, neither of which GIF has.' },
+  { q: 'Do browsers support animated WebP?', a: 'All current ones do, including Safari since version 14. It is the safest single-file animated format for the web today.' },
+  { q: 'Is the frame timing preserved?', a: 'Yes, per-frame delays carry over, so the animation plays at the same pace. Frame count is unchanged too.' },
+  { q: 'When should I still use GIF?', a: 'When the destination will not take anything else. Email clients and some older forum software still only render GIF for inline animation.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="gif-to-webp" name="Convert GIF to WebP Online" description="Convert GIF to WebP Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="gif-to-webp" name="Convert GIF to WebP Online" description="Re-encode an animated GIF as animated WebP, which usually lands under half the file size while keeping the same frames and timing." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
           <input type="file" id="ef-file-input" accept="image/gif" hidden />

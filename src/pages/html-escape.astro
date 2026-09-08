@@ -46,10 +46,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'Which characters must be escaped in HTML?', a: 'The ampersand and less-than sign are mandatory in text; the greater-than sign and quotes are escaped by convention and are mandatory inside attribute values. This tool escapes all five by default.' },
-  { q: 'Does escaping HTML stop XSS?', a: 'It stops injection in HTML text and quoted attributes. It does nothing for script blocks, unquoted attributes, or a javascript: URL in an href, so escape at the point of output for that context.' },
-  { q: 'What is the difference between named, decimal, and hex entities?', a: 'Three spellings of the same character. A named entity is readable but limited to a fixed list; decimal and hex references work for any Unicode code point. All three decode here.' },
-  { q: 'Is unescaping done with innerHTML?', a: 'No. innerHTML would run any script or onerror handler in the input. Decoding uses a named-entity lookup table plus a regex for numeric references, so nothing is parsed as markup.' },
+  { q: 'Which characters must be escaped in HTML?', a: 'In element text you must escape the ampersand and the less-than sign; the greater-than sign is escaped by convention to avoid ambiguity. Inside an attribute value you must also escape whichever quote character delimits the attribute. Escaping all five of & < > double quote and apostrophe is the safe default and is what this tool does.' },
+  { q: 'Does escaping HTML stop XSS?', a: 'It stops injection in HTML text and quoted attribute contexts, which covers most cases. It does not help inside a script block, a style block, an unquoted attribute, or a URL attribute such as href, where a javascript: value is still dangerous. Escape at the point of output, in the context of that output.' },
+  { q: 'What is the difference between an entity, a decimal reference, and a hex reference?', a: 'They are three spellings of the same character. The copyright sign can be written as the named entity, as the decimal reference for code point 169, or as the hex reference for A9. Named entities are readable but only a fixed list exists; numeric references work for any code point. This tool decodes all three.' },
+  { q: 'Is unescaping done with innerHTML?', a: 'No. Assigning untrusted text to innerHTML to let the browser decode entities also executes any script tag or onerror handler in that text. Decoding here uses a lookup table for named entities plus a regular expression for the numeric forms, so no markup is ever parsed or run.' },
 ]
 
 const relatedTools = [

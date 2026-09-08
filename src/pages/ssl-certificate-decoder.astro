@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What is the SAN list and why does it matter?', acceptedAnswer: { '@type': 'Answer', text: 'Subject alternative names, the domains the certificate is actually valid for. Browsers ignore the common name entirely now, so a missing SAN entry is a hard failure.' } },
+      { '@type': 'Question', name: 'What is the difference between subject and issuer?', acceptedAnswer: { '@type': 'Answer', text: 'Subject is who the certificate is for, issuer is the authority that signed it. A certificate where the two match is self-signed.' } },
+      { '@type': 'Question', name: 'Does this verify the chain?', acceptedAnswer: { '@type': 'Answer', text: 'No. It decodes what is in the block you pasted. Whether the issuer is trusted and the chain is complete is a separate check against the intermediates.' } },
+      { '@type': 'Question', name: 'How do I get the certificate from a live site?', acceptedAnswer: { '@type': 'Answer', text: 'Run openssl s_client -connect host:443 and copy the block between BEGIN and END, or export it from the browser\'s certificate viewer.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste the certificate PEM block.',
+  'The fields are decoded and listed.',
+  'Read the subject, issuer, dates and SAN list.',
+]
+const faq = [
+  { q: 'What is the SAN list and why does it matter?', a: 'Subject alternative names, the domains the certificate is actually valid for. Browsers ignore the common name entirely now, so a missing SAN entry is a hard failure.' },
+  { q: 'What is the difference between subject and issuer?', a: 'Subject is who the certificate is for, issuer is the authority that signed it. A certificate where the two match is self-signed.' },
+  { q: 'Does this verify the chain?', a: 'No. It decodes what is in the block you pasted. Whether the issuer is trusted and the chain is complete is a separate check against the intermediates.' },
+  { q: 'How do I get the certificate from a live site?', a: 'Run openssl s_client -connect host:443 and copy the block between BEGIN and END, or export it from the browser\'s certificate viewer.' },
+]
 const relatedTools = [{ slug: 'pem-decoder', name: 'PEM Decoder — Parse PEM Blocks' }, { slug: 'certificate-expiration-checker', name: 'Certificate Expiration Checker' }, { slug: 'jwt-decoder', name: 'jwt-decoder' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="ssl-certificate-decoder" name="SSL Certificate Decoder — Paste PEM" description="SSL Certificate Decoder — Paste PEM. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="ssl-certificate-decoder" name="SSL Certificate Decoder — Paste PEM" description="Paste a certificate and read the subject, issuer, validity window, subject alternative names and key details in plain text." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="cert-decode">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

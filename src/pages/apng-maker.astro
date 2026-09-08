@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why use APNG instead of GIF?', acceptedAnswer: { '@type': 'Answer', text: 'GIF is capped at 256 colors and has 1-bit transparency, so soft edges get a halo. APNG carries a full 8-bit alpha channel and 24-bit color, which is why gradients and drop shadows survive.' } },
+      { '@type': 'Question', name: 'Can I make an APNG from one image?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Hand it a single photo and pick zoom, pan, or pulse, and the frames are generated from that one source instead of a sequence you supply.' } },
+      { '@type': 'Question', name: 'Where do animated PNGs actually play?', acceptedAnswer: { '@type': 'Answer', text: 'Chrome, Firefox, Safari and Edge all render APNG in an img tag. The gaps are older software: some chat clients and image editors still only decode the first frame.' } },
+      { '@type': 'Question', name: 'Does the file get bigger than a GIF?', acceptedAnswer: { '@type': 'Answer', text: 'Usually yes for photographic frames, because APNG stores full color. For flat graphics with few colors it often lands smaller, and it always looks cleaner at the edges.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the frames in order, or a single photo to animate.',
+  'Pick a motion preset and frame delay.',
+  'Click Process and download the .apng file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why use APNG instead of GIF?', a: 'GIF is capped at 256 colors and has 1-bit transparency, so soft edges get a halo. APNG carries a full 8-bit alpha channel and 24-bit color, which is why gradients and drop shadows survive.' },
+  { q: 'Can I make an APNG from one image?', a: 'Yes. Hand it a single photo and pick zoom, pan, or pulse, and the frames are generated from that one source instead of a sequence you supply.' },
+  { q: 'Where do animated PNGs actually play?', a: 'Chrome, Firefox, Safari and Edge all render APNG in an img tag. The gaps are older software: some chat clients and image editors still only decode the first frame.' },
+  { q: 'Does the file get bigger than a GIF?', a: 'Usually yes for photographic frames, because APNG stores full color. For flat graphics with few colors it often lands smaller, and it always looks cleaner at the edges.' },
 ]
 
 const relatedTools = [

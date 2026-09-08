@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why not just convert the price at the spot rate?', acceptedAnswer: { '@type': 'Answer', text: 'Because the spot rate is not what you receive. Your processor takes a percentage and applies its own rate, so pricing at spot quietly eats the margin.' } },
+      { '@type': 'Question', name: 'What fee should I assume?', acceptedAnswer: { '@type': 'Answer', text: 'Most card processors take somewhere near 3 percent on a cross-border sale, plus a fixed amount per transaction. Check your own contract rather than assuming.' } },
+      { '@type': 'Question', name: 'Should I add a buffer for rate movement?', acceptedAnswer: { '@type': 'Answer', text: 'If your prices are fixed for a quarter, yes. A few percent of headroom absorbs normal movement without needing a repricing exercise every month.' } },
+      { '@type': 'Question', name: 'Is margin the same as markup?', acceptedAnswer: { '@type': 'Answer', text: 'No, and mixing them up is the common error. Margin is profit over selling price, markup is profit over cost, so a 50 percent markup is only a 33 percent margin.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Enter your cost and the exchange rate.',
+  'Add the processor fee and the margin you want.',
+  'Read the selling price it implies.',
+]
+const faq = [
+  { q: 'Why not just convert the price at the spot rate?', a: 'Because the spot rate is not what you receive. Your processor takes a percentage and applies its own rate, so pricing at spot quietly eats the margin.' },
+  { q: 'What fee should I assume?', a: 'Most card processors take somewhere near 3 percent on a cross-border sale, plus a fixed amount per transaction. Check your own contract rather than assuming.' },
+  { q: 'Should I add a buffer for rate movement?', a: 'If your prices are fixed for a quarter, yes. A few percent of headroom absorbs normal movement without needing a repricing exercise every month.' },
+  { q: 'Is margin the same as markup?', a: 'No, and mixing them up is the common error. Margin is profit over selling price, markup is profit over cost, so a 50 percent markup is only a 33 percent margin.' },
+]
 const relatedTools = [{ slug: 'profit-margin-calculator', name: 'profit-margin-calculator' }, { slug: 'pricing-calculator', name: 'pricing-calculator' }, { slug: 'vat-calculator', name: 'vat-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="currency-margin-calculator" name="Currency Margin Calculator" description="Currency Margin Calculator. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="currency-margin-calculator" name="Currency Margin Calculator" description="Work out the selling price that survives an exchange rate, a payment processor cut and the margin you actually want to keep on a cross-border sale." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="currency-margin">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

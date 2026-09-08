@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What discount rate should I use?', acceptedAnswer: { '@type': 'Answer', text: 'The return you could get elsewhere at similar risk. For company valuation that is usually the weighted average cost of capital; for a personal decision, your own hurdle rate.' } },
+      { '@type': 'Question', name: 'Why does the rate matter so much?', acceptedAnswer: { '@type': 'Answer', text: 'Because it compounds. Over ten years, moving from 8 to 12 percent cuts the present value of the final year\'s cash flow by more than a third.' } },
+      { '@type': 'Question', name: 'What about cash flows beyond the forecast?', acceptedAnswer: { '@type': 'Answer', text: 'Those go in a terminal value, which routinely makes up most of a valuation. Add it as a final year figure rather than pretending the business stops.' } },
+      { '@type': 'Question', name: 'Is a positive NPV enough to proceed?', acceptedAnswer: { '@type': 'Answer', text: 'It is necessary, not sufficient. A small positive number sits well inside the error bars of any forecast, so treat it as a close call rather than a green light.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Enter the projected cash flow for each year.',
+  'Set the discount rate.',
+  'Read the net present value and the yearly contributions.',
+]
+const faq = [
+  { q: 'What discount rate should I use?', a: 'The return you could get elsewhere at similar risk. For company valuation that is usually the weighted average cost of capital; for a personal decision, your own hurdle rate.' },
+  { q: 'Why does the rate matter so much?', a: 'Because it compounds. Over ten years, moving from 8 to 12 percent cuts the present value of the final year\'s cash flow by more than a third.' },
+  { q: 'What about cash flows beyond the forecast?', a: 'Those go in a terminal value, which routinely makes up most of a valuation. Add it as a final year figure rather than pretending the business stops.' },
+  { q: 'Is a positive NPV enough to proceed?', a: 'It is necessary, not sufficient. A small positive number sits well inside the error bars of any forecast, so treat it as a close call rather than a green light.' },
+]
 const relatedTools = [{ slug: 'roi-calculator', name: 'roi-calculator' }, { slug: 'cagr-calculator', name: 'cagr-calculator' }, { slug: 'compound-interest-calculator', name: 'compound-interest-calculator' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="dcf-calculator" name="DCF Calculator — Discounted Cash Flow NPV" description="DCF Calculator — Discounted Cash Flow NPV. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="dcf-calculator" name="DCF Calculator — Discounted Cash Flow NPV" description="Discount a stream of future cash flows back to today at a rate you choose, and see the net present value plus what each year contributes." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="dcf">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

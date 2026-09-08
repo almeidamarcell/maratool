@@ -47,9 +47,9 @@ const howTo = [
 
 const faq = [
   { q: 'How many days are there between two dates?', a: 'Enter both dates and the total appears immediately. The count is the number of calendar days you cross going from the first date to the second, so 1 March to 8 March is 7 days.' },
-  { q: 'Should I include the end date in the count?', a: 'Include it when you are counting days you occupy: hotel nights billed per day, vacation days, a rental period. Leave it out when you are measuring elapsed time between two moments.' },
+  { q: 'Should I include the end date in the count?', a: 'Include it when you are counting days you occupy, such as hotel nights billed per day, vacation days, or a rental period. Leave it out when you are measuring elapsed time between two moments.' },
   { q: 'Does the business days number skip public holidays?', a: 'No. It removes Saturdays and Sundays only. Public holidays vary by country and region, so subtract them yourself for the calendars you care about.' },
-  { q: 'Does daylight saving time change the number of days?', a: 'Not here. Both dates are compared at UTC midnight, so a 23-hour or 25-hour day caused by a clock change cannot push the result off by one — a common bug in timestamp subtraction.' },
+  { q: 'Does daylight saving time change the number of days?', a: 'Not here. Both dates are compared at UTC midnight, so a 23-hour or 25-hour day caused by a clock change cannot push the result off by one, which is a common bug in timestamp subtraction.' },
 ]
 
 const relatedTools = [

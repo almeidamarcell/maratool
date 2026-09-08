@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'Why PNG rather than JPG?', acceptedAnswer: { '@type': 'Answer', text: 'It is lossless, so the frame you get is exactly what the decoder produced. That matters if you are going to crop, key or composite it afterwards.' } },
+      { '@type': 'Question', name: 'How do I get every frame?', acceptedAnswer: { '@type': 'Answer', text: 'Set the interval to match the source frame rate. Be warned that a minute of 30 fps footage is 1800 lossless images and a lot of memory.' } },
+      { '@type': 'Question', name: 'Are the files numbered?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, in timestamp order, so the sequence can be fed straight back into the images to video tool or into an editor.' } },
+      { '@type': 'Question', name: 'Does the export match the video resolution?', acceptedAnswer: { '@type': 'Answer', text: 'It does, frames come out at the encoded size. Resize afterwards rather than expecting the export to upscale.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the video you want frames from.',
+  'Enter a timestamp, or an interval for a sequence.',
+  'Download the PNGs.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'Why PNG rather than JPG?', a: 'It is lossless, so the frame you get is exactly what the decoder produced. That matters if you are going to crop, key or composite it afterwards.' },
+  { q: 'How do I get every frame?', a: 'Set the interval to match the source frame rate. Be warned that a minute of 30 fps footage is 1800 lossless images and a lot of memory.' },
+  { q: 'Are the files numbered?', a: 'Yes, in timestamp order, so the sequence can be fed straight back into the images to video tool or into an editor.' },
+  { q: 'Does the export match the video resolution?', a: 'It does, frames come out at the encoded size. Resize afterwards rather than expecting the export to upscale.' },
 ]
 
 const relatedTools = [

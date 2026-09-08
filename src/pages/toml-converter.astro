@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'Why does anything use TOML?', acceptedAnswer: { '@type': 'Answer', text: 'It is meant to be edited by hand. Comments, unquoted keys and obvious section headers make a config file readable in a way JSON never manages.' } },
+      { '@type': 'Question', name: 'What does not survive the round trip?', acceptedAnswer: { '@type': 'Answer', text: 'Comments. JSON has no comment syntax, so converting TOML to JSON and back loses every one of them.' } },
+      { '@type': 'Question', name: 'How do TOML tables map to JSON?', acceptedAnswer: { '@type': 'Answer', text: 'A [section] header becomes a nested object, and [[array-of-tables]] becomes an array of objects. That is where most of the confusion between the two lives.' } },
+      { '@type': 'Question', name: 'Does it handle TOML dates?', acceptedAnswer: { '@type': 'Answer', text: 'TOML has real date and datetime types; JSON does not, so they come across as strings. Converting back gives you a string unless you retype them.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste TOML, or JSON to go the other way.',
+  'The converted output appears alongside.',
+  'Copy the result.',
+]
+const faq = [
+  { q: 'Why does anything use TOML?', a: 'It is meant to be edited by hand. Comments, unquoted keys and obvious section headers make a config file readable in a way JSON never manages.' },
+  { q: 'What does not survive the round trip?', a: 'Comments. JSON has no comment syntax, so converting TOML to JSON and back loses every one of them.' },
+  { q: 'How do TOML tables map to JSON?', a: 'A [section] header becomes a nested object, and [[array-of-tables]] becomes an array of objects. That is where most of the confusion between the two lives.' },
+  { q: 'Does it handle TOML dates?', a: 'TOML has real date and datetime types; JSON does not, so they come across as strings. Converting back gives you a string unless you retype them.' },
+]
 const relatedTools = [{ slug: 'yaml-to-json', name: 'yaml-to-json' }, { slug: 'json-formatter', name: 'json-formatter' }, { slug: 'xml-to-json', name: 'xml-to-json' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="toml-converter" name="TOML to JSON Converter" description="TOML to JSON Converter. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="toml-converter" name="TOML to JSON Converter" description="Convert TOML config into JSON and back, for when a tool wants one format and your config lives in the other." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <label class="tool-label" for="w4-in">Input</label>
         <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>

@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'How does it compare with a GIF of the same clip?', acceptedAnswer: { '@type': 'Answer', text: 'Usually well under half the size and noticeably sharper, because WebP is not limited to 256 colors and can code frames lossily.' } },
+      { '@type': 'Question', name: 'Does animated WebP work everywhere on the web?', acceptedAnswer: { '@type': 'Answer', text: 'In every current browser, Safari included since version 14. It is the safest single-file animated format to put in an img tag today.' } },
+      { '@type': 'Question', name: 'What frame rate should I choose?', acceptedAnswer: { '@type': 'Answer', text: '10 to 15 fps is the sweet spot for a short loop. Higher rates multiply the frame count for motion that most inline embeds are too small to show.' } },
+      { '@type': 'Question', name: 'Is there audio?', acceptedAnswer: { '@type': 'Answer', text: 'No, WebP is an image format. Use MP4 if the clip needs sound.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the clip you want as an animated WebP.',
+  'Set start, end, frame rate and output width.',
+  'Download the .webp file.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'How does it compare with a GIF of the same clip?', a: 'Usually well under half the size and noticeably sharper, because WebP is not limited to 256 colors and can code frames lossily.' },
+  { q: 'Does animated WebP work everywhere on the web?', a: 'In every current browser, Safari included since version 14. It is the safest single-file animated format to put in an img tag today.' },
+  { q: 'What frame rate should I choose?', a: '10 to 15 fps is the sweet spot for a short loop. Higher rates multiply the frame count for motion that most inline embeds are too small to show.' },
+  { q: 'Is there audio?', a: 'No, WebP is an image format. Use MP4 if the clip needs sound.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="video-to-webp" name="Video to WebP Converter Online" description="Video to WebP Converter Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="video-to-webp" name="Video to WebP Converter Online" description="Trim a clip range, set frame rate and output width, and export animated WebP. Sharper than a GIF at a fraction of the bytes for web embeds." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;">
         <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
           <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />

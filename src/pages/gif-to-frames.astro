@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What format are the frames?', acceptedAnswer: { '@type': 'Answer', text: 'PNG, numbered in playback order. PNG is lossless, so each frame comes out exactly as the GIF stored it with no second round of compression.' } },
+      { '@type': 'Question', name: 'Are the frame delays preserved anywhere?', acceptedAnswer: { '@type': 'Answer', text: 'The delays are timing metadata inside the GIF and do not survive as separate images. Note them before splitting if you plan to rebuild the animation.' } },
+      { '@type': 'Question', name: 'Can I get just one frame?', acceptedAnswer: { '@type': 'Answer', text: 'The extraction gives you all of them, then you keep the one you want. For a single still from a video rather than a GIF, use the video screenshot tool.' } },
+      { '@type': 'Question', name: 'How many frames can it handle?', acceptedAnswer: { '@type': 'Answer', text: 'Long animations work, but every frame is decoded and held in the page, so a several hundred frame GIF will use a lot of memory on a phone.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the GIF you want broken into stills.',
+  'Review the extracted frames as thumbnails.',
+  'Save them all as numbered PNG files.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What format are the frames?', a: 'PNG, numbered in playback order. PNG is lossless, so each frame comes out exactly as the GIF stored it with no second round of compression.' },
+  { q: 'Are the frame delays preserved anywhere?', a: 'The delays are timing metadata inside the GIF and do not survive as separate images. Note them before splitting if you plan to rebuild the animation.' },
+  { q: 'Can I get just one frame?', a: 'The extraction gives you all of them, then you keep the one you want. For a single still from a video rather than a GIF, use the video screenshot tool.' },
+  { q: 'How many frames can it handle?', a: 'Long animations work, but every frame is decoded and held in the page, so a several hundred frame GIF will use a lot of memory on a phone.' },
 ]
 
 const relatedTools = [

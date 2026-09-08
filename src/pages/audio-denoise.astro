@@ -22,25 +22,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. 100% free, no watermark, no sign-up. Everything runs in your browser.' } },
-      { '@type': 'Question', name: 'Does my file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. All processing happens locally on your device.' } },
-      { '@type': 'Question', name: 'What formats are supported?', acceptedAnswer: { '@type': 'Answer', text: 'See the upload area on the tool page for accepted formats.' } },
-      { '@type': 'Question', name: 'Is there a file size limit?', acceptedAnswer: { '@type': 'Answer', text: 'GIF tools: up to 50 MB. Video/audio tools: up to 200 MB in most browsers.' } },
+      { '@type': 'Question', name: 'What kind of noise does this remove?', acceptedAnswer: { '@type': 'Answer', text: 'Steady, continuous sound: tape hiss, 50 or 60 Hz mains hum, fan and air conditioner rumble. Anything with a constant spectrum across the recording.' } },
+      { '@type': 'Question', name: 'Will it remove a door slam or a cough?', acceptedAnswer: { '@type': 'Answer', text: 'No. One-off sounds share their frequencies with speech, so a filter that removed them would take the voice with it. Cut those sections out instead.' } },
+      { '@type': 'Question', name: 'Does the voice sound different afterwards?', acceptedAnswer: { '@type': 'Answer', text: 'Slightly. Subtracting a noise floor also thins the quietest part of the voice, which reads as a small loss of warmth. Heavier settings make it more obvious.' } },
+      { '@type': 'Question', name: 'What format do I get back?', acceptedAnswer: { '@type': 'Answer', text: 'An MP3. If you need to keep working on the track, denoise last, after any cutting or level changes, so you are not re-encoding twice.' } },
     ],
   },
 }
 
 const howTo = [
-  'Upload or drop your file.',
-  'Adjust settings if needed.',
-  'Click Process and download the result.',
+  'Drop the recording you want cleaned up.',
+  'Click Process and let the noise profile build.',
+  'Play the preview, then download the cleaned MP3.',
 ]
 
 const faq = [
-  { q: 'Is this tool free?', a: 'Yes. 100% free, no watermark, no sign-up.' },
-  { q: 'Does my file get uploaded?', a: 'No. Everything runs in your browser.' },
-  { q: 'What formats are supported?', a: 'Check the upload area on this page.' },
-  { q: 'Is there a file size limit?', a: 'GIF: 50 MB. Video/audio: typically 200 MB depending on browser memory.' },
+  { q: 'What kind of noise does this remove?', a: 'Steady, continuous sound: tape hiss, 50 or 60 Hz mains hum, fan and air conditioner rumble. Anything with a constant spectrum across the recording.' },
+  { q: 'Will it remove a door slam or a cough?', a: 'No. One-off sounds share their frequencies with speech, so a filter that removed them would take the voice with it. Cut those sections out instead.' },
+  { q: 'Does the voice sound different afterwards?', a: 'Slightly. Subtracting a noise floor also thins the quietest part of the voice, which reads as a small loss of warmth. Heavier settings make it more obvious.' },
+  { q: 'What format do I get back?', a: 'An MP3. If you need to keep working on the track, denoise last, after any cutting or level changes, so you are not re-encoding twice.' },
 ]
 
 const relatedTools = [
@@ -58,7 +58,7 @@ const breadcrumbs = [
 ---
 <Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
   <Layout>
-    <ToolShell slug="audio-denoise" name="Remove Audio Noise Online" description="Remove Audio Noise Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="audio-denoise" name="Remove Audio Noise Online" description="Strip constant hiss, mains hum, and air conditioner rumble out of a recording, then download the cleaned voice track as an MP3." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:420px;" data-ui="audio-denoise">
         <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
         <div id="ez-root" data-slug="audio-denoise"></div>

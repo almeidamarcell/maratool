@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What does beautifying change?', acceptedAnswer: { '@type': 'Answer', text: 'Whitespace only: one declaration per line, consistent indentation, and a space after each colon. Selectors, properties and values are untouched.' } },
+      { '@type': 'Question', name: 'Will it break my stylesheet?', acceptedAnswer: { '@type': 'Answer', text: 'No. CSS ignores whitespace outside of values, so the formatted output is functionally identical to what you pasted.' } },
+      { '@type': 'Question', name: 'Does it keep my comments?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Comments are preserved and re-indented with the rules they sit next to, so the file stays readable rather than losing its notes.' } },
+      { '@type': 'Question', name: 'Can it minify as well?', acceptedAnswer: { '@type': 'Answer', text: 'That is the other direction. Beautify while you are reading or editing, then minify as a build step before the stylesheet ships.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Paste minified or messy CSS.',
+  'The formatted output appears alongside it.',
+  'Copy the beautified stylesheet.',
+]
+const faq = [
+  { q: 'What does beautifying change?', a: 'Whitespace only: one declaration per line, consistent indentation, and a space after each colon. Selectors, properties and values are untouched.' },
+  { q: 'Will it break my stylesheet?', a: 'No. CSS ignores whitespace outside of values, so the formatted output is functionally identical to what you pasted.' },
+  { q: 'Does it keep my comments?', a: 'Yes. Comments are preserved and re-indented with the rules they sit next to, so the file stays readable rather than losing its notes.' },
+  { q: 'Can it minify as well?', a: 'That is the other direction. Beautify while you are reading or editing, then minify as a build step before the stylesheet ships.' },
+]
 const relatedTools = [{ slug: 'css-minifier', name: 'css-minifier' }, { slug: 'html-beautifier', name: 'html-beautifier' }, { slug: 'tailwind-cheatsheet', name: 'tailwind-cheatsheet' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="css-beautifier" name="CSS Beautifier Online" description="CSS Beautifier Online. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="css-beautifier" name="CSS Beautifier Online" description="Paste minified or badly indented CSS and get it back with one declaration per line, consistent indentation and the braces where you expect them." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:480px;">
         <label class="tool-label" for="w4-in">Input</label>
         <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>

@@ -31,16 +31,25 @@ const seo = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: [
-      { '@type': 'Question', name: 'Does this tool send data to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. Everything runs locally in your browser. Your data never leaves your device.' } },
-      { '@type': 'Question', name: 'Do I need an account?', acceptedAnswer: { '@type': 'Answer', text: 'No sign-up, no limits, no paywall.' } },
-      { '@type': 'Question', name: 'Can I use this offline?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, after the page loads once, the tool works without a network connection.' } },
-      { '@type': 'Question', name: 'Is this tool free?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, completely free with no usage limits.' } }
-    ]
+      { '@type': 'Question', name: 'What is the fr unit?', acceptedAnswer: { '@type': 'Answer', text: 'A fraction of the leftover space. Three columns at 1fr each split the row evenly, and 2fr 1fr gives the first column twice the remainder of the second.' } },
+      { '@type': 'Question', name: 'When should I use minmax?', acceptedAnswer: { '@type': 'Answer', text: 'When a track needs a floor and a ceiling, such as minmax(200px, 1fr) for a column that never goes narrower than 200 pixels but still grows.' } },
+      { '@type': 'Question', name: 'Grid or flexbox?', acceptedAnswer: { '@type': 'Answer', text: 'Grid when you are laying out in two dimensions at once. Flexbox when content flows along a single axis and you want it to wrap naturally.' } },
+      { '@type': 'Question', name: 'Does the generated CSS need prefixes?', acceptedAnswer: { '@type': 'Answer', text: 'No. Every browser in current use supports unprefixed CSS grid; the old -ms- syntax only matters if you still support Internet Explorer.' } },
+]
   }
 }
 
-const howTo = ['Enter or paste your input in the fields below.', 'Results update instantly as you type.', 'Use Copy to grab the output.']
-const faq = [{ q: 'Does this tool send data to a server?', a: 'No. Everything runs locally in your browser. Your data never leaves your device.' }, { q: 'Do I need an account?', a: 'No sign-up, no limits, no paywall.' }, { q: 'Can I use this offline?', a: 'Yes, after the page loads once, the tool works without a network connection.' }, { q: 'Is this tool free?', a: 'Yes, completely free with no usage limits.' }]
+const howTo = [
+  'Set the number of columns, rows and the gap.',
+  'Adjust the track sizes in the preview.',
+  'Copy the generated grid CSS.',
+]
+const faq = [
+  { q: 'What is the fr unit?', a: 'A fraction of the leftover space. Three columns at 1fr each split the row evenly, and 2fr 1fr gives the first column twice the remainder of the second.' },
+  { q: 'When should I use minmax?', a: 'When a track needs a floor and a ceiling, such as minmax(200px, 1fr) for a column that never goes narrower than 200 pixels but still grows.' },
+  { q: 'Grid or flexbox?', a: 'Grid when you are laying out in two dimensions at once. Flexbox when content flows along a single axis and you want it to wrap naturally.' },
+  { q: 'Does the generated CSS need prefixes?', a: 'No. Every browser in current use supports unprefixed CSS grid; the old -ms- syntax only matters if you still support Internet Explorer.' },
+]
 const relatedTools = [{ slug: 'flexbox-generator', name: 'Flexbox CSS Generator' }, { slug: 'css-minifier', name: 'css-minifier' }, { slug: 'px-to-rem', name: 'px-to-rem' }]
 const breadcrumbs = [
   { label: 'Home', href: '/' },
@@ -51,7 +60,7 @@ const breadcrumbs = [
 ---
 <Base {...seo}>
   <Layout>
-    <ToolShell slug="css-grid-generator" name="CSS Grid Generator" description="CSS Grid Generator. Free, instant, runs in your browser — no upload to server." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+    <ToolShell slug="css-grid-generator" name="CSS Grid Generator" description="Set columns, rows and gap visually and copy the grid-template-columns and grid-template-rows rules straight into your stylesheet." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
       <div class="tool-container" style="min-height:360px;" data-w4-ui="css-grid">
         <div id="w4-root"></div>
         <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>

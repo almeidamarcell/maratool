@@ -47,10 +47,10 @@ const howTo = [
 ]
 
 const faq = [
-  { q: 'Can this fetch my sitemap URL?', a: 'No. Paste the XML — browsers block cross-origin fetches.' },
-  { q: 'Does it check HTTP status codes?', a: 'No. Structure and URL format only. Live crawl checks need a server.' },
-  { q: 'What formats work?', a: '<urlset> and <sitemapindex> per sitemaps.org.' },
-  { q: 'Is data uploaded?', a: 'No. Runs locally in your browser.' },
+  { q: 'Can this fetch my sitemap from a URL?', a: 'No. Paste the XML content. Browsers cannot fetch sitemap files from other domains due to CORS.' },
+  { q: 'Does it check if URLs return 200?', a: 'No. It validates XML structure, URL format, and duplicates only. Checking HTTP status requires a server-side crawler.' },
+  { q: 'What sitemap formats are supported?', a: 'Standard <urlset> sitemaps and <sitemapindex> files per sitemaps.org.' },
+  { q: 'Is my sitemap uploaded?', a: 'No. Validation runs entirely in your browser.' },
 ]
 
 const relatedTools = [

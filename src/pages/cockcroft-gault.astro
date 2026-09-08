@@ -36,10 +36,10 @@ const seo = {
 }
 const howTo = ['Enter age, weight, serum creatinine, and sex.', 'CrCl and KDIGO CKD stage update instantly.', 'Use the copy button to copy results.']
 const faq = [
-  { q: 'What is the Cockcroft-Gault formula?', a: 'CrCl (mL/min) = ((140 − age) × weight in kg) / (72 × Cr in mg/dL). Multiply by 0.85 for females.' },
-  { q: 'When should I use Cockcroft-Gault vs CKD-EPI?', a: 'Cockcroft-Gault is still recommended by the FDA for drug dosing in renal impairment. CKD-EPI is preferred for CKD staging.' },
-  { q: 'Should I use actual or ideal body weight?', a: 'Use actual weight for underweight patients; consider ideal or adjusted weight in obesity to avoid overestimating clearance.' },
-  { q: 'What units does this calculator use?', a: 'Weight in kg, creatinine in mg/dL, age in years. Output is mL/min.' },
+  { q: 'What is the Cockcroft-Gault formula?', a: 'CrCl (mL/min) = ((140 − age) × weight in kg) / (72 × serum creatinine in mg/dL). For females, multiply by 0.85.' },
+  { q: 'When should I use Cockcroft-Gault vs CKD-EPI?', a: 'Cockcroft-Gault is still recommended by the FDA for drug dosing in renal impairment. CKD-EPI provides a more accurate eGFR for CKD staging and prognosis.' },
+  { q: 'Should I use actual or ideal body weight?', a: 'For underweight patients use actual weight; for overweight or obese patients many clinicians use ideal or adjusted body weight to avoid overestimating clearance.' },
+  { q: 'What units does this calculator use?', a: 'Weight in kilograms, serum creatinine in mg/dL, age in years. Output is mL/min.' },
 ]
 const relatedTools = [
   { slug: 'ckd-epi-creatinine', name: 'CKD-EPI 2021' },
