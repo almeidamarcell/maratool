@@ -372,3 +372,13 @@ Nunca cole a URL completa com a chave em arquivos versionados (este repo é open
 - Liste as tarefas abertas por coluna
 - Trabalhe no card indicado pelo usuário, ou sugira o mais prioritário
 - Ao concluir, resuma o que foi feito e sugira comentar no card do Fizzy
+
+---
+
+<!-- master-standard: v1 -->
+## Master standard
+This repo is registered in the master (`almeidamarcell/maravilhosa-holding`), which collects it daily and audits it biweekly (`STATUS.md` there). Standard: `docs/superpowers/specs/2026-09-08-master-repo-and-content-pipeline-design.md` §2 in the master.
+- Keep `project.json` (facts only: name, slug, url, status, year, oneLiner, stack, oss, facts, metrics) current — it feeds the public /projects page.
+- `CHANGELOG.md`: Keep a Changelog, newest first, `## [X.Y.Z] - YYYY-MM-DD`, sections Added/Changed/Fixed/Removed. A new top version is a public "release" signal.
+- `VERSION` equals the top CHANGELOG version. `TODOS.md` stays current.
+- PR titles: conventional commits (`feat:`, `fix:`, `perf:`, `docs:`, `chore:`, `refactor:`, `test:`, `ci:`, `build:`).
