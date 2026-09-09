@@ -1,0 +1,12 @@
+{
+  "name": "Maratool",
+  "slug": "maratool",
+  "url": "https://maratool.com",
+  "status": "live",
+  "year": 2026,
+  "oneLiner": "Free, browser-based developer, design, and productivity tools.",
+  "stack": ["astro", "vanilla-js", "cloudflare-pages", "cloudflare-workers"],
+  "oss": false,
+  "facts": null,
+  "metrics": null
+}
