@@ -2,7 +2,11 @@
 
 A collection of free, browser-based developer, design, and productivity
 tools. All tools run entirely client-side — no uploads, no accounts, no
-tracking beyond standard AdSense (eventually, because currently there is no AdSense).
+cross-site tracking. Page views are counted by cookieless Cloudflare Web
+Analytics (no cookie, no visitor ID, path only), and ads are served by
+AdSense (eventually, because currently there is no AdSense). The
+[privacy policy](https://maratool.com/privacy) spells out every
+third-party request the site makes.
 
 Live at **[maratool.com](https://maratool.com)**.
 
@@ -88,6 +92,7 @@ upstream commits are in `src/data/exercises/EXERCISES_SOURCE.md`.
 - **Styling:** Plain CSS + CSS variables
 - **Tool logic:** Vanilla JS in `src/tools/`
 - **Hosting:** Cloudflare Pages (static)
+- **Analytics:** Cloudflare Web Analytics beacon, injected in `src/layouts/Base.astro`
 - **Instagram media worker:** Cloudflare Worker in `worker/`
 
 ## Local development

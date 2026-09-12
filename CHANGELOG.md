@@ -9,7 +9,7 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 ### Added
 - Cloudflare Web Analytics beacon on every page, cookieless and skipped inside blog tool embeds
 - Privacy policy section documenting what the beacon sends, plus disclosure of the feedback button and web font
-- Invariants covering the beacon token, its embed guard, `spa: 'false'`, load-time injection and build output
+- Build-time invariants in `src/seo-invariants.test.js` that fail `npm test` if the beacon token, its embed guard, `spa: 'false'`, the load-time injection or the built output goes missing
 
 ### Fixed
 - Privacy policy and `llms.txt` no longer claim the site runs no analytics
