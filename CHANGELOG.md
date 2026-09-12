@@ -4,6 +4,12 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.6.0] - 2026-09-12
+
+### Added
+- CRX viewer (`/crx-viewer`): opens a Chrome extension from a file or a Web Store ID, explains every requested permission in plain English, verifies the CRX signature and derived extension ID, browses and searches all of the source, and saves the archive as a plain `.zip`
+- `worker-crx`: a scoped download proxy for the extension stores, needed because they send no CORS headers
+
 ## [0.5.0] - 2026-09-08
 
 ### Added

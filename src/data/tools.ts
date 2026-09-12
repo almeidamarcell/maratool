@@ -3917,6 +3917,7 @@ export const tools: Tool[] = [
     subcategory: 'Security',
     keywords: ['open crx file', 'crx viewer', 'extract crx file', 'crx to zip', 'view chrome extension source code', 'how to open crx file', 'chrome extension manifest viewer', 'unpack crx'],
     live: true,
+    blogPost: true,
     tags: ['file-upload', 'no-upload'],
     sitemapFrom: '2026-10-11',
   },
