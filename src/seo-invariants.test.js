@@ -535,3 +535,123 @@ describe('sitemap lastmod is real, not the build clock', () => {
     ).toBeGreaterThan(0.15)
   })
 })
+
+// Balanced-bracket reader: pull the source between an opening delimiter and its
+// real partner. A lazy regex terminator (`[\s\S]*?\n {4}\)\}`) pins the test to
+// one indentation depth, so reformatting Base.astro fails the suite while the
+// beacon is intact — and it can also stop short of the true end.
+function blockAfter(src, marker, open, close) {
+  const from = src.indexOf(marker)
+  if (from === -1) return null
+  let i = src.indexOf(open, from)
+  if (i === -1) return null
+  let depth = 0
+  for (let j = i; j < src.length; j++) {
+    if (src[j] === open) depth++
+    else if (src[j] === close && --depth === 0) return src.slice(i + 1, j)
+  }
+  return null
+}
+
+// Comments are not code. Asserting against raw source lets a line that only
+// *mentions* setAttribute('data-cf-beacon') satisfy a test about the attribute
+// actually being set, which is how a beacon that reports nothing ships green.
+function codeOnly(src) {
+  return src.split('\n').filter(l => !l.trim().startsWith('//')).join('\n')
+}
+
+describe('Cloudflare Web Analytics beacon', () => {
+  // The beacon is site-wide config with no runtime signal when it breaks: a
+  // blanked token, a token that never reaches the data-cf-beacon attribute, or
+  // an unguarded script all still build, render, and look fine in a browser.
+  // The only symptom is an empty (or double-counted) dashboard weeks later.
+  const base = readFileSync(resolve(ROOT, 'src/layouts/Base.astro'), 'utf-8')
+  const BEACON_HOST = 'static.cloudflareinsights.com'
+
+  // The `{CF_BEACON_TOKEN && (...)}` expression only, so nothing below can be
+  // satisfied by the marapulse widget block above it, which carries the same
+  // ?embed=1 guard.
+  const beaconBlock = codeOnly(blockAfter(base, '{CF_BEACON_TOKEN &&', '(', ')') ?? '')
+
+  test('Base.astro ships a real, non-placeholder beacon token', () => {
+    const token = base.match(/const CF_BEACON_TOKEN = '([^']*)'/)
+    expect(token, 'CF_BEACON_TOKEN is gone from Base.astro — no page reports a view').not.toBeNull()
+    // Cloudflare site tags are 32 lowercase hex chars. Anything else is a
+    // placeholder or a truncated paste, and the beacon 404s the token silently.
+    expect(token[1], `CF_BEACON_TOKEN is not a Cloudflare site tag: "${token[1]}"`).toMatch(/^[0-9a-f]{32}$/)
+    expect(beaconBlock, 'no beacon script block in Base.astro').toContain(BEACON_HOST)
+    // The token has to travel in the attribute the beacon reads. Anchored to
+    // the setAttribute call: a renamed attribute loads a beacon that reports
+    // nothing, because its [data-cf-beacon] fallback finds no token.
+    expect(beaconBlock, 'beacon script never calls setAttribute(\'data-cf-beacon\', ...)').toMatch(
+      /setAttribute\(\s*'data-cf-beacon',\s*JSON\.stringify\(\{\s*token:\s*CF_BEACON_TOKEN\b/
+    )
+  })
+
+  test('the beacon is skipped under ?embed=1', () => {
+    // Blog posts iframe tool pages with ?embed=1 while the post itself already
+    // loads the beacon. Without this guard every embedded post counts twice,
+    // and the inflated numbers are indistinguishable from real traffic. The
+    // check reads the class the head script sets at parse time: hash-state.js
+    // rewrites the URL to a bare pathname when tool state is cleared, so
+    // re-reading ?embed=1 at load time can miss it.
+    // Read the guard's BODY, not the text after it: an index comparison stays
+    // green when the guard is closed early and the injection left outside it.
+    const guarded = blockAfter(beaconBlock, "classList.contains('embed')", '{', '}')
+    expect(guarded, 'beacon injection is not inside an ?embed=1 guard').not.toBeNull()
+    expect(guarded, 'beacon src is set outside the embed guard').toContain(BEACON_HOST)
+    expect(guarded, 'beacon is appended outside the embed guard').toContain('appendChild')
+  })
+
+  test('SPA page-view monitoring stays off', () => {
+    // Cloudflare defaults SPA monitoring ON and mints a page view on every
+    // same-document navigate, with no same-URL dedupe. hash-state.js calls
+    // history.replaceState on a 300ms input debounce across ~54 tools, so
+    // without this flag typing in one textarea reports 10-40 page views.
+    // Measured against the real beacon: 3 replaceState calls = 4 views
+    // without spa:'false', 1 with it.
+    expect(beaconBlock, "beacon config is missing spa:'false' — URL-state tools will self-inflate").toMatch(
+      /spa:\s*'false'/
+    )
+  })
+
+  test('the beacon waits for load instead of racing the LCP', () => {
+    // 30 KB from a fourth origin. Injected at parse time it competes with the
+    // fonts and CSS that decide LCP on 2000+ SEO-funded pages; the beacon's
+    // own observers use buffered:true, so waiting costs no metrics.
+    const onLoad = blockAfter(beaconBlock, "addEventListener('load'", '{', '}')
+    expect(onLoad, 'beacon is injected at parse time, not on load').not.toBeNull()
+    expect(onLoad, 'beacon injection sits outside the load handler').toContain(BEACON_HOST)
+  })
+
+  test.skipIf(!existsSync(LLMS_PATH))('running a beacon keeps the privacy copy and llms.txt honest', () => {
+    // Both documents used to state flatly that the site runs no analytics.
+    // Shipping a beacon while either still says that is a false privacy claim,
+    // and llms.txt is generated — editing the generator without re-running
+    // `npm run gen:llms` leaves the published file asserting the old text.
+    const privacy = readFileSync(resolve(ROOT, 'src/pages/privacy.astro'), 'utf-8')
+    expect(privacy, 'privacy policy does not disclose Cloudflare Web Analytics').toContain('Cloudflare Web Analytics')
+    // Broad on purpose: any phrasing of "we run no analytics" is now false, not
+    // just the one sentence that happened to be there when the beacon landed.
+    expect(privacy, 'privacy policy still claims the site runs no analytics').not.toMatch(
+      /no analytics|(do not|don.t) (run|use) analytics|we do not track/i
+    )
+
+    const gen = readFileSync(resolve(ROOT, 'scripts/gen-llms.mjs'), 'utf-8')
+    const about = gen.match(/lines\.push\('(maratool is a free[^']+)'\)/)
+    expect(about, 'gen-llms.mjs no longer emits an About paragraph').not.toBeNull()
+    expect(about[1], 'the generated About paragraph still claims no analytics').not.toMatch(/no analytics/i)
+    const llms = readFileSync(LLMS_PATH, 'utf-8')
+    expect(llms.includes(about[1]), 'public/llms.txt is stale — run `npm run gen:llms` and commit it').toBe(true)
+  })
+
+  // Source-level checks cannot see what Astro emits. This repo has shipped a
+  // silently-dead script tag before (see the bundling invariant above), and the
+  // beacon spent months collecting nothing for exactly that class of reason.
+  const DIST_INDEX = resolve(ROOT, 'dist/index.html')
+  test.skipIf(!existsSync(DIST_INDEX))('the beacon survives the build', () => {
+    const html = readFileSync(DIST_INDEX, 'utf-8')
+    expect(html, 'built HTML has no beacon').toContain(BEACON_HOST)
+    expect(html, 'built HTML carries no beacon token').toMatch(/CF_BEACON_TOKEN\s*=\s*"[0-9a-f]{32}"/)
+  })
+})

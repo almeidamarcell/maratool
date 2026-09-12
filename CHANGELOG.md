@@ -10,6 +10,17 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 - CRX viewer (`/crx-viewer`): opens a Chrome extension from a file or a Web Store ID, explains every requested permission in plain English, verifies the CRX signature and derived extension ID, browses and searches all of the source, and saves the archive as a plain `.zip`
 - `worker-crx`: a scoped download proxy for the extension stores, needed because they send no CORS headers
 
+## [0.5.1] - 2026-09-12
+
+### Added
+- Cloudflare Web Analytics beacon on every page, cookieless and skipped inside blog tool embeds
+- Privacy policy section documenting what the beacon sends, plus disclosure of the feedback button and web font
+- Build-time invariants in `src/seo-invariants.test.js` that fail `npm test` if the beacon token, its embed guard, `spa: 'false'`, the load-time injection or the built output goes missing
+
+### Fixed
+- Privacy policy and `llms.txt` no longer claim the site runs no analytics
+- Privacy policy "Last updated" date now reflects the change
+
 ## [0.5.0] - 2026-09-08
 
 ### Added
