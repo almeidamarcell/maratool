@@ -238,6 +238,34 @@ the meta tags point at), derives per-vertical tool counts from `tools.ts`, and
 reads card colors from the `--cat-*` tokens in `global.css` instead of
 hardcoding either.
 
+## Analytics — Cloudflare Web Analytics
+
+The beacon is installed by hand in `src/layouts/Base.astro` (`CF_BEACON_TOKEN`,
+injected on `load` at the bottom of `<body>`). Read the comment block above that
+constant before touching it. Four things not to undo:
+
+- **Keep the Cloudflare site on "Enable with JS Snippet installation".** The
+  dashboard's plain "Enable" mode injects the beacon by rewriting HTML at the
+  edge, and it does not rewrite Worker responses — every response here comes
+  from the pass-through worker in `public/_worker.js`. Auto-inject was on for
+  months and collected nothing. Turning it back on now double-counts every view.
+- **`spa: 'false'` stays.** Cloudflare's SPA monitoring defaults to ON and fires
+  a page view on every same-document navigation, with no same-URL dedupe.
+  `src/tools/hash-state.js` calls `history.replaceState` on a 300ms debounce
+  from every input handler across ~54 tools, so a minute of typing would report
+  10-40 page views.
+- **Classic script, no `type="module"`.** The dashboard hands out a module tag;
+  the file is an IIFE with no imports, and a module tag is fetched CORS-only.
+- **The embed guard stays.** Tools embedded in blog posts (`?embed=1`) must not
+  be counted a second time; the check reads the `embed` class set at parse time,
+  not the URL at load time.
+
+`src/seo-invariants.test.js` asserts the token, the embed guard, `spa: 'false'`,
+the load-time injection and the built output. Fix the invariant, don't relax it.
+
+An empty `CF_BEACON_TOKEN` disables the beacon entirely. The token is not a
+secret: it ships in every page's HTML and grants no access to the data.
+
 ## astro.config.mjs
 
 Read the real file — it is the source of truth. Two things not to undo:
