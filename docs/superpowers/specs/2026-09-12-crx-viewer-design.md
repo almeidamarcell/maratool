@@ -104,9 +104,17 @@ the central directory is authoritative and streaming the local headers
 means reading the whole file.
 
 **Inflation** is `DecompressionStream('deflate-raw')` for method 8 and a
-byte copy for method 0, so nothing is added to `package.json`.
-`wave4-ui-factory.js` already relies on `DecompressionStream`, so the
-baseline is established.
+byte copy for method 0, so nothing is added to `package.json`. Support
+starts at Chrome 103, Safari 16.4 and Firefox 113 — all 2022-2023, so the
+tool feature-detects and, where it is missing, says the browser cannot
+open compressed archives instead of rendering garbage. Hand-rolling an
+inflate for that tail is not worth ~120 lines of bit-level code; revisit
+only if the analytics say otherwise.
+
+(There is an `inflate()` in `wave4-ui-factory.js` that looks like prior
+art but is a stub returning its input unchanged in both branches. It is a
+separate pre-existing bug in the spreadsheet readers, not a base to build
+on. Flagged, out of scope here.)
 
 Inflated bytes are checked against the entry's stored CRC-32. A mismatch
 is surfaced on the file, not thrown — a single corrupt entry must not take
