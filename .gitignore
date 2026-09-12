@@ -42,3 +42,7 @@ BUILD_NOTES.md
 
 # Superpowers brainstorm companion (local only)
 .superpowers/
+
+# wrangler dev/build detritus for the CRX download proxy
+worker-crx/.wrangler/
+worker-crx/node_modules/
