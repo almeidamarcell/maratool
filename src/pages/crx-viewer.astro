@@ -1,0 +1,207 @@
+---
+import Base from '../layouts/Base.astro'
+import Layout from '../components/Layout.astro'
+import ToolShell from '../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Open CRX File Online — View Chrome Extension Source | maratool',
+  description: 'Open a .crx file in your browser: read the manifest, see every permission explained in plain English, browse all the source, and save it as a .zip.',
+  canonical: 'https://maratool.com/crx-viewer',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Open CRX File Online',
+    url: 'https://maratool.com/crx-viewer',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Open a .crx file in your browser: read the manifest, see every permission explained in plain English, browse all the source, and save it as a .zip.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What is a .crx file?', acceptedAnswer: { '@type': 'Answer', text: 'A .crx file is a ZIP archive with a signature header bolted on the front. That header is why double-clicking it does nothing and why an archive tool often refuses it. Strip the header and what remains is an ordinary ZIP holding the manifest.json, scripts, styles and icons.' } },
+      { '@type': 'Question', name: 'How do I open a CRX file without installing the extension?', acceptedAnswer: { '@type': 'Answer', text: 'Drop it here. The header is parsed, the ZIP inside is read, and every file is listed for you to read. Nothing is installed and no extension is enabled, which is the point of inspecting one before you trust it.' } },
+      { '@type': 'Question', name: 'Can I see the source code of an extension in the Chrome Web Store?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Paste the store URL or the 32-character extension ID and the packed extension is fetched and unpacked. Most store extensions ship minified JavaScript, so use the re-indent button to make it readable.' } },
+      { '@type': 'Question', name: 'Is my file uploaded anywhere?', acceptedAnswer: { '@type': 'Answer', text: 'A file you drop in is parsed in your browser and never leaves your machine. Loading one from the Web Store is different: the store refuses direct browser requests, so that download is routed through our proxy, which passes the bytes through and keeps no copy.' } },
+    ],
+  },
+}
+
+const whatIs = 'Open CRX File Online unpacks a Chrome extension so you can read it. A .crx file is a signed ZIP, so this tool strips the signature header, lists every file inside, translates each requested permission into a plain sentence, and shows the source of any file you click. It also checks the signature and derives the extension ID from the embedded public key, which is how you tell an original from a repack.'
+
+const howTo = [
+  'Drop in a .crx, .zip or .xpi file, or paste a Chrome Web Store URL or extension ID.',
+  'Read the permission summary first: it says, in plain English, what the extension can reach.',
+  'Click any file in the tree to read its source, or search across every file at once.',
+]
+
+const faq = [
+  { q: 'What is a .crx file?', a: 'A .crx file is a ZIP archive with a signature header bolted on the front. That header is why double-clicking it does nothing and why an archive tool often refuses it. Strip the header and what remains is an ordinary ZIP holding the manifest.json, scripts, styles and icons.' },
+  { q: 'How do I open a CRX file without installing the extension?', a: 'Drop it here. The header is parsed, the ZIP inside is read, and every file is listed for you to read. Nothing is installed and no extension is enabled, which is the point of inspecting one before you trust it.' },
+  { q: 'Can I see the source code of an extension in the Chrome Web Store?', a: 'Yes. Paste the store URL or the 32-character extension ID and the packed extension is fetched and unpacked. Most store extensions ship minified JavaScript, so use the re-indent button to make it readable.' },
+  { q: 'Is my file uploaded anywhere?', a: 'A file you drop in is parsed in your browser and never leaves your machine. Loading one from the Web Store is different: the store refuses direct browser requests, so that download is routed through our proxy, which passes the bytes through and keeps no copy.' },
+]
+
+const relatedTools = [
+  { slug: 'json-formatter', name: 'JSON Formatter' },
+  { slug: 'hash-generator', name: 'Hash Generator' },
+  { slug: 'jwt-security-checker', name: 'JWT Security Checker' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer/' },
+  { label: 'Security', href: '/developer/security/' },
+  { label: 'Open CRX File Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="crx-viewer" name="Open CRX File Online" description="Unpack a Chrome extension and read it: the manifest, every permission in plain English, and the source of every file inside." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs} whatIs={whatIs}>
+      <div class="tool-container" style="min-height:520px;">
+        <div class="crx-input">
+          <div class="tool-dropzone" id="crx-drop" role="button" tabindex="0" aria-label="Choose a CRX, ZIP or XPI file">
+            <strong>Drop a .crx, .zip or .xpi file</strong>
+            <span>or click to choose one. It is read in your browser and never uploaded.</span>
+            <input type="file" id="crx-file" accept=".crx,.zip,.xpi,application/zip" hidden />
+          </div>
+          <div class="crx-or">or</div>
+          <div class="crx-url-row">
+            <label for="crx-url">Load from an extension store</label>
+            <div class="crx-url-field">
+              <input type="text" id="crx-url" placeholder="Store URL or 32-character extension ID" spellcheck="false" autocomplete="off" />
+              <button type="button" class="tool-btn" id="crx-url-go">Load</button>
+            </div>
+            <p class="crx-note">Store downloads are routed through our proxy, because the store blocks browsers from fetching them directly. The proxy passes the bytes through and keeps no copy.</p>
+          </div>
+        </div>
+
+        <p class="tool-error" id="crx-error" hidden></p>
+
+        <div class="tool-progress" id="crx-progress" hidden>
+          <p id="crx-progress-text"></p>
+          <div class="tool-progress-bar"><div id="crx-progress-fill" class="tool-progress-fill"></div></div>
+        </div>
+
+        <div id="crx-result" hidden>
+          <div id="crx-summary" class="crx-summary"></div>
+          <div id="crx-manifest" class="crx-manifest"></div>
+
+          <div class="crx-search-row">
+            <input type="text" id="crx-search" placeholder="Search every file in this extension" spellcheck="false" autocomplete="off" />
+            <button type="button" class="tool-btn" id="crx-search-go">Search</button>
+            <button type="button" class="tool-btn crx-btn-quiet" id="crx-search-cancel" hidden>Cancel</button>
+            <button type="button" class="tool-btn crx-btn-quiet" id="crx-download-zip">Download as .zip</button>
+          </div>
+          <div id="crx-search-results" class="crx-search-results" hidden></div>
+
+          <div class="crx-panes">
+            <nav id="crx-tree" class="crx-tree" aria-label="Files in this extension"></nav>
+            <section id="crx-view" class="crx-view">
+              <header class="crx-view-head">
+                <code id="crx-view-path">Select a file</code>
+                <span id="crx-view-meta"></span>
+                <span class="crx-view-actions">
+                  <button type="button" class="tool-btn crx-btn-quiet" id="crx-reindent" hidden>Re-indent</button>
+                  <button type="button" class="tool-btn crx-btn-quiet" id="crx-download-file" hidden>Download</button>
+                  <button type="button" class="tool-btn crx-btn-quiet" id="crx-copy" hidden>Copy</button>
+                </span>
+              </header>
+              <div id="crx-view-body" class="crx-view-body"><p class="crx-empty">Pick a file from the list to read it.</p></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  /* Every node below the input row is built by JS, so these rules must be
+     global. A scoped style block adds an attribute selector that JS-created
+     elements never carry, and the whole panel silently renders unstyled. */
+  .crx-input { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center; }
+  .crx-input .tool-dropzone { display: flex; flex-direction: column; gap: 0.25rem; }
+  .crx-input .tool-dropzone.dragging { background: var(--bg-hover); border-color: var(--accent); }
+  .crx-or { color: var(--text-3); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .crx-url-row label { display: block; font-size: 13px; color: var(--text-2); margin-bottom: 0.35rem; }
+  .crx-url-field { display: flex; gap: 0.5rem; }
+  .crx-url-field input { flex: 1; min-width: 0; font-family: 'Fira Mono', monospace; font-size: 13px; padding: 0.5rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); }
+  .crx-note { font-size: 12px; color: var(--text-3); margin: 0.4rem 0 0; line-height: 1.4; }
+
+  .crx-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin: 1.25rem 0; }
+  .crx-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.7rem 0.8rem; background: var(--bg-soft); margin: 0; }
+  .crx-card dt { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin: 0 0 0.2rem; }
+  .crx-card dd { margin: 0; font-family: 'Fira Mono', monospace; font-size: 13px; word-break: break-all; }
+  .crx-sig-valid { color: #2f9e44; }
+  .crx-sig-invalid { color: #c0264f; }
+  .crx-sig-unknown { color: var(--text-2); }
+
+  .crx-manifest { border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1.25rem; }
+  .crx-manifest h3 { margin: 0 0 0.6rem; font-size: 1rem; }
+  .crx-manifest h4 { margin: 1.1rem 0 0.5rem; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); }
+  .crx-perm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+  .crx-perm-list li { display: grid; grid-template-columns: minmax(120px, 200px) 1fr; gap: 0.75rem; font-size: 13px; align-items: baseline; }
+  .crx-perm-list code { font-family: 'Fira Mono', monospace; font-size: 12px; color: var(--text); word-break: break-all; }
+  .crx-perm-list span { color: var(--text-2); line-height: 1.45; }
+  .crx-perm-unknown code { color: var(--text-3); }
+  .crx-observations { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+  .crx-observations li { border-left: 3px solid var(--accent); padding: 0.15rem 0 0.15rem 0.7rem; }
+  .crx-observations strong { display: block; font-size: 13px; }
+  .crx-observations span { font-size: 13px; color: var(--text-2); line-height: 1.45; }
+  .crx-observations em { font-family: 'Fira Mono', monospace; font-size: 11px; color: var(--text-3); font-style: normal; }
+  .crx-quiet-note { font-size: 13px; color: var(--text-2); margin: 0; }
+
+  .crx-search-row { display: flex; gap: 0.5rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
+  .crx-search-row input { flex: 1; min-width: 200px; font-size: 13px; padding: 0.5rem 0.6rem; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); }
+  .crx-btn-quiet { background: var(--bg-soft); color: var(--text); border: 1px solid var(--border); }
+  .crx-search-results { border: 1px solid var(--border); border-radius: var(--radius); padding: 0.75rem; margin-bottom: 1rem; max-height: 260px; overflow: auto; }
+  .crx-hit { display: block; width: 100%; text-align: left; background: none; border: 0; padding: 0.25rem 0; font-family: 'Fira Mono', monospace; font-size: 12px; color: var(--text-2); cursor: pointer; }
+  .crx-hit:hover { color: var(--accent); }
+  .crx-hit-file { font-size: 13px; font-weight: 600; color: var(--text); margin: 0.6rem 0 0.2rem; }
+
+  .crx-panes { display: grid; grid-template-columns: 280px 1fr; gap: 1rem; align-items: start; }
+  .crx-tree { border: 1px solid var(--border); border-radius: var(--radius); max-height: 560px; overflow: auto; padding: 0.5rem; }
+  .crx-node { display: flex; width: 100%; gap: 0.4rem; align-items: baseline; background: none; border: 0; padding: 0.2rem 0.3rem; border-radius: 4px; cursor: pointer; font-family: 'Fira Mono', monospace; font-size: 12px; color: var(--text); text-align: left; }
+  button.crx-node:hover { background: var(--bg-hover); }
+  .crx-node[aria-current='true'] { background: var(--bg-hover); color: var(--accent); }
+  .crx-node-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crx-node-size { color: var(--text-3); font-size: 11px; }
+  .crx-node-flag { color: #c0264f; font-size: 11px; }
+  .crx-dir { cursor: default; }
+  .crx-dir .crx-node-name { font-weight: 600; }
+  .crx-children { margin-left: 0.7rem; border-left: 1px solid var(--border); padding-left: 0.3rem; }
+
+  .crx-view { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; min-width: 0; }
+  .crx-view-head { display: flex; gap: 0.75rem; align-items: center; padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--border); background: var(--bg-soft); flex-wrap: wrap; }
+  .crx-view-head code { font-family: 'Fira Mono', monospace; font-size: 12px; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crx-view-head > span { font-size: 12px; color: var(--text-3); }
+  .crx-view-actions { display: flex; gap: 0.4rem; }
+  .crx-view-body { max-height: 560px; overflow: auto; }
+  .crx-empty { padding: 2rem; text-align: center; color: var(--text-3); font-size: 13px; margin: 0; }
+  .crx-code { margin: 0; display: grid; grid-template-columns: auto 1fr; font-family: 'Fira Mono', monospace; font-size: 12px; line-height: 1.55; }
+  .crx-code-gutter { text-align: right; padding: 0.6rem 0.5rem; color: var(--text-3); background: var(--bg-soft); user-select: none; white-space: pre; }
+  .crx-code-text { padding: 0.6rem 0.7rem; white-space: pre; overflow-x: auto; }
+  .crx-code-line-hit { background: var(--bg-hover); display: inline-block; width: 100%; }
+  .crx-image-wrap { padding: 1.5rem; text-align: center; background: var(--bg-soft); }
+  .crx-image-wrap img { max-width: 100%; }
+  .crx-hex { margin: 0; padding: 0.6rem 0.7rem; font-family: 'Fira Mono', monospace; font-size: 12px; line-height: 1.5; white-space: pre; overflow-x: auto; }
+
+  .tok-comment { color: var(--text-3); font-style: italic; }
+  .tok-string { color: #0d8a5f; }
+  .tok-regex { color: #b5179e; }
+  .tok-keyword { color: #1c5fe0; }
+  .tok-number { color: #c4553a; }
+  .tok-tag { color: #1c5fe0; }
+
+  @media (max-width: 900px) {
+    .crx-input { grid-template-columns: 1fr; }
+    .crx-or { text-align: center; }
+    .crx-panes { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script src="../tools/crx-viewer.js"></script>

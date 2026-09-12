@@ -3909,6 +3909,18 @@ export const tools: Tool[] = [
     blogPost: true,
   },
   {
+    slug: 'crx-viewer',
+    name: 'Open CRX File Online',
+    emoji: '🧩',
+    description: 'Open a Chrome extension file and read what is inside it: the manifest, every permission in plain English, and the full source of every file.',
+    category: 'Developer',
+    subcategory: 'Security',
+    keywords: ['open crx file', 'crx viewer', 'extract crx file', 'crx to zip', 'view chrome extension source code', 'how to open crx file', 'chrome extension manifest viewer', 'unpack crx'],
+    live: true,
+    tags: ['file-upload', 'no-upload'],
+    sitemapFrom: '2026-10-11',
+  },
+  {
     slug: 'business-days-calculator',
     name: 'Business Days Calculator',
     emoji: '📅',
