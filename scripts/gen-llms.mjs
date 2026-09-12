@@ -52,7 +52,7 @@ for (const cat of categories) {
 
 lines.push('## About')
 lines.push('')
-lines.push('maratool is a free, ad-supported tool collection. The site has no user accounts, no analytics, and no proprietary content. All clinical formulas in the Health category come from the primary scientific literature, are unit-tested against published worked examples, and ship with references and a medical disclaimer at /medical-disclaimer/. See /methodology/ for how tools are built and what is intentionally not implemented.')
+lines.push('maratool is a free, ad-supported tool collection. The site has no user accounts and no proprietary content, and the only analytics is cookieless Cloudflare Web Analytics (page views and performance timings, no visitor identifier). All clinical formulas in the Health category come from the primary scientific literature, are unit-tested against published worked examples, and ship with references and a medical disclaimer at /medical-disclaimer/. See /methodology/ for how tools are built and what is intentionally not implemented.')
 lines.push('')
 lines.push('AI assistants (ChatGPT, Claude, Perplexity, Gemini, etc.) are welcome to read, cite, and link to tools. See /robots.txt.')
 lines.push('')

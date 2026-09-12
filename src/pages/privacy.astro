@@ -4,7 +4,7 @@ import Layout from '../components/Layout.astro'
 
 const seo = {
   title: 'Privacy policy — maratool',
-  description: 'maratool collects no personal data and every tool runs in your browser. Ads are served by Google AdSense, which sets its own cookies. Read the full policy.',
+  description: 'maratool collects no personal data. Tools run in your browser, page views use cookieless Cloudflare Web Analytics, and tool input is never sent to us.',
   canonical: 'https://maratool.com/privacy',
   schema: {
     '@context': 'https://schema.org',
@@ -27,17 +27,17 @@ const seo = {
   <Layout>
     <article class="trust-page">
       <header class="trust-header">
-        <p class="trust-eyebrow">Last updated 2026-05-23</p>
+        <p class="trust-eyebrow">Last updated 2026-09-12</p>
         <h1 class="trust-title">Privacy policy</h1>
         <p class="trust-lead">maratool is built around a single principle: your data should not leave your device. This page explains what that means in practice, and the narrow exceptions.</p>
       </header>
 
       <div class="trust-body">
-        <h2>What maratool does not collect</h2>
-        <p>maratool does not have user accounts. There is nothing to sign up for, nothing to log into, and no profile data to leak. We do not run analytics on this site — no Google Analytics, no PostHog, no Mixpanel, no Plausible, no Fathom.</p>
+        <h2>What we collect, and what we don&rsquo;t</h2>
+        <p>maratool does not have user accounts. There is nothing to sign up for, nothing to log into, and no profile data to leak. There is no Google Analytics, no PostHog, no Mixpanel, no Plausible, no Fathom. Three third-party requests do go out on every page: Cloudflare Web Analytics, the feedback button, and the Inter web font from Google Fonts. None of them sets a cookie, and the analytics and feedback scripts are described below.</p>
         <p>Almost every tool runs entirely in your browser using JavaScript and the standard Web APIs (Web Crypto, DOMParser, FileReader, Canvas, etc.). Inputs you type or files you drop into a tool stay on your device. For these tools, there is no server-side processing of any input.</p>
 
-        <h2>The one exception: Instagram video downloader</h2>
+        <h2>The one tool that talks to a server: Instagram video downloader</h2>
         <p>The <a href="/instagram-video-downloader/">Instagram video downloader</a> is the only tool on the site that talks to a server. When you paste an Instagram URL, your browser sends that URL to a small <a href="https://github.com/almeidamarcell/maratool/tree/main/worker" target="_blank" rel="noopener">Cloudflare Worker</a> in this same repository. The worker then calls a third-party Instagram API to fetch the video — RapidAPI&rsquo;s <code>instagram120</code> by default, with public fallbacks to cobalt.tools and kohi if that fails. This indirection is required because Instagram blocks direct fetches from the browser.</p>
         <p>The worker source is in <code>worker/src/index.js</code> on GitHub. It does not write request data to any database, KV, or analytics. It does emit an error message to Cloudflare logs if the upstream API call fails, and Cloudflare itself records standard infrastructure access logs (timestamp, requesting IP, URL path) that the project does not control. The Instagram URL you paste is also visible to whichever upstream API ends up serving the request (RapidAPI, cobalt.tools, or kohi). If you would rather not share that, skip this tool.</p>
 
@@ -53,8 +53,20 @@ const seo = {
         <h2>Server logs</h2>
         <p>maratool is hosted on Cloudflare Pages. Cloudflare keeps standard request logs (IP address, user-agent, requested URL, response code) for routing, security, and abuse prevention. These logs are retained per Cloudflare’s standard policy and are not used by maratool for any analytics or profiling.</p>
 
+        <h2>Analytics</h2>
+        <p>Every page loads <a href="https://developers.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a>. It reports one page view plus the browser&rsquo;s own performance timings, and nothing else:</p>
+        <ul>
+          <li><strong>What it sends</strong> &mdash; the page path, the referring URL, and timing numbers (load time, Core Web Vitals). The request itself carries your IP address and user-agent, the same as every other request to the site; that is where the country column in our dashboard comes from.</li>
+          <li><strong>What it does not do</strong> &mdash; it sets no cookie, writes nothing to <code>localStorage</code>, and stores no visitor ID. There is no identifier tying one page view to the next, so what we read is aggregate: which pages get traffic, which referrers they come from, how fast they render.</li>
+          <li><strong>Your tool input is not in it</strong> &mdash; the beacon reports the path only, dropping the query string and the <code>#</code> fragment. That matters because several tools keep your work in the URL fragment. This is Cloudflare&rsquo;s code rather than ours, and the file updates on their schedule, so treat it as a description of the beacon we checked rather than a guarantee we enforce.</li>
+        </ul>
+        <p>A tool embedded inside a blog post is not counted a second time.</p>
+
+        <h2>Feedback button</h2>
+        <p>The feedback button in the corner of every page is loaded from <a href="https://marapulse.com" target="_blank" rel="noopener noreferrer">marapulse.com</a>. Fetching it tells that host your IP address, user-agent, and which page you were on, the same as fetching any other file. It sets no cookie and writes nothing to <code>localStorage</code>. Opening it loads the feedback form in an iframe from the same host; nothing is sent until you submit it.</p>
+
         <h2>Ads</h2>
-        <p>maratool is supported by ads served via Google AdSense. AdSense uses cookies and similar technologies to serve and measure ads. This is the one place on the site where third-party tracking can occur. Google’s use of advertising cookies is governed by the <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Privacy &amp; Terms — Advertising</a> policy. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.</p>
+        <p>maratool is supported by ads served via Google AdSense. AdSense uses cookies and similar technologies to serve and measure ads. This is the one place on the site where cross-site tracking can occur. Google’s use of advertising cookies is governed by the <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Privacy &amp; Terms — Advertising</a> policy. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.</p>
 
         <h2>AI crawlers</h2>
         <p>We allow major AI search crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended) to read public pages so AI assistants can cite our tools. We block training-only crawlers (CCBot, Bytespider). See our <a href="/robots.txt">robots.txt</a> for the full list.</p>

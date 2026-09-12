@@ -70,6 +70,46 @@ const canonicalURL = new URL(
   Astro.site
 )
 
+// Cloudflare Web Analytics site tag. Not a secret — it ships in the HTML of
+// every page and only names the RUM site; it grants no access to the data.
+// Empty string disables the beacon entirely (no half-wired script tag).
+// Get it from Cloudflare dashboard → Web Analytics → maratool.com → Manage site.
+//
+// The snippet has to be installed here, not by Cloudflare. The dashboard's
+// "Enable" mode injects the beacon by rewriting HTML at the edge, and it does
+// not rewrite responses produced by a Worker — every response on this site
+// comes from the pass-through worker in public/_worker.js. That setting was on
+// for months and collected nothing. Keep the site on "Enable with JS Snippet
+// installation"; turning auto-injection back on would double-count every view.
+//
+// Notes on the injection at the bottom of <body>, kept here because frontmatter
+// is stripped at build time and an `is:inline` script's comments are not — they
+// would ship to every visitor on every page:
+//   - It runs on `load`, not at parse time. beacon.min.js is 30 KB from a
+//     fourth origin, and on an SEO-funded site it has no business competing
+//     with fonts and CSS inside the LCP window. Nothing is lost by waiting:
+//     the beacon registers its LCP/CLS/INP observers with `buffered: true`,
+//     so entries from before it ran are still replayed and reported.
+//   - `spa: 'false'` is not optional. Cloudflare's SPA monitoring defaults to
+//     ON and fires a fresh page view on every same-document `navigate` event,
+//     with no same-URL dedupe. `src/tools/hash-state.js` calls
+//     `history.replaceState` on a 300ms debounce from every input handler, and
+//     ~54 tools use it — so a minute of typing in one textarea would report
+//     10-40 page views. Measured with the real beacon: 3 replaceState calls =
+//     4 page views without this flag, 1 with it.
+//   - Plain classic script, no `type=module`. The dashboard hands out a module
+//     tag, but the file is an IIFE bundle with no import/export, and a module
+//     is always fetched in CORS mode — that works only while Cloudflare keeps
+//     `access-control-allow-origin: *` on a rolling URL. A classic tag also
+//     keeps `document.currentScript` non-null instead of leaning on the
+//     beacon's `[data-cf-beacon]` querySelector fallback.
+//   - The embed test reads the `embed` class set by the head script at parse
+//     time, not the URL at load time. `hash-state.js` rewrites the URL to a
+//     bare pathname when tool state is cleared, which drops `?embed=1` — a
+//     visitor who types into an embedded tool and then clears it would
+//     otherwise get counted a second time, which is what the skip prevents.
+const CF_BEACON_TOKEN = '19d2492f347148adab77b40d4524a10b'
+
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -189,5 +229,17 @@ const normalizedBreadcrumb = breadcrumbSchema
         document.body.appendChild(s)
       }
     </script>
+    {CF_BEACON_TOKEN && (
+      <script is:inline define:vars={{ CF_BEACON_TOKEN }}>
+        addEventListener('load', function () {
+          if (!document.documentElement.classList.contains('embed')) {
+            var b = document.createElement('script')
+            b.src = 'https://static.cloudflareinsights.com/beacon.min.js'
+            b.setAttribute('data-cf-beacon', JSON.stringify({ token: CF_BEACON_TOKEN, spa: 'false' }))
+            document.body.appendChild(b)
+          }
+        })
+      </script>
+    )}
   </body>
 </html>
