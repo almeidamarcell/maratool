@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { analyzeManifest, explainPermission, classifyHosts, PERMISSIONS } from './crx-manifest.js'
+import { analyzeManifest, explainPermission, classifyHosts, resolveMessage, PERMISSIONS } from './crx-manifest.js'
 
 describe('explainPermission', () => {
   it('explains a permission in one plain sentence', () => {
@@ -20,6 +20,29 @@ describe('explainPermission', () => {
     for (const id of ['webRequest', 'debugger', 'nativeMessaging', 'cookies', 'proxy', 'management', 'scripting', 'clipboardRead']) {
       expect(PERMISSIONS[id], id).toBeTruthy()
     }
+  })
+})
+
+describe('resolveMessage', () => {
+  const messages = { extName: { message: 'Shiny Extension' }, extDesc: { message: 'Does things' } }
+
+  it('resolves a localisation placeholder to the real string', () => {
+    expect(resolveMessage('__MSG_extName__', messages)).toBe('Shiny Extension')
+  })
+  it('matches the message name case-insensitively, as Chrome does', () => {
+    expect(resolveMessage('__MSG_EXTNAME__', messages)).toBe('Shiny Extension')
+  })
+  it('leaves a plain name alone', () => {
+    expect(resolveMessage('Shiny Extension', messages)).toBe('Shiny Extension')
+  })
+  it('keeps the placeholder when the bundle has no such key', () => {
+    expect(resolveMessage('__MSG_missing__', messages)).toBe('__MSG_missing__')
+  })
+  it('keeps the placeholder when there is no bundle at all', () => {
+    expect(resolveMessage('__MSG_extName__', null)).toBe('__MSG_extName__')
+  })
+  it('survives a bundle entry with no message field', () => {
+    expect(resolveMessage('__MSG_extName__', { extName: {} })).toBe('__MSG_extName__')
   })
 })
 
@@ -172,6 +195,24 @@ describe('analyzeManifest', () => {
       externally_connectable: { matches: ['*://*/*'] },
     })
     expect(out.observations.some((o) => o.source === 'externally_connectable')).toBe(true)
+  })
+
+  it('uses the message bundle for a localised name and description', () => {
+    const out = analyzeManifest(
+      { manifest_version: 3, name: '__MSG_extName__', description: '__MSG_extDesc__', default_locale: 'en' },
+      { extName: { message: 'Shiny Extension' }, extDesc: { message: 'Does things' } },
+    )
+    expect(out.name).toBe('Shiny Extension')
+    expect(out.description).toBe('Does things')
+  })
+
+  it('leaves the placeholder visible when no bundle is passed', () => {
+    expect(analyzeManifest({ manifest_version: 3, name: '__MSG_extName__' }).name).toBe('__MSG_extName__')
+  })
+
+  it('explains the newer userScripts permission', () => {
+    const out = analyzeManifest({ manifest_version: 3, permissions: ['userScripts'] })
+    expect(out.permissions[0].known).toBe(true)
   })
 
   it('reports unparsable JSON as an error instead of throwing', () => {

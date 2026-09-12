@@ -45,6 +45,27 @@ function findEntry(name) {
   return null
 }
 
+// Reads the message bundle a localised manifest points at, so the header card
+// shows the extension's actual name instead of `__MSG_extName__`.
+async function loadMessages(archive, defaultLocale) {
+  var candidates = []
+  if (defaultLocale) candidates.push('_locales/' + defaultLocale + '/messages.json')
+  candidates.push('_locales/en/messages.json', '_locales/en_US/messages.json')
+
+  for (var i = 0; i < candidates.length; i++) {
+    var entry = findEntry(candidates[i])
+    if (!entry) continue
+    var read = await readEntry(archive, entry)
+    if (!read.bytes) continue
+    try {
+      return JSON.parse(new TextDecoder('utf-8').decode(read.bytes))
+    } catch (e) {
+      return null
+    }
+  }
+  return null
+}
+
 async function loadManifest(archive) {
   var entry = findEntry('manifest.json')
   if (!entry) {
@@ -52,7 +73,13 @@ async function loadManifest(archive) {
   }
   var read = await readEntry(archive, entry)
   if (!read.bytes) return { error: read.error }
-  return analyzeManifest(new TextDecoder('utf-8').decode(read.bytes))
+
+  var text = new TextDecoder('utf-8').decode(read.bytes)
+  var first = analyzeManifest(text)
+  if (first.error) return first
+  // Only pay for the locale file when the manifest actually needs it.
+  if (!/^__MSG_/.test(first.name) && !/^__MSG_/.test(first.description)) return first
+  return analyzeManifest(text, await loadMessages(archive, first.defaultLocale))
 }
 
 export async function loadBytes(bytes, expectedId) {

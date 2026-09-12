@@ -443,6 +443,14 @@ async function signedCrx3(zip) {
   return { spki, sig, crxId }
 }
 
+// A Web Store CRX3 carries several RSA proofs. This builds that shape: the
+// decoy proof comes first, the publisher key whose hash is the crx_id second.
+function makeCrx3MultiProof(proofs, crxId, zip) {
+  const parts = proofs.map((pr) => pbBytes(2, concat([pbBytes(1, pr.publicKey), pbBytes(2, pr.signature)])))
+  const header = concat(parts.concat([pbBytes(10000, pbBytes(1, crxId))]))
+  return concat([CR24, u32le(3), u32le(header.length), header, zip])
+}
+
 describe('verifyArchive', () => {
   it('reports a genuine CRX3 signature as valid and derives a matching id', async () => {
     const zip = await makeZip([{ name: 'manifest.json', data: bytesOf('{"manifest_version":3}') }])
@@ -483,6 +491,35 @@ describe('verifyArchive', () => {
     const header = concat([pbBytes(3, proof), pbBytes(10000, pbBytes(1, new Uint8Array(16)))])
     const archive = openArchive(concat([CR24, u32le(3), u32le(header.length), header, zip]))
     expect((await verifyArchive(archive, null)).signature).toBe('unsupported')
+  })
+
+  it('picks the proof whose key hashes to the declared id, not the first one', async () => {
+    // The real-world regression: taking proofs[0] names the wrong key and
+    // reports a repack warning on an extension straight from the store.
+    const zip = await makeZip([{ name: 'manifest.json', data: bytesOf('{}') }])
+    const { spki, sig, crxId } = await signedCrx3(zip)
+    const decoy = await rsaKeyPair()
+    const decoySpki = new Uint8Array(await crypto.subtle.exportKey('spki', decoy.publicKey))
+
+    const archive = openArchive(makeCrx3MultiProof(
+      [{ publicKey: decoySpki, signature: new Uint8Array(256) }, { publicKey: spki, signature: sig }],
+      crxId,
+      zip,
+    ))
+    const out = await verifyArchive(archive, null)
+    expect(out.proofCount).toBe(2)
+    expect(out.derivedId).toBe(out.declaredId)
+    expect(out.idMatchesKey).toBe(true)
+    expect(out.signature).toBe('valid')
+  })
+
+  it('still reports a mismatch when no proof matches the declared id', async () => {
+    const zip = await makeZip([{ name: 'manifest.json', data: bytesOf('{}') }])
+    const { spki, sig } = await signedCrx3(zip)
+    const archive = openArchive(makeCrx3(spki, sig, new Uint8Array(16).fill(0xff), zip))
+    const out = await verifyArchive(archive, null)
+    expect(out.idMatchesKey).toBe(false)
+    expect(out.declaredId).toBe('pppppppppppppppppppppppppppppppp')
   })
 
   it('reports a CRX2 with a garbage key as unsupported, not a crash', async () => {

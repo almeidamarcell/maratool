@@ -64,6 +64,7 @@ export var PERMISSIONS = {
   search: 'Run searches through your default search engine.',
   sessions: 'Read and restore your recently closed tabs and windows.',
   sidePanel: 'Show its own panel beside the page.',
+  systemLog: 'Read system logs on a managed device.',
   storage: 'Store its own settings and data in the browser.',
   'system.cpu': 'Read your processor make and model.',
   'system.display': 'Read your monitor layout and resolution.',
@@ -76,6 +77,7 @@ export var PERMISSIONS = {
   tts: 'Use the speech synthesiser.',
   ttsEngine: 'Provide speech synthesis to the rest of the browser.',
   unlimitedStorage: 'Store an unlimited amount of data on your machine.',
+  userScripts: 'Run scripts you or the extension supply on pages, with the extension deciding what code runs.',
   vpnProvider: 'Act as a VPN and carry all of your traffic.',
   wallpaper: 'Change the desktop wallpaper.',
   webAuthenticationProxy: 'Intercept and answer security key prompts.',
@@ -106,6 +108,27 @@ var NOTABLE = {
   webRequest: 'This extension can watch the network requests made by the sites it has access to.',
   webRequestBlocking: 'This extension can block or rewrite network requests before they leave the browser.',
   declarativeNetRequest: 'This extension can block or rewrite network requests through browser-applied rules.',
+}
+
+// Extensions localise their own name and description, so manifest.json often
+// holds `__MSG_extName__` rather than a name. Showing the placeholder means
+// the header card reads `__MSG_extName__` on a large share of store
+// extensions, which looks like a parse failure.
+var MSG_PLACEHOLDER = /^__MSG_(.+)__$/
+
+export function resolveMessage(value, messages) {
+  if (typeof value !== 'string') return value
+  var match = value.match(MSG_PLACEHOLDER)
+  if (!match || !messages) return value
+  var wanted = match[1].toLowerCase()
+  var keys = Object.keys(messages)
+  for (var i = 0; i < keys.length; i++) {
+    // Chrome treats message names case-insensitively.
+    if (keys[i].toLowerCase() !== wanted) continue
+    var entry = messages[keys[i]]
+    if (entry && typeof entry.message === 'string') return entry.message
+  }
+  return value
 }
 
 var BROAD_HOSTS = /^(<all_urls>|\*:\/\/\*\/\*?|https?:\/\/\*\/\*?|file:\/\/\*)$/
@@ -252,7 +275,7 @@ function observe(report, manifest) {
   return out
 }
 
-export function analyzeManifest(json) {
+export function analyzeManifest(json, messages) {
   var manifest = json
   if (typeof json === 'string') {
     try {
@@ -273,9 +296,9 @@ export function analyzeManifest(json) {
 
   var report = {
     error: null,
-    name: typeof manifest.name === 'string' ? manifest.name : '',
+    name: typeof manifest.name === 'string' ? resolveMessage(manifest.name, messages) : '',
     version: typeof manifest.version === 'string' ? manifest.version : '',
-    description: typeof manifest.description === 'string' ? manifest.description : '',
+    description: typeof manifest.description === 'string' ? resolveMessage(manifest.description, messages) : '',
     manifestVersion: Number(manifest.manifest_version) || null,
     defaultLocale: manifest.default_locale || '',
     homepageUrl: manifest.homepage_url || '',

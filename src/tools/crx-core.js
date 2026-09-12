@@ -125,6 +125,7 @@ export function parseCrx(bytes) {
       signedHeaderData: null,
       declaredId: null,
       algorithm: null,
+      proofs: [],
     }
   }
   if (format === 'unknown') {
@@ -147,6 +148,13 @@ export function parseCrx(bytes) {
       signedHeaderData: null,
       declaredId: null,
       algorithm: keyLen ? 'rsa' : null,
+      proofs: keyLen
+        ? [{
+            publicKey: bytes.subarray(16, 16 + keyLen),
+            signature: bytes.subarray(16 + keyLen, end),
+            algorithm: 'rsa',
+          }]
+        : [],
     }
   }
 
@@ -160,16 +168,32 @@ export function parseCrx(bytes) {
   if (headerEnd > bytes.length) throw new Error('This CRX file is truncated: its header claims more bytes than the file holds.')
 
   var fields = pbFields(bytes.subarray(12, headerEnd))
-  var rsaProof = firstField(fields, 2)
-  var ecdsaProof = firstField(fields, 3)
-  var proof = rsaProof || ecdsaProof
-  var publicKey = null
-  var signature = null
-  if (proof) {
-    var parts = pbFields(proof)
-    publicKey = firstField(parts, 1)
-    signature = firstField(parts, 2)
+
+  // sha256_with_rsa and sha256_with_ecdsa are *repeated* fields. A Web Store
+  // CRX carries at least two RSA proofs: the publisher's own key and Google's
+  // publisher proof. Both sign the same payload, so picking the first one and
+  // deriving an ID from it names the wrong key roughly half the time — which
+  // reads as a repack warning on a perfectly honest extension. Keep them all
+  // and let verifyArchive pick the one that matches the declared crx_id.
+  var proofs = []
+  fields.forEach(function (f) {
+    if (f.field !== 2 && f.field !== 3) return
+    var parts = pbFields(f.payload)
+    proofs.push({
+      publicKey: firstField(parts, 1),
+      signature: firstField(parts, 2),
+      algorithm: f.field === 2 ? 'rsa' : 'ecdsa',
+    })
+  })
+
+  var primary = null
+  for (var pi = 0; pi < proofs.length; pi++) {
+    if (proofs[pi].algorithm === 'rsa') { primary = proofs[pi]; break }
   }
+  if (!primary) primary = proofs[0] || null
+
+  var publicKey = primary ? primary.publicKey : null
+  var signature = primary ? primary.signature : null
 
   var declaredId = null
   var signedHeaderData = firstField(fields, 10000)
@@ -185,7 +209,8 @@ export function parseCrx(bytes) {
     signature: signature,
     signedHeaderData: signedHeaderData,
     declaredId: declaredId,
-    algorithm: rsaProof ? 'rsa' : ecdsaProof ? 'ecdsa' : null,
+    algorithm: primary ? primary.algorithm : null,
+    proofs: proofs,
   }
 }
 
@@ -415,6 +440,36 @@ function signedPayload(archive) {
   return out
 }
 
+// Of the several keys a CRX3 header can carry, exactly one establishes the
+// extension's identity: the one whose SHA-256 is the crx_id in the signed
+// header. Find it rather than assuming it comes first.
+async function selectProof(crx) {
+  var usable = (crx.proofs || []).filter(function (p) { return p.publicKey && p.signature })
+  if (!usable.length) return null
+
+  if (crx.declaredId) {
+    for (var i = 0; i < usable.length; i++) {
+      try {
+        var id = await extensionIdFor(usable[i].publicKey)
+        if (id === crx.declaredId) return { proof: usable[i], derivedId: id }
+      } catch (e) { /* try the next proof */ }
+    }
+  }
+
+  // No key hashes to the declared ID. Fall back to the primary proof and let
+  // the caller report the mismatch — that is the repack case worth surfacing.
+  var fallback = null
+  for (var j = 0; j < usable.length; j++) {
+    if (usable[j].algorithm === 'rsa') { fallback = usable[j]; break }
+  }
+  if (!fallback) fallback = usable[0]
+  var derived = null
+  try {
+    derived = await extensionIdFor(fallback.publicKey)
+  } catch (e) { /* leave null */ }
+  return { proof: fallback, derivedId: derived }
+}
+
 export async function verifyArchive(archive, expectedId) {
   var crx = archive.crx
   var result = {
@@ -423,16 +478,13 @@ export async function verifyArchive(archive, expectedId) {
     declaredId: crx.declaredId,
     idMatchesKey: false,
     matchesExpected: null,
+    proofCount: (crx.proofs || []).length,
   }
 
-  if (!crx.publicKey || !crx.signature) return result
+  var selected = await selectProof(crx)
+  if (!selected) return result
 
-  try {
-    result.derivedId = await extensionIdFor(crx.publicKey)
-  } catch (e) {
-    result.derivedId = null
-  }
-
+  result.derivedId = selected.derivedId
   result.idMatchesKey = !!result.derivedId && (!crx.declaredId || crx.declaredId === result.derivedId)
 
   if (expectedId) {
@@ -442,7 +494,7 @@ export async function verifyArchive(archive, expectedId) {
 
   // Saying "invalid" about an algorithm we cannot check would be a lie that
   // reads as an accusation, so ECDSA gets its own state.
-  if (crx.algorithm !== 'rsa') {
+  if (selected.proof.algorithm !== 'rsa') {
     result.signature = 'unsupported'
     return result
   }
@@ -450,12 +502,14 @@ export async function verifyArchive(archive, expectedId) {
   try {
     var key = await crypto.subtle.importKey(
       'spki',
-      crx.publicKey,
+      selected.proof.publicKey,
       { name: 'RSASSA-PKCS1-v1_5', hash: 'SHA-256' },
       false,
       ['verify'],
     )
-    var ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, crx.signature, signedPayload(archive))
+    var ok = await crypto.subtle.verify(
+      'RSASSA-PKCS1-v1_5', key, selected.proof.signature, signedPayload(archive),
+    )
     result.signature = ok ? 'valid' : 'invalid'
   } catch (e) {
     result.signature = 'unsupported'
