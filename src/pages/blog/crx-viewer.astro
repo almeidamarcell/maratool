@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import BlogPostShell from '../../components/BlogPostShell.astro'
+import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
+
+const slug = 'crx-viewer'
+const seo = {
+  title: 'How to open a .crx file and read an extension | maratool',
+  description: 'A .crx is a signed ZIP, which is why double clicking one does nothing. Here is what sits inside the container and how to inspect an extension safely.',
+  canonical: `https://maratool.com/blog/${slug}`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: 'How to open a .crx file and read what an extension actually does',
+    image: 'https://maratool.com/og/developer.png',
+    datePublished: '2026-09-12',
+    dateModified: '2026-09-12',
+    author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'maratool',
+      url: 'https://maratool.com',
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
+    url: `https://maratool.com/blog/${slug}`,
+    description: 'What the CRX container format holds, and how to read an extension without installing it.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://maratool.com/blog' },
+      { '@type': 'ListItem', position: 3, name: 'Open a CRX file', item: `https://maratool.com/blog/${slug}` },
+    ],
+  },
+}
+---
+<Base {...seo}>
+  <Layout>
+    <BlogPostShell
+      title="How to open a .crx file and read what an extension actually does"
+      lead="Drop a Chrome extension into the browser and read its manifest, its permissions and all of its source, without installing anything."
+      date="September 12, 2026"
+      dateIso="2026-09-12"
+    >
+      <p>You download an extension to check what it does before trusting it. You get a <code>.crx</code> file. Double click it and nothing happens. Rename it to <code>.zip</code> and some archive tools open it while others refuse. The <a href="/crx-viewer/">CRX viewer</a> reads it directly and shows you what is inside.</p>
+
+      <BlogToolEmbed slug="crx-viewer" title="Try it: drop in a .crx or paste an extension ID" height={520} />
+
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Load the extension.</strong> Drop in a <code>.crx</code>, <code>.zip</code> or <code>.xpi</code>, or paste a Web Store URL or the 32 character extension ID.</li>
+        <li><strong>Read the permission summary.</strong> Each permission the extension asks for is translated into one sentence about what it can reach.</li>
+        <li><strong>Read the code.</strong> Click any file in the tree, or search across every file in the archive at once.</li>
+      </ol>
+
+      <h2>Why the double click does nothing</h2>
+      <p>A CRX file is an ordinary ZIP archive with a signature header stuck on the front. The first four bytes spell <code>Cr24</code>, then a version number, then either a public key and a signature (version 2) or a small protobuf structure holding the same things (version 3). Only after that does the ZIP begin, with its own <code>PK</code> magic number.</p>
+      <p>That prefix is the whole problem. Your archive tool looks at byte zero, finds something that is not a ZIP, and gives up. Some tools scan forward for the ZIP signature and succeed by accident, which is why the advice to rename the file works on one machine and not another.</p>
+      <p>It also means converting a CRX to a ZIP is not really a conversion. The ZIP is already in there, intact and valid. Removing the header is a matter of skipping the first few hundred bytes, so the download button here writes out the original compressed data untouched rather than repacking it.</p>
+
+      <h2>Reading the permission list</h2>
+      <p>The Web Store shows a permission summary written for a general audience. The manifest is more precise, and the interesting entries are the ones that describe reach rather than features.</p>
+      <p><code>storage</code> and <code>alarms</code> are furniture. Almost everything uses them. What deserves a second look is <code>&lt;all_urls&gt;</code> in the host permissions, because it means page content on every site you visit is readable and editable. So does a content script whose <code>matches</code> pattern covers the whole web, since that code runs without you clicking anything. <code>nativeMessaging</code> means the extension talks to a program installed outside the browser, where the sandbox does not reach. <code>debugger</code> grants complete control of any page, including reading what you type into it.</p>
+      <p>None of these is proof of bad behaviour. A content blocker genuinely needs to see every request, and a password manager genuinely needs to touch every login form. The point is to know what you are agreeing to, then read the code that uses it. That is why the tool states each capability and names the manifest key it came from instead of printing a risk score.</p>
+      <p>One more thing worth checking: a content security policy that allows <code>unsafe-eval</code> or names a remote origin in its <code>script-src</code>. Either one means code can arrive after the extension was reviewed, so the source you are reading is not necessarily the source that runs.</p>
+
+      <h2>Whether it is the extension it claims to be</h2>
+      <p>Chrome does not store an extension's identity as a name. The 32 character ID in a <code>chrome-extension://</code> URL is the SHA-256 of the publisher's public key, with each hex digit shifted into the letters a through p. Hash the key in the file, apply the same mapping, and you get the ID that key is entitled to.</p>
+      <p>This is how you catch a repack. Someone downloads a popular extension, adds a few lines, signs it with their own key and hands it out. The signature verifies perfectly, because it is a real signature. It just belongs to a different key, so the ID it produces is not the ID of the extension being impersonated.</p>
+      <p>Reading that correctly takes some care. A packed extension from the Web Store carries several signing keys, not one: the publisher's own key plus proofs added by Google. uBlock Origin Lite ships with three. Only one of them is the identity key, and it is the one whose hash appears in the signed header, so picking whichever key comes first in the file accuses honest extensions of being repacks. The viewer reports the signature, the derived ID and the ID you asked for as three separate facts, because the repack case is exactly the one where they disagree.</p>
+
+      <hr class="blog-divider" />
+      <p class="blog-footer-note">The <a href="/crx-viewer/">CRX viewer</a> parses the file in your browser, so an extension you drop in never leaves your machine. More developer tools at <a href="/developer/">maratool developer tools</a>.</p>
+    </BlogPostShell>
+  </Layout>
+</Base>

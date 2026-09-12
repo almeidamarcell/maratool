@@ -2,7 +2,7 @@
 
 > Free, browser-based developer tools. No accounts, no uploads, no limits. Built by Marcell Almeida.
 
-maratool.com is a growing collection of 537 free tools that run in the browser using vanilla JavaScript and the Web APIs. Every tool is statically pre-rendered and served from Cloudflare's edge network. No sign-up required for any tool. Almost every tool runs entirely client-side with no data sent to any server; the one exception is the Instagram video downloader, which proxies the pasted URL through a small Cloudflare Worker because Instagram blocks direct browser fetches (see https://maratool.com/privacy for details).
+maratool.com is a growing collection of 538 free tools that run in the browser using vanilla JavaScript and the Web APIs. Every tool is statically pre-rendered and served from Cloudflare's edge network. No sign-up required for any tool. Almost every tool runs entirely client-side with no data sent to any server; the one exception is the Instagram video downloader, which proxies the pasted URL through a small Cloudflare Worker because Instagram blocks direct browser fetches (see https://maratool.com/privacy for details).
 
 ## Tools
 
@@ -204,6 +204,7 @@ maratool.com is a growing collection of 537 free tools that run in the browser u
 - [CSR Generator — RSA Key Pair](https://maratool.com/csr-generator): Generate an RSA key pair and the matching certificate signing request in your browser, with the private key never leaving the page.
 - [PEM Decoder — Parse PEM Blocks](https://maratool.com/pem-decoder): Decode a PEM block and read what is inside it: certificate subject and dates, key parameters, or the fields of a signing request.
 - [Certificate Expiration Checker](https://maratool.com/certificate-expiration-checker): Paste a PEM certificate and see the not-before and not-after dates, plus how many days are left, before a renewal quietly slips past.
+- [Open CRX File Online](https://maratool.com/crx-viewer): Open a Chrome extension file and read what is inside it: the manifest, every permission in plain English, and the full source of every file.
 - [HTML Preview Online](https://maratool.com/html-preview): Paste HTML and see it rendered next to the source, so you can check a fragment or an email template without saving a file and reloading.
 - [CSS Beautifier Online](https://maratool.com/css-beautifier): Paste minified or badly indented CSS and get it back with one declaration per line, consistent indentation and the braces where you expect them.
 - [JavaScript Minifier Online](https://maratool.com/js-minifier): Strip comments, whitespace and line breaks out of JavaScript to cut the bytes a browser has to download, without touching what the code does.
