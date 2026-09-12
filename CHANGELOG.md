@@ -4,6 +4,17 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.5.1] - 2026-09-12
+
+### Added
+- Cloudflare Web Analytics beacon on every page, cookieless and skipped inside blog tool embeds
+- Privacy policy section documenting what the beacon sends, plus disclosure of the feedback button and web font
+- Invariants covering the beacon token, its embed guard, `spa: 'false'`, load-time injection and build output
+
+### Fixed
+- Privacy policy and `llms.txt` no longer claim the site runs no analytics
+- Privacy policy "Last updated" date now reflects the change
+
 ## [0.5.0] - 2026-09-08
 
 ### Added
