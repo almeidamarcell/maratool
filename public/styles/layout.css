@@ -584,6 +584,12 @@
   background: var(--bg-hover);
 }
 
+.footer-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
 .footer-wordmark {
   font-family: var(--font-heading);
   font-style: italic;
