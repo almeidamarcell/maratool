@@ -21,11 +21,23 @@ import {
   var creaseBtn = document.getElementById('duo-crease-btn')
   var creaseEl = document.getElementById('duo-crease')
   var errorEl = document.getElementById('duo-error')
+  var framedNote = document.getElementById('duo-framed-note')
   var bpBody = document.getElementById('duo-bp-body')
   var bpNote = document.getElementById('duo-bp-note')
   var cssEl = document.getElementById('duo-css')
   var copyBtn = document.getElementById('duo-copy-css')
   var segBtns = Array.prototype.slice.call(document.querySelectorAll('.duo-seg-btn'))
+  var island = document.getElementById('duo-island')
+
+  // Mirror the stage's own padding and column gap so the fit scale matches
+  // the box CSS reserved before this script ran.
+  var STAGE_PADDING = 24
+  var STAGE_GAP = 24
+  // Two columns are only worth it while each panel still renders at better
+  // than this fraction of full size. A fixed pixel threshold got this
+  // backwards: at 820px the stacked panels drew at 50% and at 1100px the
+  // two-column ones at 39%, so widening the window shrank the device.
+  var MIN_SIDE_BY_SIDE = 0.55
 
   var slots = {
     folded: {
@@ -121,6 +133,12 @@ import {
     errorEl.innerHTML = message
   }
 
+  function setNote(html) {
+    if (!html) { framedNote.hidden = true; framedNote.innerHTML = ''; return }
+    framedNote.hidden = false
+    framedNote.innerHTML = html
+  }
+
   var blockTimers = []
 
   function clearBlockTimers() {
@@ -128,23 +146,26 @@ import {
     blockTimers = []
   }
 
-  // A refused embed still fires `load`, so the event alone proves nothing.
-  // What separates the two cases is where the frame ended up: a page that
-  // loaded is cross-origin and reading its location throws, while a refused
-  // one is left parked on about:blank, which reads back fine.
-  function checkFramed(frame) {
-    var href
+  // A refused embed still fires `load`, and in Chromium the frame stays
+  // cross-origin afterwards, so reading its location throws exactly as it
+  // would for a page that loaded fine. There is no reliable client-side test
+  // for the refusal, which is why the advisory below is worded as a
+  // possibility rather than announced as a fact. The one case that is
+  // decidable is a frame left parked on about:blank, as Firefox does; that
+  // never happens for a page that really loaded, so it upgrades the wording
+  // without ever firing on a working preview.
+  function parkedOnBlank(frame) {
     try {
-      href = frame.contentWindow.location.href
+      return frame.contentWindow.location.href === 'about:blank'
     } catch (e) {
-      return true
+      return false
     }
-    return href !== 'about:blank'
   }
 
   function loadSource() {
     clearBlockTimers()
     showError('')
+    setNote('')
     var frames = [slots.folded.frame, slots.unfolded.frame]
 
     if (state.mode === 'html') {
@@ -175,13 +196,20 @@ import {
       frame.src = href
     }
 
+    var host = escapeHtml(new URL(href).hostname)
+    setNote(
+      'Showing <strong>' + host + '</strong>. If the panel stays blank, the site is sending ' +
+      '<code>X-Frame-Options</code> or <code>frame-ancestors</code>; your browser honours that and ' +
+      'nothing running in this page can override it. Paste the markup into the HTML tab instead.'
+    )
+
     blockTimers.push(setTimeout(function () {
       var visible = state.view === 'both' ? slots.unfolded.frame : slots[state.view].frame
-      if (!checkFramed(visible)) {
+      if (parkedOnBlank(visible)) {
         showError(
-          '<strong>' + escapeHtml(new URL(href).hostname) + ' refused to be framed.</strong> ' +
-          'It sends <code>X-Frame-Options</code> or <code>frame-ancestors</code>, which your browser honours ' +
-          'and no preview tool can override. Paste the page source into the HTML tab instead.'
+          '<strong>' + host + ' refused to be framed.</strong> It sends <code>X-Frame-Options</code> or ' +
+          '<code>frame-ancestors</code>, which your browser honours and no preview tool can override. ' +
+          'Paste the page source into the HTML tab instead.'
         )
       }
     }, 2500))
@@ -195,22 +223,42 @@ import {
 
   // ── geometry ──────────────────────────────────────────────────────────────
 
-  function scaleFor(deviceWidth) {
-    if (state.zoom !== 'fit') return parseFloat(state.zoom)
-    var available = stage.clientWidth - 48
-    if (state.view === 'both') available = (available - 24) / 2
-    if (available <= 0) return 1
-    return Math.min(1, available / deviceWidth)
+  function deviceBox(id) {
+    var spec = DUO.states[id]
+    var v = viewport(spec, state.rotated)
+    return { w: v.w + spec.bezel * 2, h: v.h + spec.bezel * 2 }
   }
 
-  function layoutOne(id) {
+  // One scale for the whole stage, not one per panel. Side by side is the
+  // point of the tool, and two panels drawn at different zooms compare the
+  // wrong thing: the folded one would look wider than its 466px next to an
+  // 890px panel shrunk to fit.
+  function currentScale() {
+    if (state.zoom !== 'fit') return parseFloat(state.zoom)
+    var available = stage.clientWidth - STAGE_PADDING
+    // Two columns only while each one still gets a usable width. Splitting a
+    // phone-width stage in half put both panels at 16%, which is a picture of
+    // a comparison rather than a comparison; under the threshold the stage's
+    // own flex-wrap stacks them and each keeps the full width.
+    var widest = state.view === 'both'
+      ? Math.max(deviceBox('folded').w, deviceBox('unfolded').w)
+      : deviceBox(state.view).w
+    if (state.view === 'both') {
+      var column = (available - STAGE_GAP) / 2
+      if (column >= widest * MIN_SIDE_BY_SIDE) available = column
+    }
+    if (available <= 0) return 1
+    return Math.min(1, available / widest)
+  }
+
+  function layoutOne(id, scale) {
     var spec = DUO.states[id]
     var slot = slots[id]
     var v = viewport(spec, state.rotated)
     var bezel = spec.bezel
-    var deviceW = v.w + bezel * 2
-    var deviceH = v.h + bezel * 2
-    var scale = scaleFor(deviceW)
+    var box = deviceBox(id)
+    var deviceW = box.w
+    var deviceH = box.h
 
     slot.shell.style.width = deviceW + 'px'
     slot.shell.style.height = deviceH + 'px'
@@ -225,8 +273,8 @@ import {
 
     // The scaled shell is out of flow for sizing purposes, so the wrapper has
     // to carry the post-scale box or the stage collapses around it.
-    slot.fit.style.width = Math.round(deviceW * scale) + 'px'
-    slot.fit.style.height = Math.round(deviceH * scale) + 'px'
+    slot.fit.style.width = Math.ceil(deviceW * scale) + 'px'
+    slot.fit.style.height = Math.ceil(deviceH * scale) + 'px'
 
     slot.caption.textContent =
       spec.label + ' · ' + spec.panel + ' · ' +
@@ -238,8 +286,14 @@ import {
     var showUnfolded = state.view === 'unfolded' || state.view === 'both'
     slots.folded.slot.hidden = !showFolded
     slots.unfolded.slot.hidden = !showUnfolded
-    if (showFolded) layoutOne('folded')
-    if (showUnfolded) layoutOne('unfolded')
+    var scale = currentScale()
+    if (showFolded) layoutOne('folded', scale)
+    if (showUnfolded) layoutOne('unfolded', scale)
+
+    // The cover panel wears the Dynamic Island the way every recent iPhone
+    // does. Landscape would put it somewhere this tool has no measurement
+    // for, so it comes off rather than being guessed at.
+    island.hidden = state.rotated
 
     creaseEl.hidden = !state.crease
     creaseBtn.classList.toggle('active', state.crease)
@@ -261,6 +315,8 @@ import {
 
   function renderStats() {
     var spec = statsFor()
+    var forEl = document.getElementById('duo-stats-for')
+    if (forEl) forEl.textContent = spec.label.toLowerCase()
     var v = viewport(spec, state.rotated)
     var p = physical(spec, state.rotated)
     document.getElementById('duo-stat-css').textContent = v.w + ' × ' + v.h

@@ -4,6 +4,16 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.7.0] - 2026-09-14
+
+### Added
+- iPhone Duo simulator (`/iphone-duo-simulator`): renders a URL or pasted HTML at both panels of Apple's foldable, 466x678 folded and 890x626 unfolded, with a side-by-side view that draws the two at one shared scale
+- Breakpoint table showing which Tailwind and Bootstrap tier each fold state lands on, and which tier the 424px hinge jump skips entirely
+- Copyable media queries for both panels plus the `horizontal-viewport-segments` enhancement
+- Crease overlay, rotation, zoom, and shareable state in the URL hash
+- `src/tools/iphone-duo-core.js` with unit tests: panel geometry, aspect labels, PPI and the breakpoint maths derived from the two measured viewports rather than hardcoded
+- Guide post at `/blog/iphone-duo-simulator`
+
 ## [0.6.0] - 2026-09-12
 
 ### Added
