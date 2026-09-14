@@ -5967,6 +5967,18 @@ export const tools: Tool[] = [
     sitemapFrom: '2026-10-04',
     blogPost: true,
   },
+  {
+    slug: 'iphone-duo-simulator',
+    name: 'iPhone Duo Simulator',
+    emoji: '📱',
+    description: 'Preview a page at the iPhone Duo\'s folded and unfolded CSS viewports, side by side, with the breakpoint each state lands on.',
+    category: 'Developer',
+    subcategory: 'Web',
+    keywords: ['iphone duo simulator', 'iphone duo emulator', 'iphone duo viewport', 'iphone duo screen size', 'foldable iphone simulator', 'test website on iphone duo', 'iphone duo css breakpoints', 'iphone duo resolution'],
+    live: true,
+    blogPost: true,
+    tags: ['instant', 'no-upload'],
+  },
 ]
 
 // Ordered categories and their subcategories

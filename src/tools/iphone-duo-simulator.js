@@ -1,0 +1,370 @@
+import './hash-state.js'
+import { attachCopyButton, setVisible } from './tool-utils.js'
+import {
+  DUO, viewport, physical, aspectLabel, ppi,
+  ladderReport, foldReport, foldCss,
+} from './iphone-duo-core.js'
+
+;(function () {
+  var stage = document.getElementById('duo-stage')
+  if (!stage) return
+
+  var tabUrl = document.getElementById('duo-tab-url')
+  var tabHtml = document.getElementById('duo-tab-html')
+  var panelUrl = document.getElementById('duo-panel-url')
+  var panelHtml = document.getElementById('duo-panel-html')
+  var urlInput = document.getElementById('duo-url')
+  var loadBtn = document.getElementById('duo-load')
+  var htmlInput = document.getElementById('duo-html')
+  var zoomSel = document.getElementById('duo-zoom')
+  var rotateBtn = document.getElementById('duo-rotate')
+  var creaseBtn = document.getElementById('duo-crease-btn')
+  var creaseEl = document.getElementById('duo-crease')
+  var errorEl = document.getElementById('duo-error')
+  var bpBody = document.getElementById('duo-bp-body')
+  var bpNote = document.getElementById('duo-bp-note')
+  var cssEl = document.getElementById('duo-css')
+  var copyBtn = document.getElementById('duo-copy-css')
+  var segBtns = Array.prototype.slice.call(document.querySelectorAll('.duo-seg-btn'))
+
+  var slots = {
+    folded: {
+      slot: document.getElementById('duo-slot-folded'),
+      fit: document.getElementById('duo-fit-folded'),
+      shell: document.getElementById('duo-shell-folded'),
+      frame: document.getElementById('duo-frame-folded'),
+      caption: document.getElementById('duo-caption-folded'),
+    },
+    unfolded: {
+      slot: document.getElementById('duo-slot-unfolded'),
+      fit: document.getElementById('duo-fit-unfolded'),
+      shell: document.getElementById('duo-shell-unfolded'),
+      frame: document.getElementById('duo-frame-unfolded'),
+      caption: document.getElementById('duo-caption-unfolded'),
+    },
+  }
+
+  // Ships in the HTML tab so the tool renders something on first paint — an
+  // empty frame reads as broken, and the blog embed lands on this page cold.
+  var SAMPLE = [
+    '<!doctype html>',
+    '<meta charset="utf-8">',
+    '<meta name="viewport" content="width=device-width, initial-scale=1">',
+    '<style>',
+    '  :root { color-scheme: light; }',
+    '  * { box-sizing: border-box; }',
+    '  body { margin: 0; font: 16px/1.5 -apple-system, system-ui, sans-serif; color: #1a1a18; }',
+    '  header { padding: 20px; border-bottom: 1px solid #e8e8e4; font-weight: 600; }',
+    '  main { display: grid; gap: 14px; padding: 20px; grid-template-columns: 1fr; }',
+    '  .card { border: 1px solid #e8e8e4; border-radius: 10px; padding: 16px; background: #fafaf8; }',
+    '  .card h2 { margin: 0 0 6px; font-size: 15px; }',
+    '  .card p { margin: 0; font-size: 13px; color: #6b6b63; }',
+    '  .cta { margin: 0 20px 24px; padding: 14px; border-radius: 10px;',
+    '         background: #c4553a; color: #fff; text-align: center; font-weight: 600; }',
+    '  /* One column on the cover panel, three once the hinge opens. */',
+    '  @media (min-width: 768px) { main { grid-template-columns: repeat(3, 1fr); } }',
+    '</style>',
+    '<header>Your layout</header>',
+    '<main>',
+    '  <div class="card"><h2>One</h2><p>Stacks when folded.</p></div>',
+    '  <div class="card"><h2>Two</h2><p>Sits under the crease when open.</p></div>',
+    '  <div class="card"><h2>Three</h2><p>Only appears in a row at 768px and up.</p></div>',
+    '</main>',
+    '<div class="cta">Primary action</div>',
+  ].join('\n')
+
+  var state = {
+    mode: 'html',
+    url: '',
+    html: SAMPLE,
+    view: 'folded',
+    zoom: 'fit',
+    rotated: false,
+    crease: true,
+  }
+
+  // ── source ────────────────────────────────────────────────────────────────
+
+  function setMode(mode) {
+    state.mode = mode
+    var isUrl = mode === 'url'
+    tabUrl.classList.toggle('active', isUrl)
+    tabHtml.classList.toggle('active', !isUrl)
+    tabUrl.setAttribute('aria-selected', String(isUrl))
+    tabHtml.setAttribute('aria-selected', String(!isUrl))
+    setVisible(panelUrl, isUrl)
+    setVisible(panelHtml, !isUrl)
+    loadSource()
+    persist()
+  }
+
+  function normalizeUrl(raw) {
+    var value = (raw || '').trim()
+    if (!value) return ''
+    if (!/^https?:\/\//i.test(value)) value = 'https://' + value
+    try {
+      var u = new URL(value)
+      if (u.protocol !== 'http:' && u.protocol !== 'https:') return ''
+      return u.href
+    } catch (e) {
+      return ''
+    }
+  }
+
+  function showError(message) {
+    if (!message) {
+      errorEl.hidden = true
+      errorEl.textContent = ''
+      return
+    }
+    errorEl.hidden = false
+    errorEl.innerHTML = message
+  }
+
+  var blockTimers = []
+
+  function clearBlockTimers() {
+    for (var i = 0; i < blockTimers.length; i++) clearTimeout(blockTimers[i])
+    blockTimers = []
+  }
+
+  // A refused embed still fires `load`, so the event alone proves nothing.
+  // What separates the two cases is where the frame ended up: a page that
+  // loaded is cross-origin and reading its location throws, while a refused
+  // one is left parked on about:blank, which reads back fine.
+  function checkFramed(frame) {
+    var href
+    try {
+      href = frame.contentWindow.location.href
+    } catch (e) {
+      return true
+    }
+    return href !== 'about:blank'
+  }
+
+  function loadSource() {
+    clearBlockTimers()
+    showError('')
+    var frames = [slots.folded.frame, slots.unfolded.frame]
+
+    if (state.mode === 'html') {
+      for (var i = 0; i < frames.length; i++) {
+        frames[i].removeAttribute('src')
+        frames[i].setAttribute('sandbox', 'allow-scripts')
+        frames[i].srcdoc = state.html
+      }
+      return
+    }
+
+    var href = normalizeUrl(state.url)
+    if (!href) {
+      for (var j = 0; j < frames.length; j++) {
+        frames[j].removeAttribute('srcdoc')
+        frames[j].src = 'about:blank'
+      }
+      if ((state.url || '').trim()) showError('That does not look like a URL. Try <code>https://example.com</code>.')
+      return
+    }
+
+    for (var k = 0; k < frames.length; k++) {
+      var frame = frames[k]
+      frame.removeAttribute('srcdoc')
+      // No allow-top-navigation: a framebusting script must not be able to
+      // walk the whole tool page off to someone else's site.
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox')
+      frame.src = href
+    }
+
+    blockTimers.push(setTimeout(function () {
+      var visible = state.view === 'both' ? slots.unfolded.frame : slots[state.view].frame
+      if (!checkFramed(visible)) {
+        showError(
+          '<strong>' + escapeHtml(new URL(href).hostname) + ' refused to be framed.</strong> ' +
+          'It sends <code>X-Frame-Options</code> or <code>frame-ancestors</code>, which your browser honours ' +
+          'and no preview tool can override. Paste the page source into the HTML tab instead.'
+        )
+      }
+    }, 2500))
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]
+    })
+  }
+
+  // ── geometry ──────────────────────────────────────────────────────────────
+
+  function scaleFor(deviceWidth) {
+    if (state.zoom !== 'fit') return parseFloat(state.zoom)
+    var available = stage.clientWidth - 48
+    if (state.view === 'both') available = (available - 24) / 2
+    if (available <= 0) return 1
+    return Math.min(1, available / deviceWidth)
+  }
+
+  function layoutOne(id) {
+    var spec = DUO.states[id]
+    var slot = slots[id]
+    var v = viewport(spec, state.rotated)
+    var bezel = spec.bezel
+    var deviceW = v.w + bezel * 2
+    var deviceH = v.h + bezel * 2
+    var scale = scaleFor(deviceW)
+
+    slot.shell.style.width = deviceW + 'px'
+    slot.shell.style.height = deviceH + 'px'
+    slot.shell.style.padding = bezel + 'px'
+    slot.shell.style.borderRadius = spec.radius + 'px'
+    slot.shell.style.transform = 'scale(' + scale + ')'
+    slot.frame.style.width = v.w + 'px'
+    slot.frame.style.height = v.h + 'px'
+
+    var screen = slot.shell.querySelector('.duo-screen')
+    if (screen) screen.style.borderRadius = Math.max(4, spec.radius - bezel) + 'px'
+
+    // The scaled shell is out of flow for sizing purposes, so the wrapper has
+    // to carry the post-scale box or the stage collapses around it.
+    slot.fit.style.width = Math.round(deviceW * scale) + 'px'
+    slot.fit.style.height = Math.round(deviceH * scale) + 'px'
+
+    slot.caption.textContent =
+      spec.label + ' · ' + spec.panel + ' · ' +
+      v.w + ' × ' + v.h + ' CSS px · ' + Math.round(scale * 100) + '%'
+  }
+
+  function render() {
+    var showFolded = state.view === 'folded' || state.view === 'both'
+    var showUnfolded = state.view === 'unfolded' || state.view === 'both'
+    slots.folded.slot.hidden = !showFolded
+    slots.unfolded.slot.hidden = !showUnfolded
+    if (showFolded) layoutOne('folded')
+    if (showUnfolded) layoutOne('unfolded')
+
+    creaseEl.hidden = !state.crease
+    creaseBtn.classList.toggle('active', state.crease)
+    creaseBtn.setAttribute('aria-pressed', String(state.crease))
+    rotateBtn.classList.toggle('active', state.rotated)
+
+    for (var i = 0; i < segBtns.length; i++) {
+      segBtns[i].classList.toggle('active', segBtns[i].dataset.view === state.view)
+    }
+
+    renderStats()
+  }
+
+  // The stats row describes one panel. In side-by-side there is no single
+  // answer, so report the state that dominates the layout decision.
+  function statsFor() {
+    return state.view === 'folded' ? DUO.states.folded : DUO.states.unfolded
+  }
+
+  function renderStats() {
+    var spec = statsFor()
+    var v = viewport(spec, state.rotated)
+    var p = physical(spec, state.rotated)
+    document.getElementById('duo-stat-css').textContent = v.w + ' × ' + v.h
+    document.getElementById('duo-stat-px').textContent = p.w + ' × ' + p.h
+    document.getElementById('duo-stat-aspect').textContent = aspectLabel(v.w, v.h)
+    document.getElementById('duo-stat-ppi').textContent = ppi(spec) + ' ppi'
+  }
+
+  // ── breakpoints ───────────────────────────────────────────────────────────
+
+  function tierLabel(tier) {
+    return tier ? '<code>' + tier.label + '</code> <span class="duo-skip">≥' + tier.min + '</span>' : 'base (unprefixed)'
+  }
+
+  function renderBreakpoints() {
+    var rows = foldReport()
+    bpBody.innerHTML = rows.map(function (r) {
+      var skipped = r.skipped.length
+        ? r.skipped.map(function (s) { return '<code>' + s + '</code>' }).join(', ')
+        : '—'
+      return '<tr><td>' + r.name + '</td><td>' + tierLabel(r.folded) + '</td><td>' +
+        tierLabel(r.unfolded) + '</td><td class="duo-skip">' + skipped + '</td></tr>'
+    }).join('')
+
+    var current = ladderReport(viewport(statsFor(), state.rotated).w)
+    var parts = current.map(function (c) {
+      return c.name + ' is on ' + (c.active ? c.active.label : 'base styles')
+    })
+    bpNote.innerHTML =
+      '<strong>At the viewport shown above,</strong> ' + parts.join(' and ') + '. ' +
+      'Opening the hinge moves the page 424 CSS pixels in one step, which is why a tier you only ' +
+      'styled at <code>sm</code> never gets rendered on this device.'
+  }
+
+  // ── state ─────────────────────────────────────────────────────────────────
+
+  function persist() {
+    if (!window.HashState) return
+    window.HashState.save({
+      m: state.mode === 'url' ? 'url' : '',
+      u: state.mode === 'url' ? state.url : '',
+      v: state.view === 'folded' ? '' : state.view,
+      z: state.zoom === 'fit' ? '' : state.zoom,
+      r: state.rotated ? '1' : '',
+      c: state.crease ? '' : '0',
+    })
+  }
+
+  function restore() {
+    if (!window.HashState) return
+    var s = window.HashState.parse()
+    if (s.v === 'unfolded' || s.v === 'both') state.view = s.v
+    if (s.z) state.zoom = s.z
+    if (s.r === '1') state.rotated = true
+    if (s.c === '0') state.crease = false
+    if (s.u) { state.url = s.u; state.mode = 'url' }
+    else if (s.m === 'url') state.mode = 'url'
+  }
+
+  // ── wiring ────────────────────────────────────────────────────────────────
+
+  tabUrl.addEventListener('click', function () { setMode('url') })
+  tabHtml.addEventListener('click', function () { setMode('html') })
+
+  loadBtn.addEventListener('click', function () {
+    state.url = urlInput.value
+    loadSource()
+    persist()
+  })
+  urlInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); loadBtn.click() }
+  })
+
+  var htmlDebounce = window.HashState ? window.HashState.debounce : function (fn) { return fn }
+  htmlInput.addEventListener('input', htmlDebounce(function () {
+    state.html = htmlInput.value
+    if (state.mode === 'html') loadSource()
+  }, 400))
+
+  for (var i = 0; i < segBtns.length; i++) {
+    segBtns[i].addEventListener('click', function (e) {
+      state.view = e.currentTarget.dataset.view
+      render(); renderBreakpoints(); persist()
+    })
+  }
+
+  zoomSel.addEventListener('change', function () { state.zoom = zoomSel.value; render(); persist() })
+  rotateBtn.addEventListener('click', function () { state.rotated = !state.rotated; render(); renderBreakpoints(); persist() })
+  creaseBtn.addEventListener('click', function () { state.crease = !state.crease; render(); persist() })
+
+  var resizeTimer
+  window.addEventListener('resize', function () {
+    clearTimeout(resizeTimer)
+    resizeTimer = setTimeout(render, 120)
+  })
+
+  cssEl.textContent = foldCss()
+  attachCopyButton(copyBtn, function () { return cssEl.textContent })
+
+  restore()
+  htmlInput.value = state.html
+  urlInput.value = state.url
+  zoomSel.value = state.zoom
+  setMode(state.mode)
+  render()
+  renderBreakpoints()
+})()

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import BlogPostShell from '../../components/BlogPostShell.astro'
+import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
+
+const slug = 'iphone-duo-simulator'
+const seo = {
+  title: 'What the iPhone Duo reports to CSS, folded and open | maratool',
+  description: 'The hinge moves a layout 424 logical pixels in one gesture. Here are the numbers Apple\'s foldable hands your stylesheet, and the tier your grid jumps to.',
+  canonical: `https://maratool.com/blog/${slug}`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: 'What the iPhone Duo reports to CSS, folded and open',
+    image: 'https://maratool.com/og/developer.png',
+    datePublished: '2026-09-14',
+    dateModified: '2026-09-14',
+    author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'maratool',
+      url: 'https://maratool.com',
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
+    url: `https://maratool.com/blog/${slug}`,
+    description: 'The two viewports the iPhone Duo reports, the breakpoint the hinge skips, and how to check a layout in both states before the hardware arrives.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://maratool.com/blog' },
+      { '@type': 'ListItem', position: 3, name: 'iPhone Duo simulator guide', item: `https://maratool.com/blog/${slug}` },
+    ],
+  },
+}
+---
+<Base {...seo}>
+  <Layout>
+    <BlogPostShell
+      title="What the iPhone Duo reports to CSS, folded and open"
+      lead="Two viewports, one device, and a breakpoint your layout will never render at. Check both states in the browser you already have open."
+      date="September 14, 2026"
+      dateIso="2026-09-14"
+    >
+      <p>Apple's foldable goes on sale on 23 October. Almost nobody writing CSS this month has held one, and the first week of traffic from it will land on layouts that were never rendered at either of its sizes. The <a href="/iphone-duo-simulator/">iPhone Duo simulator</a> puts a page inside both panels at once so you can see what breaks before the hardware does it for you.</p>
+
+      <BlogToolEmbed slug="iphone-duo-simulator" title="Try it: paste a URL or your own HTML" height={640} />
+
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Give it a page.</strong> Paste a URL, or switch to the HTML tab and drop in markup straight from your editor.</li>
+        <li><strong>Pick a state.</strong> Folded shows the cover panel, Unfolded shows the inner one, and Side by side puts both on screen together.</li>
+        <li><strong>Read the row underneath.</strong> It names the framework tier each viewport lands on, and the one the device skips over.</li>
+      </ol>
+
+      <h2>The two numbers that matter</h2>
+      <p>Closed, the cover panel reports a viewport of <strong>466 by 678 CSS pixels</strong>. Open, the inner panel reports <strong>890 by 626</strong>, and it is landscape. Both run at a device pixel ratio of 3, which puts the physical grids at 1398 by 2034 and 2670 by 1878. That works out near 457 and 430 pixels per inch across a 5.4 inch cover and a 7.6 inch interior.</p>
+      <p>Apple kept the two panels at roughly the same shape, about 1.45 to 1 one way and 1.42 to 1 the other, so opening the phone is closer to a scale change than a reshuffle. The orientation still flips. A hero section that assumed portrait forever gets 626 pixels of height to work with, and a sticky header plus a cookie bar can eat a third of that before any content appears.</p>
+
+      <h2>The breakpoint nobody renders</h2>
+      <p>Here is the part that catches people. Unfolding takes the viewport from 466 to 890 in one gesture, a jump of 424 pixels with no intermediate stop. Tailwind's <code>sm</code> tier switches on at 640 and <code>md</code> at 768, so the device leaves your unprefixed base styles and arrives at <code>md</code> without ever sitting at <code>sm</code>. Bootstrap 5 does the same thing: below its 576 threshold when closed, past 768 when open.</p>
+      <p>If you have styling that only exists at <code>sm</code>, this device never shows it. If your <code>md</code> rules assume a laptop, or at least a tablet with a tall window, they now run on something 626 pixels high. Neither case throws an error. Both just look wrong, and the simulator's breakpoint row is there so you can see which one you are in without opening devtools and dragging a corner.</p>
+
+      <h2>Where the crease falls</h2>
+      <p>The hinge runs down the middle of the inner panel, which puts it at roughly 445 pixels in. On a three column grid that is the seam between columns and nothing lands on it. On a two column grid it runs straight through the gutter, which is fine. On a centred call to action it runs straight through the button, which is not.</p>
+      <p>The crease overlay draws that band over the preview so you can check it in a second. Turn it off when you want a clean screenshot. It is a visual aid, not a media query: the CSS standard for this, <code>horizontal-viewport-segments</code>, ships in Chromium and Safari does not support it yet, so on the device that actually has the hinge the only reliable signals are width, height and orientation.</p>
+
+      <h2>Simulator, not emulator</h2>
+      <p>Those words get used as if they mean the same thing, and the gap between them decides what you can trust here. This tool reproduces the viewport, the pixel ratio and the panel geometry, then lets your own browser engine render the page. An emulator runs the actual operating system and the actual Safari build, which means Xcode on a Mac.</p>
+      <p>For layout work the viewport is what decides the outcome, and a browser at 890 by 626 will make the same grid decisions Safari does. For anything touching Safari's own behaviour, the keyboard, or scroll physics, the frame here will mislead you. Use it to catch the layout problems early and cheaply, then confirm on the real thing.</p>
+      <p>One limit worth knowing about the URL tab: plenty of sites send <code>X-Frame-Options</code> or a <code>frame-ancestors</code> policy, and when they do your browser refuses the embed and the panel stays blank. That is the site talking, not the tool, and nothing running inside a page can override it. Your own staging environment usually can be framed, and when it cannot, pasting the markup into the HTML tab always works.</p>
+
+      <hr class="blog-divider" />
+      <p class="blog-footer-note">The <a href="/iphone-duo-simulator/">iPhone Duo simulator</a> runs in your browser and uploads nothing. More at <a href="/developer/">maratool developer tools</a>.</p>
+    </BlogPostShell>
+  </Layout>
+</Base>
