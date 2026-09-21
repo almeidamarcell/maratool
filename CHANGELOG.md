@@ -4,6 +4,15 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.7.1] - 2026-09-21
+
+### Fixed
+- iPhone Duo simulator reported lower breakpoint tiers as never rendering. `min-width` queries are cumulative, so at the unfolded 890px width Tailwind's `sm` (640) is live alongside `md` (768); the tool told people their `sm`-only rules would not apply, which is the opposite of what happens. The table now shows the full set of active tiers per fold state, marks which one wins, and the fourth column names the tiers the hinge switches on rather than ones it supposedly skips
+- The narrower claim that is true, that no fold state renders with `sm` as its widest active tier, is kept and now has its own test
+- Stopped claiming the frame reproduces device pixel ratio. An iframe cannot change `devicePixelRatio`, so a page inside it reads the host screen's value; the physical pixel figures are labelled as reference numbers
+- The hinge explanation under the breakpoint table was hardcoded to the portrait transition (+424px) while the tier summary beside it used the rotated width. Both are now derived, so the rotated view correctly reports a 52px narrowing and `sm` switching off
+- The crease overlay stayed a vertical band when the panel was rotated, marking the wrong strip as obstructed. It now follows the panel
+
 ## [0.7.0] - 2026-09-14
 
 ### Added

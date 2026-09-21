@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro'
 import Layout from '../components/Layout.astro'
 import ToolShell from '../components/ToolShell.astro'
-import { foldReport, foldCss } from '../tools/iphone-duo-core.js'
+import { foldReport, foldDelta, foldCss } from '../tools/iphone-duo-core.js'
 
 const seo = {
   title: 'iPhone Duo Simulator — Test Your Site on the Foldable | maratool',
@@ -34,8 +34,8 @@ const seo = {
     mainEntity: [
       { '@type': 'Question', name: 'What are the iPhone Duo screen sizes for CSS?', acceptedAnswer: { '@type': 'Answer', text: 'Folded, the cover panel reports a 466 by 678 CSS pixel viewport. Unfolded, the inner panel reports 890 by 626 and is landscape. Both run at a device pixel ratio of 3, so the physical grids are 1398 by 2034 and 2670 by 1878.' } },
       { '@type': 'Question', name: 'Why is the site I typed in showing a blank frame?', acceptedAnswer: { '@type': 'Answer', text: 'The site sends an X-Frame-Options header or a Content-Security-Policy frame-ancestors directive, which tells your browser to refuse the embed. No preview tool running in a page can override that. Switch to the HTML tab and paste your markup, which renders in every case.' } },
-      { '@type': 'Question', name: 'Is this an emulator?', acceptedAnswer: { '@type': 'Answer', text: 'No, and the difference matters. It renders your page at the exact viewport, pixel ratio and shape of each panel, using your own browser engine. A real emulator runs iOS and the Safari engine, which needs Xcode on a Mac. For layout, breakpoint and crease work the viewport is what decides the outcome.' } },
-      { '@type': 'Question', name: 'Which CSS breakpoint does unfolding trigger?', acceptedAnswer: { '@type': 'Answer', text: 'Unfolding takes the viewport from 466 to 890 CSS pixels in one movement. In Tailwind that leaves the unprefixed base styles and lands on md, skipping sm entirely. Bootstrap 5 does the same, going from below sm straight to md. Anything you only styled at sm never renders on this device.' } },
+      { '@type': 'Question', name: 'Is this an emulator?', acceptedAnswer: { '@type': 'Answer', text: 'No, and the difference matters. It renders your page at the exact viewport and shape of each panel, using your own browser engine. It cannot change devicePixelRatio: the page inside the frame still reads the value from your own screen, so the physical pixel figures here are reference numbers rather than something being reproduced. A real emulator runs iOS and the Safari engine, which needs Xcode on a Mac.' } },
+      { '@type': 'Question', name: 'Which CSS breakpoint does unfolding trigger?', acceptedAnswer: { '@type': 'Answer', text: 'Unfolding takes the viewport from 466 to 890 CSS pixels in one movement, so both sm and md switch on at the same time. min-width queries are cumulative, so your sm rules do apply at 890px, on top of md. What the device never does is render with sm as its widest active tier, because it has only these two widths and nothing in between.' } },
     ]
   }
 }
@@ -49,8 +49,8 @@ const howTo = [
 const faq = [
   { q: 'What are the iPhone Duo screen sizes for CSS?', a: 'Folded, the cover panel reports a 466 by 678 CSS pixel viewport. Unfolded, the inner panel reports 890 by 626 and is landscape. Both run at a device pixel ratio of 3, so the physical grids are 1398 by 2034 and 2670 by 1878.' },
   { q: 'Why is the site I typed in showing a blank frame?', a: 'The site sends an X-Frame-Options header or a Content-Security-Policy frame-ancestors directive, which tells your browser to refuse the embed. No preview tool running in a page can override that. Switch to the HTML tab and paste your markup, which renders in every case.' },
-  { q: 'Is this an emulator?', a: 'No, and the difference matters. It renders your page at the exact viewport, pixel ratio and shape of each panel, using your own browser engine. A real emulator runs iOS and the Safari engine, which needs Xcode on a Mac. For layout, breakpoint and crease work the viewport is what decides the outcome.' },
-  { q: 'Which CSS breakpoint does unfolding trigger?', a: 'Unfolding takes the viewport from 466 to 890 CSS pixels in one movement. In Tailwind that leaves the unprefixed base styles and lands on md, skipping sm entirely. Bootstrap 5 does the same, going from below sm straight to md. Anything you only styled at sm never renders on this device.' },
+  { q: 'Is this an emulator?', a: 'No, and the difference matters. It renders your page at the exact viewport and shape of each panel, using your own browser engine. It cannot change devicePixelRatio: the page inside the frame still reads the value from your own screen, so the physical pixel figures here are reference numbers rather than something being reproduced. A real emulator runs iOS and the Safari engine, which needs Xcode on a Mac.' },
+  { q: 'Which CSS breakpoint does unfolding trigger?', a: 'Unfolding takes the viewport from 466 to 890 CSS pixels in one movement, so both sm and md switch on at the same time. min-width queries are cumulative, so your sm rules do apply at 890px, on top of md. What the device never does is render with sm as its widest active tier, because it has only these two widths and nothing in between.' },
 ]
 
 const relatedTools = [
@@ -66,7 +66,17 @@ const breadcrumbs = [
   { label: 'iPhone Duo Simulator' },
 ]
 
-const bpRows = foldReport()
+const delta = foldDelta(false)
+const tierCell = (active, top) =>
+  active.length
+    ? active.map(t => `<code>${t.label}</code>`).join(' ') + ` <span class='duo-skip'>top: ${top.label}</span>`
+    : 'base (unprefixed)'
+const bpRows = foldReport(false).map(r => ({
+  name: r.name,
+  foldedHtml: tierCell(r.foldedActive, r.foldedTop),
+  unfoldedHtml: tierCell(r.unfoldedActive, r.unfoldedTop),
+  movedHtml: r.activated.length ? r.activated.map(x => `<code>${x}</code>`).join(', ') : '\u2014',
+}))
 const cssSnippet = foldCss()
 
 const whatIs = 'The iPhone Duo Simulator renders a page inside a frame shaped like Apple’s foldable, at the two viewports the device actually reports: 466 &times; 678 CSS pixels on the closed cover panel and 890 &times; 626 on the inner panel once it opens. Load a URL or paste your own HTML, put both states next to each other, and the readout underneath tells you which framework breakpoint each one lands on. It runs entirely in your browser, so nothing you paste leaves the page.'
@@ -157,14 +167,14 @@ const whatIs = 'The iPhone Duo Simulator renders a page inside a frame shaped li
         <h2 class="duo-h2">Breakpoints at this viewport</h2>
         <div class="duo-table-wrap">
           <table class="duo-table">
-            <thead><tr><th>Framework</th><th>Folded (466px)</th><th>Unfolded (890px)</th><th>Never renders</th></tr></thead>
+            <thead><tr><th>Framework</th><th>Folded (466px)</th><th>Unfolded (890px)</th><th>Switched on by the hinge</th></tr></thead>
             <tbody id="duo-bp-body">
               {bpRows.map(r => (
                 <tr>
                   <td>{r.name}</td>
-                  <td set:html={r.folded ? `<code>${r.folded.label}</code> <span class="duo-skip">≥${r.folded.min}</span>` : 'base (unprefixed)'} />
-                  <td set:html={r.unfolded ? `<code>${r.unfolded.label}</code> <span class="duo-skip">≥${r.unfolded.min}</span>` : 'base (unprefixed)'} />
-                  <td class="duo-skip" set:html={r.skipped.length ? r.skipped.map(x => `<code>${x}</code>`).join(', ') : '—'} />
+                  <td set:html={r.foldedHtml} />
+                  <td set:html={r.unfoldedHtml} />
+                  <td class="duo-skip" set:html={r.movedHtml} />
                 </tr>
               ))}
             </tbody>
@@ -172,7 +182,9 @@ const whatIs = 'The iPhone Duo Simulator renders a page inside a frame shaped li
         </div>
         <p class="tool-note" id="duo-bp-note">
           <strong>At the viewport shown above,</strong> Tailwind CSS is on base styles and Bootstrap 5 is on base styles.
-          Opening the hinge moves the page 424 CSS pixels in one step, which is why a tier you only styled at <code>sm</code> never gets rendered on this device.
+          Opening the hinge widens the page by {delta} CSS pixels in one step, so <code>sm</code> and <code>md</code> switch on together
+          rather than one at a time. Because <code>min-width</code> queries stack, your <code>sm</code> rules are live at 890px too.
+          What no fold state does is render with <code>sm</code> as the widest active tier.
         </p>
 
         <h2 class="duo-h2">Starting CSS</h2>
@@ -185,7 +197,7 @@ const whatIs = 'The iPhone Duo Simulator renders a page inside a frame shaped li
         </div>
 
         <div class="tool-note">
-          <strong>Simulator, not emulator.</strong> The frame reproduces each panel&rsquo;s CSS viewport, pixel ratio and shape, and your own browser engine does the rendering. Safari&rsquo;s own quirks and the iOS keyboard still need a real device or Xcode&rsquo;s iPhone Duo simulator to check.
+          <strong>Simulator, not emulator.</strong> The frame reproduces each panel&rsquo;s CSS viewport and shape, and your own browser engine does the rendering. It does not reproduce the pixel ratio: an iframe cannot change <code>devicePixelRatio</code>, so a page reading that value, or a <code>min-resolution</code> query, still sees your own screen. The physical pixel figures above are reference numbers. Safari&rsquo;s own quirks and the iOS keyboard need a real device or Xcode&rsquo;s iPhone Duo simulator.
         </div>
       </div>
     </ToolShell>
@@ -260,10 +272,22 @@ const whatIs = 'The iPhone Duo Simulator renders a page inside a frame shaped li
   /* The hinge sits under the middle of the inner panel. Rendering it as a
      translucent band rather than a hard line keeps the page readable while
      still showing what falls in the seam. */
+  /* The hinge is a physical band across the panel, so rotating the panel
+     rotates it too. Leaving it vertical marked the wrong strip as obstructed
+     in the rotated view, which is the one thing this overlay exists to get
+     right. */
   .duo-crease {
-    position: absolute; top: 0; bottom: 0; left: 50%; width: 22px;
-    transform: translateX(-50%); pointer-events: none;
+    position: absolute; pointer-events: none;
+    top: 0; bottom: 0; left: 50%; width: 22px;
+    transform: translateX(-50%);
     background: linear-gradient(90deg,
+      rgba(42,42,40,0) 0%, rgba(42,42,40,0.10) 35%,
+      rgba(42,42,40,0.22) 50%, rgba(42,42,40,0.10) 65%, rgba(42,42,40,0) 100%);
+  }
+  .duo-crease.horizontal {
+    top: 50%; bottom: auto; left: 0; right: 0; width: auto; height: 22px;
+    transform: translateY(-50%);
+    background: linear-gradient(180deg,
       rgba(42,42,40,0) 0%, rgba(42,42,40,0.10) 35%,
       rgba(42,42,40,0.22) 50%, rgba(42,42,40,0.10) 65%, rgba(42,42,40,0) 100%);
   }

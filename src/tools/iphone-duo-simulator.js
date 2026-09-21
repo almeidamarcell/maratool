@@ -2,7 +2,7 @@ import './hash-state.js'
 import { attachCopyButton, setVisible } from './tool-utils.js'
 import {
   DUO, viewport, physical, aspectLabel, ppi,
-  ladderReport, foldReport, foldCss,
+  ladderReport, foldReport, foldDelta, creaseAxis, foldCss,
 } from './iphone-duo-core.js'
 
 ;(function () {
@@ -296,6 +296,7 @@ import {
     island.hidden = state.rotated
 
     creaseEl.hidden = !state.crease
+    creaseEl.classList.toggle('horizontal', creaseAxis(state.rotated) === 'horizontal')
     creaseBtn.classList.toggle('active', state.crease)
     creaseBtn.setAttribute('aria-pressed', String(state.crease))
     rotateBtn.classList.toggle('active', state.rotated)
@@ -327,28 +328,76 @@ import {
 
   // ── breakpoints ───────────────────────────────────────────────────────────
 
-  function tierLabel(tier) {
-    return tier ? '<code>' + tier.label + '</code> <span class="duo-skip">≥' + tier.min + '</span>' : 'base (unprefixed)'
+  function tierCells(active, top) {
+    if (!active.length) return 'base (unprefixed)'
+    return active.map(function (t) { return '<code>' + t.label + '</code>' }).join(' ') +
+      ' <span class="duo-skip">top: ' + top.label + '</span>'
   }
 
   function renderBreakpoints() {
-    var rows = foldReport()
+    var rows = foldReport(state.rotated)
+    var f = viewport(DUO.states.folded, state.rotated).w
+    var u = viewport(DUO.states.unfolded, state.rotated).w
+
+    var head = bpBody.parentElement.querySelector('thead tr')
+    if (head) {
+      head.children[1].textContent = 'Folded (' + f + 'px)'
+      head.children[2].textContent = 'Unfolded (' + u + 'px)'
+    }
+
     bpBody.innerHTML = rows.map(function (r) {
-      var skipped = r.skipped.length
-        ? r.skipped.map(function (s) { return '<code>' + s + '</code>' }).join(', ')
-        : '—'
-      return '<tr><td>' + r.name + '</td><td>' + tierLabel(r.folded) + '</td><td>' +
-        tierLabel(r.unfolded) + '</td><td class="duo-skip">' + skipped + '</td></tr>'
+      // Rotating narrows the viewport, so the hinge takes tiers away instead
+      // of adding them. Showing the removals under an "switched on" heading
+      // would be the same mistake in the other direction.
+      var moved = r.activated.length ? r.activated : r.deactivated
+      var cell = moved.length
+        ? moved.map(function (x) { return '<code>' + x + '</code>' }).join(', ')
+        : '\u2014'
+      return '<tr><td>' + r.name + '</td><td>' +
+        tierCells(r.foldedActive, r.foldedTop) + '</td><td>' +
+        tierCells(r.unfoldedActive, r.unfoldedTop) + '</td><td class="duo-skip">' + cell + '</td></tr>'
     }).join('')
+
+    var headCell = head && head.children[3]
+    if (headCell) {
+      headCell.textContent = rows.some(function (r) { return r.activated.length })
+        ? 'Switched on by the hinge'
+        : 'Switched off by the hinge'
+    }
 
     var current = ladderReport(viewport(statsFor(), state.rotated).w)
     var parts = current.map(function (c) {
-      return c.name + ' is on ' + (c.active ? c.active.label : 'base styles')
+      return c.name + ' is on ' + (c.top ? c.top.label : 'base styles')
     })
+
+    var delta = foldDelta(state.rotated)
+    var on = rows[0].activated
+    var off = rows[0].deactivated
+    var moved = on.length ? on : off
+    var verb = delta >= 0 ? 'widens' : 'narrows'
+
+    // Singular and plural read differently here, and "rather than one at a
+    // time" only means anything when more than one tier moves at once.
+    var tail
+    if (!moved.length) {
+      tail = 'no framework tier changes state.'
+    } else {
+      var names = moved.map(function (x) { return '<code>' + x + '</code>' }).join(' and ')
+      if (on.length) {
+        tail = moved.length > 1
+          ? names + ' switch on together rather than one at a time, the way a resizing window would cross them. ' +
+            'Because <code>min-width</code> queries stack, both stay live at this width, with the wider one winning where they disagree.'
+          : names + ' switches on, and stays live at every wider tier above it.'
+      } else {
+        tail = moved.length > 1
+          ? names + ' switch off together.'
+          : names + ' switches off.'
+      }
+    }
+
     bpNote.innerHTML =
       '<strong>At the viewport shown above,</strong> ' + parts.join(' and ') + '. ' +
-      'Opening the hinge moves the page 424 CSS pixels in one step, which is why a tier you only ' +
-      'styled at <code>sm</code> never gets rendered on this device.'
+      'Opening the hinge ' + verb + ' the page by ' + Math.abs(delta) + ' CSS pixels in one step, so ' + tail
   }
 
   // ── state ─────────────────────────────────────────────────────────────────

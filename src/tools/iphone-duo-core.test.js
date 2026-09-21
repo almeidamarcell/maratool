@@ -1,7 +1,8 @@
 import { describe, test, expect } from 'vitest'
 import {
   DUO, getState, viewport, physical, aspectLabel, ppi,
-  activeTier, nextTier, tiersCrossed, ladderReport, foldReport, foldCss, LADDERS,
+  activeTier, activeTiers, nextTier, ladderReport, foldReport, foldDelta,
+  foldCss, creaseAxis, LADDERS,
 } from './iphone-duo-core.js'
 
 describe('panel geometry', () => {
@@ -37,11 +38,22 @@ describe('breakpoint ladders', () => {
   const bs = LADDERS[1].steps
 
   test('the folded panel sits below every named tier', () => {
+    expect(activeTiers(466, tw)).toEqual([])
     expect(activeTier(466, tw)).toBeNull()
     expect(activeTier(466, bs)).toBeNull()
   })
 
-  test('the unfolded panel lands on md in both frameworks', () => {
+  // The regression this file exists for. min-width queries are cumulative, so
+  // the unfolded panel has sm AND md live at once. Reporting only the widest
+  // and calling the rest skipped told people their sm: rules would not apply.
+  // Confirmed in a browser: at 890x626 a declaration made only inside
+  // @media (min-width: 640px) is still in the computed style.
+  test('the unfolded panel has every lower tier active, not just the widest', () => {
+    expect(activeTiers(890, tw).map(t => t.label)).toEqual(['sm', 'md'])
+    expect(activeTiers(890, bs).map(t => t.label)).toEqual(['sm', 'md'])
+  })
+
+  test('the widest active tier is the one that wins', () => {
     expect(activeTier(890, tw).label).toBe('md')
     expect(activeTier(890, bs).label).toBe('md')
   })
@@ -56,24 +68,54 @@ describe('breakpoint ladders', () => {
     expect(nextTier(2000, tw)).toBeNull()
   })
 
-  test('unfolding crosses sm and md in one movement', () => {
-    expect(tiersCrossed(466, 890, tw)).toEqual(['sm', 'md'])
+  test('the hinge switches sm and md on together', () => {
+    const tailwind = foldReport(false).find(r => r.id === 'tailwind')
+    expect(tailwind.activated).toEqual(['sm', 'md'])
+    expect(tailwind.deactivated).toEqual([])
   })
 
-  test('the crossing is direction-agnostic', () => {
-    expect(tiersCrossed(890, 466, tw)).toEqual(['sm', 'md'])
+  test('no fold state renders with sm as the widest active tier', () => {
+    for (const r of foldReport(false)) {
+      expect(r.neverTop).toEqual(['sm'])
+      expect(r.unfoldedTop.label).toBe('md')
+      expect(r.foldedTop).toBeNull()
+    }
   })
 
-  test('foldReport flags the tier the device never renders at', () => {
-    const tailwind = foldReport().find(r => r.id === 'tailwind')
-    expect(tailwind.folded).toBeNull()
-    expect(tailwind.unfolded.label).toBe('md')
-    // md is where it lands, so sm is the one that gets skipped entirely.
-    expect(tailwind.skipped).toEqual(['sm'])
+  test('nothing is reported as never rendering', () => {
+    // Guards the wording as well as the maths: every tier the hinge switches
+    // on is one the device really does render.
+    for (const r of foldReport(false)) {
+      for (const label of r.activated) {
+        expect(r.unfoldedActive.map(t => t.label)).toContain(label)
+      }
+    }
+  })
+
+  test('rotating narrows the viewport, so the hinge switches sm off', () => {
+    // Rotated the panels are 678 and 626 wide, so opening the device loses
+    // 52px instead of gaining 424.
+    const tailwind = foldReport(true).find(r => r.id === 'tailwind')
+    expect(tailwind.activated).toEqual([])
+    expect(tailwind.deactivated).toEqual(['sm'])
+  })
+
+  test('fold delta is signed and orientation-aware', () => {
+    expect(foldDelta(false)).toBe(424)
+    expect(foldDelta(true)).toBe(-52)
   })
 
   test('ladderReport covers every framework in the table', () => {
     expect(ladderReport(890).map(r => r.id)).toEqual(['tailwind', 'bootstrap'])
+    expect(ladderReport(890)[0].active.map(t => t.label)).toEqual(['sm', 'md'])
+    expect(ladderReport(890)[0].top.label).toBe('md')
+  })
+})
+
+describe('crease', () => {
+  test('the hinge band follows the panel through a rotation', () => {
+    expect(creaseAxis(false)).toBe('vertical')
+    expect(creaseAxis(true)).toBe('horizontal')
   })
 })
 

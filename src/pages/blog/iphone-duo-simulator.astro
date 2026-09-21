@@ -7,7 +7,7 @@ import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
 const slug = 'iphone-duo-simulator'
 const seo = {
   title: 'What the iPhone Duo reports to CSS, folded and open | maratool',
-  description: 'The hinge moves a layout 424 logical pixels in one gesture. Here are the numbers Apple\'s foldable hands your stylesheet, and the tier your grid jumps to.',
+  description: 'The hinge moves a layout 424 logical pixels in one gesture. Here are the numbers Apple\'s foldable hands your stylesheet, and the two tiers it turns on at once.',
   canonical: `https://maratool.com/blog/${slug}`,
   schema: {
     '@context': 'https://schema.org',
@@ -25,7 +25,7 @@ const seo = {
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
     url: `https://maratool.com/blog/${slug}`,
-    description: 'The two viewports the iPhone Duo reports, the breakpoint the hinge skips, and how to check a layout in both states before the hardware arrives.',
+    description: 'The two viewports the iPhone Duo reports, the two breakpoint tiers its hinge turns on at once, and how to check a layout in both states before the hardware arrives.',
   },
   breadcrumbSchema: {
     '@context': 'https://schema.org',
@@ -42,7 +42,7 @@ const seo = {
   <Layout>
     <BlogPostShell
       title="What the iPhone Duo reports to CSS, folded and open"
-      lead="Two viewports, one device, and a breakpoint your layout will never render at. Check both states in the browser you already have open."
+      lead="Two viewports, one device, and a hinge that turns on two breakpoints in a single gesture. Check both states in the browser you already have open."
       date="September 14, 2026"
       dateIso="2026-09-14"
     >
@@ -61,16 +61,17 @@ const seo = {
       <p>Closed, the cover panel reports a viewport of <strong>466 by 678 CSS pixels</strong>. Open, the inner panel reports <strong>890 by 626</strong>, and it is landscape. Both run at a device pixel ratio of 3, which puts the physical grids at 1398 by 2034 and 2670 by 1878. That works out near 457 and 430 pixels per inch across a 5.4 inch cover and a 7.6 inch interior.</p>
       <p>Apple kept the two panels at roughly the same shape, about 1.45 to 1 one way and 1.42 to 1 the other, so opening the phone is closer to a scale change than a reshuffle. The orientation still flips. A hero section that assumed portrait forever gets 626 pixels of height to work with, and a sticky header plus a cookie bar can eat a third of that before any content appears.</p>
 
-      <h2>The breakpoint nobody renders</h2>
-      <p>Here is the part that catches people. Unfolding takes the viewport from 466 to 890 in one gesture, a jump of 424 pixels with no intermediate stop. Tailwind's <code>sm</code> tier switches on at 640 and <code>md</code> at 768, so the device leaves your unprefixed base styles and arrives at <code>md</code> without ever sitting at <code>sm</code>. Bootstrap 5 does the same thing: below its 576 threshold when closed, past 768 when open.</p>
-      <p>If you have styling that only exists at <code>sm</code>, this device never shows it. If your <code>md</code> rules assume a laptop, or at least a tablet with a tall window, they now run on something 626 pixels high. Neither case throws an error. Both just look wrong, and the simulator's breakpoint row is there so you can see which one you are in without opening devtools and dragging a corner.</p>
+      <h2>Two tiers at once</h2>
+      <p>Here is the part that catches people. Unfolding takes the viewport from 466 to 890 in one gesture, a jump of 424 pixels with no intermediate stop. Tailwind's <code>sm</code> tier switches on at 640 and <code>md</code> at 768, so both of them engage in the same movement. A resizing browser window crosses those thresholds one at a time and gives you a chance to notice each. The hinge does not.</p>
+      <p>Worth being precise about what that means, because it is easy to get backwards. <code>min-width</code> queries are cumulative. At 890 pixels your <code>sm</code> rules are live <em>and</em> your <code>md</code> rules are live, with <code>md</code> winning wherever the two disagree. Nothing gets skipped. What this device never does is render with <code>sm</code> as its widest active tier, because it only has the two widths and nothing sits between them. So a layout tuned for that middle band, the one where you expect <code>sm</code> but not <code>md</code> yet, is a layout the Duo will not show you.</p>
+      <p>The more common problem is the other end. If your <code>md</code> rules assume a laptop, or at least a tablet with a tall window, they now run on something 626 pixels high. That throws no error. It just looks wrong, and the breakpoint row under the frame tells you which tiers are live so you can check without opening devtools and dragging a corner.</p>
 
       <h2>Where the crease falls</h2>
       <p>The hinge runs down the middle of the inner panel, which puts it at roughly 445 pixels in. On a three column grid that is the seam between columns and nothing lands on it. On a two column grid it runs straight through the gutter, which is fine. On a centred call to action it runs straight through the button, which is not.</p>
       <p>The crease overlay draws that band over the preview so you can check it in a second. Turn it off when you want a clean screenshot. It is a visual aid, not a media query: the CSS standard for this, <code>horizontal-viewport-segments</code>, ships in Chromium and Safari does not support it yet, so on the device that actually has the hinge the only reliable signals are width, height and orientation.</p>
 
       <h2>Simulator, not emulator</h2>
-      <p>Those words get used as if they mean the same thing, and the gap between them decides what you can trust here. This tool reproduces the viewport, the pixel ratio and the panel geometry, then lets your own browser engine render the page. An emulator runs the actual operating system and the actual Safari build, which means Xcode on a Mac.</p>
+      <p>Those words get used as if they mean the same thing, and the gap between them decides what you can trust here. This tool reproduces the viewport and the panel geometry, then lets your own browser engine render the page. It does not reproduce the pixel ratio, and cannot: an iframe has no way to change <code>devicePixelRatio</code>, so a page that reads that value, or uses a <code>min-resolution</code> query, still sees whatever screen you are sitting at. The physical pixel counts on the tool page are there as reference, not as something being simulated. An emulator runs the actual operating system and the actual Safari build, which means Xcode on a Mac.</p>
       <p>For layout work the viewport is what decides the outcome, and a browser at 890 by 626 will make the same grid decisions Safari does. For anything touching Safari's own behaviour, the keyboard, or scroll physics, the frame here will mislead you. Use it to catch the layout problems early and cheaply, then confirm on the real thing.</p>
       <p>One limit worth knowing about the URL tab: plenty of sites send <code>X-Frame-Options</code> or a <code>frame-ancestors</code> policy, and when they do your browser refuses the embed and the panel stays blank. That is the site talking, not the tool, and nothing running inside a page can override it. Your own staging environment usually can be framed, and when it cannot, pasting the markup into the HTML tab always works.</p>
 
