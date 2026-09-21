@@ -1,0 +1,295 @@
+---
+import Base from '../layouts/Base.astro'
+import Layout from '../components/Layout.astro'
+import ToolShell from '../components/ToolShell.astro'
+import { foldReport, foldCss } from '../tools/iphone-duo-core.js'
+
+const seo = {
+  title: 'iPhone Duo Simulator — Test Your Site on the Foldable | maratool',
+  description: 'Preview any website on the iPhone Duo. Load a URL or paste HTML and see it at the real folded and unfolded viewports, side by side, in your browser.',
+  canonical: 'https://maratool.com/iphone-duo-simulator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'iPhone Duo Simulator',
+    url: 'https://maratool.com/iphone-duo-simulator',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Preview any website on the iPhone Duo. Load a URL or paste HTML and see it at the real folded and unfolded viewports, side by side, in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Web', item: 'https://maratool.com/developer/web' },
+      { '@type': 'ListItem', position: 4, name: 'iPhone Duo Simulator', item: 'https://maratool.com/iphone-duo-simulator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What are the iPhone Duo screen sizes for CSS?', acceptedAnswer: { '@type': 'Answer', text: 'Folded, the cover panel reports a 466 by 678 CSS pixel viewport. Unfolded, the inner panel reports 890 by 626 and is landscape. Both run at a device pixel ratio of 3, so the physical grids are 1398 by 2034 and 2670 by 1878.' } },
+      { '@type': 'Question', name: 'Why is the site I typed in showing a blank frame?', acceptedAnswer: { '@type': 'Answer', text: 'The site sends an X-Frame-Options header or a Content-Security-Policy frame-ancestors directive, which tells your browser to refuse the embed. No preview tool running in a page can override that. Switch to the HTML tab and paste your markup, which renders in every case.' } },
+      { '@type': 'Question', name: 'Is this an emulator?', acceptedAnswer: { '@type': 'Answer', text: 'No, and the difference matters. It renders your page at the exact viewport, pixel ratio and shape of each panel, using your own browser engine. A real emulator runs iOS and the Safari engine, which needs Xcode on a Mac. For layout, breakpoint and crease work the viewport is what decides the outcome.' } },
+      { '@type': 'Question', name: 'Which CSS breakpoint does unfolding trigger?', acceptedAnswer: { '@type': 'Answer', text: 'Unfolding takes the viewport from 466 to 890 CSS pixels in one movement. In Tailwind that leaves the unprefixed base styles and lands on md, skipping sm entirely. Bootstrap 5 does the same, going from below sm straight to md. Anything you only styled at sm never renders on this device.' } },
+    ]
+  }
+}
+
+const howTo = [
+  'Paste a URL, or switch to the HTML tab and drop in your own markup.',
+  'Pick Folded, Unfolded, or Side by side to compare both panels at once.',
+  'Read the breakpoint row under the frame to see which tier your CSS is on.',
+]
+
+const faq = [
+  { q: 'What are the iPhone Duo screen sizes for CSS?', a: 'Folded, the cover panel reports a 466 by 678 CSS pixel viewport. Unfolded, the inner panel reports 890 by 626 and is landscape. Both run at a device pixel ratio of 3, so the physical grids are 1398 by 2034 and 2670 by 1878.' },
+  { q: 'Why is the site I typed in showing a blank frame?', a: 'The site sends an X-Frame-Options header or a Content-Security-Policy frame-ancestors directive, which tells your browser to refuse the embed. No preview tool running in a page can override that. Switch to the HTML tab and paste your markup, which renders in every case.' },
+  { q: 'Is this an emulator?', a: 'No, and the difference matters. It renders your page at the exact viewport, pixel ratio and shape of each panel, using your own browser engine. A real emulator runs iOS and the Safari engine, which needs Xcode on a Mac. For layout, breakpoint and crease work the viewport is what decides the outcome.' },
+  { q: 'Which CSS breakpoint does unfolding trigger?', a: 'Unfolding takes the viewport from 466 to 890 CSS pixels in one movement. In Tailwind that leaves the unprefixed base styles and lands on md, skipping sm entirely. Bootstrap 5 does the same, going from below sm straight to md. Anything you only styled at sm never renders on this device.' },
+]
+
+const relatedTools = [
+  { slug: 'html-preview', name: 'HTML Preview' },
+  { slug: 'screen-size-calculator', name: 'Screen Size Calculator' },
+  { slug: 'open-graph-preview', name: 'Open Graph Preview' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Web', href: '/developer/web' },
+  { label: 'iPhone Duo Simulator' },
+]
+
+const bpRows = foldReport()
+const cssSnippet = foldCss()
+
+const whatIs = 'The iPhone Duo Simulator renders a page inside a frame shaped like Apple’s foldable, at the two viewports the device actually reports: 466 &times; 678 CSS pixels on the closed cover panel and 890 &times; 626 on the inner panel once it opens. Load a URL or paste your own HTML, put both states next to each other, and the readout underneath tells you which framework breakpoint each one lands on. It runs entirely in your browser, so nothing you paste leaves the page.'
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="iphone-duo-simulator" name="iPhone Duo Simulator" description="See how a page lands on Apple&rsquo;s foldable before the device ships. Load a URL or paste HTML, then compare the folded cover panel and the unfolded inner panel side by side at their real CSS viewports." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs} whatIs={whatIs}>
+      <div class="tool-container duo-tool" style="min-height:900px;">
+
+        <div class="tool-tabs" role="tablist" aria-label="Preview source">
+          <button type="button" class="tool-tab" id="duo-tab-url" role="tab" aria-selected="false" aria-controls="duo-panel-url">URL</button>
+          <button type="button" class="tool-tab active" id="duo-tab-html" role="tab" aria-selected="true" aria-controls="duo-panel-html">HTML</button>
+        </div>
+
+        <div class="duo-source">
+        <div id="duo-panel-url" class="duo-panel" role="tabpanel" aria-labelledby="duo-tab-url" hidden>
+          <label class="tool-label" for="duo-url">Page URL</label>
+          <div class="duo-url-row">
+            <input type="url" id="duo-url" class="tool-input" placeholder="https://example.com" autocomplete="off" spellcheck="false" />
+            <button type="button" class="tool-btn" id="duo-load">Load</button>
+          </div>
+          <p class="tool-hint" id="duo-url-hint">Many sites refuse to be framed. If the panel stays blank, the HTML tab always works.</p>
+        </div>
+
+        <div id="duo-panel-html" class="duo-panel" role="tabpanel" aria-labelledby="duo-tab-html">
+          <label class="tool-label" for="duo-html">HTML</label>
+          <textarea id="duo-html" class="tool-textarea duo-html" rows="7" spellcheck="false"></textarea>
+          <p class="tool-hint">Rendered in a sandboxed frame on your machine. Nothing is uploaded.</p>
+        </div>
+        </div>
+
+        <div class="duo-controls" role="group" aria-label="Device controls">
+          <div class="duo-seg" role="group" aria-label="Fold state">
+            <button type="button" class="duo-seg-btn active" data-view="folded">Folded</button>
+            <button type="button" class="duo-seg-btn" data-view="unfolded">Unfolded</button>
+            <button type="button" class="duo-seg-btn" data-view="both">Side by side</button>
+          </div>
+          <div class="duo-controls-right">
+            <label class="duo-field"><span>Zoom</span>
+              <select id="duo-zoom" class="tool-input duo-select">
+                <option value="fit">Fit</option>
+                <option value="1">100%</option>
+                <option value="0.75">75%</option>
+                <option value="0.5">50%</option>
+              </select>
+            </label>
+            <button type="button" class="tool-btn tool-btn-secondary duo-toggle" id="duo-rotate">Rotate</button>
+            <button type="button" class="tool-btn tool-btn-secondary duo-toggle active" id="duo-crease-btn" aria-pressed="true">Crease</button>
+          </div>
+        </div>
+
+        <div class="duo-stage" id="duo-stage">
+          <div class="duo-slot" id="duo-slot-folded">
+            <div class="duo-fit" id="duo-fit-folded">
+              <div class="duo-shell" id="duo-shell-folded">
+                <div class="duo-screen">
+                  <iframe id="duo-frame-folded" class="duo-frame" title="Page preview on the folded iPhone Duo cover panel" sandbox="allow-scripts"></iframe>
+                  <div class="duo-island" id="duo-island" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+            <p class="duo-caption" id="duo-caption-folded"></p>
+          </div>
+          <div class="duo-slot" id="duo-slot-unfolded" hidden>
+            <div class="duo-fit" id="duo-fit-unfolded">
+              <div class="duo-shell" id="duo-shell-unfolded">
+                <div class="duo-screen">
+                  <iframe id="duo-frame-unfolded" class="duo-frame" title="Page preview on the unfolded iPhone Duo inner panel" sandbox="allow-scripts"></iframe>
+                  <div class="duo-crease" id="duo-crease" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+            <p class="duo-caption" id="duo-caption-unfolded"></p>
+          </div>
+        </div>
+
+        <div class="tool-error" id="duo-error" hidden></div>
+        <p class="tool-hint duo-framed-note" id="duo-framed-note" hidden></p>
+
+        <p class="duo-stats-for">Figures below are for the <strong id="duo-stats-for">folded</strong> panel.</p>
+        <div class="tool-stats duo-stats">
+          <div class="tool-stat"><span class="tool-stat-value" id="duo-stat-css">—</span><span class="tool-stat-label">CSS viewport</span></div>
+          <div class="tool-stat"><span class="tool-stat-value" id="duo-stat-px">—</span><span class="tool-stat-label">Physical pixels</span></div>
+          <div class="tool-stat"><span class="tool-stat-value" id="duo-stat-aspect">—</span><span class="tool-stat-label">Aspect</span></div>
+          <div class="tool-stat"><span class="tool-stat-value" id="duo-stat-ppi">—</span><span class="tool-stat-label">Pixel density</span></div>
+        </div>
+
+        <h2 class="duo-h2">Breakpoints at this viewport</h2>
+        <div class="duo-table-wrap">
+          <table class="duo-table">
+            <thead><tr><th>Framework</th><th>Folded (466px)</th><th>Unfolded (890px)</th><th>Never renders</th></tr></thead>
+            <tbody id="duo-bp-body">
+              {bpRows.map(r => (
+                <tr>
+                  <td>{r.name}</td>
+                  <td set:html={r.folded ? `<code>${r.folded.label}</code> <span class="duo-skip">≥${r.folded.min}</span>` : 'base (unprefixed)'} />
+                  <td set:html={r.unfolded ? `<code>${r.unfolded.label}</code> <span class="duo-skip">≥${r.unfolded.min}</span>` : 'base (unprefixed)'} />
+                  <td class="duo-skip" set:html={r.skipped.length ? r.skipped.map(x => `<code>${x}</code>`).join(', ') : '—'} />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="tool-note" id="duo-bp-note">
+          <strong>At the viewport shown above,</strong> Tailwind CSS is on base styles and Bootstrap 5 is on base styles.
+          Opening the hinge moves the page 424 CSS pixels in one step, which is why a tier you only styled at <code>sm</code> never gets rendered on this device.
+        </p>
+
+        <h2 class="duo-h2">Starting CSS</h2>
+        <div class="tool-panel">
+          <div class="tool-panel-header">
+            <span>Media queries for both panels</span>
+            <button type="button" class="copy-btn" id="duo-copy-css">Copy</button>
+          </div>
+          <pre class="tool-output duo-css" id="duo-css">{cssSnippet}</pre>
+        </div>
+
+        <div class="tool-note">
+          <strong>Simulator, not emulator.</strong> The frame reproduces each panel&rsquo;s CSS viewport, pixel ratio and shape, and your own browser engine does the rendering. Safari&rsquo;s own quirks and the iOS keyboard still need a real device or Xcode&rsquo;s iPhone Duo simulator to check.
+        </div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .duo-tool .duo-panel { margin-bottom: 0; }
+  .duo-tool .duo-panel[hidden] { display: none !important; }
+  /* Both tabs live in one reserved box. The URL row is much shorter than the
+     markup textarea, so without a floor, switching tabs drags the device
+     frame and everything under it up the page. */
+  .duo-source { min-height: 218px; margin-bottom: 1rem; }
+  .duo-framed-note { margin-top: 0.75rem; }
+  .duo-framed-note[hidden] { display: none !important; }
+  .duo-url-row { display: flex; gap: 0.5rem; align-items: stretch; }
+  .duo-url-row .tool-input { flex: 1; min-width: 0; }
+  .duo-html { font-family: var(--font-mono); font-size: 12px; }
+
+  .duo-controls {
+    display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+    justify-content: space-between; margin: 1rem 0;
+    padding: 0.625rem; background: var(--bg-soft);
+    border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .duo-controls-right { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+  .duo-seg { display: inline-flex; border: 1px solid var(--border); border-radius: 100px; overflow: hidden; background: var(--bg); }
+  .duo-seg-btn {
+    appearance: none; border: 0; background: transparent; cursor: pointer;
+    font: inherit; font-size: 13px; color: var(--text-2);
+    padding: 0.4rem 0.9rem; transition: background 120ms ease, color 150ms ease;
+  }
+  .duo-seg-btn + .duo-seg-btn { border-left: 1px solid var(--border); }
+  .duo-seg-btn:hover { background: var(--bg-hover); color: var(--text); }
+  .duo-seg-btn.active { background: var(--accent); color: #fff; }
+  .duo-field { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 13px; color: var(--text-2); }
+  .duo-select { width: auto; min-width: 88px; padding-block: 0.35rem; }
+  .duo-toggle.active { border-color: var(--accent); color: var(--accent); }
+
+  /* Fixed floor so the frame swap never reflows the page under it. */
+  .duo-stage {
+    display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; justify-content: center;
+    min-height: 420px; padding: 1.5rem 0.75rem;
+    background:
+      linear-gradient(var(--bg-soft), var(--bg-soft)) padding-box,
+      repeating-linear-gradient(45deg, transparent 0 6px, rgba(0,0,0,0.02) 6px 12px) padding-box;
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow-x: auto;
+  }
+  .duo-slot { flex: 0 0 auto; max-width: 100%; }
+  .duo-slot[hidden] { display: none !important; }
+  .duo-fit { margin: 0 auto; overflow: hidden; }
+  /* Pre-script reservation, in the same ratios the script computes: the
+     device box is the panel plus its bezel on both sides (466+22 by 678+22,
+     890+26 by 626+26). The script overwrites width and height inline, which
+     beats aspect-ratio, so these only ever govern the first paint. */
+  #duo-fit-folded { width: min(488px, 100%); aspect-ratio: 488 / 700; }
+  #duo-fit-unfolded { width: min(916px, 100%); aspect-ratio: 916 / 652; }
+
+  .duo-shell {
+    transform-origin: top left;
+    background: #2a2a28;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.18), 0 12px 32px rgba(0,0,0,0.16);
+  }
+  .duo-screen { position: relative; overflow: hidden; background: #fff; width: 100%; height: 100%; }
+  .duo-frame { display: block; border: 0; background: #fff; }
+  .duo-island {
+    position: absolute; top: 9px; left: 50%; transform: translateX(-50%);
+    width: 84px; height: 24px; border-radius: 100px; background: #14140f;
+    pointer-events: none;
+  }
+  /* The hinge sits under the middle of the inner panel. Rendering it as a
+     translucent band rather than a hard line keeps the page readable while
+     still showing what falls in the seam. */
+  .duo-crease {
+    position: absolute; top: 0; bottom: 0; left: 50%; width: 22px;
+    transform: translateX(-50%); pointer-events: none;
+    background: linear-gradient(90deg,
+      rgba(42,42,40,0) 0%, rgba(42,42,40,0.10) 35%,
+      rgba(42,42,40,0.22) 50%, rgba(42,42,40,0.10) 65%, rgba(42,42,40,0) 100%);
+  }
+  .duo-crease[hidden], .duo-island[hidden] { display: none !important; }
+  .duo-caption {
+    margin: 0.75rem 0 0; min-height: 15px; text-align: center;
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-2);
+  }
+
+  .duo-stats { margin-top: 0.5rem; }
+  .duo-stats-for { margin: 1.25rem 0 0; font-size: 12px; color: var(--text-2); }
+  .duo-stats-for strong { color: var(--text); }
+  .duo-h2 { font-size: 1rem; margin: 1.75rem 0 0.625rem; }
+  .duo-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+  .duo-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .duo-table th, .duo-table td { text-align: left; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); }
+  .duo-table thead th { background: var(--bg-soft); font-weight: 600; font-size: 12px; color: var(--text-2); }
+  .duo-table tbody tr:last-child td { border-bottom: 0; }
+  .duo-table code { font-family: var(--font-mono); font-size: 12px; }
+  .duo-skip { color: var(--accent); font-family: var(--font-mono); font-size: 12px; }
+  .duo-css { font-size: 12px; white-space: pre; overflow-x: auto; max-height: 340px; }
+
+  @media (max-width: 640px) {
+    .duo-controls { flex-direction: column; align-items: stretch; }
+    .duo-controls-right { justify-content: space-between; }
+    .duo-stage { padding: 1.5rem 0.75rem; min-height: 360px; }
+  }
+</style>
+<script src="../tools/iphone-duo-simulator.js"></script>

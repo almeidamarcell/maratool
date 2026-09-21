@@ -34,3 +34,7 @@
 
 # Bulk: anything under /compare/{category}/{pair} → /vs/{category}/{pair}
 /compare/* /vs/:splat 301
+
+# "Emulator" is what a large share of searches call what is really a viewport
+# simulator. One canonical page, both spellings reachable.
+/iphone-duo-emulator /iphone-duo-simulator 301
