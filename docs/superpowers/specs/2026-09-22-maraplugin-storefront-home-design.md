@@ -75,51 +75,53 @@ no ad column. Max content width 1120px, centred.
 
 Top to bottom:
 
-1. **Topbar.** Wordmark; nav `Ferramentas · Preço · Blog · Changelog`;
-   search field (opens the existing ⌘K palette); solid button
-   `Comprar · $19` linking to `/maraplugin/pricing/`.
+1. **Topbar.** The shared component gains one nav link, `Pricing` →
+   `/maraplugin/pricing/`, sitewide; that is the only change the 553 tool
+   pages see. On the home only, a solid `Buy · $19` button sits after the
+   search field. Nav order: `Tools · Pricing · Blog · About`; Contact
+   moves to the footer.
 2. **Hero.** Two columns.
-   Left: kicker `Extensão pra Chrome e Firefox · 0.5.0`;
-   H1 `Maraplugin: captura de página inteira, velocidade de vídeo e limpeza de abas.`;
-   one paragraph; buttons `Comprar licença vitalícia · $19` (solid) and
-   `Adicionar ao Chrome, grátis` (outline); launch line in mono:
-   `● Preço de lançamento, $49 depois · N de 300 licenças restantes`.
+   Left: kicker `Extension for Chrome and Firefox · 0.5.0`;
+   H1 `Maraplugin: full-page screenshots, video speed and tab cleanup, on the page you are already on.`;
+   one paragraph; buttons `Buy lifetime licence · $19` (solid) and
+   `Add to Chrome, free` (outline); launch line in mono:
+   `● Launch price, $49 later · N of 300 launch copies left`.
    Right: real screenshot. Use `docs/images/capture-studio.png` from the
    Maraplugin repo (exists today) as a static PNG; a short looping video
    replaces it when one exists. Explicit width/height to hold layout.
-3. **Browser row.** `Funciona em Chrome · Firefox · Edge · Brave · Arc · Opera · Vivaldi`
-   left; `Manifest V3 · sem telemetria · código local` right. Hairline below.
-4. **Features.** Kicker `O que faz hoje`, H2 `Três ferramentas. Cada uma inteira.`
+3. **Browser row.** `Works in Chrome · Firefox · Edge · Brave · Arc · Opera · Vivaldi`
+   left; `Manifest V3 · no telemetry · runs locally` right. Hairline below.
+4. **Features.** Kicker `What it does today`, H2 `Three tools. Each one complete.`
    Three cards: visual, index, title, two-sentence description, and a
-   footer line `Grátis: <limit>` read from the data file. Card links to its
-   feature page. Below the grid, a `Em construção:` row of dashed chips
-   from `roadmap[]`. Chips are plain text, not links.
+   footer line `Free: <limit>` read from the data file. Card links to its
+   feature page. Below the grid, a `Coming:` row of dashed chips from
+   `roadmap[]`. Chips are plain text, not links.
 5. **Pricing block.** See *Pricing* below. Identical component on
    `/maraplugin/pricing/`.
-6. **The free tools.** H2 `E as 553 ferramentas continuam grátis, no navegador.`
+6. **The free tools.** H2 `And the 553 tools stay free, in your browser.`
    (count from `tools.ts`), one paragraph, the search box, 12 category
-   chips with counts, link `Ver todas as 553 ›` to `/all/`.
+   chips with counts, link `See all 553 ›` to `/all/`.
 7. **FAQ.** Six questions, `FAQPage` schema:
-   As ferramentas do site continuam grátis? · O que é o Maraplugin? ·
-   Quais são os limites do plano grátis? · É pagamento único mesmo? ·
-   Em quais navegadores funciona? · Tem reembolso?
+   Are the tools on this site still free? · What is Maraplugin? ·
+   What are the free tier's limits? · Is it really a one-time payment? ·
+   Which browsers does it work in? · Do you offer refunds?
    The first answer states plainly that the web tools are free, ad-supported,
    no account, and that Maraplugin is a separate, paid extension.
-8. **Footer.** Existing wordmark. Add `Reembolso` next to `Privacidade` and `Termos`.
+8. **Footer.** Existing wordmark. Add `Refund` and `Contact` next to `Privacy` and `Terms`.
 
 Copy passes through the `humanizer` skill before it ships, same rule as
 blog posts.
 
-**SEO.** Title `Maraplugin — captura de página, velocidade de vídeo e limpeza de abas | maratool`
-(fits the SERP budget test). Description 140–160 chars. Schema:
+**SEO.** Title `Maraplugin — Full-page screenshot, video speed & tab cleaner extension | maratool`
+(check it against the SERP budget test; trim the middle clause if it fails). Description 140–160 chars. Schema:
 `SoftwareApplication` (`applicationCategory: BrowserApplication`,
 `operatingSystem: Chrome, Firefox`, `offers` with the launch price in USD)
-plus `FAQPage`. The `ItemList` of all tools moves to `/all/` if it is not
-already there.
+plus `FAQPage`. The home drops its `ItemList` of every tool; `/all/`
+already carries one via `buildToolItemList`.
 
-**Language.** The site is English. The prototype copy is Portuguese because
-the prototypes were for review. Ship in English; the strings above are
-placeholders for the equivalent English lines.
+**Language.** English, like the rest of the site. The prototypes in
+`.context/prototypes/` are in Portuguese because they were for review;
+the strings above are the shipping ones.
 
 ### `/maraplugin/pricing/`
 
@@ -203,16 +205,17 @@ Pages worker; no Astro adapter.
 
 | Route | Method | Does |
 |---|---|---|
-| `/api/geo` | GET | Returns `{ country, band }` from `request.cf.country` and the bands table. Cached 1h per country at the edge. |
+| `/api/geo` | GET | Returns `{ country, band }` from `request.cf.country` and the bands table. `Cache-Control: no-store`; the edge cache is keyed by URL, not country, so caching it would serve one country's band to everyone. |
 | `/api/launch-count` | GET | Returns `{ claimed, cap }` from KV key `launch:claimed`. `Cache-Control: max-age=60`. |
 | `/api/stripe-webhook` | POST | Verifies the Stripe signature, on `checkout.session.completed` increments `launch:claimed`. Idempotent on `session.id` (stores it as a KV key with a 30-day TTL and skips repeats). |
 
 Everything else falls through to `env.ASSETS.fetch` as today, and the
 `?embed=1` header rewrite is unchanged. Bindings: one KV namespace
-`MARAPLUGIN`, one secret `STRIPE_WEBHOOK_SECRET`. The bands table is
-imported from a plain-JS twin of the data file (`public/maraplugin-bands.js`)
-because the worker cannot import TypeScript from `src/`; a test asserts the
-two stay identical.
+`MARAPLUGIN`, one secret `STRIPE_WEBHOOK_SECRET`. The worker cannot import
+TypeScript from `src/`, so `scripts/gen-maraplugin-bands.mjs` (added to
+`prebuild`, loading the data file the way `scripts/lib/load-tools.mjs`
+loads `tools.ts`) emits `public/maraplugin-bands.js`. Generated, committed,
+never hand-edited; the same pattern as `llms.txt`.
 
 The pure parts (band lookup, price resolution, webhook idempotency check)
 live in `public/maraplugin-core.js` with unit tests. The worker only wires
@@ -255,9 +258,11 @@ New:
 - `maraplugin-core.test.js`: band lookup for listed, unlisted and lowercase
   country codes; price resolution for all three bands during and after
   launch; the never-stack rule; webhook idempotency.
-- `seo-invariants.test.js` additions: no `$` price literal in any `.astro`
-  under `src/pages/` or `src/components/` (prices come from the data file);
-  `public/maraplugin-bands.js` equals the bands in `src/data/maraplugin.ts`;
+- `seo-invariants.test.js` additions: no `$<digits>` price literal in
+  `index.astro`, `Topbar.astro` or anything under `src/pages/maraplugin/`
+  (prices come from the data file; the regex is `/\$\d+/`, which leaves
+  template literals alone); `public/maraplugin-bands.js` is not stale
+  against `src/data/maraplugin.ts`, same shape as the `llms.txt` check;
   the home has no `<aside class="sidebar">` and no `ad-slot-*`;
   `/refund/` exists and is linked from the footer.
 - Manual, per CLAUDE.md: open the built home in the browser, confirm the
