@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Enlarge Image Online — Upscale Photo | maratool',
+  description: 'Enlarge an image online — upscale a photo to larger dimensions right in your browser. Drop an image, set the new size, and download. No upload, no watermark.',
+  canonical: 'https://maratool.com/web-tools/enlarge-image',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Enlarge Image Online',
+    url: 'https://maratool.com/enlarge-image',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Enlarge an image online — upscale a photo to larger dimensions right in your browser. Drop an image, set the new size, and download. No upload, no watermark.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Does this add detail that was not there?', acceptedAnswer: { '@type': 'Answer', text: 'No. It resamples with a smoothing filter, which makes the enlargement clean rather than blocky, but it cannot invent texture the original never captured.' } },
+      { '@type': 'Question', name: 'How far can I push it?', acceptedAnswer: { '@type': 'Answer', text: 'Four times linear, which is sixteen times the pixel count. Past roughly 200 percent, softness in the source becomes the limiting factor rather than the algorithm.' } },
+      { '@type': 'Question', name: 'Why does my upscaled photo look soft?', acceptedAnswer: { '@type': 'Answer', text: 'Because the detail ceiling is set by the original. Scanning or re-shooting at a higher resolution will always beat enlarging a small file after the fact.' } },
+      { '@type': 'Question', name: 'Is this the same as AI upscaling?', acceptedAnswer: { '@type': 'Answer', text: 'No. This is classic resampling and it runs instantly in the page. AI models hallucinate plausible detail, which looks sharper but is not what the camera saw.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the photo you want bigger.',
+  'Set the scale percentage, up to 400 percent.',
+  'Check the preview, then download the upscaled image.',
+]
+
+const faq = [
+  { q: 'Does this add detail that was not there?', a: 'No. It resamples with a smoothing filter, which makes the enlargement clean rather than blocky, but it cannot invent texture the original never captured.' },
+  { q: 'How far can I push it?', a: 'Four times linear, which is sixteen times the pixel count. Past roughly 200 percent, softness in the source becomes the limiting factor rather than the algorithm.' },
+  { q: 'Why does my upscaled photo look soft?', a: 'Because the detail ceiling is set by the original. Scanning or re-shooting at a higher resolution will always beat enlarging a small file after the fact.' },
+  { q: 'Is this the same as AI upscaling?', a: 'No. This is classic resampling and it runs instantly in the page. AI models hallucinate plausible detail, which looks sharper but is not what the camera saw.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Transform', href: '/image/transform' },
+  { label: 'Enlarge Image Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="enlarge-image" name="Enlarge Image Online — Upscale Photo" description="Enlarge Image Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="enlarge-image">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="enlarge-image"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/enlarge-image.js"></script>

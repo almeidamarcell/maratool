@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Animate Static Image Online — Photo to GIF | maratool',
+  description: 'Turn a static photo into an animated GIF with pan, zoom, or fade effects. Set duration and frame rate, then download — free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/static-to-gif',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Animate Static Image Online',
+    url: 'https://maratool.com/static-to-gif',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Turn a static photo into an animated GIF with pan, zoom, or fade effects. Set duration and frame rate, then download — free, runs in your browser.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How does one photo become an animation?', acceptedAnswer: { '@type': 'Answer', text: 'The motion is synthesised: the frame is progressively cropped and offset across the frame count you set, which reads as a slow zoom or pan over the still.' } },
+      { '@type': 'Question', name: 'What settings give a subtle move?', acceptedAnswer: { '@type': 'Answer', text: 'More frames with a shorter delay. Twenty frames at 80 milliseconds reads as a gentle drift; six frames at 200 looks like a jump.' } },
+      { '@type': 'Question', name: 'Which motion should I pick?', acceptedAnswer: { '@type': 'Answer', text: 'Zoom for a portrait or a product shot, pan for a wide landscape where there is somewhere to travel, and pulse when you want attention rather than movement.' } },
+      { '@type': 'Question', name: 'Does the GIF loop cleanly?', acceptedAnswer: { '@type': 'Answer', text: 'Zoom and pan run in one direction and snap back at the loop point. Feed the result through the ping pong tool if you want it to return smoothly.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop one photo to animate.',
+  'Pick zoom, pan or pulse, then set frames and delay.',
+  'Download the looping GIF.',
+]
+
+const faq = [
+  { q: 'How does one photo become an animation?', a: 'The motion is synthesised: the frame is progressively cropped and offset across the frame count you set, which reads as a slow zoom or pan over the still.' },
+  { q: 'What settings give a subtle move?', a: 'More frames with a shorter delay. Twenty frames at 80 milliseconds reads as a gentle drift; six frames at 200 looks like a jump.' },
+  { q: 'Which motion should I pick?', a: 'Zoom for a portrait or a product shot, pan for a wide landscape where there is somewhere to travel, and pulse when you want attention rather than movement.' },
+  { q: 'Does the GIF loop cleanly?', a: 'Zoom and pan run in one direction and snap back at the loop point. Feed the result through the ping pong tool if you want it to return smoothly.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Animated', href: '/image/animated' },
+  { label: 'Animate Static Image Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="static-to-gif" name="Animate Static Image Online — Photo to GIF" description="Animate Static Image Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="static-to-gif">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="static-to-gif"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/static-to-gif.js"></script>

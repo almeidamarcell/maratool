@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Image to Data URI Converter | maratool',
+  description: 'Convert images to Base64 data URIs for inline CSS and HTML. Drop a PNG, JPG, SVG, or WebP and copy the encoded string instantly. Free, no upload needed.',
+  canonical: 'https://maratool.com/web-tools/image-to-datauri',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Image to Data URI Converter',
+    url: 'https://maratool.com/image-to-datauri',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert images to Base64 data URIs for inline CSS and HTML. Drop a PNG, JPG, SVG, or WebP and copy the encoded string instantly. Free, no upload needed.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'When is a data URI worth it?', acceptedAnswer: { '@type': 'Answer', text: 'For small assets: icons, a 1x1 spacer, a tiny background pattern. It saves a request, which matters most on a page that would otherwise fetch a dozen of them.' } },
+      { '@type': 'Question', name: 'Why does the string get so long?', acceptedAnswer: { '@type': 'Answer', text: 'Base64 encodes three bytes into four characters, so the text is about a third larger than the file. A 40 KB image becomes roughly 54 KB of markup.' } },
+      { '@type': 'Question', name: 'Does it hurt caching?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, which is the main cost. An inlined image is re-downloaded with the page every time instead of being cached on its own, so it is the wrong choice above a few kilobytes.' } },
+      { '@type': 'Question', name: 'Can I inline an SVG this way?', acceptedAnswer: { '@type': 'Answer', text: 'You can, though for SVG a URL-encoded data URI is smaller than base64, and pasting the SVG markup straight into the HTML is usually smaller still.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop a PNG, JPG, SVG or WebP.',
+  'Copy the generated data URI.',
+  'Paste it into a CSS background or an img src.',
+]
+
+const faq = [
+  { q: 'When is a data URI worth it?', a: 'For small assets: icons, a 1x1 spacer, a tiny background pattern. It saves a request, which matters most on a page that would otherwise fetch a dozen of them.' },
+  { q: 'Why does the string get so long?', a: 'Base64 encodes three bytes into four characters, so the text is about a third larger than the file. A 40 KB image becomes roughly 54 KB of markup.' },
+  { q: 'Does it hurt caching?', a: 'Yes, which is the main cost. An inlined image is re-downloaded with the page every time instead of being cached on its own, so it is the wrong choice above a few kilobytes.' },
+  { q: 'Can I inline an SVG this way?', a: 'You can, though for SVG a URL-encoded data URI is smaller than base64, and pasting the SVG markup straight into the HTML is usually smaller still.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Inspect', href: '/image/inspect' },
+  { label: 'Image to Data URI Converter' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="image-to-datauri" name="Image to Data URI Converter" description="Encode a PNG, JPG, SVG, or WebP as a base64 data URI you can paste straight into a CSS background or an img src. One less HTTP request." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="image-to-datauri">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="image-to-datauri"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/image-to-datauri.js"></script>

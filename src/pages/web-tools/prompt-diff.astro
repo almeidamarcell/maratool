@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Compare Two Prompts — Prompt Diff | maratool',
+  description: 'Compare two prompts side by side and see added, removed, and changed lines highlighted. Spot regressions between LLM prompt drafts. Free, no upload.',
+  canonical: 'https://maratool.com/web-tools/prompt-diff',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Compare Two Prompts — Prompt Diff',
+    url: 'https://maratool.com/prompt-diff',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Compare two prompts side by side and see added, removed, and changed lines highlighted. Spot regressions between LLM prompt drafts. Free, no upload.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'AI', item: 'https://maratool.com/developer/ai' },
+      { '@type': 'ListItem', position: 4, name: 'Compare Two Prompts — Prompt Diff', item: 'https://maratool.com/prompt-diff' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why diff prompts at all?', acceptedAnswer: { '@type': 'Answer', text: 'Because a prompt that behaves differently usually differs in one clause you have forgotten editing. Seeing the change makes the cause obvious instead of theoretical.' } },
+      { '@type': 'Question', name: 'Does whitespace count as a difference?', acceptedAnswer: { '@type': 'Answer', text: 'It is shown, and it can matter. Models are sensitive to formatting, so a lost line break between instruction and context is a real change, not noise.' } },
+      { '@type': 'Question', name: 'Is it word level or line level?', acceptedAnswer: { '@type': 'Answer', text: 'Word level, which is what prompts need. Line-level diffing marks a whole paragraph as changed when you swapped one adjective.' } },
+      { '@type': 'Question', name: 'Does anything get sent to a model?', acceptedAnswer: { '@type': 'Answer', text: 'No. The comparison is plain text processing in the page, so a prompt containing internal instructions or customer data stays local.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste the first prompt.',
+  'Paste the second version beside it.',
+  'Read the highlighted differences.',
+]
+const faq = [
+  { q: 'Why diff prompts at all?', a: 'Because a prompt that behaves differently usually differs in one clause you have forgotten editing. Seeing the change makes the cause obvious instead of theoretical.' },
+  { q: 'Does whitespace count as a difference?', a: 'It is shown, and it can matter. Models are sensitive to formatting, so a lost line break between instruction and context is a real change, not noise.' },
+  { q: 'Is it word level or line level?', a: 'Word level, which is what prompts need. Line-level diffing marks a whole paragraph as changed when you swapped one adjective.' },
+  { q: 'Does anything get sent to a model?', a: 'No. The comparison is plain text processing in the page, so a prompt containing internal instructions or customer data stays local.' },
+]
+const relatedTools = [{ slug: 'diff-checker', name: 'diff-checker' }, { slug: 'prompt-variable-tester', name: 'prompt-variable-tester' }, { slug: 'ai-token-calculator', name: 'ai-token-calculator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'AI', href: '/developer/ai' },
+  { label: 'Compare Two Prompts' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="prompt-diff" name="Compare Two Prompts — Prompt Diff" description="Put two prompts side by side and see exactly which words changed, so you know what you actually varied before blaming the model for the difference." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:520px;">
+        <div class="calc-row"><textarea id="w4-a" class="tool-textarea" rows="8" placeholder="Original prompt"></textarea><textarea id="w4-b" class="tool-textarea" rows="8" placeholder="Modified prompt"></textarea></div>
+        <pre id="w4-out" class="tool-output" style="min-height:160px;white-space:pre-wrap;"></pre>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/prompt-diff.js"></script>

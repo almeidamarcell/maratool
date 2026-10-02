@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Business Days Calculator | maratool',
+  description: 'Calculate business days between two dates or add working days to a date. Skips weekends and optional holidays. Free, instant, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/business-days-calculator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Business Days Calculator',
+    url: 'https://maratool.com/business-days-calculator',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Calculate business days between two dates or add working days to a date. Skips weekends and optional holidays. Free, instant, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Converter', item: 'https://maratool.com/converter' },
+      { '@type': 'ListItem', position: 3, name: 'Date', item: 'https://maratool.com/converter/date' },
+      { '@type': 'ListItem', position: 4, name: 'Business Days Calculator', item: 'https://maratool.com/business-days-calculator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Which days count as business days?', acceptedAnswer: { '@type': 'Answer', text: 'Monday to Friday. Saturdays and Sundays are excluded from the total, which is the standard definition in most commercial contracts.' } },
+      { '@type': 'Question', name: 'Are public holidays excluded?', acceptedAnswer: { '@type': 'Answer', text: 'No. Holidays vary by country and by state, so they are not deducted. Subtract the ones that fall in your range yourself.' } },
+      { '@type': 'Question', name: 'Is the start date included?', acceptedAnswer: { '@type': 'Answer', text: 'The count runs between the two dates. For an SLA that starts the day after a ticket is opened, use the following day as your start.' } },
+      { '@type': 'Question', name: 'Why does this matter for payment terms?', acceptedAnswer: { '@type': 'Answer', text: 'Because net 30 in business days is six weeks on the calendar, not one month. Contracts that say working days need counting rather than estimating.' } },
+]
+  }
+}
+
+const howTo = [
+  'Enter the start and end date.',
+  'The working day count appears immediately.',
+  'Read the total, weekends already excluded.',
+]
+const faq = [
+  { q: 'Which days count as business days?', a: 'Monday to Friday. Saturdays and Sundays are excluded from the total, which is the standard definition in most commercial contracts.' },
+  { q: 'Are public holidays excluded?', a: 'No. Holidays vary by country and by state, so they are not deducted. Subtract the ones that fall in your range yourself.' },
+  { q: 'Is the start date included?', a: 'The count runs between the two dates. For an SLA that starts the day after a ticket is opened, use the following day as your start.' },
+  { q: 'Why does this matter for payment terms?', a: 'Because net 30 in business days is six weeks on the calendar, not one month. Contracts that say working days need counting rather than estimating.' },
+]
+const relatedTools = [{ slug: 'invoice-due-date-calculator', name: 'invoice-due-date-calculator' }, { slug: 'age-calculator', name: 'age-calculator' }, { slug: 'week-number-calculator', name: 'week-number-calculator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Date', href: '/converter/date' },
+  { label: 'Business Days Calculator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="business-days-calculator" name="Business Days Calculator" description="Count the working days between two dates, skipping weekends, so a five day SLA or a 30 day payment term lands on the right calendar day." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="business-days">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/business-days-calculator.js"></script>

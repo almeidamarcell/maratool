@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Motion Photo MVIMG to GIF | maratool',
+  description: 'Convert Google Motion Photos (MVIMG) to animated GIFs online. Extract the embedded video and export a shareable GIF in your browser. Free, no upload.',
+  canonical: 'https://maratool.com/web-tools/mvimg-to-gif',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Motion Photo MVIMG to GIF',
+    url: 'https://maratool.com/mvimg-to-gif',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert Google Motion Photos (MVIMG) to animated GIFs online. Extract the embedded video and export a shareable GIF in your browser. Free, no upload.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What is an MVIMG file?', acceptedAnswer: { '@type': 'Answer', text: 'A JPEG from an Android phone with a short MP4 appended after the image data. The still and the clip live in one file, which is why the file size looks odd for a photo.' } },
+      { '@type': 'Question', name: 'Where do I find these on my phone?', acceptedAnswer: { '@type': 'Answer', text: 'In the camera roll, saved as MVIMG_ or with motion photo turned on. Copy the original file rather than a shared copy, since sharing usually strips the video half.' } },
+      { '@type': 'Question', name: 'Why a GIF and not a video?', acceptedAnswer: { '@type': 'Answer', text: 'Because a GIF plays inline anywhere. If you want the clip at full quality, extract it as MP4 instead and keep the original frame rate.' } },
+      { '@type': 'Question', name: 'What if nothing is extracted?', acceptedAnswer: { '@type': 'Answer', text: 'The file probably has no motion half, either because the feature was off or because a share or edit stripped it. Check the original in the camera roll.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the MVIMG or motion photo JPEG.',
+  'Wait for the embedded clip to be extracted.',
+  'Download the GIF.',
+]
+
+const faq = [
+  { q: 'What is an MVIMG file?', a: 'A JPEG from an Android phone with a short MP4 appended after the image data. The still and the clip live in one file, which is why the file size looks odd for a photo.' },
+  { q: 'Where do I find these on my phone?', a: 'In the camera roll, saved as MVIMG_ or with motion photo turned on. Copy the original file rather than a shared copy, since sharing usually strips the video half.' },
+  { q: 'Why a GIF and not a video?', a: 'Because a GIF plays inline anywhere. If you want the clip at full quality, extract it as MP4 instead and keep the original frame rate.' },
+  { q: 'What if nothing is extracted?', a: 'The file probably has no motion half, either because the feature was off or because a share or edit stripped it. Check the original in the camera roll.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Animated', href: '/image/animated' },
+  { label: 'Motion Photo MVIMG to GIF' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="mvimg-to-gif" name="Motion Photo MVIMG to GIF" description="Android phones hide a short video clip inside MVIMG motion photos. Extract it and export the movement as a plain GIF anyone can view." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="anim-maker">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="mvimg-to-gif"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/mvimg-to-gif.js"></script>

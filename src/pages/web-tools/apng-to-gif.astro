@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Convert APNG to GIF Online | maratool',
+  description: 'Convert APNG animations to GIF in your browser. Keeps frames and timing, works offline with no upload to servers. Free animated PNG to GIF converter.',
+  canonical: 'https://maratool.com/web-tools/apng-to-gif',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Convert APNG to GIF Online',
+    url: 'https://maratool.com/apng-to-gif',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert APNG animations to GIF in your browser. Keeps frames and timing, works offline with no upload to servers. Free animated PNG to GIF converter.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What happens to APNG transparency?', acceptedAnswer: { '@type': 'Answer', text: 'GIF only supports one fully transparent index, so semi-transparent pixels have to be resolved. Soft edges that faded out in the APNG come back with a visible fringe.' } },
+      { '@type': 'Question', name: 'Why is the output 480 pixels wide?', acceptedAnswer: { '@type': 'Answer', text: 'It is the width that keeps a GIF small enough to post while staying readable. The source aspect ratio is preserved, so height follows from your original.' } },
+      { '@type': 'Question', name: 'Do I lose frames in the conversion?', acceptedAnswer: { '@type': 'Answer', text: 'The frame sequence is kept, but timing is resampled to 10 fps. An APNG authored at 30 fps will play back with roughly one frame in three.' } },
+      { '@type': 'Question', name: 'Can I convert the other direction?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the GIF to APNG tool does that and is the better direction to travel: you gain color depth and alpha rather than giving them up.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop an .apng file, or a PNG that carries animation frames.',
+  'Wait for the decode to finish.',
+  'Download the GIF, 480 pixels wide at 10 fps.',
+]
+
+const faq = [
+  { q: 'What happens to APNG transparency?', a: 'GIF only supports one fully transparent index, so semi-transparent pixels have to be resolved. Soft edges that faded out in the APNG come back with a visible fringe.' },
+  { q: 'Why is the output 480 pixels wide?', a: 'It is the width that keeps a GIF small enough to post while staying readable. The source aspect ratio is preserved, so height follows from your original.' },
+  { q: 'Do I lose frames in the conversion?', a: 'The frame sequence is kept, but timing is resampled to 10 fps. An APNG authored at 30 fps will play back with roughly one frame in three.' },
+  { q: 'Can I convert the other direction?', a: 'Yes, the GIF to APNG tool does that and is the better direction to travel: you gain color depth and alpha rather than giving them up.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Animated', href: '/image/animated' },
+  { label: 'Convert APNG to GIF Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="apng-to-gif" name="Convert APNG to GIF Online" description="APNG keeps full color and alpha, but plenty of apps only read GIF. Decode the animated PNG and download a 480 pixel wide GIF at 10 fps." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;">
+        <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
+          <input type="file" id="ef-file-input" accept="image/apng,image/png,.apng" hidden />
+          <p>Drop a file or click to upload</p>
+        </div>
+        <div id="ef-settings" hidden>
+          
+          <button type="button" class="tool-btn" id="ef-process" style="margin-top:1rem;">Process</button>
+        </div>
+        <div id="ef-progress" class="tool-progress" hidden>
+          <p id="ef-progress-text" class="tool-progress-text">Loading...</p>
+          <div class="tool-progress-bar"><div id="ef-progress-fill" class="tool-progress-fill"></div></div>
+          <p id="ef-progress-detail" class="tool-progress-detail"></p>
+        </div>
+        <div id="ef-result" hidden>
+          <img id="ef-result-media" alt="Result" style="max-width:100%;" />
+          <button type="button" class="tool-btn" id="ef-download" style="margin-top:1rem;">Download</button>
+        </div>
+        <p id="ef-error" class="tool-error" hidden><span id="ef-error-text"></span></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/apng-to-gif.js"></script>

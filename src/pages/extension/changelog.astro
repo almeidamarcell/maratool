@@ -1,0 +1,129 @@
+---
+// Rendered from a committed copy of the extension repo's CHANGELOG.md
+// (almeidamarcell/maraplugin — the repo keeps its working name).
+//
+// A copy, not a fetch: the extension is a separate private repository, and a
+// build that reaches across a network for page content fails the day the
+// token rotates. Updated by hand at each release — a stale changelog is a
+// visible bug rather than a silent one, which is the point of publishing it.
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ExtensionStyles from '../../components/ExtensionStyles.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+import { version } from '../../data/extension'
+import { Content as Changelog } from '../../data/extension-changelog.md'
+
+const canonical = 'https://maratool.com/extension/changelog'
+
+const seo = {
+  title: 'Extension changelog — every release | maratool',
+  description: 'Every maratool extension release, what changed in it and why. The full history of the browser extension for screenshots, video speed, tab cleanup and page inspection.',
+  canonical,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'maratool extension changelog',
+    url: `${canonical}/`,
+    description: 'Release history for maratool for Chrome and Firefox.',
+  },
+}
+---
+<Base
+  {...seo}
+  scope="page"
+  breadcrumbSchema={toBreadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Extension', href: '/extension/pricing/' },
+      { label: 'Changelog' },
+    ],
+    canonical,
+  )}
+>
+  <ExtensionStyles />
+  <Layout scope="page">
+    <div class="ext-page">
+      <p class="ext-kicker">maratool extension <span class="ext-version">{version}</span></p>
+      <h1 class="ext-page-h1">Changelog</h1>
+      <p class="ext-page-lede">
+        Every release, in the words of the person who shipped it. Newest first. The version at the
+        top is the one a licence buys you today. The extension was built under the working name
+        Maraplugin, which is what the older entries call it.
+      </p>
+      <div class="ext-changelog">
+        <Changelog />
+      </div>
+      <p class="ext-page-note">
+        <a href="/extension/pricing/">Pricing</a>
+        <a href="/refund/">Refunds</a>
+      </p>
+    </div>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ext-changelog {
+    max-width: 72ch;
+    color: var(--text-2);
+    line-height: 1.75;
+    font-size: 13.5px;
+  }
+  .ext-changelog h1 {
+    display: none;
+  }
+  .ext-changelog h2 {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.01em;
+    margin: 2.5rem 0 0.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .ext-changelog h2:first-of-type {
+    margin-top: 1.5rem;
+  }
+  .ext-changelog h3 {
+    font-size: 0.875rem;
+    color: var(--text);
+    margin: 1.25rem 0 0.375rem;
+  }
+  .ext-changelog p {
+    margin-bottom: 0.875rem;
+  }
+  .ext-changelog ul,
+  .ext-changelog ol {
+    margin: 0 0 0.875rem 1.25rem;
+  }
+  .ext-changelog li {
+    margin-bottom: 0.25rem;
+  }
+  .ext-changelog code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 0.0625rem 0.25rem;
+  }
+  .ext-changelog pre {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    overflow-x: auto;
+    margin-bottom: 0.875rem;
+  }
+  .ext-changelog pre code {
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  .ext-changelog a {
+    color: var(--accent);
+  }
+  .ext-changelog strong {
+    color: var(--text);
+  }
+</style>

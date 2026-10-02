@@ -30,7 +30,7 @@ describe('ezgif wave tools', () => {
 
   test('every ezgif tool has a page and js file', () => {
     for (const t of EZGIF_TOOLS) {
-      expect(existsSync(resolve(import.meta.dirname, '..', `src/pages/${t.slug}.astro`))).toBe(true)
+      expect(existsSync(resolve(import.meta.dirname, '..', `src/pages/web-tools/${t.slug}.astro`))).toBe(true)
       expect(existsSync(resolve(import.meta.dirname, '..', `src/tools/${t.slug}.js`))).toBe(true)
     }
   })

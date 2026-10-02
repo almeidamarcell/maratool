@@ -452,10 +452,10 @@ export function initImageTool(config) {
         if (exif.gps.altitude) { metaRow('Altitude', exif.gps.altitude); record('Altitude', exif.gps.altitude) }
         if (exif.gps.date) { metaRow('GPS date', exif.gps.date); record('GPS date', exif.gps.date) }
         metaNote('This photo says where it was taken. Anyone you send the original to can read the same coordinates.',
-          'Strip the metadata →', '/exif-remover/')
+          'Strip the metadata →', '/web-tools/exif-remover/')
       } else {
         metaNote('No GPS tags in this file, so it does not say where it was taken.',
-          'Strip the rest of the metadata →', '/exif-remover/')
+          'Strip the rest of the metadata →', '/web-tools/exif-remover/')
       }
     } else {
       metaSection('EXIF')

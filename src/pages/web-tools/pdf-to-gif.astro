@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'PDF to GIF Converter Online | maratool',
+  description: 'Convert PDF pages to an animated GIF online. Pick the pages and frame delay, then download the GIF. Free converter, runs in your browser, no upload.',
+  canonical: 'https://maratool.com/web-tools/pdf-to-gif',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'PDF to GIF Converter Online',
+    url: 'https://maratool.com/pdf-to-gif',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert PDF pages to an animated GIF online. Pick the pages and frame delay, then download the GIF. Free converter, runs in your browser, no upload.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How does a PDF become an animation?', acceptedAnswer: { '@type': 'Answer', text: 'Each page in the range is rendered to an image and becomes one frame, so the GIF flips through the document in page order.' } },
+      { '@type': 'Question', name: 'What page range syntax does it take?', acceptedAnswer: { '@type': 'Answer', text: 'Comma-separated numbers and hyphen ranges, so 1,3-5 gives pages one, three, four and five. Leaving the box empty takes the whole document.' } },
+      { '@type': 'Question', name: 'Is the text still readable?', acceptedAnswer: { '@type': 'Answer', text: 'At GIF sizes, only for large type. A slide deck reads fine; a dense text page does not. Use PDF to PNG when the words have to stay legible.' } },
+      { '@type': 'Question', name: 'How long will each page show?', acceptedAnswer: { '@type': 'Answer', text: 'Frames use a fixed delay, so a five page range gives an even flip. For per-page timing, export the pages and rebuild the animation with the APNG or GIF maker.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the PDF you want to flip through.',
+  'Give a page range like 1,3-5, or leave it blank for all.',
+  'Download the animated GIF.',
+]
+
+const faq = [
+  { q: 'How does a PDF become an animation?', a: 'Each page in the range is rendered to an image and becomes one frame, so the GIF flips through the document in page order.' },
+  { q: 'What page range syntax does it take?', a: 'Comma-separated numbers and hyphen ranges, so 1,3-5 gives pages one, three, four and five. Leaving the box empty takes the whole document.' },
+  { q: 'Is the text still readable?', a: 'At GIF sizes, only for large type. A slide deck reads fine; a dense text page does not. Use PDF to PNG when the words have to stay legible.' },
+  { q: 'How long will each page show?', a: 'Frames use a fixed delay, so a five page range gives an even flip. For per-page timing, export the pages and rebuild the animation with the APNG or GIF maker.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'PDF', href: '/' },
+  { label: 'Extract', href: '/' },
+  { label: 'PDF to GIF Converter Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="pdf-to-gif" name="PDF to GIF Converter Online" description="Flip through a document as an animated GIF. Give it a page range like 1,3-5 and every page becomes one frame in the loop." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="pdf-to-gif">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="pdf-to-gif"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/pdf-to-gif.js"></script>

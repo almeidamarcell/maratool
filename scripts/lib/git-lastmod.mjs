@@ -52,6 +52,21 @@ export function buildLastModMap(root) {
       console.warn('git-lastmod: git log exceeded maxBuffer — lastmod falls back to build date')
     }
   }
+
+  // Follow the October 2026 move of the tool pages into src/pages/web-tools/.
+  // `git log --name-only` reports the path a commit touched, so a page that
+  // moved has no history under its new path and would fall back to the build
+  // date — all 538 of them stamped with whatever day the deploy ran, which is
+  // the exact failure the header above exists to prevent. The old path keeps
+  // its full history (the move does not rewrite it), so inherit from it.
+  // A page edited since the move already has its own entry and is untouched,
+  // because the map is first-seen-wins and newest commits come first.
+  for (const [path, date] of [...map]) {
+    if (path.startsWith('src/pages/web-tools/')) continue
+    const moved = path.replace(/^src\/pages\//, 'src/pages/web-tools/')
+    if (!map.has(moved)) map.set(moved, date)
+  }
+
   cache.set(root, map)
   return map
 }

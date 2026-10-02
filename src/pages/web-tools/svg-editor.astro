@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'SVG Viewer & Editor Online | maratool',
+  description: 'View, edit, and optimize SVG markup with a live preview. Tweak paths and attributes, then copy or download the result — free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/svg-editor',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'SVG Viewer & Editor Online',
+    url: 'https://maratool.com/svg-editor',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'View, edit, and optimize SVG markup with a live preview. Tweak paths and attributes, then copy or download the result — free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Web', item: 'https://maratool.com/developer/web' },
+      { '@type': 'ListItem', position: 4, name: 'SVG Viewer & Editor Online', item: 'https://maratool.com/svg-editor' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What does the viewBox actually do?', acceptedAnswer: { '@type': 'Answer', text: 'It defines the coordinate system the shapes are drawn in. Width and height set the display size; the viewBox decides how the drawing maps into it.' } },
+      { '@type': 'Question', name: 'Why is my SVG blank?', acceptedAnswer: { '@type': 'Answer', text: 'Most often a viewBox that does not contain the shapes, or a fill of none with no stroke. Both render as an empty box at the right dimensions.' } },
+      { '@type': 'Question', name: 'Can I edit paths by hand?', acceptedAnswer: { '@type': 'Answer', text: 'You can, and it is worth learning the letters: M moves, L lines, C curves, Z closes. Lowercase versions are relative to the previous point.' } },
+      { '@type': 'Question', name: 'How do I make it smaller?', acceptedAnswer: { '@type': 'Answer', text: 'Reduce path precision, drop editor metadata, and remove unused defs. Illustrator and Figma exports routinely carry several times the bytes they need.' } },
+]
+  }
+}
+
+const howTo = [
+  'Open or paste the SVG markup.',
+  'Edit paths, fills or the viewBox.',
+  'Copy or download the edited SVG.',
+]
+const faq = [
+  { q: 'What does the viewBox actually do?', a: 'It defines the coordinate system the shapes are drawn in. Width and height set the display size; the viewBox decides how the drawing maps into it.' },
+  { q: 'Why is my SVG blank?', a: 'Most often a viewBox that does not contain the shapes, or a fill of none with no stroke. Both render as an empty box at the right dimensions.' },
+  { q: 'Can I edit paths by hand?', a: 'You can, and it is worth learning the letters: M moves, L lines, C curves, Z closes. Lowercase versions are relative to the previous point.' },
+  { q: 'How do I make it smaller?', a: 'Reduce path precision, drop editor metadata, and remove unused defs. Illustrator and Figma exports routinely carry several times the bytes they need.' },
+]
+const relatedTools = [{ slug: 'svg-optimizer', name: 'svg-optimizer' }, { slug: 'favicon-generator', name: 'favicon-generator' }, { slug: 'html-preview', name: 'HTML Preview Online' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Web', href: '/developer/web' },
+  { label: 'SVG Viewer & Editor Online' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="svg-editor" name="SVG Viewer & Editor Online" description="Open an SVG, see it rendered next to its markup, and edit the paths, fills and viewBox with the preview updating as you change the code." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:560px;">
+        <textarea id="w4-in" class="tool-textarea" rows="8" placeholder="<svg ...></svg>"></textarea>
+        <iframe id="w4-preview" title="SVG preview" style="width:100%;min-height:240px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;margin-top:1rem;"></iframe>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/svg-editor.js"></script>

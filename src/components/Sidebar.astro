@@ -1,11 +1,9 @@
 ---
-import {
-  tools,
+import { tools,
   toolsByCategory,
   toolsFlatByCategory,
   categoryOrder,
-  subcategoryOrderByCategory,
-} from '../data/tools'
+  subcategoryOrderByCategory, TOOLS_BASE, toolUrl } from '../data/tools'
 
 interface Props {
   scope?: 'home' | 'hub' | 'subcategory' | 'tool' | 'all' | 'page'
@@ -16,7 +14,7 @@ const { scope = 'page' } = Astro.props
 const currentPath = Astro.url.pathname
 
 // Identify the active tool, category, subcategory from the URL
-const activeTool = tools.find(t => currentPath === `/${t.slug}` || currentPath === `/${t.slug}/`)
+const activeTool = tools.find(t => currentPath === `${TOOLS_BASE}/${t.slug}` || currentPath === toolUrl(t.slug))
 
 const categorySlugMap: Record<string, string> = {}
 for (const cat of categoryOrder) {
@@ -150,7 +148,7 @@ const siblingTools = effectiveScope === 'tool' && activeTool
       </div>
       {siblingTools.map(tool => (
         <a
-          href={`/${tool.slug}/`}
+          href={toolUrl(tool.slug)}
           class="sidebar-hub-sub"
         >
           <span class="sidebar-link-emoji">{tool.emoji}</span>
@@ -159,7 +157,7 @@ const siblingTools = effectiveScope === 'tool' && activeTool
       ))}
       <div class="sidebar-divider"></div>
       <a href={`/${activeCategorySlug}/`} class="sidebar-back-link">← All {activeCategory}</a>
-      <a href="/" class="sidebar-back-link">← maratool home</a>
+      <a href="/web-tools/" class="sidebar-back-link">← All web tools</a>
     </div>
   )}
 </nav>
@@ -187,7 +185,7 @@ const siblingTools = effectiveScope === 'tool' && activeTool
 
     function renderRow(item: any) {
       var emoji = item.emoji ? '<span class="sidebar-link-emoji">' + item.emoji + '</span>' : ''
-      return '<a href="/' + item.slug + '/" class="sidebar-hub-sub">' + emoji + item.name + '</a>'
+      return '<a href="/web-tools/' + item.slug + '/" class="sidebar-hub-sub">' + emoji + item.name + '</a>'
     }
 
     var pinned = load(pinnedKey).slice(0, maxPinned)

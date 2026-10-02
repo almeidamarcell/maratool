@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Live Photo to GIF Converter | maratool',
+  description: 'Convert iPhone Live Photos to animated GIFs online. Drop the Live Photo video and download a shareable GIF in seconds. Runs in your browser, no upload.',
+  canonical: 'https://maratool.com/web-tools/livephoto-to-gif',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Live Photo to GIF Converter',
+    url: 'https://maratool.com/livephoto-to-gif',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert iPhone Live Photos to animated GIFs online. Drop the Live Photo video and download a shareable GIF in seconds. Runs in your browser, no upload.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How do I get the MOV off my iPhone?', acceptedAnswer: { '@type': 'Answer', text: 'Share the Live Photo to a Mac or a cloud folder and the paired video comes with it. Sharing it to most chat apps flattens it to a still first.' } },
+      { '@type': 'Question', name: 'Why is the output only 10 fps?', acceptedAnswer: { '@type': 'Answer', text: 'To keep the GIF a reasonable size. A Live Photo is about three seconds; at the original frame rate the GIF would be several times larger for motion nobody notices.' } },
+      { '@type': 'Question', name: 'Is the audio kept?', acceptedAnswer: { '@type': 'Answer', text: 'No. GIF has no audio track, so the sound recorded with the Live Photo is dropped. Convert to MP4 instead if you need it.' } },
+      { '@type': 'Question', name: 'Does this work with Android motion photos?', acceptedAnswer: { '@type': 'Answer', text: 'Use the MVIMG tool for those. Android stores the clip inside the JPEG rather than as a separate MOV, so it needs different extraction.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the MOV from an iPhone Live Photo.',
+  'Wait for the decode.',
+  'Download the GIF at 480 pixels wide, 10 fps.',
+]
+
+const faq = [
+  { q: 'How do I get the MOV off my iPhone?', a: 'Share the Live Photo to a Mac or a cloud folder and the paired video comes with it. Sharing it to most chat apps flattens it to a still first.' },
+  { q: 'Why is the output only 10 fps?', a: 'To keep the GIF a reasonable size. A Live Photo is about three seconds; at the original frame rate the GIF would be several times larger for motion nobody notices.' },
+  { q: 'Is the audio kept?', a: 'No. GIF has no audio track, so the sound recorded with the Live Photo is dropped. Convert to MP4 instead if you need it.' },
+  { q: 'Does this work with Android motion photos?', a: 'Use the MVIMG tool for those. Android stores the clip inside the JPEG rather than as a separate MOV, so it needs different extraction.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Animated', href: '/image/animated' },
+  { label: 'Live Photo to GIF Converter' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="livephoto-to-gif" name="Live Photo to GIF Converter" description="Pull the MOV half out of an iPhone Live Photo and hand back a GIF that posts anywhere. Output runs 480 pixels wide at 10 frames per second." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="anim-maker">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="livephoto-to-gif"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/livephoto-to-gif.js"></script>

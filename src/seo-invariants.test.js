@@ -13,13 +13,13 @@ const ROOT = resolve(import.meta.dirname, '..')
 const liveTools = tools.filter(t => t.live)
 const liveSlugs = new Set(liveTools.map(t => t.slug))
 
-// Most tool pages are a flat file (src/pages/<slug>.astro). A few — like the
-// exercises browser, which owns a directory of generated routes — are directory
-// routes (src/pages/<slug>/index.astro). Falling back to the directory form
+// Most tool pages are a flat file (src/pages/web-tools/<slug>.astro). A few —
+// like the exercises browser, which owns a directory of generated routes — are
+// directory routes (src/pages/web-tools/<slug>/index.astro). Falling back to the directory form
 // keeps those inside these invariants instead of throwing them out of the run.
 function pageSrc(slug) {
-  const flat = resolve(ROOT, `src/pages/${slug}.astro`)
-  return readFileSync(existsSync(flat) ? flat : resolve(ROOT, `src/pages/${slug}/index.astro`), 'utf-8')
+  const flat = resolve(ROOT, `src/pages/web-tools/${slug}.astro`)
+  return readFileSync(existsSync(flat) ? flat : resolve(ROOT, `src/pages/web-tools/${slug}/index.astro`), 'utf-8')
 }
 
 // Handles both `description: '...'` and the wrapped form where the value sits
@@ -44,7 +44,9 @@ function anyMetaDescription(src) {
 }
 
 function usesHealthCalc(src) {
-  return /from '\.\.\/components\/(HealthCalc|ScoreCalc)\.astro'/.test(src)
+  // (\.\./)+ because tool pages moved a directory deeper into web-tools/;
+  // pinning the exact depth silently dropped all 127 of them from the scan.
+  return /from '(?:\.\.\/)+components\/(HealthCalc|ScoreCalc)\.astro'/.test(src)
 }
 
 describe('canonical URLs', () => {
@@ -62,7 +64,7 @@ describe('canonical URLs', () => {
       }
       const m = src.match(/canonical:\s*'([^']+)'/)
       if (!m) { wrong.push(`${tool.slug}: no canonical`); continue }
-      const expected = `https://maratool.com/${tool.slug}`
+      const expected = `https://maratool.com/web-tools/${tool.slug}`
       if (m[1] !== expected) wrong.push(`${tool.slug}: ${m[1]}`)
     }
     expect(wrong, `canonical mismatches:\n${wrong.join('\n')}`).toEqual([])
@@ -173,7 +175,7 @@ describe('blog descriptions do not restate the tool page', () => {
     .filter(f => f.endsWith('.astro') && f !== 'index.astro')
     .map(f => {
       const slug = f.replace('.astro', '')
-      const toolPath = resolve(ROOT, `src/pages/${slug}.astro`)
+      const toolPath = resolve(ROOT, `src/pages/web-tools/${slug}.astro`)
       return {
         slug,
         description: metaDescription(readFileSync(resolve(BLOG_DIR, f), 'utf-8')),
@@ -487,7 +489,7 @@ describe('sitemap lastmod is real, not the build clock', () => {
   test('every live tool page has a committed lastmod entry', () => {
     const missing = liveTools
       .map(t => t.slug)
-      .filter(slug => !snapshot[`src/pages/${slug}.astro`] && !snapshot[`src/pages/${slug}/index.astro`])
+      .filter(slug => !snapshot[`src/pages/web-tools/${slug}.astro`] && !snapshot[`src/pages/web-tools/${slug}/index.astro`])
     expect(missing, `tools absent from page-lastmod.json (run \`node scripts/gen-lastmod.mjs\`):\n${missing.join('\n')}`).toEqual([])
   })
 
@@ -514,7 +516,7 @@ describe('sitemap lastmod is real, not the build clock', () => {
     const today = new Date().toISOString().split('T')[0]
     const known = new Set(Object.values(snapshot))
 
-    const dates = liveTools.map(t => resolver(`/${t.slug}/`))
+    const dates = liveTools.map(t => resolver(`/web-tools/${t.slug}/`))
     const invented = dates.filter(d => !known.has(d))
     expect(invented, 'resolver returned dates absent from the snapshot — it fell back to the clock').toEqual([])
 

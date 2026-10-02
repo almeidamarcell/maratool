@@ -10,7 +10,7 @@ import {
 } from './data/exercises/detail-content.ts'
 
 const ROOT = resolve(import.meta.dirname, '..')
-const page = readFileSync(resolve(ROOT, 'src/pages/exercises/[slug].astro'), 'utf-8')
+const page = readFileSync(resolve(ROOT, 'src/pages/web-tools/exercises/[slug].astro'), 'utf-8')
 
 describe('exercise detail page', () => {
   test('generates one path per exercise via getStaticPaths', () => {
@@ -35,11 +35,11 @@ describe('exercise detail page', () => {
 
   test('links related exercises with trailing slashes', () => {
     expect(page).toContain('relatedExercises')
-    expect(page).toMatch(/\/exercises\/\$\{[^}]+\}\//)
+    expect(page).toMatch(/\/web-tools\/exercises\/\$\{[^}]+\}\//)
   })
 
   test('canonical URL uses a trailing slash', () => {
-    expect(page).toMatch(/canonical:\s*`https:\/\/maratool\.com\/exercises\/\$\{[^}]+\}\/`/)
+    expect(page).toMatch(/canonical:\s*`https:\/\/maratool\.com\/web-tools\/exercises\/\$\{[^}]+\}\/`/)
   })
 
   test('the dataset it renders is non-trivial', () => {
@@ -455,7 +455,7 @@ describe('exercise detail page never emits hedge text', () => {
 
 describe('exercise detail page renders the new copy in the right place', () => {
   test('imports the content module and passes it through getStaticPaths', () => {
-    expect(page).toContain("from '../../data/exercises/detail-content'")
+    expect(page).toContain("from '../../../data/exercises/detail-content'")
     expect(page).toContain('exerciseDetailContent(ex)')
   })
 
@@ -490,7 +490,7 @@ describe('exercise detail page renders the new copy in the right place', () => {
 // hardcoded rather than derived. This pins it to the real dataset.
 describe('browser page copy stays in sync with the dataset', () => {
   test('the hardcoded count in the meta description matches exercises.length', () => {
-    const src = readFileSync(resolve(ROOT, 'src/pages/exercises/index.astro'), 'utf-8')
+    const src = readFileSync(resolve(ROOT, 'src/pages/web-tools/exercises/index.astro'), 'utf-8')
     const m = src.match(/description = 'Browse ([\d,]+) exercises/)
     expect(m, 'could not find the inline description literal').not.toBeNull()
     expect(Number(m[1].replace(/,/g, ''))).toBe(exercises.length)

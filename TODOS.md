@@ -6,6 +6,18 @@ Real open items, pulled from the README's "Contributing" section and open GitHub
 
 - **[#104](https://github.com/almeidamarcell/maratool/issues/104) — PDF to PPT converter with editable elements (client-side).** Fully-specced feature: drop a PDF, get an editable `.pptx` (text boxes, image objects, native shapes for simple vectors), 100% in-browser via CDN-loaded `pdfjs-dist` + `PptxGenJS`, with an OCR fallback (Tesseract.js) for scanned PDFs. See the issue body for the full design (conversion pipeline, file list, SEO plan, acceptance criteria).
 
+## Extension storefront — before it can take money
+
+The storefront pages ship complete and are one config edit each away from live.
+Until these land, the pricing block says so on the page rather than rendering a
+button that goes nowhere.
+
+- **Stripe Payment Links.** `paymentLinks` in `src/data/extension.ts` is empty, so every buy button reads "Checkout opens at launch". Needs one link per price the bands and the launch cap can produce (currently $19, $49, $25, $15).
+- **KV namespace + webhook secret.** `/api/launch-count` and `/api/stripe-webhook` in `public/_worker.js` need the `EXTENSION` KV binding and the `STRIPE_WEBHOOK_SECRET` secret. Without them the launch counter simply does not render — never a fake number.
+- **Store listings.** `storeLinks` is empty because the extension has not been submitted (see `docs/STORE-LISTING.md` in `almeidamarcell/maraplugin`, where the Tab Cleaner single-purpose question is still open). The free tier's button reads "Store listing in preparation" until a URL is pasted in.
+- **Licence re-send endpoint.** `RESEND_ENDPOINT` in `src/pages/extension/license.astro` is empty, so the form is disabled behind a `mailto:` fallback.
+- **Changelog copy.** `src/data/extension-changelog.md` is a hand-updated copy of Maraplugin's `CHANGELOG.md`. Re-copy it and bump `version` in `src/data/extension.ts` at each release; `npm test` fails if the two disagree.
+
 ## Security
 
 - **Add a Content-Security-Policy to `public/_headers`.** **Priority:** P2. Every page pulls two third-party scripts from unpinned, mutable URLs (`static.cloudflareinsights.com/beacon.min.js` and `marapulse.com/widget.js`, with AdSense to come), and the site sends no `script-src`/`connect-src`. Tool pages are where people paste JWTs, private keys and API keys, so a content swap at any of those origins reads real secrets. SRI is not an option on rolling files. Two prerequisites before it can land: the two injectors in `Base.astro` are `is:inline`, so the policy needs per-script hashes or a nonce rather than `unsafe-inline`; and `applyEmbedFrameHeaders()` in `public/_worker.js` does `next.set("Content-Security-Policy", "frame-ancestors *")`, which would overwrite rather than merge the new policy on every `?embed=1` response. Start in `Content-Security-Policy-Report-Only`. Raised by the security specialist during the Cloudflare Web Analytics review (2026-09-12).

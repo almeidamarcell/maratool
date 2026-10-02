@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'JSON Path Tester Online | maratool',
+  description: 'Test JSONPath expressions against your JSON online. Paste a document, type a query, and see the matching values instantly. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/json-path-tester',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'JSON Path Tester Online',
+    url: 'https://maratool.com/json-path-tester',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Test JSONPath expressions against your JSON online. Paste a document, type a query, and see the matching values instantly. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Data', item: 'https://maratool.com/developer/data' },
+      { '@type': 'ListItem', position: 4, name: 'JSON Path Tester Online', item: 'https://maratool.com/json-path-tester' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What does $ mean in a JSONPath?', acceptedAnswer: { '@type': 'Answer', text: 'The root of the document. Every expression starts there, so $.users[0].name reads as the name of the first user.' } },
+      { '@type': 'Question', name: 'How do I match every item in an array?', acceptedAnswer: { '@type': 'Answer', text: 'Use the wildcard: $.users[*].email returns the email of every user rather than one at a position.' } },
+      { '@type': 'Question', name: 'What is the .. operator for?', acceptedAnswer: { '@type': 'Answer', text: 'Recursive descent. $..id finds every id at any depth, which is the quickest way to pull one field out of a deeply nested response.' } },
+      { '@type': 'Question', name: 'Do all JSONPath implementations agree?', acceptedAnswer: { '@type': 'Answer', text: 'Not entirely. Filter expressions and some edge cases differ between libraries, so verify an expression against the library your code actually uses.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste your JSON document.',
+  'Type a JSONPath expression.',
+  'See the matching values highlighted.',
+]
+const faq = [
+  { q: 'What does $ mean in a JSONPath?', a: 'The root of the document. Every expression starts there, so $.users[0].name reads as the name of the first user.' },
+  { q: 'How do I match every item in an array?', a: 'Use the wildcard: $.users[*].email returns the email of every user rather than one at a position.' },
+  { q: 'What is the .. operator for?', a: 'Recursive descent. $..id finds every id at any depth, which is the quickest way to pull one field out of a deeply nested response.' },
+  { q: 'Do all JSONPath implementations agree?', a: 'Not entirely. Filter expressions and some edge cases differ between libraries, so verify an expression against the library your code actually uses.' },
+]
+const relatedTools = [{ slug: 'json-formatter', name: 'json-formatter' }, { slug: 'json-flatten', name: 'JSON Flatten — Nested to Dot Notation' }, { slug: 'json-diff', name: 'json-diff' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Data', href: '/developer/data' },
+  { label: 'JSON Path Tester Online' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="json-path-tester" name="JSON Path Tester Online" description="Run a JSONPath expression against your own document and see the matches highlighted, so you can get the selector right before it goes into code." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:480px;">
+        <div id="w4-root"></div>
+        <label class="tool-label" for="w4-in">JSON input</label>
+        <textarea id="w4-in" class="tool-textarea" rows="8" placeholder='{"name":"Ada"}'></textarea>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/json-path-tester.js"></script>

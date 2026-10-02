@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Animated JXL Maker Online | maratool',
+  description: 'Create animated JXL images online. Turn frames or clips into a modern JPEG XL animation with smaller file sizes. Runs in your browser, free, no upload.',
+  canonical: 'https://maratool.com/web-tools/jxl-maker',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Animated JXL Maker Online',
+    url: 'https://maratool.com/jxl-maker',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Create animated JXL images online. Turn frames or clips into a modern JPEG XL animation with smaller file sizes. Runs in your browser, free, no upload.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What is JPEG XL good at?', acceptedAnswer: { '@type': 'Answer', text: 'Very high compression with optional lossless mode, plus it can re-encode existing JPEGs without a second quality loss. It was designed to replace JPEG, PNG and GIF at once.' } },
+      { '@type': 'Question', name: 'Can I put a JXL on a website?', acceptedAnswer: { '@type': 'Answer', text: 'Not reliably yet. Safari renders it; Chrome and Firefox do not without a flag. Treat it as an archive format and serve WebP or AVIF to visitors.' } },
+      { '@type': 'Question', name: 'Can I animate a single image?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Supply one photo and pick a motion, and the frames are generated from it rather than from a sequence you upload.' } },
+      { '@type': 'Question', name: 'How does it compare with AVIF?', acceptedAnswer: { '@type': 'Answer', text: 'AVIF usually wins on very low bitrates; JXL holds detail better at high quality and encodes faster. For the web today, AVIF has the broader support.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the frames, or one photo to animate.',
+  'Set the frame delay.',
+  'Download the animated .jxl file.',
+]
+
+const faq = [
+  { q: 'What is JPEG XL good at?', a: 'Very high compression with optional lossless mode, plus it can re-encode existing JPEGs without a second quality loss. It was designed to replace JPEG, PNG and GIF at once.' },
+  { q: 'Can I put a JXL on a website?', a: 'Not reliably yet. Safari renders it; Chrome and Firefox do not without a flag. Treat it as an archive format and serve WebP or AVIF to visitors.' },
+  { q: 'Can I animate a single image?', a: 'Yes. Supply one photo and pick a motion, and the frames are generated from it rather than from a sequence you upload.' },
+  { q: 'How does it compare with AVIF?', a: 'AVIF usually wins on very low bitrates; JXL holds detail better at high quality and encodes faster. For the web today, AVIF has the broader support.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Animated', href: '/image/animated' },
+  { label: 'Animated JXL Maker Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="jxl-maker" name="Animated JXL Maker Online" description="Assemble a set of images into an animated JPEG XL, or animate one photo with zoom and pan motion. Set the frame delay, then download the file." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="jxl-maker">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="jxl-maker"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/jxl-maker.js"></script>

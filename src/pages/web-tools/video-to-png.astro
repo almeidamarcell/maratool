@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Video to PNG — Extract Frames | maratool',
+  description: 'Extract frames from a video as lossless PNG images. Capture one frame or export a sequence at a set interval — free, runs entirely in your browser.',
+  canonical: 'https://maratool.com/web-tools/video-to-png',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Video to PNG',
+    url: 'https://maratool.com/video-to-png',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Extract frames from a video as lossless PNG images. Capture one frame or export a sequence at a set interval — free, runs entirely in your browser.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why PNG rather than JPG?', acceptedAnswer: { '@type': 'Answer', text: 'It is lossless, so the frame you get is exactly what the decoder produced. That matters if you are going to crop, key or composite it afterwards.' } },
+      { '@type': 'Question', name: 'How do I get every frame?', acceptedAnswer: { '@type': 'Answer', text: 'Set the interval to match the source frame rate. Be warned that a minute of 30 fps footage is 1800 lossless images and a lot of memory.' } },
+      { '@type': 'Question', name: 'Are the files numbered?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, in timestamp order, so the sequence can be fed straight back into the images to video tool or into an editor.' } },
+      { '@type': 'Question', name: 'Does the export match the video resolution?', acceptedAnswer: { '@type': 'Answer', text: 'It does, frames come out at the encoded size. Resize afterwards rather than expecting the export to upscale.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the video you want frames from.',
+  'Enter a timestamp, or an interval for a sequence.',
+  'Download the PNGs.',
+]
+
+const faq = [
+  { q: 'Why PNG rather than JPG?', a: 'It is lossless, so the frame you get is exactly what the decoder produced. That matters if you are going to crop, key or composite it afterwards.' },
+  { q: 'How do I get every frame?', a: 'Set the interval to match the source frame rate. Be warned that a minute of 30 fps footage is 1800 lossless images and a lot of memory.' },
+  { q: 'Are the files numbered?', a: 'Yes, in timestamp order, so the sequence can be fed straight back into the images to video tool or into an editor.' },
+  { q: 'Does the export match the video resolution?', a: 'It does, frames come out at the encoded size. Resize afterwards rather than expecting the export to upscale.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Video', href: '/converter/video' },
+  { label: 'Video to PNG' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="video-to-png" name="Video to PNG — Extract Frames" description="Video to PNG. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;">
+        <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
+          <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />
+          <p>Drop a file or click to upload</p>
+        </div>
+        <div id="ef-settings" hidden>
+                    <label class="tool-label">Timestamp (s)</label>
+          <input class="tool-input" type="number" data-ef-opt="atSeconds" value="0" />
+          <button type="button" class="tool-btn" id="ef-process" style="margin-top:1rem;">Process</button>
+        </div>
+        <div id="ef-progress" class="tool-progress" hidden>
+          <p id="ef-progress-text" class="tool-progress-text">Loading...</p>
+          <div class="tool-progress-bar"><div id="ef-progress-fill" class="tool-progress-fill"></div></div>
+          <p id="ef-progress-detail" class="tool-progress-detail"></p>
+        </div>
+        <div id="ef-result" hidden>
+          <img id="ef-result-media" alt="Result" style="max-width:100%;" />
+          <button type="button" class="tool-btn" id="ef-download" style="margin-top:1rem;">Download</button>
+        </div>
+        <p id="ef-error" class="tool-error" hidden><span id="ef-error-text"></span></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/video-to-png.js"></script>

@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Merge Videos Online — Join Video Clips | maratool',
+  description: 'Merge videos online for free. Join MP4, WebM, or MOV clips into one continuous video, arrange the order, and download. Runs in your browser, no upload.',
+  canonical: 'https://maratool.com/web-tools/merge-videos',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Merge Videos Online',
+    url: 'https://maratool.com/merge-videos',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Merge videos online for free. Join MP4, WebM, or MOV clips into one continuous video, arrange the order, and download. Runs in your browser, no upload.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Do the clips need matching resolutions?', acceptedAnswer: { '@type': 'Answer', text: 'They should. Clips of different sizes are conformed to the first one, which can letterbox or crop the rest. Match them beforehand for a clean join.' } },
+      { '@type': 'Question', name: 'Is there a transition between clips?', acceptedAnswer: { '@type': 'Answer', text: 'No, they are joined as hard cuts. A cut is what most edits want anyway, and it avoids re-encoding a crossfade region.' } },
+      { '@type': 'Question', name: 'What about clips with different frame rates?', acceptedAnswer: { '@type': 'Answer', text: 'They are conformed to a common rate. Mixing 24 and 60 fps sources can make the slower footage look slightly uneven at the join.' } },
+      { '@type': 'Question', name: 'Do the audio tracks carry over?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, each clip brings its own audio and the tracks run in sequence. A silent clip stays silent rather than borrowing sound from its neighbour.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the MP4, WebM or MOV clips.',
+  'Arrange the running order.',
+  'Click Process and download the joined video.',
+]
+
+const faq = [
+  { q: 'Do the clips need matching resolutions?', a: 'They should. Clips of different sizes are conformed to the first one, which can letterbox or crop the rest. Match them beforehand for a clean join.' },
+  { q: 'Is there a transition between clips?', a: 'No, they are joined as hard cuts. A cut is what most edits want anyway, and it avoids re-encoding a crossfade region.' },
+  { q: 'What about clips with different frame rates?', a: 'They are conformed to a common rate. Mixing 24 and 60 fps sources can make the slower footage look slightly uneven at the join.' },
+  { q: 'Do the audio tracks carry over?', a: 'Yes, each clip brings its own audio and the tracks run in sequence. A silent clip stays silent rather than borrowing sound from its neighbour.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Video', href: '/converter/video' },
+  { label: 'Merge Videos Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="merge-videos" name="Merge Videos Online — Join Video Clips" description="Merge Videos Online. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="merge-videos">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="merge-videos"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/merge-videos.js"></script>

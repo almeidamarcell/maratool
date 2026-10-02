@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'JavaScript Minifier Online | maratool',
+  description: 'Minify JavaScript online. Paste JS code to strip whitespace and comments, shrink file size, and copy the compressed output. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/js-minifier',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'JavaScript Minifier Online',
+    url: 'https://maratool.com/js-minifier',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Minify JavaScript online. Paste JS code to strip whitespace and comments, shrink file size, and copy the compressed output. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Web', item: 'https://maratool.com/developer/web' },
+      { '@type': 'ListItem', position: 4, name: 'JavaScript Minifier Online', item: 'https://maratool.com/js-minifier' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How much smaller does it get?', acceptedAnswer: { '@type': 'Answer', text: 'Comments and indentation usually account for a third of a readable source file, and gzip on top of minification does most of the remaining work.' } },
+      { '@type': 'Question', name: 'Does minifying change behaviour?', acceptedAnswer: { '@type': 'Answer', text: 'It should not. Whitespace and comments carry no meaning in JavaScript, so the minified code runs the same. Test the output before it ships regardless.' } },
+      { '@type': 'Question', name: 'Should I minify by hand or in the build?', acceptedAnswer: { '@type': 'Answer', text: 'In the build. A one-off paste is fine for a snippet, but anything that ships needs to be minified from source every time rather than maintained in two forms.' } },
+      { '@type': 'Question', name: 'What about source maps?', acceptedAnswer: { '@type': 'Answer', text: 'Not produced here. A build tool generates them, and you want one for anything you will need to debug in production.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste the JavaScript you want smaller.',
+  'The minified output appears alongside.',
+  'Copy the compressed code.',
+]
+const faq = [
+  { q: 'How much smaller does it get?', a: 'Comments and indentation usually account for a third of a readable source file, and gzip on top of minification does most of the remaining work.' },
+  { q: 'Does minifying change behaviour?', a: 'It should not. Whitespace and comments carry no meaning in JavaScript, so the minified code runs the same. Test the output before it ships regardless.' },
+  { q: 'Should I minify by hand or in the build?', a: 'In the build. A one-off paste is fine for a snippet, but anything that ships needs to be minified from source every time rather than maintained in two forms.' },
+  { q: 'What about source maps?', a: 'Not produced here. A build tool generates them, and you want one for anything you will need to debug in production.' },
+]
+const relatedTools = [{ slug: 'html-minifier', name: 'html-minifier' }, { slug: 'css-minifier', name: 'css-minifier' }, { slug: 'json-formatter', name: 'json-formatter' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Web', href: '/developer/web' },
+  { label: 'JavaScript Minifier Online' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="js-minifier" name="JavaScript Minifier Online" description="Strip comments, whitespace and line breaks out of JavaScript to cut the bytes a browser has to download, without touching what the code does." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:480px;">
+        <label class="tool-label" for="w4-in">Input</label>
+        <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>
+        <div class="tool-output-header" style="margin-top:1rem;"><span class="tool-output-label">Output</span><button type="button" class="tool-copy-btn" id="w4-copy">Copy</button></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/js-minifier.js"></script>

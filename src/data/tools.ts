@@ -5970,6 +5970,18 @@ export const tools: Tool[] = [
 ]
 
 // Ordered categories and their subcategories
+/**
+ * Where tool pages live. They moved from /<slug>/ to /web-tools/<slug>/ in
+ * October 2026 so the web tools sit under one directory, separate from the
+ * extension storefront at /. public/_redirects 301s every old URL here.
+ *
+ * src/tools/command-palette.js and src/tools/exercise-browser.js are plain
+ * browser scripts that cannot import this module — they repeat the prefix and
+ * reference this comment. Change both if this ever moves again.
+ */
+export const TOOLS_BASE = '/web-tools'
+export const toolUrl = (slug: string) => `${TOOLS_BASE}/${slug}/`
+
 export const categoryOrder = ['Converter', 'PDF', 'Text', 'Image', 'Color', 'Developer', 'Marketing', 'Business', 'Finance', 'Education', 'Mockup', 'Health'] as const
 
 export const subcategoryOrderByCategory: Record<string, string[]> = {
@@ -6367,7 +6379,7 @@ export function buildToolItemList(
       '@type': 'ListItem',
       position: i + 1,
       name: t.name,
-      url: `https://maratool.com/${t.slug}/`,
+      url: `https://maratool.com${toolUrl(t.slug)}`,
     })),
   }
 }

@@ -73,7 +73,7 @@
       var ex = list[k]
       var a = document.createElement('a')
       a.className = 'exb-card'
-      a.href = '/exercises/' + ex.slug + '/'
+      a.href = '/web-tools/exercises/' + ex.slug + '/'
 
       if (ex.media) {
         var thumb = document.createElement('div')

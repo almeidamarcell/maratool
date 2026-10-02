@@ -46,7 +46,7 @@ const seo = {
       date="September 12, 2026"
       dateIso="2026-09-12"
     >
-      <p>You download an extension to check what it does before trusting it. You get a <code>.crx</code> file. Double click it and nothing happens. Rename it to <code>.zip</code> and some archive tools open it while others refuse. The <a href="/crx-viewer/">CRX viewer</a> reads it directly and shows you what is inside.</p>
+      <p>You download an extension to check what it does before trusting it. You get a <code>.crx</code> file. Double click it and nothing happens. Rename it to <code>.zip</code> and some archive tools open it while others refuse. The <a href="/web-tools/crx-viewer/">CRX viewer</a> reads it directly and shows you what is inside.</p>
 
       <BlogToolEmbed slug="crx-viewer" title="Try it: drop in a .crx or paste an extension ID" height={520} />
 
@@ -74,7 +74,7 @@ const seo = {
       <p>Reading that correctly takes some care. A packed extension from the Web Store carries several signing keys, not one: the publisher's own key plus proofs added by Google. uBlock Origin Lite ships with three. Only one of them is the identity key, and it is the one whose hash appears in the signed header, so picking whichever key comes first in the file accuses honest extensions of being repacks. The viewer reports the signature, the derived ID and the ID you asked for as three separate facts, because the repack case is exactly the one where they disagree.</p>
 
       <hr class="blog-divider" />
-      <p class="blog-footer-note">The <a href="/crx-viewer/">CRX viewer</a> parses the file in your browser, so an extension you drop in never leaves your machine. More developer tools at <a href="/developer/">maratool developer tools</a>.</p>
+      <p class="blog-footer-note">The <a href="/web-tools/crx-viewer/">CRX viewer</a> parses the file in your browser, so an extension you drop in never leaves your machine. More developer tools at <a href="/developer/">maratool developer tools</a>.</p>
     </BlogPostShell>
   </Layout>
 </Base>

@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Images to Video — Slideshow MP4 Maker | maratool',
+  description: 'Turn images into an MP4 slideshow video online. Set the duration per frame, order your photos, and download the result. Runs in your browser, no upload.',
+  canonical: 'https://maratool.com/web-tools/images-to-video',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Images to Video',
+    url: 'https://maratool.com/images-to-video',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Turn images into an MP4 slideshow video online. Set the duration per frame, order your photos, and download the result. Runs in your browser, no upload.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How long will each photo show?', acceptedAnswer: { '@type': 'Answer', text: 'It follows from the frame rate. At 1 fps each image holds for a second; at 0.5 fps, two seconds. Pick the rate from how long you want each slide up.' } },
+      { '@type': 'Question', name: 'Do the images need to be the same size?', acceptedAnswer: { '@type': 'Answer', text: 'They should be. Video needs one canvas size, so mixed dimensions are scaled to fit the first image and can end up letterboxed.' } },
+      { '@type': 'Question', name: 'Can I add music?', acceptedAnswer: { '@type': 'Answer', text: 'Not in this pass. Render the slideshow here, then use the add audio to video tool to lay a track over it.' } },
+      { '@type': 'Question', name: 'What resolution does it export?', acceptedAnswer: { '@type': 'Answer', text: 'It follows the first image, so start from photos at the size you want the video. Upscaling afterwards will not put back detail the source did not have.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the photos and drag them into order.',
+  'Set the frame rate.',
+  'Render and download the MP4 slideshow.',
+]
+
+const faq = [
+  { q: 'How long will each photo show?', a: 'It follows from the frame rate. At 1 fps each image holds for a second; at 0.5 fps, two seconds. Pick the rate from how long you want each slide up.' },
+  { q: 'Do the images need to be the same size?', a: 'They should be. Video needs one canvas size, so mixed dimensions are scaled to fit the first image and can end up letterboxed.' },
+  { q: 'Can I add music?', a: 'Not in this pass. Render the slideshow here, then use the add audio to video tool to lay a track over it.' },
+  { q: 'What resolution does it export?', a: 'It follows the first image, so start from photos at the size you want the video. Upscaling afterwards will not put back detail the source did not have.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Video', href: '/converter/video' },
+  { label: 'Images to Video' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="images-to-video" name="Images to Video — Slideshow MP4 Maker" description="Images to Video. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="images-to-video">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="images-to-video"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/images-to-video.js"></script>

@@ -1,6 +1,6 @@
 ---
 import Breadcrumb from './Breadcrumb.astro'
-import { getSpecialty, getPurpose, popularityScore } from '../data/tools'
+import { getSpecialty, getPurpose, popularityScore, toolUrl } from '../data/tools'
 import type { Tool } from '../data/tools'
 
 interface SecondaryAxisOption {
@@ -155,7 +155,7 @@ function axisValueFor(tool: Tool, source: 'specialty' | 'purpose'): string {
     <h2 class="home-section-h2" id="hub-top-picks-heading">Most used in {category}</h2>
     <div class="popular-grid">
       {topPicks.map(tool => (
-        <a href={`/${tool.slug}/`} class="pop-card" data-cat={tool.category.toLowerCase()}>
+        <a href={toolUrl(tool.slug)} class="pop-card" data-cat={tool.category.toLowerCase()}>
           <span class="pop-card-emoji">{tool.emoji}</span>
           <div class="pop-card-body">
             <div class="pop-card-name">{tool.name}</div>
@@ -177,7 +177,7 @@ function axisValueFor(tool: Tool, source: 'specialty' | 'purpose'): string {
     <div class="hub-tool-list" id="hub-tool-list" data-page-size={HUB_LIST_PAGE_SIZE}>
       {primaryFilteredTools.map(tool => (
         <a
-          href={`/${tool.slug}/`}
+          href={toolUrl(tool.slug)}
           class="hub-tool-row"
           data-tool-name={tool.name.toLowerCase()}
           data-tool-desc={tool.description.toLowerCase()}

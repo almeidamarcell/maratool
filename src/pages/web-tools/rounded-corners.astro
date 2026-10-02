@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Round Image Corners Online | maratool',
+  description: 'Round the corners of any image online. Set the corner radius, preview the result instantly, and download a transparent PNG — free, no upload to servers.',
+  canonical: 'https://maratool.com/web-tools/rounded-corners',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Round Image Corners Online',
+    url: 'https://maratool.com/rounded-corners',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Round the corners of any image online. Set the corner radius, preview the result instantly, and download a transparent PNG — free, no upload to servers.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why is the radius a percentage?', acceptedAnswer: { '@type': 'Answer', text: 'So it scales with the image. A fixed pixel radius that looks right on a 200 pixel avatar disappears on a 2000 pixel banner; a percentage holds the same look at any size.' } },
+      { '@type': 'Question', name: 'What does 50 percent give me?', acceptedAnswer: { '@type': 'Answer', text: 'A circle for a square image, and a stadium shape for a rectangle, because the radius reaches half the shorter side. It is the maximum the tool allows.' } },
+      { '@type': 'Question', name: 'Why must the output be PNG?', acceptedAnswer: { '@type': 'Answer', text: 'The knocked-out corners are transparent, and JPG has no alpha channel. Saving as JPG would fill those corners with white.' } },
+      { '@type': 'Question', name: 'Can I not just use CSS border-radius?', acceptedAnswer: { '@type': 'Answer', text: 'On the web, yes, and you should. This is for the places CSS cannot reach: an avatar upload, a slide deck, a PDF, or an email template.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the image whose corners you want rounded.',
+  'Set the radius between 1 and 50 percent.',
+  'Download the PNG with transparent corners.',
+]
+
+const faq = [
+  { q: 'Why is the radius a percentage?', a: 'So it scales with the image. A fixed pixel radius that looks right on a 200 pixel avatar disappears on a 2000 pixel banner; a percentage holds the same look at any size.' },
+  { q: 'What does 50 percent give me?', a: 'A circle for a square image, and a stadium shape for a rectangle, because the radius reaches half the shorter side. It is the maximum the tool allows.' },
+  { q: 'Why must the output be PNG?', a: 'The knocked-out corners are transparent, and JPG has no alpha channel. Saving as JPG would fill those corners with white.' },
+  { q: 'Can I not just use CSS border-radius?', a: 'On the web, yes, and you should. This is for the places CSS cannot reach: an avatar upload, a slide deck, a PDF, or an email template.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Transform', href: '/image/transform' },
+  { label: 'Round Image Corners Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="rounded-corners" name="Round Image Corners Online" description="Clip an image into a rounded rectangle. Set the corner radius anywhere from 1 to 50 percent and get a PNG back with the corners knocked out transparent." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="rounded-corners">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="rounded-corners"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/rounded-corners.js"></script>

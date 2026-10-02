@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Remove EXIF Metadata from Images | maratool',
+  description: 'Remove EXIF metadata from images online. Strip GPS location, camera info, and timestamps from photos before sharing them. No upload, no watermark.',
+  canonical: 'https://maratool.com/web-tools/exif-remover',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Remove EXIF Metadata from Images',
+    url: 'https://maratool.com/exif-remover',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Remove EXIF metadata from images online. Strip GPS location, camera info, and timestamps from photos before sharing them. No upload, no watermark.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What exactly gets removed?', acceptedAnswer: { '@type': 'Answer', text: 'The whole EXIF block: GPS coordinates, camera make and model, lens, exposure settings, capture timestamp, and any serial number the camera wrote.' } },
+      { '@type': 'Question', name: 'Are the pixels changed?', acceptedAnswer: { '@type': 'Answer', text: 'The image is redrawn to a fresh canvas, so it is re-encoded. Visually it is the same picture; byte for byte it is a new file with no metadata attached.' } },
+      { '@type': 'Question', name: 'Do social networks not strip this already?', acceptedAnswer: { '@type': 'Answer', text: 'Most do on upload, but not all, and it does not help with a file you send by email, message or cloud link. Strip it before it leaves your machine.' } },
+      { '@type': 'Question', name: 'Can I check what was in there first?', acceptedAnswer: { '@type': 'Answer', text: 'Use the EXIF viewer to read the metadata, then come back here to remove it. Worth doing once so you know what your camera has been recording.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the photo whose metadata you want gone.',
+  'Click Process to redraw it without the EXIF block.',
+  'Download the stripped image.',
+]
+
+const faq = [
+  { q: 'What exactly gets removed?', a: 'The whole EXIF block: GPS coordinates, camera make and model, lens, exposure settings, capture timestamp, and any serial number the camera wrote.' },
+  { q: 'Are the pixels changed?', a: 'The image is redrawn to a fresh canvas, so it is re-encoded. Visually it is the same picture; byte for byte it is a new file with no metadata attached.' },
+  { q: 'Do social networks not strip this already?', a: 'Most do on upload, but not all, and it does not help with a file you send by email, message or cloud link. Strip it before it leaves your machine.' },
+  { q: 'Can I check what was in there first?', a: 'Use the EXIF viewer to read the metadata, then come back here to remove it. Worth doing once so you know what your camera has been recording.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Inspect', href: '/image/inspect' },
+  { label: 'Remove EXIF Metadata from Images' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="exif-remover" name="Remove EXIF Metadata from Images" description="Redraw a photo without its EXIF block, dropping GPS coordinates, camera model, and capture time before you post it. The pixels stay untouched." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="exif-remover">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="exif-remover"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/exif-remover.js"></script>

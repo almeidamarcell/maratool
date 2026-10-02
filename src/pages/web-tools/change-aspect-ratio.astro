@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Change Image Aspect Ratio Online | maratool',
+  description: 'Change an image aspect ratio online. Crop or pad photos to 16:9, 4:3, 1:1, and other presets, then download. Free, runs in your browser, no upload.',
+  canonical: 'https://maratool.com/web-tools/change-aspect-ratio',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Change Image Aspect Ratio Online',
+    url: 'https://maratool.com/change-aspect-ratio',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Change an image aspect ratio online. Crop or pad photos to 16:9, 4:3, 1:1, and other presets, then download. Free, runs in your browser, no upload.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What is the difference between letterbox and crop?', acceptedAnswer: { '@type': 'Answer', text: 'Letterbox keeps the whole picture and pads the leftover space with white. Crop fills the frame edge to edge and discards whatever falls outside it.' } },
+      { '@type': 'Question', name: 'Which ratio do I need for each platform?', acceptedAnswer: { '@type': 'Answer', text: '16:9 for YouTube and desktop video, 1:1 for a feed post, 4:5 for the taller Instagram portrait slot, and 9:16 for stories and reels.' } },
+      { '@type': 'Question', name: 'Does the image get resampled?', acceptedAnswer: { '@type': 'Answer', text: 'Only the parts that change. Letterbox adds pixels around the original; crop removes them. Neither rescales what is left, so sharpness is preserved.' } },
+      { '@type': 'Question', name: 'Can I pad with a color other than white?', acceptedAnswer: { '@type': 'Answer', text: 'Not here, letterbox padding is white. If you need a different backdrop, use the matte generator, which takes a color and a border width.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the photo you want reshaped.',
+  'Pick a ratio preset or type your own, then choose letterbox or crop.',
+  'Download the reshaped image.',
+]
+
+const faq = [
+  { q: 'What is the difference between letterbox and crop?', a: 'Letterbox keeps the whole picture and pads the leftover space with white. Crop fills the frame edge to edge and discards whatever falls outside it.' },
+  { q: 'Which ratio do I need for each platform?', a: '16:9 for YouTube and desktop video, 1:1 for a feed post, 4:5 for the taller Instagram portrait slot, and 9:16 for stories and reels.' },
+  { q: 'Does the image get resampled?', a: 'Only the parts that change. Letterbox adds pixels around the original; crop removes them. Neither rescales what is left, so sharpness is preserved.' },
+  { q: 'Can I pad with a color other than white?', a: 'Not here, letterbox padding is white. If you need a different backdrop, use the matte generator, which takes a color and a border width.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Transform', href: '/image/transform' },
+  { label: 'Change Image Aspect Ratio Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="change-aspect-ratio" name="Change Image Aspect Ratio Online" description="Reshape a photo to 16:9, 1:1, or any ratio you type in. Letterbox mode pads the gaps with white, crop mode trims whatever hangs over the edge." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="change-aspect-ratio">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="change-aspect-ratio"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/change-aspect-ratio.js"></script>

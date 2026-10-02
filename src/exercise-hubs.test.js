@@ -8,10 +8,10 @@ const read = p => readFileSync(resolve(ROOT, p), 'utf-8')
 
 describe('hub routes', () => {
   const routes = {
-    muscle: 'src/pages/exercises/muscle/[muscle]/[...page].astro',
-    equipment: 'src/pages/exercises/equipment/[equipment]/[...page].astro',
-    category: 'src/pages/exercises/category/[category]/[...page].astro',
-    level: 'src/pages/exercises/level/[level]/[...page].astro',
+    muscle: 'src/pages/web-tools/exercises/muscle/[muscle]/[...page].astro',
+    equipment: 'src/pages/web-tools/exercises/equipment/[equipment]/[...page].astro',
+    category: 'src/pages/web-tools/exercises/category/[category]/[...page].astro',
+    level: 'src/pages/web-tools/exercises/level/[level]/[...page].astro',
   }
 
   for (const [name, path] of Object.entries(routes)) {
@@ -25,7 +25,7 @@ describe('hub routes', () => {
       const src = read(path)
       expect(src).toContain("'@type': 'CollectionPage'")
       // Built from a baseHref that already ends in '/', plus '${n}/' for page 2+.
-      expect(src).toMatch(/const baseHref = `\/exercises\/\w+\/\$\{slug\}\/`/)
+      expect(src).toMatch(/const baseHref = `\/web-tools\/exercises\/\w+\/\$\{slug\}\/`/)
       expect(src).toMatch(/\$\{baseHref\}\$\{n\}\//)
       expect(src).toContain('const canonical = `https://maratool.com${pageHref(page.currentPage)}`')
     })
@@ -73,7 +73,7 @@ describe('ExerciseHub.astro', () => {
   const hub = read('src/components/exercises/ExerciseHub.astro')
 
   test('renders a card grid with links to exercise pages', () => {
-    expect(hub).toMatch(/\/exercises\/\$\{[^}]+\}\//)
+    expect(hub).toMatch(/\/web-tools\/exercises\/\$\{[^}]+\}\//)
   })
 
   test('renders an FAQ section when faqs are passed', () => {

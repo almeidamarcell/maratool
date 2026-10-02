@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'PDF to PNG Converter Online | maratool',
+  description: 'Convert PDF pages to PNG images online with sharp, lossless output. Download single pages or every page at once. Free, no upload, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/pdf-to-png',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'PDF to PNG Converter Online',
+    url: 'https://maratool.com/pdf-to-png',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert PDF pages to PNG images online with sharp, lossless output. Download single pages or every page at once. Free, no upload, runs in your browser.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why PNG rather than JPG?', acceptedAnswer: { '@type': 'Answer', text: 'PNG is lossless, so text edges, tables and line art stay sharp. JPG puts a halo around high contrast edges, which is most of what a document page contains.' } },
+      { '@type': 'Question', name: 'Are the files bigger?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, often several times. That is the trade for keeping edges clean. For photographic pages with no type, JPG is the better choice.' } },
+      { '@type': 'Question', name: 'Does transparency come through?', acceptedAnswer: { '@type': 'Answer', text: 'Pages render onto a white background, matching how the document prints, rather than leaving the page background transparent.' } },
+      { '@type': 'Question', name: 'Can I convert only one page?', acceptedAnswer: { '@type': 'Answer', text: 'Type that page number in the range box. Leaving it blank renders the whole document, which on a long PDF takes a while and uses a lot of memory.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the PDF you want rendered losslessly.',
+  'Type a page range, or leave it blank for all pages.',
+  'Save the pages as separate PNG files.',
+]
+
+const faq = [
+  { q: 'Why PNG rather than JPG?', a: 'PNG is lossless, so text edges, tables and line art stay sharp. JPG puts a halo around high contrast edges, which is most of what a document page contains.' },
+  { q: 'Are the files bigger?', a: 'Yes, often several times. That is the trade for keeping edges clean. For photographic pages with no type, JPG is the better choice.' },
+  { q: 'Does transparency come through?', a: 'Pages render onto a white background, matching how the document prints, rather than leaving the page background transparent.' },
+  { q: 'Can I convert only one page?', a: 'Type that page number in the range box. Leaving it blank renders the whole document, which on a long PDF takes a while and uses a lot of memory.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'PDF', href: '/' },
+  { label: 'Extract', href: '/' },
+  { label: 'PDF to PNG Converter Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="pdf-to-png" name="PDF to PNG Converter Online" description="Render document pages as lossless PNGs, which keeps text edges and line art sharp where JPG would smear them. Export one page or all of them." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="pdf-to-png">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="pdf-to-png"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/pdf-to-png.js"></script>

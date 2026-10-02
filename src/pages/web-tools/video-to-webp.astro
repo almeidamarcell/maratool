@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Video to WebP Converter Online | maratool',
+  description: 'Convert video to animated WebP for sharper quality and smaller files than GIF. Set frame rate, quality, and size — free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/video-to-webp',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Video to WebP Converter Online',
+    url: 'https://maratool.com/video-to-webp',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert video to animated WebP for sharper quality and smaller files than GIF. Set frame rate, quality, and size — free, runs in your browser.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How does it compare with a GIF of the same clip?', acceptedAnswer: { '@type': 'Answer', text: 'Usually well under half the size and noticeably sharper, because WebP is not limited to 256 colors and can code frames lossily.' } },
+      { '@type': 'Question', name: 'Does animated WebP work everywhere on the web?', acceptedAnswer: { '@type': 'Answer', text: 'In every current browser, Safari included since version 14. It is the safest single-file animated format to put in an img tag today.' } },
+      { '@type': 'Question', name: 'What frame rate should I choose?', acceptedAnswer: { '@type': 'Answer', text: '10 to 15 fps is the sweet spot for a short loop. Higher rates multiply the frame count for motion that most inline embeds are too small to show.' } },
+      { '@type': 'Question', name: 'Is there audio?', acceptedAnswer: { '@type': 'Answer', text: 'No, WebP is an image format. Use MP4 if the clip needs sound.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the clip you want as an animated WebP.',
+  'Set start, end, frame rate and output width.',
+  'Download the .webp file.',
+]
+
+const faq = [
+  { q: 'How does it compare with a GIF of the same clip?', a: 'Usually well under half the size and noticeably sharper, because WebP is not limited to 256 colors and can code frames lossily.' },
+  { q: 'Does animated WebP work everywhere on the web?', a: 'In every current browser, Safari included since version 14. It is the safest single-file animated format to put in an img tag today.' },
+  { q: 'What frame rate should I choose?', a: '10 to 15 fps is the sweet spot for a short loop. Higher rates multiply the frame count for motion that most inline embeds are too small to show.' },
+  { q: 'Is there audio?', a: 'No, WebP is an image format. Use MP4 if the clip needs sound.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Video', href: '/converter/video' },
+  { label: 'Video to WebP Converter Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="video-to-webp" name="Video to WebP Converter Online" description="Trim a clip range, set frame rate and output width, and export animated WebP. Sharper than a GIF at a fraction of the bytes for web embeds." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;">
+        <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
+          <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />
+          <p>Drop a file or click to upload</p>
+        </div>
+        <div id="ef-settings" hidden>
+                    <label class="tool-label">Start (s)</label>
+          <input class="tool-input" type="number" data-ef-opt="start" value="0" />
+          <label class="tool-label">End (s)</label>
+          <input class="tool-input" type="number" data-ef-opt="end" value="5" />
+          <label class="tool-label">FPS</label>
+          <input class="tool-input" type="number" data-ef-opt="fps" value="15" />
+          <label class="tool-label">Width</label>
+          <input class="tool-input" type="number" data-ef-opt="width" value="480" />
+          <button type="button" class="tool-btn" id="ef-process" style="margin-top:1rem;">Process</button>
+        </div>
+        <div id="ef-progress" class="tool-progress" hidden>
+          <p id="ef-progress-text" class="tool-progress-text">Loading...</p>
+          <div class="tool-progress-bar"><div id="ef-progress-fill" class="tool-progress-fill"></div></div>
+          <p id="ef-progress-detail" class="tool-progress-detail"></p>
+        </div>
+        <div id="ef-result" hidden>
+          <img id="ef-result-media" alt="Result" style="max-width:100%;" />
+          <button type="button" class="tool-btn" id="ef-download" style="margin-top:1rem;">Download</button>
+        </div>
+        <p id="ef-error" class="tool-error" hidden><span id="ef-error-text"></span></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/video-to-webp.js"></script>

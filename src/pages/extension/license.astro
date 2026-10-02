@@ -1,0 +1,149 @@
+---
+// "Already bought? Get your key again."
+//
+// The delivery strip on the pricing card links here, so this page has to
+// exist before the first sale rather than after the first person loses their
+// email. The licensing service that reissues a key lives in the extension
+// repository and has no public endpoint yet, so the form ships disabled with
+// an email fallback that works today. When the endpoint exists, set
+// RESEND_ENDPOINT and the form turns on.
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ExtensionStyles from '../../components/ExtensionStyles.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+import { refund } from '../../data/extension'
+
+/** Licensing-service endpoint that re-sends a key. Empty = form disabled. */
+const RESEND_ENDPOINT = ''
+const SUPPORT_EMAIL = 'maratool@marcell.com.br'
+
+const canonical = 'https://maratool.com/extension/license'
+
+const seo = {
+  title: 'Recover your extension licence key | maratool',
+  description: 'Lost the email with your maratool extension licence key? Ask for it again here with the address you paid with, and it will be re-sent to that same address.',
+  canonical,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Recover your maratool extension licence key',
+    url: `${canonical}/`,
+    description: 'Re-send a maratool extension licence key to the email address it was bought with.',
+  },
+}
+---
+<Base
+  {...seo}
+  noindex
+  scope="page"
+  breadcrumbSchema={toBreadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Extension', href: '/extension/pricing/' },
+      { label: 'Licence' },
+    ],
+    canonical,
+  )}
+>
+  <ExtensionStyles />
+  <Layout scope="page">
+    <div class="ext-page">
+      <h1 class="ext-page-h1">Get your licence key again</h1>
+      <p class="ext-page-lede">
+        Enter the email address you paid with. The key goes back to that address and nowhere else,
+        so there is nothing to prove and no account to sign into.
+      </p>
+
+      {RESEND_ENDPOINT ? (
+        <form class="ext-license-form" method="post" action={RESEND_ENDPOINT}>
+          <label class="ext-license-label" for="ext-license-email">Email address</label>
+          <input
+            class="ext-license-input"
+            id="ext-license-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+          />
+          <button class="ext-btn-solid" type="submit">Send my key</button>
+        </form>
+      ) : (
+        <div class="ext-license-form">
+          <label class="ext-license-label" for="ext-license-email">Email address</label>
+          <input
+            class="ext-license-input"
+            id="ext-license-email"
+            type="email"
+            disabled
+            placeholder="you@example.com"
+          />
+          <p class="ext-btn-pending">Automatic re-sending is not live yet</p>
+          <p class="ext-page-note">
+            Until it is, email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from the
+            address you paid with and the key comes back by hand. No licences have been sold yet,
+            so this is a page waiting for its first use rather than a broken one.
+          </p>
+        </div>
+      )}
+
+      <section class="ext-page-section">
+        <h2>What a licence key is</h2>
+        <p>
+          A single code that unlocks every feature in the extension. You paste it into the extension
+          once per browser. It is not an account, it has no password, and it does not expire.
+        </p>
+        <p>
+          If you bought by mistake or changed your mind, the <a href="/refund/">{refund.days}-day
+          refund</a> applies and the key is revoked when the refund clears.
+        </p>
+      </section>
+
+      <p class="ext-page-note">
+        <a href="/extension/pricing/">Pricing</a>
+        <a href="/extension/changelog/">Changelog</a>
+        <a href="/contact/">Contact</a>
+      </p>
+    </div>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ext-license-form {
+    max-width: 380px;
+    margin-top: 1.5rem;
+  }
+  .ext-license-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-2);
+    margin-bottom: 0.375rem;
+  }
+  .ext-license-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .ext-license-input:disabled {
+    background: var(--bg-soft);
+    color: var(--text-3);
+  }
+  .ext-license-form .ext-btn-solid,
+  .ext-license-form .ext-btn-pending {
+    width: 100%;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .ext-license-form .ext-btn-pending {
+    border: 1px dashed var(--border);
+    cursor: default;
+  }
+</style>

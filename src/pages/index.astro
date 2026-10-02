@@ -1,367 +1,1152 @@
 ---
+// Product-first home (spec: docs/superpowers/specs/2026-09-22-extension-storefront-home-design.md).
+//
+// The directory this replaced lives on at /tools/ — the same browse view, at
+// its own URL — plus /all/ and the twelve category hubs it links onward, and
+// the ⌘K search in the topbar on every page. That is why this page does not
+// carry a directory of its own. The reason the swap is
+// defensible: Search Console 13 Jun – 12 Sep 2026 recorded 87 clicks in 92
+// days, 62 of them on this URL and 42 of those from the query "maratool".
+// The home is the only page with an audience, so it is where the pitch goes —
+// and why nothing at all was added to the 553 tool pages.
+//
+// Visual system: v2 ("Frame"), from the Claude Design handoff "Maratool new
+// design" / `Maratool Home v2.html`. White canvas, stone neutrals, dotted
+// construction lines, deep-ink slabs, lime action, Albert Sans + JetBrains
+// Mono. The tokens live in public/styles/maratool-ds.css, which Base.astro
+// loads on every page — this file holds only what is particular to the home.
+//
+// No sidebar and no ad column here, which is why this page composes Topbar,
+// Footer and CommandPalette itself instead of using Layout.
 import Base from '../layouts/Base.astro'
-import Layout from '../components/Layout.astro'
-import { tools, categoryOrder, toolsFlatByCategory, getPopularTools, getRecentlyAddedTools } from '../data/tools'
+import Topbar from '../components/Topbar.astro'
+import Footer from '../components/Footer.astro'
+import CommandPalette from '../components/CommandPalette.astro'
+import ExtensionPricing from '../components/ExtensionPricing.astro'
+import { tools } from '../data/tools'
+import {
+  features,
+  alsoIncluded,
+  roadmap,
+  browsers,
+  version,
+  pricing,
+  refund,
+  formatPrice,
+  storeIsLive,
+  storeLinks,
+} from '../data/extension'
+import { resolvePrice } from '../lib/extension-core.js'
 
 const liveTools = tools.filter(t => t.live)
+const toolCount = liveTools.length
 
-// Per-vertical descriptions + popular tool slugs (manual curation)
-const verticalMeta: Record<string, { description: string; popularSlugs: string[] }> = {
-  Health: {
-    description: 'Medical calculators, scores, scales, references',
-    // Picked from GSC + Semrush (Aug 2026): pages already ranking on
-    // low-difficulty queries with volume, not the ones with the biggest
-    // impression counts on queries we can't win.
-    popularSlugs: ['rope-paradoxical-embolism', 'aldrete-recovery', 'pack-year', 'candida-score'],
-  },
-  Developer: {
-    description: 'Inspect, decode, generate, hash, parse',
-    popularSlugs: ['jwt-decoder', 'cron-expression', 'uuid-generator', 'hash-generator'],
-  },
-  Image: {
-    description: 'Convert, compress, remove background, optimize',
-    popularSlugs: ['background-remover', 'svg-optimizer', 'image-converter', 'favicon-generator'],
-  },
-  Converter: {
-    description: 'CSV, JSON, YAML, XML, units, base',
-    popularSlugs: ['csv-to-json', 'yaml-to-json', 'unit-converter', 'unix-timestamp'],
-  },
-  Text: {
-    description: 'Diff, format, extract, transform, count',
-    popularSlugs: ['diff-checker', 'json-formatter', 'reading-time', 'lorem-ipsum'],
-  },
-  Color: {
-    description: 'Pick, convert, contrast, palette, harmony',
-    popularSlugs: ['contrast-checker', 'color-converter', 'color-shades', 'color-harmony-generator'],
-  },
-  PDF: {
-    description: 'Merge, split, extract text, metadata',
-    popularSlugs: ['pdf-to-text', 'pdf-merge-split', 'pdf-to-markdown', 'pdf-metadata'],
-  },
-  Mockup: {
-    description: 'Generate fake chats, posts, screenshots',
-    popularSlugs: ['gmail-mockup', 'imessage-chat-mockup', 'x-post-mockup', 'whatsapp-chat-mockup'],
-  },
-  Marketing: {
-    description: 'QR codes, UTM links, barcodes',
-    popularSlugs: ['qr-code-generator', 'utm-builder', 'barcode-generator'],
-  },
-  Business: {
-    description: 'Margin, break-even, tax, ROI, Amazon & Etsy fees',
-    popularSlugs: ['profit-margin-calculator', 'break-even-calculator', 'amazon-fee-calculator', 'vat-calculator'],
-  },
-  Finance: {
-    description: 'Mortgage, loans, compound interest, CAGR',
-    popularSlugs: ['mortgage-calculator', 'loan-calculator', 'compound-interest-calculator', 'cagr-calculator'],
-  },
-}
+// Band 1, launch open, counter unknown. src/tools/extension-pricing.js
+// replaces both once /api/geo and /api/launch-count answer; if they do not,
+// this is what ships, and it contains no number nobody can verify.
+const initial = resolvePrice(pricing, null, undefined)
 
-const verticals = categoryOrder.map(cat => {
-  const catTools = (toolsFlatByCategory[cat] ?? []).filter(t => t.live)
-  const meta = verticalMeta[cat] ?? { description: '', popularSlugs: [] }
-  const popularTools = meta.popularSlugs
-    .map(slug => catTools.find(t => t.slug === slug))
-    .filter((t): t is typeof tools[number] => !!t)
-    .slice(0, 3)
-  // Fallback to first 3 if not enough matches
-  const display = popularTools.length >= 3
-    ? popularTools
-    : [...popularTools, ...catTools.filter(t => !popularTools.includes(t)).slice(0, 3 - popularTools.length)]
-  return {
-    name: cat,
-    slug: cat.toLowerCase(),
-    count: catTools.length,
-    description: meta.description,
-    popular: display,
-  }
-}).filter(v => v.count > 0).sort((a, b) => b.count - a.count) // largest verticals first
+const everything = [...features.map(f => f.name), ...alsoIncluded]
+// The ticker. Rendered twice in the markup so the loop has no seam.
+const marquee = everything.join('  ✦  ')
 
-// Popular this week — deterministic heuristic ranking (see tools.ts popularityScore)
-const popularThisWeek = getPopularTools(6)
+// The copy counts the tools out loud in three places. Spelling the numbers
+// from the arrays rather than typing them means adding a fourteenth entry to
+// `alsoIncluded` cannot leave the page claiming thirteen.
+const NUMBER_WORDS = [
+  'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
+  'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
+  'seventeen', 'eighteen', 'nineteen', 'twenty',
+]
+const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n)
+const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+const headlineCount = features.length + alsoIncluded.length
+const restCount = alsoIncluded.length
 
-// New tools — derived from tools.ts file position (last-added first)
-const newTools = getRecentlyAddedTools(3)
-
-// Hero query chips — pre-canned popular searches
-const heroQueryChips = [
-  { label: 'JSON formatter', slug: 'json-formatter' },
-  { label: 'CHA2DS2-VASc', slug: 'cha2ds2-vasc' },
-  { label: 'QR generator', slug: 'qr-code-generator' },
-  { label: 'JWT decoder', slug: 'jwt-decoder' },
-  { label: 'cron parser', slug: 'cron-expression' },
-  { label: 'contrast checker', slug: 'contrast-checker' },
+const faq = [
+  {
+    q: 'What is the extension?',
+    a: 'maratool is the only plugin you need for your browser. It does on the page you are already on what the web tools do on a file you upload. Capture a page, change a video’s speed, close the tabs you stopped using, measure and inspect what you are looking at.',
+  },
+  {
+    q: 'What are the free tier’s limits?',
+    a: `The free tier gives you ${features.map(f => f.free.toLowerCase()).join(', ')}. The lifetime licence removes those limits and unlocks the rest. These are stated limits, published so you can decide before installing.`,
+  },
+  {
+    q: 'Is it really a one-time payment?',
+    a: `Yes. One payment for the licence, no subscription and no renewal. Updates are included for as long as the extension exists, and the launch price is capped at ${pricing.launch.cap} copies before it goes to the list price.`,
+  },
+  {
+    q: 'Which browsers does it work in?',
+    a: `${browsers.join(', ')}. It is built as two Manifest V3 packages, one for Chromium browsers and one for Firefox, from the same source.`,
+  },
+  {
+    q: 'Do you offer refunds?',
+    a: `Yes, ${refund.days} days, no questions. The refund page explains how to ask and what happens to your licence key afterwards.`,
+  },
 ]
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'Are these tools really free?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes, every tool on maratool is completely free with no sign-up, no limits, and no hidden paywalls. The site is supported by ads.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'Is my data safe?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes. Almost every tool on maratool runs entirely in your browser — your files and text stay on your device and nothing is uploaded to any server. The one exception is the Instagram video downloader, which has to proxy through a small server because Instagram blocks direct browser fetches. The privacy policy explains exactly what that one tool does.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'Do I need to create an account?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'No. There are no accounts, no sign-ups, and no login walls. Just open a tool and start using it immediately.'
-      }
-    },
-    {
-      '@type': 'Question',
-      name: 'What tools are available on maratool?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: `maratool offers ${liveTools.length}+ tools across 12 categories: converters, PDF, text, image, color, developer, marketing, business (including e-commerce seller tools), finance, education, mockups, and medical calculators (Health). Almost every tool runs in your browser.`
-      }
-    }
-  ]
+  mainEntity: faq.map(item => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
 }
 
 const seo = {
-  title: `maratool — ${liveTools.length}+ Free Browser-Based Tools | No Sign-Up`,
-  description: 'Free browser-based tools — JSON formatter, color picker, JWT decoder, medical calculators, PDF tools, and 220+ more. No sign-up, no uploads, runs locally.',
+  title: 'maratool extension — screenshots, video speed, tabs | maratool',
+  description: 'Full-page screenshots, video speed on any player, and tab cleanup you can undo. The maratool extension runs entirely in your browser. One payment, no subscription.',
   canonical: 'https://maratool.com/',
   schema: {
     '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'maratool',
-    url: 'https://maratool.com',
-    description: 'Free browser-based tools for developers, designers, writers, and clinicians',
-  }
-}
-
-const itemListSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'Free Online Tools',
-  description: 'A collection of free browser-based utilities',
-  url: 'https://maratool.com',
-  numberOfItems: liveTools.length,
-  itemListElement: liveTools.map((t, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    name: t.name,
-    url: `https://maratool.com/${t.slug}/`,
-  })),
+    '@type': 'SoftwareApplication',
+    name: 'maratool for Chrome and Firefox',
+    url: 'https://maratool.com/',
+    applicationCategory: 'BrowserApplication',
+    operatingSystem: 'Chrome, Firefox, Edge, Brave, Opera, Vivaldi',
+    softwareVersion: version,
+    image: 'https://maratool.com/img/extension/capture-studio.jpg',
+    description: 'A browser extension for full-page screenshots, video speed control, tab cleanup, page measurement and element export. Runs locally, uploads nothing.',
+    publisher: {
+      '@type': 'Organization',
+      name: 'maratool',
+      url: 'https://maratool.com',
+    },
+    offers: {
+      '@type': 'Offer',
+      price: String(initial.amount),
+      priceCurrency: pricing.currency,
+      availability: 'https://schema.org/PreOrder',
+      url: 'https://maratool.com/extension/pricing/',
+    },
+  },
 }
 ---
 <Base {...seo} faqSchema={faqSchema} scope="home">
-  <Layout scope="home">
-    <!-- Hero -->
-    <div class="hero">
-      <h1>Free online tools</h1>
-      <div class="hero-search-wrap">
-        <svg class="hero-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-        <input
-          id="hero-search-trigger"
-          class="hero-search"
-          type="search"
-          placeholder="What do you need? Try 'CHA2DS2-VASc' or 'convert csv'…"
-          aria-label="Search tools"
-          autocomplete="off"
-          readonly
-        />
-        <span class="hero-search-kbd" id="hero-search-kbd">⌘K</span>
+  <Topbar />
+  <main class="ext">
+    <!-- 1. Hero -->
+    <section class="ext-band ext-band-cream ext-hero">
+      <!-- Decoration, not content: muted, inert to the a11y tree, and hidden
+           outright under prefers-reduced-motion. The poster carries the frame
+           so the LCP element is an image the browser can paint immediately
+           rather than a video it has to buffer. -->
+      <video
+        class="mt-hero-video"
+        poster="/img/home/hero-poster.jpg"
+        muted
+        autoplay
+        loop
+        playsinline
+        preload="metadata"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <source src="/video/home-hero.webm" type="video/webm" />
+        <source src="/video/home-hero.mp4" type="video/mp4" />
+      </video>
+      <div class="mt-hero-scrim" aria-hidden="true"></div>
+
+      <div class="ext-wrap ext-hero-inner">
+        <p class="ext-kicker">plugin for your browser <span class="ext-version">{version}</span></p>
+        <h1 class="ext-display ext-hero-h1">
+          One single plugin. <em>Bigger possibilities.</em>
+        </h1>
+        <p class="ext-hero-lede">
+          Full-page screenshots, video speed on any player, tab cleanup you can undo, and
+          {' '}{numberWord(restCount)} more tools.
+        </p>
+        <div class="ext-cta-row">
+          <a class="ext-btn ext-btn-solid" href="/extension/pricing/"
+            >Buy the lifetime licence &middot;<span data-ext-price>{formatPrice(initial.amount)}</span></a
+          >
+          {storeIsLive ? (
+            <a class="ext-btn ext-btn-out" href={storeLinks.chrome || storeLinks.firefox}>Add to your browser, free</a>
+          ) : (
+            <a class="ext-btn ext-btn-out" href="#pricing">See what the free tier includes</a>
+          )}
+        </div>
+        <p class="ext-launch-line" id="ext-launch-line">
+          <span class="ext-launch-dot" aria-hidden="true"></span>
+          <span>Launch price, <s>{formatPrice(initial.list)}</s> afterwards<span id="ext-launch-count"></span></span>
+        </p>
       </div>
-      <div class="home-query-chips">
-        {heroQueryChips.map(chip => (
-          <a href={`/${chip.slug}/`} class="home-query-chip">{chip.label}</a>
+
+      <div class="ext-wrap ext-shot-wrap">
+        <figure class="ext-shot">
+          <img
+            src="/img/extension/capture-studio.webp"
+            alt="The maratool capture editor showing a stitched full-page screenshot with crop controls"
+            width="2200"
+            height="1288"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2. Ticker -->
+    <div class="ext-marquee" aria-hidden="true">
+      <div class="ext-marquee-track">
+        <span>{marquee}&nbsp;&nbsp;✦&nbsp;&nbsp;</span>
+        <span>{marquee}&nbsp;&nbsp;✦&nbsp;&nbsp;</span>
+      </div>
+    </div>
+    <p class="ext-sr-only">Included: {everything.join(', ')}.</p>
+
+    <!-- 3. What it does today -->
+    <section class="ext-band ext-band-cream ext-product">
+      <div class="ext-wrap">
+        <p class="ext-kicker">What it does today</p>
+        <h2 class="ext-display ext-h2">
+          {capitalise(numberWord(headlineCount))} tools. {capitalise(numberWord(features.length))} of them are
+          {' '}<em class="mt-hl">why people install it.</em>
+        </h2>
+        <p class="ext-lede">Every one of them runs on the page in front of you.</p>
+      </div>
+
+      <div class="ext-wrap ext-stack">
+        {features.map((f, i) => (
+          <article class="ext-card ext-reveal">
+            <div class="ext-card-cols">
+              <div class="ext-card-copy">
+                <p class="ext-numeral">{String(i + 1).padStart(2, '0')}</p>
+                <h3 class="ext-display ext-h3">{f.name}</h3>
+                <p class="ext-card-body">{f.summary}</p>
+                <p class="ext-card-body ext-card-body-2">{f.detail}</p>
+                <p class="ext-chip-row">
+                  <a class="ext-inline-link" href={`/extension/${f.key}/`}>How it works &rsaquo;</a>
+                </p>
+              </div>
+              <div class="ext-card-shot" data-fit={f.image.fit}>
+                <img
+                  src={f.image.src}
+                  alt={f.image.alt}
+                  width={f.image.width}
+                  height={f.image.height}
+                  style={f.image.position ? `object-position:${f.image.position}` : undefined}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </article>
         ))}
       </div>
-      <p class="hero-tagline">No accounts. No installs. Nothing leaves your browser.</p>
-    </div>
-
-    <!-- Pinned (rendered by JS from localStorage) -->
-    <div id="home-pinned" class="recently-used" hidden style="background: transparent; padding: 0; border: 0;">
-      <div class="recently-used-title"><span style="color: var(--accent);">★</span> Pinned</div>
-      <div id="home-pinned-grid" class="pinned-strip"></div>
-    </div>
-
-    <!-- Recently Used (rendered by JS from localStorage) -->
-    <div id="recently-used" class="recently-used" hidden>
-      <div class="recently-used-title">Pick up where you left off</div>
-      <div id="recently-used-grid" class="recently-used-grid"></div>
-    </div>
-
-    <!-- Verticals grid -->
-    <h2 class="home-section-h2">
-      Browse by vertical
-      <span class="h2-count">9 categories · {liveTools.length} tools</span>
-    </h2>
-    <div class="verticals-grid">
-      {verticals.map(v => (
-        <a href={`/${v.slug}/`} class="vertical-card" data-cat={v.slug}>
-          <div class="vertical-card-head">
-            <span class="vertical-card-name">{v.name}</span>
-            <span class="vertical-card-count">{v.count} {v.count === 1 ? 'tool' : 'tools'}</span>
-          </div>
-          <p class="vertical-card-desc">{v.description}</p>
-          <div class="vertical-card-tools">
-            {v.popular.map(tool => (
-              <span>{tool.name}</span>
-            ))}
-          </div>
-        </a>
-      ))}
-    </div>
-
-    <!-- Popular this week -->
-    {popularThisWeek.length > 0 && (
-      <>
-        <h2 class="home-section-h2">
-          Popular this week
-          <a href="/all/" class="h2-see-all">All tools →</a>
-        </h2>
-        <div class="popular-grid">
-          {popularThisWeek.map(tool => (
-            <a href={`/${tool.slug}/`} class="pop-card" data-cat={tool.category.toLowerCase()}>
-              <span class="pop-card-emoji">{tool.emoji}</span>
-              <div class="pop-card-body">
-                <div class="pop-card-name">{tool.name}</div>
-                <div class="pop-card-meta">
-                  <span class="cat-dot" data-cat={tool.category.toLowerCase()}></span>
-                  {tool.category} · {tool.subcategory}
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </>
-    )}
-
-    <!-- New -->
-    {newTools.length > 0 && (
-      <>
-        <h2 class="home-section-h2">
-          ✨ New
-        </h2>
-        <div class="popular-grid">
-          {newTools.map(tool => (
-            <a href={`/${tool.slug}/`} class="pop-card" data-cat={tool.category.toLowerCase()}>
-              <span class="pop-card-emoji">{tool.emoji}</span>
-              <div class="pop-card-body">
-                <div class="pop-card-name">{tool.name}</div>
-                <div class="pop-card-meta">
-                  <span class="cat-dot" data-cat={tool.category.toLowerCase()}></span>
-                  {tool.category} · {tool.subcategory}
-                </div>
-              </div>
-            </a>
-          ))}
-        </div>
-      </>
-    )}
-
-    <section style="margin-top: 3rem;">
-      <h2>Why maratool?</h2>
-      <p style="color: var(--text-2); line-height: 1.7; margin-top: 0.75rem; max-width: 560px;">
-        No sign-ups. No "free tier" limits. maratool runs {liveTools.length}+ tools directly in your browser. Your files stay on your device. Results appear instantly. The one tool that needs a server is the <a href="/instagram-video-downloader/" style="color: var(--accent);">Instagram video downloader</a>, because Instagram blocks direct browser fetches; the <a href="/privacy/" style="color: var(--accent);">privacy page</a> explains exactly what it does.
-      </p>
     </section>
 
-    <section class="faq" style="margin-top: 2rem;">
-      <h2>Frequently asked questions</h2>
-      <div class="faq-item">
-        <h3 class="faq-question">Are these tools really free?</h3>
-        <p class="faq-answer">Yes, every tool on maratool is completely free with no sign-up, no limits, and no hidden paywalls. The site is supported by ads.</p>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-question">Is my data safe?</h3>
-        <p class="faq-answer">Yes. Almost every tool runs entirely in your browser using JavaScript. Your files and text stay on your device and nothing is uploaded. The one exception is the <a href="/instagram-video-downloader/" class="about-link">Instagram video downloader</a>, which has to proxy through a small server because Instagram blocks direct browser fetches. The <a href="/privacy/" class="about-link">privacy policy</a> documents it in detail.</p>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-question">Do I need to create an account?</h3>
-        <p class="faq-answer">No. There are no accounts, no sign-ups, and no login walls. Just open a tool and start using it immediately.</p>
-      </div>
-      <div class="faq-item">
-        <h3 class="faq-question">What tools are available on maratool?</h3>
-        <p class="faq-answer">maratool offers {liveTools.length}+ tools across 9 categories: converters, PDF, text, image, color, developer, marketing, mockups, and medical calculators (Health). Almost every tool runs in your browser.</p>
+    <!-- 4. The rest of the box -->
+    <section class="ext-band ext-band-ink">
+      <div class="ext-wrap">
+        <p class="ext-kicker ext-kicker-ink">The rest of the box</p>
+        <h2 class="ext-display ext-h2">{capitalise(numberWord(restCount))} more, at no extra price.</h2>
+        <p class="ext-lede ext-lede-ink">
+          Shipped and working today. Each one gets a page of its own as it earns it, not before.
+        </p>
+        <ul class="ext-tool-list">
+          {alsoIncluded.map((name, i) => (
+            <li><span class="ext-tool-n">{String(i + 1).padStart(2, '0')}</span>{name}</li>
+          ))}
+        </ul>
+        <p class="ext-note-ink">Designed, not built yet: {roadmap.join(', ')}.</p>
       </div>
     </section>
 
-    <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
-  </Layout>
+    <!-- 5. Pricing -->
+    <div class="mt-band" aria-hidden="true"><div class="mt-band-inner"></div></div>
+    <section class="ext-band ext-band-cream" id="pricing">
+      <ExtensionPricing />
+    </section>
+
+    <!-- 7. FAQ -->
+    <div class="mt-band" aria-hidden="true"><div class="mt-band-inner"></div></div>
+    <section class="ext-band ext-band-cream">
+      <div class="ext-wrap ext-faq-wrap">
+        <p class="ext-kicker">Questions</p>
+        <h2 class="ext-display ext-h2">The things people ask before paying.</h2>
+        <div class="ext-faq faq">
+          {faq.map(item => (
+            <div class="faq-item">
+              <h3 class="faq-question">{item.q}</h3>
+              <p class="faq-answer">{item.a}</p>
+            </div>
+          ))}
+        </div>
+        <p class="ext-faq-more">
+          More detail on <a href="/extension/pricing/">pricing</a>,{' '}
+          <a href="/refund/">refunds</a>, and <a href="/about/">the two products</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 8. Closing -->
+    <section class="ext-band ext-band-ink ext-closing">
+      <div class="ext-wrap">
+        <h2 class="ext-display ext-closing-h2">Pay once. <em>Keep it forever.</em></h2>
+        <p class="ext-lede ext-lede-ink ext-closing-lede">
+          One payment, no subscription, no account, and access to every new tool that ships after
+          you buy.
+        </p>
+        <div class="ext-cta-row ext-cta-centre">
+          <a class="ext-btn ext-btn-cream" href="/extension/pricing/"
+            >Get the lifetime licence &middot;<span data-ext-price>{formatPrice(initial.amount)}</span></a
+          >
+        </div>
+        <p class="ext-note-ink ext-closing-note">{browsers.join(' · ')}</p>
+        <p class="ext-note-ink ext-closing-tools">
+          We also have {toolCount} free web tools. <a href="/web-tools/">Browse them &rarr;</a>
+        </p>
+      </div>
+    </section>
+  </main>
+  <Footer />
+  <CommandPalette />
 </Base>
 
 <script>
+  // Motion layer for the v2 home, ported from the handoff's #mt-motion-js.
+  //
+  // Everything it does is opacity/transform/clip-path, so none of it can move
+  // layout and CLS stays at zero. The hidden states are all gated on .mt-on,
+  // which is added here — without JS, or if this throws before that line, the
+  // page is simply the static design.
   ;(function () {
-    // Hero search → open command palette (same fuzzy search, just centered modal)
-    var trigger = document.getElementById('hero-search-trigger')
-    var kbdEl = document.getElementById('hero-search-kbd')
-    if (kbdEl) {
-      var isMac = /Mac|iPod|iPhone|iPad/.test(navigator.platform)
-      if (!isMac) kbdEl.textContent = 'Ctrl K'
+    var root = document.documentElement
+    var main = document.querySelector('main.ext')
+    if (!main) return
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    // The hero footage is decoration. Under reduced motion the element stays
+    // in the page but never plays, so its poster still carries the frame
+    // instead of the band collapsing to a bare slab.
+    var video = main.querySelector('.mt-hero-video') as HTMLVideoElement | null
+    if (video && reduce) {
+      video.removeAttribute('autoplay')
+      video.pause()
     }
-    if (trigger) {
-      trigger.addEventListener('click', function () {
-        if ((window as any).maratoolOpenCmdPalette) {
-          ;(window as any).maratoolOpenCmdPalette()
-        }
+
+    if (!('IntersectionObserver' in window)) return
+    root.classList.add('mt-on')
+    main.classList.add('ext-animate')
+
+    // Wrap each word in its own span so the headline can rise a word at a
+    // time. Text nodes only — <em> and <br> keep their own elements.
+    function splitWords(el, base, step) {
+      var n = 0
+      ;(function walk(node) {
+        Array.prototype.slice.call(node.childNodes).forEach(function (child) {
+          if (child.nodeType === 3) {
+            var frag = document.createDocumentFragment()
+            child.textContent.split(/(\s+)/).forEach(function (part) {
+              if (!part) return
+              if (/^\s+$/.test(part)) return frag.appendChild(document.createTextNode(part))
+              var span = document.createElement('span')
+              span.className = 'mt-w'
+              span.textContent = part
+              span.style.animationDelay = base + n++ * step + 'ms'
+              frag.appendChild(span)
+            })
+            child.replaceWith(frag)
+          } else if (child.nodeType === 1 && child.tagName !== 'BR') {
+            walk(child)
+          }
+        })
+      })(el)
+    }
+
+    var h1 = main.querySelector('.ext-hero-h1')
+    if (h1) splitWords(h1, 120, 70)
+    var closing = main.querySelector('.ext-closing-h2')
+    if (closing) splitWords(closing, 0, 80)
+
+    // Magnetic primary buttons.
+    if (!reduce) {
+      main.querySelectorAll('.ext-btn-solid').forEach(function (btn) {
+        btn.addEventListener('mousemove', function (e) {
+          var r = btn.getBoundingClientRect()
+          btn.style.transform =
+            'translate(' + (e.clientX - r.left - r.width / 2) * 0.12 + 'px,' +
+            ((e.clientY - r.top - r.height / 2) * 0.2 - 2) + 'px)'
+        })
+        btn.addEventListener('mouseleave', function () { btn.style.transform = '' })
       })
-      trigger.addEventListener('focus', function () {
-        if ((window as any).maratoolOpenCmdPalette) {
-          ;(trigger as HTMLInputElement).blur()
-          ;(window as any).maratoolOpenCmdPalette()
-        }
+    }
+
+    var revealed = []
+    function mark(selector, stagger) {
+      main.querySelectorAll(selector).forEach(function (el, i) {
+        if (el.closest('.ext-hero')) return
+        el.classList.add('mt-rv')
+        if (stagger) el.style.setProperty('--mt-dl', (i % stagger) * 70 + 'ms')
+        revealed.push(el)
       })
     }
-  })()
+    mark(
+      '.ext-band:not(.ext-hero) .ext-wrap > .ext-kicker,' +
+      '.ext-band:not(.ext-hero) .ext-wrap > .ext-h2,' +
+      '.ext-band:not(.ext-hero) .ext-wrap > .ext-lede,' +
+      '.ext-note-ink, .ext-pricing-head > *, .ext-regional, .ext-delivery,' +
+      '.ext-fineprint, .ext-faq-more, .ext-closing .ext-cta-row'
+    )
+    mark('.ext-tool-list li', 13)
+    mark('.ext-plan', 2)
+    mark('.faq-item', 6)
+    if (closing) { closing.classList.add('mt-rv'); revealed.push(closing) }
 
-  ;(function () {
-    var recentKey = 'maratool_recent'
-    var pinnedKey = 'maratool_pinned'
+    // The feature cards stack: each one sticks under the topbar while the next
+    // slides over it, scaling and dimming as it goes under.
+    var cards = Array.prototype.slice.call(main.querySelectorAll('.ext-stack .ext-card'))
+    cards.forEach(function (card, i) {
+      card.style.setProperty('--mt-i', String(i))
+      var dim = document.createElement('span')
+      dim.className = 'mt-dim'
+      card.appendChild(dim)
+    })
 
-    function load(key: string) {
-      try {
-        var raw = localStorage.getItem(key)
-        if (!raw) return []
-        var parsed = JSON.parse(raw)
-        return Array.isArray(parsed) ? parsed : []
-      } catch (e) { return [] }
+    var fill = document.getElementById('ext-scarcity-fill')
+    var fillWidth = fill ? fill.style.width : null
+    if (fill && !reduce) fill.style.width = '0%'
+
+    function countUp(el, dur) {
+      if (!el || el.dataset.counted) return
+      el.dataset.counted = '1'
+      var text = el.textContent
+      var m = text.match(/(\d+)/)
+      if (!m) return
+      var end = parseFloat(m[1])
+      var t0 = performance.now()
+      ;(function step(now) {
+        var k = Math.min(1, (now - t0) / dur)
+        var eased = 1 - Math.pow(1 - k, 3)
+        el.textContent = text.replace(m[1], String(Math.round(end * eased)))
+        if (k < 1) requestAnimationFrame(step)
+      })(t0)
     }
 
-    function renderRecent() {
-      var items = load(recentKey).slice(0, 8)
-      var el = document.getElementById('recently-used')
-      var grid = document.getElementById('recently-used-grid')
-      if (!el || !grid) return
-      if (items.length === 0) { el.hidden = true; return }
-      el.hidden = false
-      grid.innerHTML = items.map(function (item: any) {
-        var emoji = item.emoji ? '<span>' + item.emoji + '</span>' : ''
-        return '<a href="/' + item.slug + '/" class="recently-used-chip">' + emoji + item.name + '</a>'
-      }).join('')
+    function show(el) {
+      el.classList.add('on')
+      io.unobserve(el)
+      if (el.classList.contains('ext-plan-pro') && !reduce) {
+        countUp(document.getElementById('ext-scarcity-left'), 1400)
+        countUp(document.getElementById('ext-scarcity-claimed'), 1400)
+        if (fill) setTimeout(function () { fill.style.width = fillWidth }, 30)
+      }
     }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) show(entry.target) })
+    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' })
+    revealed.concat(cards).forEach(function (el) { io.observe(el) })
 
-    function renderPinned() {
-      var items = load(pinnedKey).slice(0, 8)
-      var el = document.getElementById('home-pinned')
-      var grid = document.getElementById('home-pinned-grid')
-      if (!el || !grid) return
-      if (items.length === 0) { el.hidden = true; return }
-      el.hidden = false
-      grid.innerHTML = items.map(function (item: any) {
-        return '<a href="/' + item.slug + '/" class="pinned-chip"><span class="pin-icon">★</span>' + item.name + '</a>'
-      }).join('')
+    // Fail open. A reveal keyed only to the viewport renders blank boxes to
+    // anything that reads the whole page without scrolling it in real time:
+    // print, a reader mode, a full-page screenshot — including the one this
+    // very extension takes. After a beat everything is visible regardless.
+    setTimeout(function () {
+      revealed.concat(cards).forEach(show)
+      if (fill) fill.style.width = fillWidth
+    }, 1800)
+
+    // Scroll-driven: topbar shadow, hero-shot tilt, card stack scale and dim,
+    // and a slow push on each card shot.
+    var topbar = document.querySelector('.topbar')
+    var shot = main.querySelector('.ext-shot')
+    var cardShots = Array.prototype.slice.call(main.querySelectorAll('.ext-card-shot img'))
+    var ticking = false
+
+    function frame() {
+      ticking = false
+      var vh = window.innerHeight
+      if (topbar) topbar.classList.toggle('mt-scrolled', window.scrollY > 8)
+      if (reduce) return
+
+      if (shot) {
+        var r = shot.getBoundingClientRect()
+        var p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)))
+        shot.style.setProperty('--mt-tilt', (16 * (1 - p)).toFixed(2) + 'deg')
+        shot.style.setProperty('--mt-scale', (0.92 + 0.08 * p).toFixed(4))
+      }
+
+      cards.forEach(function (card, i) {
+        var next = cards[i + 1]
+        var scale = 1
+        var dim = 0
+        if (next) {
+          var a = card.getBoundingClientRect()
+          var b = next.getBoundingClientRect()
+          var overlap = Math.min(1, Math.max(0, (a.bottom - b.top) / a.height))
+          scale = 1 - overlap * 0.06
+          dim = overlap * 0.35
+        }
+        card.style.setProperty('--mt-s', scale.toFixed(4))
+        var veil = card.querySelector('.mt-dim')
+        if (veil) veil.style.setProperty('--mt-d', dim.toFixed(3))
+      })
+
+      cardShots.forEach(function (img) {
+        var r = img.parentNode.getBoundingClientRect()
+        var p = Math.min(1, Math.max(0, 1 - (r.top + r.height / 2) / vh))
+        img.style.setProperty('--mt-z', (1.12 - 0.1 * p).toFixed(4))
+      })
     }
+    function request() {
+      if (!ticking) { ticking = true; requestAnimationFrame(frame) }
+    }
+    window.addEventListener('scroll', request, { passive: true })
+    window.addEventListener('resize', request)
+    frame()
 
-    renderRecent()
-    renderPinned()
+    var pro = document.querySelector('.ext-plan-pro')
+    if (pro && !reduce) {
+      pro.addEventListener('mousemove', function (e) {
+        var r = pro.getBoundingClientRect()
+        pro.style.setProperty('--mx', e.clientX - r.left + 'px')
+        pro.style.setProperty('--my', e.clientY - r.top + 'px')
+      })
+    }
   })()
 </script>
+
+<style is:global>
+  /* ============================================================
+     Home visual system — v2 ("Frame").
+
+     The tokens (--mt-*) and the site chrome live in
+     public/styles/maratool-ds.css, loaded on every page. What is
+     here is only what belongs to this page: the bands, the hero
+     slab, the card stack, and the motion layer.
+
+     The handoff shipped this as three stacked sheets — the old
+     terracotta system, then a v2 skin overriding it, then a
+     hero-variant sheet with four alternatives switched by a
+     data-hero attribute. That is a prototype shape. Here the
+     overrides are folded into the rules they override, and the
+     selected variant ("cinema") is written out flat; the other
+     three and their on-page switcher are not shipped.
+
+     is:global, not scoped: the motion script creates elements
+     (.mt-w word spans, the .mt-dim veil) and JS-created elements
+     never carry the [data-astro-cid-*] attribute a scoped block
+     selects on.
+     ============================================================ */
+
+  .ext {
+    --ext-ink: var(--mt-ink);
+    --ext-ink-2: var(--mt-ink);
+    --ext-on-ink: #fff;
+    --ext-on-ink-2: var(--mt-on-ink-2);
+    --ext-card-radius: var(--mt-r-xl);
+    overflow-x: clip;
+  }
+
+  /* ---- bands ---- */
+  /* The padding resolves to the frame gutter, so every band's content lines
+     up with the dotted rails drawn by ::before. */
+  .ext-band {
+    position: relative;
+    padding: clamp(64px, 10vh, 112px) calc((100% - var(--mt-frame)) / 2 + var(--mt-inset));
+  }
+  .ext-band::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: var(--mt-frame);
+    transform: translateX(-50%);
+    border-left: 1px dotted var(--mt-border);
+    border-right: 1px dotted var(--mt-border);
+    pointer-events: none;
+  }
+  .ext-band-ink::before,
+  .ext-hero::before { border-color: var(--mt-ink-line); }
+  .ext-band-cream,
+  .ext-band-white { background: var(--mt-bg); }
+  .ext-band-ink { background: var(--mt-slab); color: #fff; }
+  .ext-band-ink .ext-h2 { max-width: 22ch; }
+  .ext-wrap { width: 100%; max-width: none; margin: 0 auto; position: relative; }
+  .ext-faq-wrap { max-width: 860px; }
+
+  /* ---- type ---- */
+  /* global.css sets an explicit `color` on h1-h3, so a heading inside an ink
+     band inherited dark ink on dark ink and disappeared. currentColor puts it
+     back under the band's control. */
+  .ext-display {
+    font-family: var(--mt-font);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+    margin: 0;
+    color: currentColor;
+  }
+  .ext-kicker {
+    font: 700 13px/1 var(--mt-font);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mt-green-text);
+  }
+  .ext-kicker-ink { color: var(--mt-lime); }
+  .ext-version {
+    font-family: var(--mt-mono);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--mt-muted-2);
+  }
+  .ext-h2 {
+    font-size: clamp(32px, 4.6vw, 56px);
+    line-height: 1.05;
+    margin-top: 18px;
+    max-width: 20ch;
+  }
+  .ext-h3 {
+    font-size: clamp(26px, 3vw, 38px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-top: 14px;
+  }
+  .ext-lede {
+    margin-top: 20px;
+    max-width: 560px;
+    font-size: clamp(16px, 2vw, 19px);
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--mt-muted);
+  }
+  .ext-lede-ink { color: var(--mt-on-ink-2); }
+  .ext-numeral,
+  .ext-tool-n {
+    font-family: var(--mt-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--mt-muted-2);
+  }
+  /* The highlighted clause in a section headline. Not an <em> visually — the
+     system has no italic display face. */
+  .mt-hl { font-style: normal; color: var(--mt-green-text); }
+  .ext-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  /* ---- buttons ---- */
+  .ext-btn {
+    display: inline-flex;
+    align-items: center;
+    /* A flex container strips the leading and trailing whitespace of an
+       anonymous flex item, so the space between the label and the price span
+       disappeared and the two ran together. The gap puts it back for good. */
+    gap: 0.35em;
+    font: 700 16px/1 var(--mt-font);
+    letter-spacing: -0.01em;
+    padding: 14px 22px;
+    border-radius: var(--mt-r);
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+                box-shadow 0.2s ease, transform 0.16s ease;
+  }
+  .ext-btn:active { transform: scale(0.98); }
+  .ext-btn-solid,
+  .ext-btn-solid:visited,
+  .ext-btn-cream,
+  .ext-btn-cream:visited { background: var(--mt-lime); color: var(--mt-ink); }
+  .ext-btn-solid:hover,
+  .ext-btn-cream:hover {
+    background: var(--mt-lime-hover);
+    color: var(--mt-ink);
+    box-shadow: 0 0 0 4px var(--mt-lime-ring);
+  }
+  .ext-btn-out,
+  .ext-btn-out:visited {
+    background: transparent;
+    color: var(--mt-fg);
+    border: 1px dotted var(--mt-border-strong);
+  }
+  .ext-btn-out:hover { color: var(--mt-fg); box-shadow: 0 0 0 4px #1c191712; }
+  .ext-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: clamp(26px, 4vh, 36px);
+  }
+  .ext-cta-centre { justify-content: center; }
+
+  .ext-inline-link {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--mt-green-text);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .ext-inline-link:hover { color: var(--accent-hover); }
+
+  /* ---- hero ---- */
+  /* One height drives the footage, the scrim and the text column so the three
+     cannot drift apart. 56.25vw is 16:9 at full width; 88vh keeps it off the
+     fold on a short laptop; 560px stops it collapsing on a phone. */
+  .ext-hero {
+    --mt-hero-h: max(min(56.25vw, 88vh), 560px);
+    position: relative;
+    text-align: left;
+    background: var(--mt-slab);
+    color: #fff;
+    padding-top: 0;
+    padding-bottom: clamp(56px, 8vh, 96px);
+    overflow: hidden;
+  }
+  .ext-hero > .mt-hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--mt-hero-h);
+    object-fit: cover;
+    object-position: 50% 50%;
+    z-index: 0;
+  }
+  .ext-hero > .mt-hero-scrim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--mt-hero-h);
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, #0e1a12d0 0%, #0e1a1280 35%, transparent 65%),
+      linear-gradient(180deg, transparent 60%, var(--mt-ink) 100%);
+  }
+  .ext-hero-inner {
+    max-width: none;
+    min-height: var(--mt-hero-h);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    padding: 48px 0 56px;
+    position: relative;
+    z-index: 1;
+  }
+  .ext-hero .ext-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 12px;
+    border: 1px dotted #ffffff33;
+    border-radius: var(--mt-r-sm);
+    background: #0e1a12a6;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #e7e5e4;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+  .ext-hero .ext-version { color: var(--mt-lime); }
+  .ext-hero-h1 {
+    font-size: clamp(36px, 5.2vw, 68px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    max-width: 14ch;
+    margin: 22px 0 0;
+  }
+  .ext-hero-h1 em { font-style: normal; color: var(--mt-lime); }
+  .ext-hero-lede {
+    margin: 18px 0 0;
+    max-width: 46ch;
+    font-size: clamp(16px, 1.9vw, 20px);
+    font-weight: 500;
+    line-height: 1.55;
+    color: #e7e5e4;
+  }
+  /* The footage behind the type is photographic and bright in places. */
+  .ext-hero-h1,
+  .ext-hero-lede { text-shadow: 0 1px 2px #0006, 0 4px 28px #000a; }
+  .ext-hero .ext-cta-row { justify-content: flex-start; }
+  .ext-hero .ext-btn-out,
+  .ext-hero .ext-btn-out:visited {
+    color: #fff;
+    border: 1px solid #ffffff4d;
+    background: #0e1a1299;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+  }
+  .ext-hero .ext-btn-out:hover { color: #fff; box-shadow: 0 0 0 4px #ffffff24; }
+  .ext-launch-line {
+    margin-top: 18px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mt-mono);
+    font-size: 12.5px;
+    color: #e7e5e4;
+    text-shadow: 0 1px 8px #000c;
+  }
+  .ext-launch-line s { color: #ffffff66; }
+  .ext-launch-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mt-lime);
+    flex: none;
+  }
+
+  .ext-shot-wrap { margin-top: clamp(40px, 6vh, 72px); position: relative; z-index: 1; }
+  .ext-shot {
+    margin: 0;
+    border-radius: var(--mt-r-xl);
+    overflow: hidden;
+    border: 1px solid #ffffff2e;
+    background: #fff;
+    box-shadow: 0 40px 100px -30px #000000a6, 0 0 0 8px #ffffff0a;
+  }
+  .ext-shot img { display: block; width: 100%; height: auto; }
+
+  /* ---- ticker ---- */
+  .ext-marquee {
+    background: var(--mt-lime);
+    color: var(--mt-ink);
+    overflow: hidden;
+    padding: 14px 0;
+    margin: 0;
+    border-bottom: 1px solid #0e1a121f;
+  }
+  .ext-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: extMarquee 60s linear infinite;
+  }
+  .ext-marquee:hover .ext-marquee-track { animation-play-state: paused; }
+  .ext-marquee-track span {
+    white-space: nowrap;
+    font-family: var(--mt-font);
+    font-weight: 700;
+    font-size: clamp(16px, 1.8vw, 20px);
+    letter-spacing: -0.01em;
+    padding-right: 36px;
+  }
+  @keyframes extMarquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---- feature cards ---- */
+  .ext-product { padding-top: clamp(64px, 10vh, 112px); }
+  .ext-stack {
+    margin-top: clamp(44px, 7vh, 84px);
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .ext-card {
+    position: relative;
+    background: #fff;
+    border: 1px dotted var(--mt-border-strong);
+    border-radius: var(--mt-r-xl);
+    padding: clamp(28px, 4.5vw, 56px);
+    box-shadow: 0 24px 60px -30px #1c191740;
+  }
+  /* The middle card is the slab in the stack: it reads as the one the eye
+     stops on while the other two pass under it. */
+  .ext-card:nth-child(2) {
+    background: var(--mt-slab);
+    border: 1px solid var(--mt-ink);
+    color: var(--mt-on-ink);
+  }
+  .ext-card:nth-child(2) .ext-card-body { color: var(--mt-on-ink-2); }
+  .ext-card:nth-child(2) .ext-card-body-2 { color: #8c867f; }
+  .ext-card:nth-child(2) .ext-numeral { color: var(--mt-on-ink-2); }
+  .ext-card:nth-child(2) .ext-inline-link { color: var(--mt-lime); }
+  .ext-card:nth-child(2) .ext-card-shot { border-color: #ffffff40; background: #ffffff0d; }
+  .ext-card:nth-child(3) { background: var(--mt-surface); }
+  .ext-card-cols {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 36px;
+    align-items: center;
+  }
+  .ext-card-body {
+    margin-top: 16px;
+    font-size: clamp(15px, 1.8vw, 18px);
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--mt-muted);
+    max-width: 46ch;
+  }
+  .ext-card-body-2 { color: var(--mt-muted-2); }
+  .ext-chip-row {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+  .ext-chip {
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: var(--mt-r-sm);
+    background: var(--mt-surface);
+    border: 1px dotted var(--mt-border-strong);
+    color: var(--mt-muted);
+  }
+  .ext-card-shot {
+    position: relative;
+    border-radius: var(--mt-r-lg);
+    overflow: hidden;
+    border: 1px dotted var(--mt-border-strong);
+    background: var(--mt-paper);
+    aspect-ratio: 4 / 3;
+  }
+  .ext-card-shot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  /* A portrait shot cropped to a landscape box loses its own subject. */
+  .ext-card-shot[data-fit='contain'] img {
+    object-fit: contain;
+    object-position: center;
+    padding: 18px;
+  }
+
+  /* ---- the rest of the box ---- */
+  .ext-tool-list {
+    margin-top: clamp(36px, 6vh, 60px);
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  /* global.css sets `li { color: var(--text-2) }`, which is a near-invisible
+     grey once the band behind it is ink. */
+  .ext-tool-list li {
+    position: relative;
+    color: var(--mt-on-ink);
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    padding: 16px 4px;
+    font-size: clamp(16px, 1.9vw, 20px);
+    font-weight: 500;
+    border-top: 1px dotted #ffffff33;
+    transition: padding 0.3s cubic-bezier(0.23, 1, 0.32, 1), color 0.2s;
+  }
+  .ext-tool-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 1px;
+    background: var(--mt-lime);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .ext-tool-list li:hover { padding-left: 14px; color: #fff; }
+  .ext-tool-list li:hover::before { transform: scaleX(1); }
+  .ext-tool-list li:hover .ext-tool-n { color: var(--mt-lime); }
+  .ext-tool-n { color: var(--mt-on-ink-2); flex: none; }
+  .ext-note-ink {
+    margin-top: 28px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--mt-on-ink-2);
+  }
+
+  /* ---- faq ---- */
+  .ext-faq { margin-top: clamp(30px, 5vh, 48px); }
+  .ext-faq .faq-item { padding: 22px 4px; border-top: 1px dashed var(--mt-dash); }
+  .ext-faq .faq-item:last-of-type { border-bottom: 1px dashed var(--mt-dash); }
+  .ext-faq h3.faq-question {
+    font-family: var(--mt-font);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+  .ext-faq .faq-answer {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.7;
+    color: var(--mt-muted);
+  }
+  .ext-faq-more {
+    margin-top: 28px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--mt-muted-2);
+  }
+  .ext-faq-more a { color: var(--mt-green-text); }
+
+  /* ---- closing ---- */
+  .ext-closing { text-align: center; }
+  .ext-closing-h2 {
+    font-size: clamp(36px, 5.6vw, 68px);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    max-width: none;
+    margin-top: 0;
+  }
+  .ext-closing-h2 em { font-style: normal; color: var(--mt-lime); }
+  .ext-closing-lede { margin: 22px auto 0; }
+  .ext-closing-note { font-family: var(--mt-mono); font-size: 12.5px; font-weight: 400; }
+  .ext-closing-tools { margin-top: 40px; font-size: 15px; }
+  .ext-closing-tools a { color: var(--mt-lime); font-weight: 700; }
+  .ext-closing-tools a:hover { color: #fff; }
+
+  @media (min-width: 720px) {
+    .ext-tool-list { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  }
+  @media (min-width: 900px) {
+    .ext-card-cols { grid-template-columns: 1.05fr 1fr; gap: 64px; }
+  }
+
+  /* ============================================================
+     Motion layer. Every hidden state below is gated on .mt-on,
+     which src/pages/index.astro's script adds to <html> only once
+     it has an IntersectionObserver to show things again with.
+     ============================================================ */
+  @keyframes mtUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes mtWord {
+    from { opacity: 0; transform: translateY(0.45em) rotate(2deg); filter: blur(6px); }
+    to { opacity: 1; transform: none; filter: blur(0); }
+  }
+  @keyframes mtPulse {
+    0% { box-shadow: 0 0 0 0 #c4ee6c80; }
+    70% { box-shadow: 0 0 0 9px #c4ee6c00; }
+    100% { box-shadow: 0 0 0 0 #c4ee6c00; }
+  }
+  @keyframes mtFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .mt-on .ext-hero-inner > * { animation: mtUp 0.8s cubic-bezier(0.23, 1, 0.32, 1) both; }
+  .mt-on .ext-hero-inner > .ext-kicker { animation-delay: 0.05s; }
+  /* The H1 rises a word at a time instead, so it must not also rise whole. */
+  .mt-on .ext-hero-inner > .ext-hero-h1 { animation: none; }
+  .mt-on .ext-hero-inner > .ext-hero-lede { animation-delay: 0.55s; }
+  .mt-on .ext-hero-inner > .ext-cta-row { animation-delay: 0.68s; }
+  .mt-on .ext-hero-inner > .ext-launch-line { animation-delay: 0.8s; }
+  .mt-w {
+    display: inline-block;
+    animation: mtWord 0.9s cubic-bezier(0.23, 1, 0.32, 1) both;
+    will-change: transform;
+  }
+  .ext-hero-h1 em { position: relative; display: inline; }
+  .ext-launch-dot { animation: mtPulse 2.2s ease-out infinite; }
+
+  .mt-on .ext-shot-wrap {
+    perspective: 1600px;
+    animation: mtUp 1s cubic-bezier(0.23, 1, 0.32, 1) 0.9s both;
+  }
+  .mt-on .ext-shot {
+    transform-origin: 50% 0;
+    transform: rotateX(var(--mt-tilt, 16deg)) scale(var(--mt-scale, 0.92));
+    will-change: transform;
+  }
+
+  .ext-btn { will-change: transform; }
+  .ext-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px #22211c26; }
+
+  /* The card stack. Each card sticks a little lower than the last so their
+     top edges fan out as they pile up. */
+  .mt-on .ext-stack { gap: 40px; }
+  .mt-on .ext-stack .ext-card {
+    position: sticky;
+    top: calc(var(--topbar-height) + 28px + var(--mt-i, 0) * 16px);
+    transform-origin: 50% 0;
+    transform: scale(var(--mt-s, 1));
+    transition: none;
+  }
+  .mt-on .ext-stack .ext-card:not(.on) { transform: translateY(40px) scale(0.98); }
+  .mt-on .ext-stack .ext-card.on { transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+  .ext-card .mt-dim {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: #22211c;
+    opacity: var(--mt-d, 0);
+    pointer-events: none;
+  }
+
+  .ext-card-shot img {
+    transform: scale(var(--mt-z, 1.12));
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .mt-on .ext-animate .ext-reveal .ext-card-copy > *,
+  .mt-on .ext-reveal .ext-card-copy > * {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.7s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .mt-on .ext-reveal.on .ext-card-copy > * { opacity: 1; transform: none; }
+  .mt-on .ext-reveal .ext-card-copy > *:nth-child(2) { transition-delay: 0.08s; }
+  .mt-on .ext-reveal .ext-card-copy > *:nth-child(3) { transition-delay: 0.16s; }
+  .mt-on .ext-reveal .ext-card-copy > *:nth-child(4) { transition-delay: 0.24s; }
+  .mt-on .ext-reveal .ext-card-copy > *:nth-child(5) { transition-delay: 0.32s; }
+  .mt-on .ext-reveal .ext-card-shot {
+    clip-path: inset(0 0 100% 0 round 12px);
+    transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.35, 1) 0.15s;
+  }
+  .mt-on .ext-reveal.on .ext-card-shot { clip-path: inset(0 0 0 0 round 12px); }
+  .mt-on .ext-chip { transition: transform 0.2s ease, background 0.2s ease; }
+  .ext-chip:hover { transform: translateY(-1px); }
+
+  .mt-on .mt-rv {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.85s cubic-bezier(0.23, 1, 0.32, 1),
+                transform 0.85s cubic-bezier(0.23, 1, 0.32, 1);
+    transition-delay: var(--mt-dl, 0ms);
+  }
+  .mt-on .mt-rv.on { opacity: 1; transform: none; }
+
+  .mt-on .ext-scarcity-fill { transition: width 1.6s cubic-bezier(0.23, 1, 0.32, 1) 0.3s; }
+  .ext-plan-pro { position: relative; overflow: hidden; }
+  .ext-plan-pro::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), #c4ee6c33, transparent 60%);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .ext-plan-pro:hover::after { opacity: 1; }
+  .ext-delivery-mark { animation: mtFloat 3.2s ease-in-out infinite; }
+  .ext-closing-h2 .mt-w { animation-play-state: paused; }
+  .ext-closing-h2.on .mt-w { animation-play-state: running; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ext-marquee-track { animation: none; }
+    .ext-btn:active,
+    .ext-btn:hover { transform: none; }
+    .mt-on *,
+    .mt-on *::before,
+    .mt-on *::after { animation: none !important; transition: none !important; }
+    .mt-on .mt-rv,
+    .mt-on .ext-reveal .ext-card-copy > * { opacity: 1 !important; transform: none !important; }
+    .mt-on .ext-reveal .ext-card-shot { clip-path: none !important; }
+    .mt-on .ext-shot { transform: none !important; }
+    .mt-on .ext-stack .ext-card { transform: none !important; }
+    .ext-card-shot img { transform: none; }
+  }
+</style>

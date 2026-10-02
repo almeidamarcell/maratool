@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Vision Image Token Estimator | maratool',
+  description: 'Estimate how many vision tokens an image costs on GPT-4o, Claude, and Gemini before you send it. Paste dimensions or drop a file — free, in your browser.',
+  canonical: 'https://maratool.com/web-tools/vision-token-estimator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Vision Image Token Estimator',
+    url: 'https://maratool.com/vision-token-estimator',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Estimate how many vision tokens an image costs on GPT-4o, Claude, and Gemini before you send it. Paste dimensions or drop a file — free, in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'AI', item: 'https://maratool.com/developer/ai' },
+      { '@type': 'ListItem', position: 4, name: 'Vision Image Token Estimator', item: 'https://maratool.com/vision-token-estimator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why does an image cost tokens at all?', acceptedAnswer: { '@type': 'Answer', text: 'Because it is cut into tiles and each tile is encoded into the same context the text uses. More pixels means more tiles means more tokens.' } },
+      { '@type': 'Question', name: 'Does resizing an image down save money?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, and it is the single biggest lever. Images above the model\'s tile grid get downscaled anyway, so sending a 4000 pixel screenshot buys nothing.' } },
+      { '@type': 'Question', name: 'What does the detail setting change?', acceptedAnswer: { '@type': 'Answer', text: 'Low detail uses a single coarse pass at a fixed low cost. High detail adds the tile grid on top, which is where the count grows with the dimensions.' } },
+      { '@type': 'Question', name: 'How accurate is the estimate?', acceptedAnswer: { '@type': 'Answer', text: 'It follows the published tiling rules, so it is close. Providers change the scheme occasionally, so check against a real invoice before budgeting a large batch.' } },
+]
+  }
+}
+
+const howTo = [
+  'Enter the image width and height.',
+  'Pick the detail level.',
+  'Read the estimated token count.',
+]
+const faq = [
+  { q: 'Why does an image cost tokens at all?', a: 'Because it is cut into tiles and each tile is encoded into the same context the text uses. More pixels means more tiles means more tokens.' },
+  { q: 'Does resizing an image down save money?', a: 'Yes, and it is the single biggest lever. Images above the model\'s tile grid get downscaled anyway, so sending a 4000 pixel screenshot buys nothing.' },
+  { q: 'What does the detail setting change?', a: 'Low detail uses a single coarse pass at a fixed low cost. High detail adds the tile grid on top, which is where the count grows with the dimensions.' },
+  { q: 'How accurate is the estimate?', a: 'It follows the published tiling rules, so it is close. Providers change the scheme occasionally, so check against a real invoice before budgeting a large batch.' },
+]
+const relatedTools = [{ slug: 'ai-token-calculator', name: 'ai-token-calculator' }, { slug: 'context-window-calculator', name: 'context-window-calculator' }, { slug: 'ai-cost-calculator', name: 'ai-cost-calculator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'AI', href: '/developer/ai' },
+  { label: 'Vision Image Token Estimator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="vision-token-estimator" name="Vision Image Token Estimator" description="Estimate how many tokens an image costs a vision model from its dimensions, so a batch of screenshots does not surprise you on the bill." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="vision-tokens">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/vision-token-estimator.js"></script>

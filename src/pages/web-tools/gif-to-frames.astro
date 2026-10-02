@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'GIF to Frames — Split GIF into Images | maratool',
+  description: 'Split a GIF into frames online — extract every frame of an animated GIF as individual images and download them all at once. No upload, no watermark.',
+  canonical: 'https://maratool.com/web-tools/gif-to-frames',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'GIF to Frames',
+    url: 'https://maratool.com/gif-to-frames',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Split a GIF into frames online — extract every frame of an animated GIF as individual images and download them all at once. No upload, no watermark.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What format are the frames?', acceptedAnswer: { '@type': 'Answer', text: 'PNG, numbered in playback order. PNG is lossless, so each frame comes out exactly as the GIF stored it with no second round of compression.' } },
+      { '@type': 'Question', name: 'Are the frame delays preserved anywhere?', acceptedAnswer: { '@type': 'Answer', text: 'The delays are timing metadata inside the GIF and do not survive as separate images. Note them before splitting if you plan to rebuild the animation.' } },
+      { '@type': 'Question', name: 'Can I get just one frame?', acceptedAnswer: { '@type': 'Answer', text: 'The extraction gives you all of them, then you keep the one you want. For a single still from a video rather than a GIF, use the video screenshot tool.' } },
+      { '@type': 'Question', name: 'How many frames can it handle?', acceptedAnswer: { '@type': 'Answer', text: 'Long animations work, but every frame is decoded and held in the page, so a several hundred frame GIF will use a lot of memory on a phone.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the GIF you want broken into stills.',
+  'Review the extracted frames as thumbnails.',
+  'Save them all as numbered PNG files.',
+]
+
+const faq = [
+  { q: 'What format are the frames?', a: 'PNG, numbered in playback order. PNG is lossless, so each frame comes out exactly as the GIF stored it with no second round of compression.' },
+  { q: 'Are the frame delays preserved anywhere?', a: 'The delays are timing metadata inside the GIF and do not survive as separate images. Note them before splitting if you plan to rebuild the animation.' },
+  { q: 'Can I get just one frame?', a: 'The extraction gives you all of them, then you keep the one you want. For a single still from a video rather than a GIF, use the video screenshot tool.' },
+  { q: 'How many frames can it handle?', a: 'Long animations work, but every frame is decoded and held in the page, so a several hundred frame GIF will use a lot of memory on a phone.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Animated', href: '/image/animated' },
+  { label: 'GIF to Frames' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="gif-to-frames" name="GIF to Frames — Split GIF into Images" description="GIF to Frames. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="gif-to-frames">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="gif-to-frames"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/gif-to-frames.js"></script>

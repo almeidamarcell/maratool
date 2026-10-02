@@ -83,6 +83,34 @@
   .topbar-nav { display: none; }
 }
 
+/* Home only — the licence CTA. Tool pages never render it (see Topbar.astro). */
+.topbar-buy {
+  flex-shrink: 0;
+  margin-left: 0.75rem;
+  padding: 0.4375rem 0.875rem;
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.12s ease;
+}
+
+.topbar-buy:hover,
+.topbar-buy:visited {
+  color: #fff;
+}
+
+.topbar-buy:hover {
+  background: var(--accent-hover);
+}
+
+.topbar-buy-price {
+  font-family: var(--font-mono);
+}
+
 /* ========== SEARCH ========== */
 .search-wrap {
   position: relative;
@@ -534,39 +562,9 @@
   min-width: 0;
 }
 
-.footer-sep {
-  color: var(--text-3);
-  opacity: 0.6;
-}
-
-.footer-source-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  color: var(--text-2);
-  text-decoration: none;
-  font-weight: 500;
-  padding: 2px 8px;
-  border-radius: 100px;
-  border: 1px solid var(--border);
-  background: transparent;
-  transition: color 0.15s, border-color 0.15s, background 0.15s;
-}
-
-.footer-source-link:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-  background: var(--bg-soft);
-  text-decoration: none;
-}
-
-.footer-source-icon {
-  flex-shrink: 0;
-  display: block;
-}
-
 .footer-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem;
 }
 
@@ -582,18 +580,6 @@
 .footer-nav-link:hover {
   color: var(--text);
   background: var(--bg-hover);
-}
-
-.footer-wordmark {
-  font-family: var(--font-heading);
-  font-style: italic;
-  font-size: 120px;
-  color: var(--text-3);
-  line-height: 1;
-  height: 72px;
-  overflow: hidden;
-  user-select: none;
-  opacity: 0.25;
 }
 
 /* ========== HOMEPAGE ========== */
@@ -987,10 +973,6 @@ body.sidebar-open .sidebar-backdrop {
 
   .footer {
     padding: 1.5rem;
-  }
-
-  .footer-wordmark {
-    display: none;
   }
 
   .hero h1 {

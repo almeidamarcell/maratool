@@ -1,0 +1,104 @@
+---
+// Required the moment the site takes money. The site had privacy and terms
+// and no refund page; a checkout that links to nothing is a chargeback.
+import Base from '../layouts/Base.astro'
+import Layout from '../components/Layout.astro'
+import ExtensionStyles from '../components/ExtensionStyles.astro'
+import { toBreadcrumbSchema } from '../lib/breadcrumb-schema'
+import { refund } from '../data/extension'
+
+const SUPPORT_EMAIL = 'maratool@marcell.com.br'
+const canonical = 'https://maratool.com/refund'
+
+const seo = {
+  title: 'Refund policy — maratool',
+  description: `The maratool extension comes with a ${refund.days}-day money back guarantee. How to ask for a refund, how long it takes, what happens to your licence key, and what is not covered.`,
+  canonical,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Refund policy',
+    url: `${canonical}/`,
+    description: `Refund terms for the maratool extension licence: ${refund.days} days, no questions asked.`,
+  },
+}
+---
+<Base
+  {...seo}
+  scope="page"
+  breadcrumbSchema={toBreadcrumbSchema(
+    [{ label: 'Home', href: '/' }, { label: 'Refund policy' }],
+    canonical,
+  )}
+>
+  <ExtensionStyles />
+  <Layout scope="page">
+    <div class="ext-page">
+      <p class="ext-kicker">Last updated 2026-09-22</p>
+      <h1 class="ext-page-h1">Refund policy</h1>
+      <p class="ext-page-lede">
+        This covers the extension licence, the only thing on maratool.com that costs money. The
+        web tools are free and there is nothing to refund about them.
+      </p>
+
+      <section class="ext-page-section">
+        <h2>{refund.days} days, no questions</h2>
+        <p>
+          Ask within {refund.days} days of the payment and you get the full amount back. You do not
+          have to say why, and nobody will try to talk you out of it. This applies whether you used
+          the extension every day or never installed it.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>How to ask</h2>
+        <ol class="ext-steps">
+          <li>
+            Email <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> from the address you paid
+            with, or reply to the email your licence key came in.
+          </li>
+          <li>Say that you want a refund. The order reference helps but is not required.</li>
+          <li>
+            The refund is issued through Stripe, which returns it to the card or account you paid
+            with. Stripe usually takes five to ten business days to settle it.
+          </li>
+        </ol>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>What happens to your licence key</h2>
+        <p>
+          The key stops unlocking the paid features once the refund is issued. The extension keeps
+          working on its free tier, and nothing you already made with it is touched: your captures,
+          exports and recovered tabs are on your own machine and stay there. No data is deleted and
+          nothing is sent anywhere as part of a refund.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>After {refund.days} days</h2>
+        <p>
+          The licence is a one-time purchase with no renewal, so there is nothing to cancel and
+          nothing that will charge you again. Past {refund.days} days a refund is at our discretion:
+          write anyway if something is genuinely wrong, especially if it is a bug or a browser that
+          stopped being supported.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Chargebacks</h2>
+        <p>
+          Please email before disputing a charge with your bank. A dispute costs a fee whichever
+          way it is decided and takes weeks, and the answer here is yes anyway.
+        </p>
+      </section>
+
+      <p class="ext-page-note">
+        <a href="/extension/pricing/">Pricing</a>
+        <a href="/extension/license/">Recover a licence key</a>
+        <a href="/terms/">Terms of use</a>
+        <a href="/privacy/">Privacy</a>
+      </p>
+    </div>
+  </Layout>
+</Base>

@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'HTML Preview Online | maratool',
+  description: 'Preview HTML online — paste HTML code and see it rendered instantly in a live sandbox. Test snippets without saving files. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/html-preview',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'HTML Preview Online',
+    url: 'https://maratool.com/html-preview',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Preview HTML online — paste HTML code and see it rendered instantly in a live sandbox. Test snippets without saving files. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Web', item: 'https://maratool.com/developer/web' },
+      { '@type': 'ListItem', position: 4, name: 'HTML Preview Online', item: 'https://maratool.com/html-preview' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Does it run the JavaScript in my HTML?', acceptedAnswer: { '@type': 'Answer', text: 'The preview renders markup and styles. Treat it as a layout check rather than a full sandbox for scripted behaviour.' } },
+      { '@type': 'Question', name: 'Can I preview an email template?', acceptedAnswer: { '@type': 'Answer', text: 'For a rough look, yes. Email clients apply their own quirks, notably Outlook\'s rendering engine, so a template that looks right here still needs testing in the real clients.' } },
+      { '@type': 'Question', name: 'Do external stylesheets load?', acceptedAnswer: { '@type': 'Answer', text: 'Links to remote assets resolve as the browser normally would. Inline your styles if you want the preview to be self-contained.' } },
+      { '@type': 'Question', name: 'Is anything sent to a server?', acceptedAnswer: { '@type': 'Answer', text: 'No. The markup is rendered locally, so pasting an internal template does not put it anywhere you would not want it.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste your HTML into the source panel.',
+  'The rendered result appears beside it.',
+  'Edit and watch the preview follow.',
+]
+const faq = [
+  { q: 'Does it run the JavaScript in my HTML?', a: 'The preview renders markup and styles. Treat it as a layout check rather than a full sandbox for scripted behaviour.' },
+  { q: 'Can I preview an email template?', a: 'For a rough look, yes. Email clients apply their own quirks, notably Outlook\'s rendering engine, so a template that looks right here still needs testing in the real clients.' },
+  { q: 'Do external stylesheets load?', a: 'Links to remote assets resolve as the browser normally would. Inline your styles if you want the preview to be self-contained.' },
+  { q: 'Is anything sent to a server?', a: 'No. The markup is rendered locally, so pasting an internal template does not put it anywhere you would not want it.' },
+]
+const relatedTools = [{ slug: 'html-beautifier', name: 'html-beautifier' }, { slug: 'html-minifier', name: 'html-minifier' }, { slug: 'markdown-converter', name: 'markdown-converter' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Web', href: '/developer/web' },
+  { label: 'HTML Preview Online' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="html-preview" name="HTML Preview Online" description="Paste HTML and see it rendered next to the source, so you can check a fragment or an email template without saving a file and reloading." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:560px;">
+        <label class="tool-label" for="w4-in">HTML</label>
+        <textarea id="w4-in" class="tool-textarea" rows="8" placeholder="<h1>Hello</h1>"></textarea>
+        <label class="tool-label" for="w4-preview" style="margin-top:1rem;">Preview</label>
+        <iframe id="w4-preview" title="HTML preview" style="width:100%;min-height:240px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;"></iframe>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/html-preview.js"></script>

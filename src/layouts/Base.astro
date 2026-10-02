@@ -194,7 +194,7 @@ const normalizedBreadcrumb = breadcrumbSchema
     <!-- Google Fonts preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400..900;1,400..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
 
     <!-- Stylesheets (content-versioned so CDN cache busts on every change) -->
     <link rel="stylesheet" href={styleHref('global.css')} />
@@ -203,6 +203,9 @@ const normalizedBreadcrumb = breadcrumbSchema
     {loadHealthCSS && <link rel="stylesheet" href={styleHref('health-tools.css')} />}
     <link rel="stylesheet" href={styleHref('discovery-shared.css')} />
     {loadDiscoveryCSS && <link rel="stylesheet" href={styleHref('discovery.css')} />}
+    <!-- Last on purpose: maratool-ds.css re-points the legacy tokens the five
+         sheets above are written against. See its header. -->
+    <link rel="stylesheet" href={styleHref('maratool-ds.css')} />
 
     <!-- Organization JSON-LD (site-wide) -->
     <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
@@ -216,7 +219,7 @@ const normalizedBreadcrumb = breadcrumbSchema
     <!-- BreadcrumbList JSON-LD (optional) -->
     {normalizedBreadcrumb && <script type="application/ld+json" set:html={JSON.stringify(normalizedBreadcrumb)} />}
 
-    <meta name="theme-color" content="#f5f4f1" />
+    <meta name="theme-color" content="#ffffff" />
   </head>
   <body>
     <slot />
@@ -225,7 +228,7 @@ const normalizedBreadcrumb = breadcrumbSchema
         var s = document.createElement('script')
         s.src = 'https://marapulse.com/widget.js'
         s.setAttribute('data-board', '218bd8fb-7300-47c3-8c62-6a1746688729')
-        s.setAttribute('data-color', '#c4553a')
+        s.setAttribute('data-color', '#17733a')
         document.body.appendChild(s)
       }
     </script>

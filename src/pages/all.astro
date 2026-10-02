@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro'
 import Layout from '../components/Layout.astro'
 import Breadcrumb from '../components/Breadcrumb.astro'
-import { tools, getAllTags, buildToolItemList } from '../data/tools'
+import { tools, getAllTags, buildToolItemList, toolUrl } from '../data/tools'
 
 const liveTools = tools.filter(t => t.live)
 const tagList = getAllTags()
@@ -106,7 +106,7 @@ const breadcrumbs = [
         <section>
           <h2 class="all-letter-head" id={anchorId}>{L}</h2>
           {items.map(tool => (
-            <a href={`/${tool.slug}/`} class="all-row">
+            <a href={toolUrl(tool.slug)} class="all-row">
               <div>
                 <div class="all-row-name">{tool.name}</div>
                 <div class="all-row-desc">{tool.description}</div>

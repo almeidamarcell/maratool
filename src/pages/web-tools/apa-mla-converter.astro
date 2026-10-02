@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'APA to MLA Citation Converter | maratool',
+  description: 'Convert APA citations to MLA format and back instantly. Paste a reference and get the converted citation ready to copy. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/apa-mla-converter',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'APA to MLA Citation Converter',
+    url: 'https://maratool.com/apa-mla-converter',
+    applicationCategory: 'EducationApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert APA citations to MLA format and back instantly. Paste a reference and get the converted citation ready to copy. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Education', item: 'https://maratool.com/education' },
+      { '@type': 'ListItem', position: 3, name: 'Reference', item: 'https://maratool.com/education/reference' },
+      { '@type': 'ListItem', position: 4, name: 'APA to MLA Citation Converter', item: 'https://maratool.com/apa-mla-converter' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What actually changes between APA and MLA?', acceptedAnswer: { '@type': 'Answer', text: 'Author names go from initials to full first names, the date moves from after the author to near the end, and the title switches from sentence case to title case.' } },
+      { '@type': 'Question', name: 'Does it handle every source type?', acceptedAnswer: { '@type': 'Answer', text: 'Books, journal articles and web pages convert reliably. Unusual sources such as datasets or court filings differ enough between the styles to need checking by hand.' } },
+      { '@type': 'Question', name: 'Which editions does it follow?', acceptedAnswer: { '@type': 'Answer', text: 'APA 7th edition and MLA 9th edition, the ones currently required by most institutions. Older editions differ mainly in how they treat URLs and DOIs.' } },
+      { '@type': 'Question', name: 'Should I check the result?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Automatic conversion depends on the input being correctly formatted APA to begin with, so a malformed source produces a malformed target.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste a reference formatted in APA.',
+  'The MLA version updates as you type.',
+  'Copy the converted citation.',
+]
+const faq = [
+  { q: 'What actually changes between APA and MLA?', a: 'Author names go from initials to full first names, the date moves from after the author to near the end, and the title switches from sentence case to title case.' },
+  { q: 'Does it handle every source type?', a: 'Books, journal articles and web pages convert reliably. Unusual sources such as datasets or court filings differ enough between the styles to need checking by hand.' },
+  { q: 'Which editions does it follow?', a: 'APA 7th edition and MLA 9th edition, the ones currently required by most institutions. Older editions differ mainly in how they treat URLs and DOIs.' },
+  { q: 'Should I check the result?', a: 'Yes. Automatic conversion depends on the input being correctly formatted APA to begin with, so a malformed source produces a malformed target.' },
+]
+const relatedTools = [{ slug: 'citation-generator', name: 'Citation Generator — APA & MLA' }, { slug: 'reading-level-calculator', name: 'reading-level-calculator' }, { slug: 'grade-calculator', name: 'grade-calculator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Education', href: '/education' },
+  { label: 'Reference', href: '/education/reference' },
+  { label: 'APA to MLA Citation Converter' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="apa-mla-converter" name="APA to MLA Citation Converter" description="Paste a reference formatted in APA and get the MLA version back, with author order, title case and the date position all moved to where MLA puts them." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="apa-mla">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/apa-mla-converter.js"></script>

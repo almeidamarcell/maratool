@@ -6,7 +6,7 @@ const ROOT = resolve(import.meta.dirname, '..')
 const read = p => readFileSync(resolve(ROOT, p), 'utf-8')
 
 describe('licensing compliance', () => {
-  const page = read('src/pages/exercises/licenses.astro')
+  const page = read('src/pages/web-tools/exercises/licenses.astro')
 
   test('names both sources with their licenses', () => {
     expect(page).toContain('Everkinetic')

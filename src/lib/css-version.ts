@@ -28,6 +28,7 @@ const STYLESHEETS = [
   'discovery-shared.css',
   'discovery.css',
   'mockup.css',
+  'maratool-ds.css',
 ] as const
 
 function hashFile(name: string): string {
