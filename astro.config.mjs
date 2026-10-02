@@ -52,8 +52,11 @@ export default defineConfig({
     sitemap({
       // Drops held-back tool pages and their blog posts from sitemap.xml only.
       // Nothing here affects what gets built or what the sidebar links to.
+      // /extension/license/ is noindex — a page in the sitemap that tells
+      // Google not to index it is a contradiction GSC reports back as an error.
       filter(page) {
-        const slug = new URL(page).pathname.replace(/^\/(blog\/)?/, '').replace(/\/$/, '')
+        if (new URL(page).pathname === '/extension/license/') return false
+        const slug = new URL(page).pathname.replace(/^\/(?:blog\/|web-tools\/)?/, '').replace(/\/$/, '')
         return !heldBackSlugs.has(slug)
       },
       serialize(item) {

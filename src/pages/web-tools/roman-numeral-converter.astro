@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Roman Numeral Converter | maratool',
+  description: 'Convert Roman numerals to numbers and numbers to Roman numerals instantly. Handles values from 1 to 3999 in both directions. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/roman-numeral-converter',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Roman Numeral Converter',
+    url: 'https://maratool.com/web-tools/roman-numeral-converter',
+    applicationCategory: 'EducationApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert Roman numerals to numbers and numbers to Roman numerals instantly. Handles values from 1 to 3999 in both directions. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Education', item: 'https://maratool.com/education' },
+      { '@type': 'ListItem', position: 3, name: 'Reference', item: 'https://maratool.com/education/reference' },
+      { '@type': 'ListItem', position: 4, name: 'Roman Numeral Converter', item: 'https://maratool.com/web-tools/roman-numeral-converter' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why is 4 written IV rather than IIII?', acceptedAnswer: { '@type': 'Answer', text: 'Subtractive notation: a smaller symbol before a larger one is subtracted. IIII does appear on clock faces, but IV is the standard form everywhere else.' } },
+      { '@type': 'Question', name: 'What is the largest number it handles?', acceptedAnswer: { '@type': 'Answer', text: '3999, which is MMMCMXCIX. Standard Roman numerals have no symbol above M, so larger values need the overline notation that is rarely used today.' } },
+      { '@type': 'Question', name: 'Is there a zero?', acceptedAnswer: { '@type': 'Answer', text: 'No. Roman numerals have no symbol for zero and no way to write one, which is a large part of why positional arithmetic took over.' } },
+      { '@type': 'Question', name: 'Which subtractions are allowed?', acceptedAnswer: { '@type': 'Answer', text: 'Only IV, IX, XL, XC, CD and CM. You cannot write IL for 49; it is XLIX, because the subtracted symbol must be one or two steps below.' } },
+]
+  }
+}
+
+const howTo = [
+  'Type an Arabic number or a Roman numeral.',
+  'The conversion appears immediately.',
+  'Copy the result.',
+]
+const faq = [
+  { q: 'Why is 4 written IV rather than IIII?', a: 'Subtractive notation: a smaller symbol before a larger one is subtracted. IIII does appear on clock faces, but IV is the standard form everywhere else.' },
+  { q: 'What is the largest number it handles?', a: '3999, which is MMMCMXCIX. Standard Roman numerals have no symbol above M, so larger values need the overline notation that is rarely used today.' },
+  { q: 'Is there a zero?', a: 'No. Roman numerals have no symbol for zero and no way to write one, which is a large part of why positional arithmetic took over.' },
+  { q: 'Which subtractions are allowed?', a: 'Only IV, IX, XL, XC, CD and CM. You cannot write IL for 49; it is XLIX, because the subtracted symbol must be one or two steps below.' },
+]
+const relatedTools = [{ slug: 'base-converter', name: 'base-converter' }, { slug: 'percentage-calculator', name: 'percentage-calculator' }, { slug: 'unit-converter', name: 'unit-converter' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Education', href: '/education' },
+  { label: 'Reference', href: '/education/reference' },
+  { label: 'Roman Numeral Converter' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="roman-numeral-converter" name="Roman Numeral Converter" description="Convert numbers to Roman numerals and back, following the subtractive rules so 4 comes out as IV and 1994 as MCMXCIV rather than as a row of ones." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="roman">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/roman-numeral-converter.js"></script>

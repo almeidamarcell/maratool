@@ -46,7 +46,7 @@ const seo = {
       date="August 15, 2026"
       dateIso="2026-08-15"
     >
-      <p>Vectors are the right format right up until something refuses to take one. Slide decks, app store listings, README badges, email clients, older CMS uploaders: all of them want pixels. The <a href="/svg-to-png/">SVG to PNG converter</a> rasterizes the vector at whatever size you name, so a logo can go out at 512, 1024, and 2048 from the same source.</p>
+      <p>Vectors are the right format right up until something refuses to take one. Slide decks, app store listings, README badges, email clients, older CMS uploaders: all of them want pixels. The <a href="/web-tools/svg-to-png/">SVG to PNG converter</a> rasterizes the vector at whatever size you name, so a logo can go out at 512, 1024, and 2048 from the same source.</p>
 
       <BlogToolEmbed slug="svg-to-png" title="Try it — paste SVG markup or drop a file" height={680} />
 
@@ -75,10 +75,10 @@ const seo = {
       <p>Everything embedded in the file itself is fine: gradients, filters, clip paths, masks, base64 images, and <code>@font-face</code> rules with a data URI source.</p>
 
       <h2>Shrink the source first</h2>
-      <p>If the SVG came out of a design tool it probably carries editor metadata, empty groups, and coordinates with twelve decimal places. None of that changes the PNG, but it does slow the parse on a large file. The <a href="/svg-optimizer/">SVG optimizer</a> cleans it up. Going the other direction, from a bitmap to a vector, is the job of the <a href="/image-tracer/">image tracer</a>.</p>
+      <p>If the SVG came out of a design tool it probably carries editor metadata, empty groups, and coordinates with twelve decimal places. None of that changes the PNG, but it does slow the parse on a large file. The <a href="/web-tools/svg-optimizer/">SVG optimizer</a> cleans it up. Going the other direction, from a bitmap to a vector, is the job of the <a href="/web-tools/image-tracer/">image tracer</a>.</p>
 
       <hr class="blog-divider" />
-      <p class="blog-footer-note">The <a href="/svg-to-png/">SVG to PNG converter</a> is free and works offline after the page loads. More image tools at <a href="/image/">maratool.com/image</a>.</p>
+      <p class="blog-footer-note">The <a href="/web-tools/svg-to-png/">SVG to PNG converter</a> is free and works offline after the page loads. More image tools at <a href="/image/">maratool.com/image</a>.</p>
     </BlogPostShell>
   </Layout>
 </Base>

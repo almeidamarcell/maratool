@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'JSON Schema Generator from JSON | maratool',
+  description: 'Generate a JSON Schema from sample JSON data instantly. Paste an object to infer types, required fields, and structure. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/json-schema-generator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'JSON Schema Generator from JSON',
+    url: 'https://maratool.com/web-tools/json-schema-generator',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Generate a JSON Schema from sample JSON data instantly. Paste an object to infer types, required fields, and structure. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'AI', item: 'https://maratool.com/developer/ai' },
+      { '@type': 'ListItem', position: 4, name: 'JSON Schema Generator from JSON', item: 'https://maratool.com/web-tools/json-schema-generator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How good is an inferred schema?', acceptedAnswer: { '@type': 'Answer', text: 'It is a correct starting point, not a finished contract. Types and structure come out right; constraints such as formats, ranges and enums have to be added by you.' } },
+      { '@type': 'Question', name: 'Are all fields marked required?', acceptedAnswer: { '@type': 'Answer', text: 'Fields present in the sample are treated as required, which is usually too strict. Go through and relax the ones that are genuinely optional.' } },
+      { '@type': 'Question', name: 'What about a field that is sometimes null?', acceptedAnswer: { '@type': 'Answer', text: 'One sample cannot show that. Feed in a document that includes the null case, or widen the type by hand afterwards.' } },
+      { '@type': 'Question', name: 'Which draft does it target?', acceptedAnswer: { '@type': 'Answer', text: 'A widely supported draft that current validators accept. If your tooling pins a specific version, check the $schema line matches before using it.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste a representative JSON document.',
+  'A schema is inferred from its shape.',
+  'Copy the schema and tighten it by hand.',
+]
+const faq = [
+  { q: 'How good is an inferred schema?', a: 'It is a correct starting point, not a finished contract. Types and structure come out right; constraints such as formats, ranges and enums have to be added by you.' },
+  { q: 'Are all fields marked required?', a: 'Fields present in the sample are treated as required, which is usually too strict. Go through and relax the ones that are genuinely optional.' },
+  { q: 'What about a field that is sometimes null?', a: 'One sample cannot show that. Feed in a document that includes the null case, or widen the type by hand afterwards.' },
+  { q: 'Which draft does it target?', a: 'A widely supported draft that current validators accept. If your tooling pins a specific version, check the $schema line matches before using it.' },
+]
+const relatedTools = [{ slug: 'json-schema-validator', name: 'json-schema-validator' }, { slug: 'json-formatter', name: 'json-formatter' }, { slug: 'llm-json-extractor', name: 'llm-json-extractor' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'AI', href: '/developer/ai' },
+  { label: 'JSON Schema Generator from JSON' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="json-schema-generator" name="JSON Schema Generator from JSON" description="Infer a JSON Schema from a sample document, giving you types, required fields and nested structures as a draft to tighten by hand." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:480px;">
+        <label class="tool-label" for="w4-in">Input</label>
+        <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>
+        <div class="tool-output-header" style="margin-top:1rem;"><span class="tool-output-label">Output</span><button type="button" class="tool-copy-btn" id="w4-copy">Copy</button></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/json-schema-generator.js"></script>

@@ -1,4 +1,5 @@
 ---
+import { toolUrl } from '../data/tools'
 import Breadcrumb from './Breadcrumb.astro'
 import EmbedBadge from './EmbedBadge.astro'
 import EmbedButton from './EmbedButton.astro'
@@ -92,7 +93,7 @@ const lastUpdatedDisplay = lastUpdated
       <h2 id="related-heading">Related tools</h2>
       <ul class="related-tools-list">
         {relatedTools.map(tool => (
-          <li><a href={`/${tool.slug}/`}>{tool.name}</a></li>
+          <li><a href={toolUrl(tool.slug)}>{tool.name}</a></li>
         ))}
       </ul>
     </section>
@@ -102,7 +103,7 @@ const lastUpdatedDisplay = lastUpdated
       <span aria-hidden="true">⟳</span> Last updated <time datetime={lastUpdated}>{lastUpdatedDisplay}</time>
     </p>
   )}
-  <EmbedBadge toolUrl={`https://maratool.com/${slug}`} />
+  <EmbedBadge toolUrl={`https://maratool.com/web-tools/${slug}`} />
 </article>
 
 <style is:global>
@@ -124,8 +125,8 @@ const lastUpdatedDisplay = lastUpdated
   }
   .what-is h2 {
     font-family: var(--font-heading);
-    font-style: italic;
-    font-weight: 400;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     font-size: 1.375rem;
     margin: 0 0 0.5rem;
     color: var(--text);
@@ -150,7 +151,7 @@ const lastUpdatedDisplay = lastUpdated
     // Remove existing entry for this tool
     items = items.filter(function (item) { return item.slug !== slug })
     // Find emoji — first try sidebar, then a data attribute we could set
-    var link = document.querySelector('a[href="/' + slug + '/"] .sidebar-link-emoji')
+    var link = document.querySelector('a[href="/web-tools/' + slug + '/"] .sidebar-link-emoji')
     var emoji = link ? link.textContent.trim() : ''
     items.unshift({ slug: slug, name: name, emoji: emoji })
     if (items.length > max) items = items.slice(0, max)

@@ -29,7 +29,11 @@ var GOOGLE_FONTS = ['Inter', 'Roboto', 'Oswald', 'Bebas Neue', 'Pacifico', 'Perm
   }
 
   function loadGoogleFont(name) {
-    if (fontLoaded[name] || name === 'Inter' || name === 'system-ui') return Promise.resolve()
+    // Inter used to be exempt here because every page loaded it. Since the v2
+    // design system the site ships Albert Sans and JetBrains Mono instead, so
+    // Inter has to be fetched like any other choice in the list — without this
+    // the option silently rendered in the fallback face.
+    if (fontLoaded[name] || name === 'system-ui') return Promise.resolve()
     fontLoaded[name] = true
     var link = document.createElement('link')
     link.rel = 'stylesheet'
@@ -39,7 +43,7 @@ var GOOGLE_FONTS = ['Inter', 'Roboto', 'Oswald', 'Bebas Neue', 'Pacifico', 'Perm
   }
 
   function buildWorkspace() {
-    var fonts = ['system-ui', 'Inter'].concat(GOOGLE_FONTS).map(function (f) {
+    var fonts = ['system-ui'].concat(GOOGLE_FONTS).map(function (f) {
       return '<option value="' + f + '">' + f + '</option>'
     }).join('')
     workspace.innerHTML =

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Compare Prompt Versions | maratool',
+  description: 'Compare versions of a prompt side by side with differences highlighted. Track how your LLM prompts evolve between iterations. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/prompt-version-compare',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Compare Prompt Versions',
+    url: 'https://maratool.com/web-tools/prompt-version-compare',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Compare versions of a prompt side by side with differences highlighted. Track how your LLM prompts evolve between iterations. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'AI', item: 'https://maratool.com/developer/ai' },
+      { '@type': 'ListItem', position: 4, name: 'Compare Prompt Versions', item: 'https://maratool.com/web-tools/prompt-version-compare' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How is this different from a plain diff?', acceptedAnswer: { '@type': 'Answer', text: 'It is built around a chain of revisions rather than two texts, so you can walk a prompt through its history and see which step introduced a change.' } },
+      { '@type': 'Question', name: 'Why track prompt versions?', acceptedAnswer: { '@type': 'Answer', text: 'Because prompt edits behave like code changes without the safety net. Without a history, a regression cannot be attributed to the edit that caused it.' } },
+      { '@type': 'Question', name: 'What should I record alongside each version?', acceptedAnswer: { '@type': 'Answer', text: 'The date, what you were trying to fix, and how the outputs changed. The diff shows what moved; only your note explains why you moved it.' } },
+      { '@type': 'Question', name: 'Should prompts live in version control?', acceptedAnswer: { '@type': 'Answer', text: 'Ideally yes, in the repo next to the code that sends them. This tool is for the exploratory phase before a prompt settles down enough to commit.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste each version of the prompt in order.',
+  'Compare consecutive revisions.',
+  'Read what each edit changed.',
+]
+const faq = [
+  { q: 'How is this different from a plain diff?', a: 'It is built around a chain of revisions rather than two texts, so you can walk a prompt through its history and see which step introduced a change.' },
+  { q: 'Why track prompt versions?', a: 'Because prompt edits behave like code changes without the safety net. Without a history, a regression cannot be attributed to the edit that caused it.' },
+  { q: 'What should I record alongside each version?', a: 'The date, what you were trying to fix, and how the outputs changed. The diff shows what moved; only your note explains why you moved it.' },
+  { q: 'Should prompts live in version control?', a: 'Ideally yes, in the repo next to the code that sends them. This tool is for the exploratory phase before a prompt settles down enough to commit.' },
+]
+const relatedTools = [{ slug: 'prompt-diff', name: 'Compare Two Prompts — Prompt Diff' }, { slug: 'prompt-variable-tester', name: 'prompt-variable-tester' }, { slug: 'ai-model-comparison', name: 'ai-model-comparison' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'AI', href: '/developer/ai' },
+  { label: 'Compare Prompt Versions' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="prompt-version-compare" name="Compare Prompt Versions" description="Track a prompt across revisions and see what each edit changed, which is the only way to attribute an output shift to the edit that caused it." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="prompt-version">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/prompt-version-compare.js"></script>

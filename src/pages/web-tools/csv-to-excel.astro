@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'CSV to Excel Converter Online | maratool',
+  description: 'Convert CSV to Excel (XLSX) online. Paste or upload a CSV and download a ready-to-open spreadsheet in one click. Free and private — no server upload.',
+  canonical: 'https://maratool.com/web-tools/csv-to-excel',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'CSV to Excel Converter Online',
+    url: 'https://maratool.com/web-tools/csv-to-excel',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert CSV to Excel (XLSX) online. Paste or upload a CSV and download a ready-to-open spreadsheet in one click. Free and private — no server upload.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Converter', item: 'https://maratool.com/converter' },
+      { '@type': 'ListItem', position: 3, name: 'CSV', item: 'https://maratool.com/converter/csv' },
+      { '@type': 'ListItem', position: 4, name: 'CSV to Excel Converter Online', item: 'https://maratool.com/web-tools/csv-to-excel' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why not just rename the file to .xlsx?', acceptedAnswer: { '@type': 'Answer', text: 'Because that is a lie about the format and Excel will refuse it. The contents have to be written in something Excel actually parses.' } },
+      { '@type': 'Question', name: 'Will my dates survive?', acceptedAnswer: { '@type': 'Answer', text: 'Better than through the import wizard, which reinterprets them against your locale. Check any column that could be read as either day-month or month-day.' } },
+      { '@type': 'Question', name: 'What about leading zeros?', acceptedAnswer: { '@type': 'Answer', text: 'Values such as postcodes and product codes lose leading zeros when Excel guesses them as numbers. Formatting the column as text before pasting is the reliable fix.' } },
+      { '@type': 'Question', name: 'Does the file get uploaded?', acceptedAnswer: { '@type': 'Answer', text: 'No. The conversion is done in the page, which matters because a CSV export is usually the least redacted copy of your data.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste or drop the CSV rows.',
+  'Check the parsed column split.',
+  'Download the Excel-compatible file.',
+]
+const faq = [
+  { q: 'Why not just rename the file to .xlsx?', a: 'Because that is a lie about the format and Excel will refuse it. The contents have to be written in something Excel actually parses.' },
+  { q: 'Will my dates survive?', a: 'Better than through the import wizard, which reinterprets them against your locale. Check any column that could be read as either day-month or month-day.' },
+  { q: 'What about leading zeros?', a: 'Values such as postcodes and product codes lose leading zeros when Excel guesses them as numbers. Formatting the column as text before pasting is the reliable fix.' },
+  { q: 'Does the file get uploaded?', a: 'No. The conversion is done in the page, which matters because a CSV export is usually the least redacted copy of your data.' },
+]
+const relatedTools = [{ slug: 'excel-to-csv', name: 'Excel to CSV Converter Online' }, { slug: 'csv-cleaner', name: 'csv-cleaner' }, { slug: 'csv-merge', name: 'csv-merge' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'CSV', href: '/converter/csv' },
+  { label: 'CSV to Excel Converter Online' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="csv-to-excel" name="CSV to Excel Converter Online" description="Turn CSV rows into a file Excel opens with the columns already split, avoiding the import wizard and the mangled dates it usually produces." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;">
+        <label class="tool-label" for="w4-in">CSV input</label>
+        <textarea id="w4-in" class="tool-textarea" rows="8" placeholder="name,score&#10;Ada,95"></textarea>
+        <button type="button" class="tool-btn" id="w4-dl" style="margin-top:1rem;">Download Excel-compatible HTML</button>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/csv-to-excel.js"></script>

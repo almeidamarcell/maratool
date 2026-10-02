@@ -1,0 +1,145 @@
+---
+// One page per shipped feature, generated from the `features` array so the
+// rule "a page ships when the feature ships" is enforced by the data rather
+// than by remembering. Adding a fourth entry there adds a fourth page; there
+// is no way to publish a landing page for something that does not exist.
+//
+// SoftwareApplication, not WebApplication: this describes the extension, not
+// a tool that runs on this site.
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+import { tools, toolUrl } from '../../data/tools'
+import {
+  features,
+  pricing,
+  browsers,
+  version,
+  formatPrice,
+  storeIsLive,
+  storeLinks,
+} from '../../data/extension'
+import { resolvePrice } from '../../lib/extension-core.js'
+import ExtensionStyles from '../../components/ExtensionStyles.astro'
+
+export function getStaticPaths() {
+  return features.map(feature => ({ params: { feature: feature.key }, props: { feature } }))
+}
+
+const { feature } = Astro.props
+const initial = resolvePrice(pricing, null, undefined)
+
+const related = feature.relatedTools
+  .map(slug => tools.find(t => t.slug === slug && t.live))
+  .filter(Boolean)
+
+const canonical = `https://maratool.com/extension/${feature.key}`
+
+const seo = {
+  title: `${feature.name} — maratool extension | maratool`,
+  description: `${feature.summary} ${feature.detail}`.slice(0, 160),
+  canonical,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: `maratool for Chrome and Firefox — ${feature.name}`,
+    url: `${canonical}/`,
+    applicationCategory: 'BrowserApplication',
+    operatingSystem: browsers.join(', '),
+    softwareVersion: version,
+    image: `https://maratool.com${feature.image.src}`,
+    description: feature.summary,
+    offers: {
+      '@type': 'Offer',
+      price: String(initial.amount),
+      priceCurrency: pricing.currency,
+      availability: 'https://schema.org/PreOrder',
+      url: 'https://maratool.com/extension/pricing/',
+    },
+  },
+}
+---
+<Base
+  {...seo}
+  scope="page"
+  breadcrumbSchema={toBreadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Extension', href: '/extension/pricing/' },
+      { label: feature.name },
+    ],
+    canonical,
+  )}
+>
+  <ExtensionStyles />
+  <Layout scope="page">
+    <div class="ext-page">
+      <p class="ext-kicker">maratool extension <span class="ext-version">{version}</span></p>
+      <h1 class="ext-page-h1">{feature.h1}</h1>
+      <p class="ext-page-lede">{feature.summary}</p>
+
+      <img
+        class="ext-feature-hero"
+        src={feature.image.src}
+        alt={feature.image.alt}
+        width={feature.image.width}
+        height={feature.image.height}
+        decoding="async"
+        style={`max-width: min(100%, ${Math.min(feature.image.width, 760)}px)`}
+      />
+
+      <section class="ext-page-section">
+        <h2>What it does</h2>
+        <p>{feature.detail}</p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>How it works</h2>
+        <ol class="ext-steps">
+          {feature.steps.map(step => (<li>{step}</li>))}
+        </ol>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Free tier, and what the licence removes</h2>
+        <ul class="ext-page-list">
+          <li><b>Free</b> — {feature.free}.</li>
+          <li><b>Lifetime</b> — {feature.lifetime}.</li>
+        </ul>
+        <div class="ext-hero-cta">
+          <a class="ext-btn-solid ext-btn-inline" href="/extension/pricing/"
+            >Buy the lifetime licence &middot;<span data-ext-price>{formatPrice(initial.amount)}</span></a
+          >
+          {storeIsLive ? (
+            <a class="ext-btn-out ext-btn-inline" href={storeLinks.chrome || storeLinks.firefox}>Add to your browser, free</a>
+          ) : (
+            <a class="ext-btn-out ext-btn-inline" href="/extension/pricing/">See the full pricing</a>
+          )}
+        </div>
+      </section>
+
+      {related.length > 0 && (
+        <section class="ext-page-section">
+          <h2>The same job, free, on a file you upload</h2>
+          <p>
+            These run on maratool.com, in your browser, with no extension and no account. The
+            extension does the same work without the upload and download round trip.
+          </p>
+          <ul class="ext-page-list">
+            {related.map(tool => (
+              <li><a href={toolUrl(tool.slug)}>{tool.name}</a> — {tool.description}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <p class="ext-page-note">
+        <a href="/extension/pricing/">Pricing</a>
+        <a href="/extension/changelog/">Changelog</a>
+        {features
+          .filter(f => f.key !== feature.key)
+          .map(f => (<a href={`/extension/${f.key}/`}>{f.name}</a>))}
+      </p>
+    </div>
+  </Layout>
+</Base>

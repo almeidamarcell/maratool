@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Video to AVIF Converter Online | maratool',
+  description: 'Convert video to animated AVIF for smaller files at better quality than GIF. Set frame rate, quality, and size — free, runs entirely in your browser.',
+  canonical: 'https://maratool.com/web-tools/video-to-avif',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Video to AVIF Converter Online',
+    url: 'https://maratool.com/web-tools/video-to-avif',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert video to animated AVIF for smaller files at better quality than GIF. Set frame rate, quality, and size — free, runs entirely in your browser.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why is AVIF so much smaller?', acceptedAnswer: { '@type': 'Answer', text: 'It uses AV1, a video codec, so it stores the difference between frames. GIF and APNG both write whole frames, which is why they are an order of magnitude larger.' } },
+      { '@type': 'Question', name: 'Does it play in browsers?', acceptedAnswer: { '@type': 'Answer', text: 'Chrome, Firefox and Safari all render animated AVIF. Outside the browser support is thin, so it is a web format rather than a share-anywhere one.' } },
+      { '@type': 'Question', name: 'Why does encoding take a while?', acceptedAnswer: { '@type': 'Answer', text: 'AV1 encoding is genuinely expensive, and this runs in your browser rather than on a server. Shorter ranges and lower frame rates finish considerably faster.' } },
+      { '@type': 'Question', name: 'When should I just use MP4?', acceptedAnswer: { '@type': 'Answer', text: 'For anything with sound, or longer than a few seconds. AVIF earns its place for short silent loops that need to sit in an img tag.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the clip you want as animated AVIF.',
+  'Set start, end, frame rate and width.',
+  'Download the .avif file.',
+]
+
+const faq = [
+  { q: 'Why is AVIF so much smaller?', a: 'It uses AV1, a video codec, so it stores the difference between frames. GIF and APNG both write whole frames, which is why they are an order of magnitude larger.' },
+  { q: 'Does it play in browsers?', a: 'Chrome, Firefox and Safari all render animated AVIF. Outside the browser support is thin, so it is a web format rather than a share-anywhere one.' },
+  { q: 'Why does encoding take a while?', a: 'AV1 encoding is genuinely expensive, and this runs in your browser rather than on a server. Shorter ranges and lower frame rates finish considerably faster.' },
+  { q: 'When should I just use MP4?', a: 'For anything with sound, or longer than a few seconds. AVIF earns its place for short silent loops that need to sit in an img tag.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Video', href: '/converter/video' },
+  { label: 'Video to AVIF Converter Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="video-to-avif" name="Video to AVIF Converter Online" description="Export a clip as animated AVIF, the smallest of the modern animation formats. Start, end, frame rate, and width are all set before encoding." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;">
+        <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
+          <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />
+          <p>Drop a file or click to upload</p>
+        </div>
+        <div id="ef-settings" hidden>
+                    <label class="tool-label">Start (s)</label>
+          <input class="tool-input" type="number" data-ef-opt="start" value="0" />
+          <label class="tool-label">End (s)</label>
+          <input class="tool-input" type="number" data-ef-opt="end" value="5" />
+          <label class="tool-label">FPS</label>
+          <input class="tool-input" type="number" data-ef-opt="fps" value="15" />
+          <label class="tool-label">Width</label>
+          <input class="tool-input" type="number" data-ef-opt="width" value="480" />
+          <button type="button" class="tool-btn" id="ef-process" style="margin-top:1rem;">Process</button>
+        </div>
+        <div id="ef-progress" class="tool-progress" hidden>
+          <p id="ef-progress-text" class="tool-progress-text">Loading...</p>
+          <div class="tool-progress-bar"><div id="ef-progress-fill" class="tool-progress-fill"></div></div>
+          <p id="ef-progress-detail" class="tool-progress-detail"></p>
+        </div>
+        <div id="ef-result" hidden>
+          <img id="ef-result-media" alt="Result" style="max-width:100%;" />
+          <button type="button" class="tool-btn" id="ef-download" style="margin-top:1rem;">Download</button>
+        </div>
+        <p id="ef-error" class="tool-error" hidden><span id="ef-error-text"></span></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/video-to-avif.js"></script>

@@ -1,5 +1,8 @@
-/* Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+/* The faces are a <link> in Base.astro, not an @import here. Two reasons: an
+   @import inside a linked stylesheet is a second round-trip the browser cannot
+   start until this file has parsed, and this one still named Instrument Serif
+   and Inter after the v2 design system moved the site to Albert Sans and
+   JetBrains Mono — so every page paid for two font files nothing used. */
 
 /* CSS Reset */
 *, *::before, *::after {

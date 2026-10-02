@@ -1,6 +1,29 @@
 ---
+// The Pricing link is the only change the 553 tool pages see. The buy button
+// is home-only on purpose: a visitor who landed on /apgar-score/ came for a
+// clinical score, and a licence button in the chrome of that page is noise on
+// a page whose value is reading as having no agenda.
+import { pricing, formatPrice } from '../data/extension'
+import { resolvePrice } from '../lib/extension-core.js'
+import Logo from './Logo.astro'
+
+// Three modes, because the site is two products sharing one chrome.
+//
+//   home (/)            the extension storefront. No search field: the home
+//                       sells one thing and a tool search competes with it.
+//   tools (/web-tools/*) the directory and all 538 tool pages. Nav points at
+//                       tools, the logo goes back to /web-tools/ rather than
+//                       to the storefront, and the CTA points AT the home.
+//   default             blog, about, legal, hubs. Unchanged.
+const path = Astro.url.pathname
+const isHome = path === '/'
+const isTools = path === '/web-tools' || path.startsWith('/web-tools/')
+// Band 1, launch open — the same server-rendered default as the pricing card.
+// src/tools/extension-pricing.js rewrites it once /api/geo answers.
+const initialPrice = resolvePrice(pricing, null, undefined).amount
 ---
 <header class="topbar">
+  {!isHome && (
   <button
     type="button"
     id="sidebar-menu-toggle"
@@ -15,17 +38,30 @@
       <line x1="3" y1="18" x2="21" y2="18"/>
     </svg>
   </button>
-  <a href="/" class="topbar-logo">
-    <img src="/logo.svg" alt="" width="22" height="22" />
-    maratool
+  )}
+  <a
+    href={isTools ? '/web-tools/' : '/'}
+    class="topbar-logo"
+    aria-label={isTools ? 'maratool web tools' : 'maratool home'}
+  >
+    <Logo />
   </a>
   <nav class="topbar-nav" aria-label="Site navigation">
-    <a href="/blog/" class:list={['topbar-nav-link', { active: Astro.url.pathname.startsWith('/blog') }]}>Blog</a>
-    <a href="/about/" class:list={['topbar-nav-link', { active: Astro.url.pathname === '/about' || Astro.url.pathname === '/about/' }]}>About</a>
-    <a href="/contact/" class:list={['topbar-nav-link', { active: Astro.url.pathname === '/contact' || Astro.url.pathname === '/contact/' }]}>Contact</a>
-    <span class="topbar-nav-sep" aria-hidden="true"></span>
-    <a href="/all/" class:list={['topbar-nav-link', { active: Astro.url.pathname === '/all' || Astro.url.pathname === '/all/' }]}>All tools</a>
+    {isTools ? (
+      <>
+        <a href="/web-tools/" class:list={['topbar-nav-link', { active: path === '/web-tools/' }]}>Browse</a>
+        <a href="/all/" class:list={['topbar-nav-link', { active: path === '/all' || path === '/all/' }]}>All tools</a>
+        <a href="/blog/" class:list={['topbar-nav-link', { active: path.startsWith('/blog') }]}>Blog</a>
+      </>
+    ) : (
+      <>
+        <a href="/extension/pricing/" class:list={['topbar-nav-link', { active: path.startsWith('/extension') }]}>Pricing</a>
+        <a href="/blog/" class:list={['topbar-nav-link', { active: path.startsWith('/blog') }]}>Blog</a>
+        <a href="/about/" class:list={['topbar-nav-link', { active: path === '/about' || path === '/about/' }]}>About</a>
+      </>
+    )}
   </nav>
+  {!isHome && (
   <button
     type="button"
     id="topbar-search-trigger"
@@ -39,6 +75,15 @@
     <span class="topbar-search-placeholder">Search tools…</span>
     <kbd class="search-kbd" id="search-kbd">⌘K</kbd>
   </button>
+  )}
+  {isHome && (
+    <a class="topbar-buy" href="/extension/pricing/">
+      Buy <span class="topbar-buy-price" data-ext-price>{formatPrice(initialPrice)}</span>
+    </a>
+  )}
+  {isTools && (
+    <a class="topbar-buy topbar-plugin" href="/">Meet the plugin</a>
+  )}
 </header>
 
 <script>

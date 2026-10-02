@@ -46,7 +46,7 @@ const seo = {
       date="August 27, 2026"
       dateIso="2026-08-27"
     >
-      <p>Half the QR codes people need to read are already on a screen: a ticket in an email, a two-factor setup page, a Wi-Fi code in a PDF. Pointing a phone at your own monitor is the clumsy way to handle that. The <a href="/qr-code-scanner/">QR Code Scanner</a> reads the code from the image itself. Drop the picture, paste a screenshot, or switch on your webcam for a physical code, and the decoded text lands in the panel next to it.</p>
+      <p>Half the QR codes people need to read are already on a screen: a ticket in an email, a two-factor setup page, a Wi-Fi code in a PDF. Pointing a phone at your own monitor is the clumsy way to handle that. The <a href="/web-tools/qr-code-scanner/">QR Code Scanner</a> reads the code from the image itself. Drop the picture, paste a screenshot, or switch on your webcam for a physical code, and the decoded text lands in the panel next to it.</p>
 
       <BlogToolEmbed slug="qr-code-scanner" title="Try it: drop a QR image or paste a screenshot" height={620} />
 
@@ -64,10 +64,10 @@ const seo = {
       <p>The decoding runs in JavaScript on the page. Image bytes and camera frames are read into a canvas and scanned in place, so nothing is uploaded and there is no server that ever sees the code. Once the page has loaded it works offline. The camera turns off the moment a code is read, when you leave the tab, or when you navigate away, so the indicator light never lingers.</p>
 
       <h2>When a code will not read</h2>
-      <p>Most failures come down to the code being too small, too soft, or too flat in contrast. Crop tighter so the code fills more of the frame, cut any glare, and keep the whole thing in view, including the pale quiet border around it that scanners rely on. Animated GIFs are read from their first frame. If you have an iPhone HEIC photo, convert it with the <a href="/heic-to-jpg/">HEIC to JPG</a> tool first, then scan the JPG.</p>
+      <p>Most failures come down to the code being too small, too soft, or too flat in contrast. Crop tighter so the code fills more of the frame, cut any glare, and keep the whole thing in view, including the pale quiet border around it that scanners rely on. Animated GIFs are read from their first frame. If you have an iPhone HEIC photo, convert it with the <a href="/web-tools/heic-to-jpg/">HEIC to JPG</a> tool first, then scan the JPG.</p>
 
       <hr class="blog-divider" />
-      <p class="blog-footer-note">The <a href="/qr-code-scanner/">QR Code Scanner</a> is free, runs locally, and never sends your data to a server. Need to make one instead? Try the <a href="/qr-code-generator/">QR Code Generator</a>. More <a href="/marketing/">marketing tools</a> at <a href="/">maratool.com</a>.</p>
+      <p class="blog-footer-note">The <a href="/web-tools/qr-code-scanner/">QR Code Scanner</a> is free, runs locally, and never sends your data to a server. Need to make one instead? Try the <a href="/web-tools/qr-code-generator/">QR Code Generator</a>. More <a href="/marketing/">marketing tools</a> at <a href="/">maratool.com</a>.</p>
     </BlogPostShell>
   </Layout>
 </Base>

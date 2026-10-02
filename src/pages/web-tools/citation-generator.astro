@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Citation Generator — APA & MLA | maratool',
+  description: 'Generate APA and MLA citations for websites, books, and journal articles instantly. Fill in the fields and copy a formatted reference. Free, no sign-up.',
+  canonical: 'https://maratool.com/web-tools/citation-generator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Citation Generator — APA & MLA',
+    url: 'https://maratool.com/web-tools/citation-generator',
+    applicationCategory: 'EducationApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Generate APA and MLA citations for websites, books, and journal articles instantly. Fill in the fields and copy a formatted reference. Free, no sign-up.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Education', item: 'https://maratool.com/education' },
+      { '@type': 'ListItem', position: 3, name: 'Reference', item: 'https://maratool.com/education/reference' },
+      { '@type': 'ListItem', position: 4, name: 'Citation Generator — APA & MLA', item: 'https://maratool.com/web-tools/citation-generator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Which styles are supported?', acceptedAnswer: { '@type': 'Answer', text: 'APA 7th edition and MLA 9th edition. Between them they cover most coursework requirements in the sciences and the humanities.' } },
+      { '@type': 'Question', name: 'What if a field is missing?', acceptedAnswer: { '@type': 'Answer', text: 'Leave it empty and the reference is built without it, following the style\'s rule for that case, such as moving the title forward when there is no author.' } },
+      { '@type': 'Question', name: 'Does it format in-text citations too?', acceptedAnswer: { '@type': 'Answer', text: 'The output is the reference list entry. In-text form follows from it: author and year for APA, author and page for MLA.' } },
+      { '@type': 'Question', name: 'Do I still need to check it?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Automatic formatting is only as good as what you type, and edge cases such as corporate authors or edited collections are worth eyeballing.' } },
+]
+  }
+}
+
+const howTo = [
+  'Enter author, title, publisher and date.',
+  'Pick APA or MLA.',
+  'Copy the formatted reference.',
+]
+const faq = [
+  { q: 'Which styles are supported?', a: 'APA 7th edition and MLA 9th edition. Between them they cover most coursework requirements in the sciences and the humanities.' },
+  { q: 'What if a field is missing?', a: 'Leave it empty and the reference is built without it, following the style\'s rule for that case, such as moving the title forward when there is no author.' },
+  { q: 'Does it format in-text citations too?', a: 'The output is the reference list entry. In-text form follows from it: author and year for APA, author and page for MLA.' },
+  { q: 'Do I still need to check it?', a: 'Yes. Automatic formatting is only as good as what you type, and edge cases such as corporate authors or edited collections are worth eyeballing.' },
+]
+const relatedTools = [{ slug: 'apa-mla-converter', name: 'APA to MLA Citation Converter' }, { slug: 'reading-level-calculator', name: 'reading-level-calculator' }, { slug: 'grade-calculator', name: 'grade-calculator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Education', href: '/education' },
+  { label: 'Reference', href: '/education/reference' },
+  { label: 'Citation Generator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="citation-generator" name="Citation Generator — APA & MLA" description="Fill in author, title, publisher and date and get a formatted reference in APA or MLA, punctuation and italics already in the right places." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="citation">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/citation-generator.js"></script>

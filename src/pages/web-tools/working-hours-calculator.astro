@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Working Hours Calculator | maratool',
+  description: 'Calculate total working hours between a start and end time, minus breaks. Get decimal hours for timesheets and invoices — free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/working-hours-calculator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Working Hours Calculator',
+    url: 'https://maratool.com/web-tools/working-hours-calculator',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Calculate total working hours between a start and end time, minus breaks. Get decimal hours for timesheets and invoices — free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Converter', item: 'https://maratool.com/converter' },
+      { '@type': 'ListItem', position: 3, name: 'Date', item: 'https://maratool.com/converter/date' },
+      { '@type': 'ListItem', position: 4, name: 'Working Hours Calculator', item: 'https://maratool.com/web-tools/working-hours-calculator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How do I handle a shift past midnight?', acceptedAnswer: { '@type': 'Answer', text: 'Enter it as ending the following day. Treating 22:00 to 06:00 as a same-day range gives a negative span, which is the usual timesheet error.' } },
+      { '@type': 'Question', name: 'Should unpaid breaks be deducted?', acceptedAnswer: { '@type': 'Answer', text: 'If they are unpaid, yes, and most jurisdictions require a break to be logged once a shift passes a threshold. Enter it so the total reflects paid time.' } },
+      { '@type': 'Question', name: 'Why decimal hours rather than minutes?', acceptedAnswer: { '@type': 'Answer', text: 'Because payroll multiplies by an hourly rate. Seven hours forty five minutes is 7.75, not 7.45, and that mistake shows up in a lot of hand-built timesheets.' } },
+      { '@type': 'Question', name: 'Does it work out overtime?', acceptedAnswer: { '@type': 'Answer', text: 'It gives you the total. Overtime thresholds and multipliers vary by contract and country, so apply your own rule to the number it produces.' } },
+]
+  }
+}
+
+const howTo = [
+  'Enter start and end times for each day.',
+  'Subtract the break lengths.',
+  'Read the daily and weekly totals.',
+]
+const faq = [
+  { q: 'How do I handle a shift past midnight?', a: 'Enter it as ending the following day. Treating 22:00 to 06:00 as a same-day range gives a negative span, which is the usual timesheet error.' },
+  { q: 'Should unpaid breaks be deducted?', a: 'If they are unpaid, yes, and most jurisdictions require a break to be logged once a shift passes a threshold. Enter it so the total reflects paid time.' },
+  { q: 'Why decimal hours rather than minutes?', a: 'Because payroll multiplies by an hourly rate. Seven hours forty five minutes is 7.75, not 7.45, and that mistake shows up in a lot of hand-built timesheets.' },
+  { q: 'Does it work out overtime?', a: 'It gives you the total. Overtime thresholds and multipliers vary by contract and country, so apply your own rule to the number it produces.' },
+]
+const relatedTools = [{ slug: 'salary-converter', name: 'salary-converter' }, { slug: 'contractor-rate-calculator', name: 'contractor-rate-calculator' }, { slug: 'business-days-calculator', name: 'Business Days Calculator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Date', href: '/converter/date' },
+  { label: 'Working Hours Calculator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="working-hours-calculator" name="Working Hours Calculator" description="Add up hours worked from start and end times across a week, subtracting breaks, so a timesheet total is arithmetic rather than guesswork." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="working-hours">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/working-hours-calculator.js"></script>

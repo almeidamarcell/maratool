@@ -46,7 +46,7 @@ const seo = {
       date="August 15, 2026"
       dateIso="2026-08-15"
     >
-      <p>Most random number pickers on the web run <code>Math.floor(Math.random() * (max - min + 1)) + min</code> and call it done. That line is close enough for a background animation and wrong for a raffle. The <a href="/random-number-generator/">random number generator</a> uses the browser cryptographic random source and throws away the draws that would skew the result.</p>
+      <p>Most random number pickers on the web run <code>Math.floor(Math.random() * (max - min + 1)) + min</code> and call it done. That line is close enough for a background animation and wrong for a raffle. The <a href="/web-tools/random-number-generator/">random number generator</a> uses the browser cryptographic random source and throws away the draws that would skew the result.</p>
 
       <BlogToolEmbed slug="random-number-generator" title="Try it — set a range and draw" height={680} />
 
@@ -73,7 +73,7 @@ const seo = {
       <p>Decimal mode does not multiply a random float by the range. It scales the bounds to integers at the precision you asked for, draws an integer uniformly across that larger space, then divides back down. Ask for two places between 0 and 1 and you get an even draw across 101 possible values, with no clustering caused by floating point spacing near zero.</p>
 
       <hr class="blog-divider" />
-      <p class="blog-footer-note">The <a href="/random-number-generator/">random number generator</a> runs in your browser and never sends a draw anywhere. For other kinds of random output see the <a href="/uuid-generator/">UUID generator</a> and the <a href="/password-generator/">password generator</a>, or browse <a href="/developer/generate/">maratool.com/developer/generate</a>.</p>
+      <p class="blog-footer-note">The <a href="/web-tools/random-number-generator/">random number generator</a> runs in your browser and never sends a draw anywhere. For other kinds of random output see the <a href="/web-tools/uuid-generator/">UUID generator</a> and the <a href="/web-tools/password-generator/">password generator</a>, or browse <a href="/developer/generate/">maratool.com/developer/generate</a>.</p>
     </BlogPostShell>
   </Layout>
 </Base>

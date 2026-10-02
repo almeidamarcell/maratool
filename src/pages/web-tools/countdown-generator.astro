@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Countdown to Date Calculator | maratool',
+  description: 'Count down to any date and see days, hours, minutes, and seconds remaining until a deadline, launch, or event. Free, instant, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/countdown-generator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Countdown to Date Calculator',
+    url: 'https://maratool.com/web-tools/countdown-generator',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Count down to any date and see days, hours, minutes, and seconds remaining until a deadline, launch, or event. Free, instant, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Converter', item: 'https://maratool.com/converter' },
+      { '@type': 'ListItem', position: 3, name: 'Date', item: 'https://maratool.com/converter/date' },
+      { '@type': 'ListItem', position: 4, name: 'Countdown to Date Calculator', item: 'https://maratool.com/web-tools/countdown-generator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Does it use my local time zone?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the target is interpreted in your browser\'s time zone. For a deadline set in another zone, convert it first or you will be out by the offset.' } },
+      { '@type': 'Question', name: 'Does the count update on its own?', acceptedAnswer: { '@type': 'Answer', text: 'It ticks live while the page is open, so the figure is current rather than a snapshot from when you loaded it.' } },
+      { '@type': 'Question', name: 'Can I count up from a past date?', acceptedAnswer: { '@type': 'Answer', text: 'Enter a date already gone and the result reads as elapsed time, which is how you get days since a launch or an anniversary.' } },
+      { '@type': 'Question', name: 'Are leap days handled?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the arithmetic is calendar based, so a span crossing 29 February counts the extra day rather than assuming every year has 365.' } },
+]
+  }
+}
+
+const howTo = [
+  'Pick the target date and time.',
+  'The remaining time updates live.',
+  'Read the days, hours and minutes left.',
+]
+const faq = [
+  { q: 'Does it use my local time zone?', a: 'Yes, the target is interpreted in your browser\'s time zone. For a deadline set in another zone, convert it first or you will be out by the offset.' },
+  { q: 'Does the count update on its own?', a: 'It ticks live while the page is open, so the figure is current rather than a snapshot from when you loaded it.' },
+  { q: 'Can I count up from a past date?', a: 'Enter a date already gone and the result reads as elapsed time, which is how you get days since a launch or an anniversary.' },
+  { q: 'Are leap days handled?', a: 'Yes, the arithmetic is calendar based, so a span crossing 29 February counts the extra day rather than assuming every year has 365.' },
+]
+const relatedTools = [{ slug: 'age-calculator', name: 'age-calculator' }, { slug: 'unix-timestamp', name: 'unix-timestamp' }, { slug: 'iso8601-formatter', name: 'iso8601-formatter' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Date', href: '/converter/date' },
+  { label: 'Countdown to Date Calculator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="countdown-generator" name="Countdown to Date Calculator" description="Pick a target date and see exactly how many days, hours and minutes are left, useful for a launch, a deadline or a contract renewal." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="countdown">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/countdown-generator.js"></script>

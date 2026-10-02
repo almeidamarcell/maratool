@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Combine GIFs Side by Side Online | maratool',
+  description: 'Combine GIFs side by side online. Merge two animated GIFs into one — placed next to each other with synced playback — then download. No upload needed.',
+  canonical: 'https://maratool.com/web-tools/gif-combine',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Combine GIFs Side by Side Online',
+    url: 'https://maratool.com/web-tools/gif-combine',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Combine GIFs side by side online. Merge two animated GIFs into one — placed next to each other with synced playback — then download. No upload needed.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What if the two GIFs are different lengths?', acceptedAnswer: { '@type': 'Answer', text: 'The shorter one loops. Both keep playing until the longer animation finishes, so neither side freezes part way through the result.' } },
+      { '@type': 'Question', name: 'Do they need to be the same height?', acceptedAnswer: { '@type': 'Answer', text: 'Not required, but it helps. Side by side, mismatched heights leave empty space; matching the dimensions first gives the cleanest join.' } },
+      { '@type': 'Question', name: 'Can I combine more than two?', acceptedAnswer: { '@type': 'Answer', text: 'Two per pass. Combine the first pair, then feed that result back in with a third GIF to build up a row or a grid.' } },
+      { '@type': 'Question', name: 'Which timing wins?', acceptedAnswer: { '@type': 'Answer', text: 'Each GIF keeps its own per-frame delays, so a fast animation stays fast next to a slow one rather than being retimed to match.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop two animated GIFs.',
+  'Choose side by side or stacked.',
+  'Click Process and download the combined loop.',
+]
+
+const faq = [
+  { q: 'What if the two GIFs are different lengths?', a: 'The shorter one loops. Both keep playing until the longer animation finishes, so neither side freezes part way through the result.' },
+  { q: 'Do they need to be the same height?', a: 'Not required, but it helps. Side by side, mismatched heights leave empty space; matching the dimensions first gives the cleanest join.' },
+  { q: 'Can I combine more than two?', a: 'Two per pass. Combine the first pair, then feed that result back in with a third GIF to build up a row or a grid.' },
+  { q: 'Which timing wins?', a: 'Each GIF keeps its own per-frame delays, so a fast animation stays fast next to a slow one rather than being retimed to match.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Animated', href: '/image/animated' },
+  { label: 'Combine GIFs Side by Side Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="gif-combine" name="Combine GIFs Side by Side Online" description="Merge two animated GIFs into one, side by side or stacked. The shorter clip loops so both keep playing until the longer one finishes." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="gif-combine">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="gif-combine"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/gif-combine.js"></script>

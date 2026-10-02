@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Webhook Payload Inspector | maratool',
+  description: 'Paste a webhook payload to pretty-print the JSON, inspect headers, and validate the signature. Free inspector that keeps every byte in your browser.',
+  canonical: 'https://maratool.com/web-tools/webhook-payload-inspector',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Webhook Payload Inspector',
+    url: 'https://maratool.com/web-tools/webhook-payload-inspector',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Paste a webhook payload to pretty-print the JSON, inspect headers, and validate the signature. Free inspector that keeps every byte in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'API', item: 'https://maratool.com/developer/api' },
+      { '@type': 'ListItem', position: 4, name: 'Webhook Payload Inspector', item: 'https://maratool.com/web-tools/webhook-payload-inspector' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why does my webhook signature not verify?', acceptedAnswer: { '@type': 'Answer', text: 'Almost always because the signature is computed over the raw body and your framework parsed and re-serialised it first. Key order and whitespace both change the hash.' } },
+      { '@type': 'Question', name: 'What should I log from a webhook?', acceptedAnswer: { '@type': 'Answer', text: 'The event id, the type and the timestamp. Enough to detect a duplicate delivery without storing the whole payload, which usually carries customer data.' } },
+      { '@type': 'Question', name: 'Why am I getting the same event twice?', acceptedAnswer: { '@type': 'Answer', text: 'Because delivery is at-least-once by design. Providers retry when they do not get a 2xx quickly, so handlers must be idempotent on the event id.' } },
+      { '@type': 'Question', name: 'Is the payload uploaded anywhere?', acceptedAnswer: { '@type': 'Answer', text: 'No, it is parsed in the page. That matters, since a webhook body is often the most sensitive JSON you will paste into anything all week.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste the webhook body, headers included if you have them.',
+  'The payload is parsed into a tree.',
+  'Read the event fields and signature values.',
+]
+const faq = [
+  { q: 'Why does my webhook signature not verify?', a: 'Almost always because the signature is computed over the raw body and your framework parsed and re-serialised it first. Key order and whitespace both change the hash.' },
+  { q: 'What should I log from a webhook?', a: 'The event id, the type and the timestamp. Enough to detect a duplicate delivery without storing the whole payload, which usually carries customer data.' },
+  { q: 'Why am I getting the same event twice?', a: 'Because delivery is at-least-once by design. Providers retry when they do not get a 2xx quickly, so handlers must be idempotent on the event id.' },
+  { q: 'Is the payload uploaded anywhere?', a: 'No, it is parsed in the page. That matters, since a webhook body is often the most sensitive JSON you will paste into anything all week.' },
+]
+const relatedTools = [{ slug: 'json-formatter', name: 'json-formatter' }, { slug: 'jwt-decoder', name: 'jwt-decoder' }, { slug: 'json-schema-validator', name: 'json-schema-validator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'API', href: '/developer/api' },
+  { label: 'Webhook Payload Inspector' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="webhook-payload-inspector" name="Webhook Payload Inspector" description="Paste a webhook body and see it parsed into a readable tree, with the headers and signature fields separated from the event data." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="webhook-inspector">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/webhook-payload-inspector.js"></script>

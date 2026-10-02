@@ -1,0 +1,160 @@
+---
+// The pricing page. Same card as the home, plus the purchase FAQ that belongs
+// next to a transaction rather than in the middle of a product pitch.
+//
+// Keeps the sidebar (Layout scope="page"): someone who arrived here from a
+// tool page should not lose their bearings the moment money is mentioned.
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ExtensionPricing from '../../components/ExtensionPricing.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+import { pricing, browsers, refund, features, version, formatPrice } from '../../data/extension'
+import { resolvePrice } from '../../lib/extension-core.js'
+
+const initial = resolvePrice(pricing, null, undefined)
+
+const bandRows = Object.entries(pricing.bands).map(([id, band]) => ({
+  id: Number(id),
+  countries: band.countries,
+  price: Math.round(pricing.list * (1 - band.off)),
+}))
+
+const faq = [
+  {
+    q: 'Who takes the payment?',
+    a: 'Stripe. The card details never reach maratool, and neither does an account, because there is no account to create.',
+  },
+  {
+    q: 'What exactly do I get?',
+    a: 'A licence key. It unlocks every feature in the extension on your own browsers, on every machine you use it on. It arrives on screen as soon as the payment clears and again by email.',
+  },
+  {
+    q: 'Can I use it on more than one computer?',
+    a: 'Yes. The licence is per person, not per machine. There is no seat counter and no device limit in this pricing.',
+  },
+  {
+    q: 'Do the launch price and the regional price stack?',
+    a: `No, and that is deliberate. Both are worked out from the ${pricing.currency} list price, and you pay the lower of the two. The label above the button says which one applied.`,
+  },
+  {
+    q: 'What happens when the extension reaches the web stores?',
+    a: 'The same key activates the store install. It is not in any store yet: the listing is in preparation and the review timeline is not something this page can promise.',
+  },
+  {
+    q: 'What if I want my money back?',
+    a: `${refund.days} days, no questions asked. Ask by email and the licence is refunded and revoked. The refund page has the detail.`,
+  },
+]
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(item => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+}
+
+const seo = {
+  title: 'Extension pricing — free tier and lifetime licence | maratool',
+  description: 'What the free tier of the maratool extension includes, what the one-time lifetime licence unlocks, how the launch price and regional pricing work, and the refund terms.',
+  canonical: 'https://maratool.com/extension/pricing',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'maratool for Chrome and Firefox',
+    url: 'https://maratool.com/extension/pricing/',
+    applicationCategory: 'BrowserApplication',
+    operatingSystem: browsers.join(', '),
+    softwareVersion: version,
+    image: 'https://maratool.com/img/extension/capture-studio.jpg',
+    description: 'Browser extension for screenshots, video speed and tab cleanup. Free tier with stated limits, one lifetime purchase to unlock everything.',
+    offers: {
+      '@type': 'Offer',
+      price: String(initial.amount),
+      priceCurrency: pricing.currency,
+      availability: 'https://schema.org/PreOrder',
+      url: 'https://maratool.com/extension/pricing/',
+    },
+  },
+}
+---
+<Base
+  {...seo}
+  faqSchema={faqSchema}
+  scope="page"
+  breadcrumbSchema={toBreadcrumbSchema(
+    [{ label: 'Home', href: '/' }, { label: 'Extension', href: '/extension/pricing/' }, { label: 'Pricing' }],
+    seo.canonical,
+  )}
+>
+  <Layout scope="page">
+    <div class="ext-page">
+      <h1 class="ext-page-h1">Extension pricing</h1>
+      <p class="ext-page-lede">
+        One free tier with limits you can read before installing, and one payment that removes
+        them. No subscription, no seat count, no account.
+      </p>
+
+      <ExtensionPricing headingLevel={2} id="plans" />
+
+      <section class="ext-page-section">
+        <h2>Regional pricing</h2>
+        <p>
+          The same licence costs different amounts in different places, because the same amount of
+          money is not the same amount of money. The band is decided by where the request comes
+          from, and the price you see on the card above already has it applied.
+        </p>
+        <table class="ext-band-table">
+          <thead>
+            <tr><th>Band</th><th>Price after launch</th><th>Where</th></tr>
+          </thead>
+          <tbody>
+            {bandRows.map(row => (
+              <tr>
+                <td class="ext-band-id">{row.id}</td>
+                <td class="ext-band-price">{formatPrice(row.price)}</td>
+                <td class="ext-band-where">{row.countries.join(' · ')}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="ext-page-note">
+          Any country not listed is band 1. During the launch the launch price applies wherever it
+          is the lower of the two, which is why a band 2 visitor sees no extra regional saving
+          until the launch ends. The two discounts never combine.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>What the free tier actually gives you</h2>
+        <ul class="ext-page-list">
+          {features.map(f => (
+            <li><b>{f.name}</b> — {f.free}. Lifetime: {f.lifetime.toLowerCase()}.</li>
+          ))}
+        </ul>
+        <p class="ext-page-note">
+          These are the limits the extension is designed around. They are published so you can
+          decide before installing, not enforced by anything on this website.
+        </p>
+      </section>
+
+      <section class="ext-page-section faq">
+        <h2>Buying questions</h2>
+        {faq.map(item => (
+          <div class="faq-item">
+            <h3 class="faq-question">{item.q}</h3>
+            <p class="faq-answer">{item.a}</p>
+          </div>
+        ))}
+      </section>
+
+      <p class="ext-page-note">
+        <a href="/extension/changelog/">Changelog</a>
+        <a href="/extension/license/">Recover a licence key</a>
+        <a href="/refund/">Refund policy</a>
+      </p>
+    </div>
+  </Layout>
+</Base>

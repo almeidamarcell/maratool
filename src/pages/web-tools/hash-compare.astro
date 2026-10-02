@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Compare Two Hashes Online | maratool',
+  description: 'Compare two hashes online. Paste two hash values side by side and instantly see whether they match. Verify MD5, SHA-1, and SHA-256 checksums for free.',
+  canonical: 'https://maratool.com/web-tools/hash-compare',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Compare Two Hashes Online',
+    url: 'https://maratool.com/web-tools/hash-compare',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Compare two hashes online. Paste two hash values side by side and instantly see whether they match. Verify MD5, SHA-1, and SHA-256 checksums for free.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Security', item: 'https://maratool.com/developer/security' },
+      { '@type': 'ListItem', position: 4, name: 'Compare Two Hashes Online', item: 'https://maratool.com/web-tools/hash-compare' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why not compare them by eye?', acceptedAnswer: { '@type': 'Answer', text: 'Because a 64 character hex string is exactly the kind of thing eyes skim. A single transposed character is the failure this is meant to catch.' } },
+      { '@type': 'Question', name: 'Is the comparison case sensitive?', acceptedAnswer: { '@type': 'Answer', text: 'No. Hex digests are the same value whether they are printed upper or lower case, so casing differences do not count as a mismatch.' } },
+      { '@type': 'Question', name: 'What if whitespace got copied in?', acceptedAnswer: { '@type': 'Answer', text: 'Leading and trailing whitespace is trimmed, which is the usual damage from copying a checksum out of a terminal or a release page.' } },
+      { '@type': 'Question', name: 'What does a mismatch actually tell me?', acceptedAnswer: { '@type': 'Answer', text: 'That the two files are not identical. It does not say which one is wrong, so check you are comparing against the checksum for the right version first.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste the first hash.',
+  'Paste the second one to check against.',
+  'Read the match or no match result.',
+]
+const faq = [
+  { q: 'Why not compare them by eye?', a: 'Because a 64 character hex string is exactly the kind of thing eyes skim. A single transposed character is the failure this is meant to catch.' },
+  { q: 'Is the comparison case sensitive?', a: 'No. Hex digests are the same value whether they are printed upper or lower case, so casing differences do not count as a mismatch.' },
+  { q: 'What if whitespace got copied in?', a: 'Leading and trailing whitespace is trimmed, which is the usual damage from copying a checksum out of a terminal or a release page.' },
+  { q: 'What does a mismatch actually tell me?', a: 'That the two files are not identical. It does not say which one is wrong, so check you are comparing against the checksum for the right version first.' },
+]
+const relatedTools = [{ slug: 'hash-generator', name: 'hash-generator' }, { slug: 'hash-identifier', name: 'hash-identifier' }, { slug: 'hmac-generator', name: 'hmac-generator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Security', href: '/developer/security' },
+  { label: 'Compare Two Hashes Online' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="hash-compare" name="Compare Two Hashes Online" description="Paste two hashes and get a straight match or no match, instead of squinting at 64 hex characters and trusting your eyes." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="hash-compare">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/hash-compare.js"></script>

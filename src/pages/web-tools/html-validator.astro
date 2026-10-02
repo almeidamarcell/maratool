@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'HTML Structure Validator | maratool',
+  description: 'Validate HTML structure online. Paste your markup to catch unclosed tags, nesting errors, and mismatched elements instantly. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/html-validator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'HTML Structure Validator',
+    url: 'https://maratool.com/web-tools/html-validator',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Validate HTML structure online. Paste your markup to catch unclosed tags, nesting errors, and mismatched elements instantly. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Web', item: 'https://maratool.com/developer/web' },
+      { '@type': 'ListItem', position: 4, name: 'HTML Structure Validator', item: 'https://maratool.com/web-tools/html-validator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What kinds of error does it catch?', acceptedAnswer: { '@type': 'Answer', text: 'Structural ones: unclosed tags, elements closed in the wrong order, and block content inside elements that only accept inline children.' } },
+      { '@type': 'Question', name: 'Why does my page look fine if it is invalid?', acceptedAnswer: { '@type': 'Answer', text: 'Because browsers recover aggressively. They guess at what you meant and usually guess right, but two browsers can guess differently, which is where the odd bug comes from.' } },
+      { '@type': 'Question', name: 'Does it check accessibility?', acceptedAnswer: { '@type': 'Answer', text: 'No, that is a separate question. Valid markup is a prerequisite for accessible markup, not a substitute for checking labels, roles and contrast.' } },
+      { '@type': 'Question', name: 'Is this the same as the W3C validator?', acceptedAnswer: { '@type': 'Answer', text: 'It covers the structural errors that matter in practice and runs locally. The W3C service is more exhaustive and is worth running before a release.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste the HTML you want checked.',
+  'Read the reported structural problems.',
+  'Fix the nesting and re-check.',
+]
+const faq = [
+  { q: 'What kinds of error does it catch?', a: 'Structural ones: unclosed tags, elements closed in the wrong order, and block content inside elements that only accept inline children.' },
+  { q: 'Why does my page look fine if it is invalid?', a: 'Because browsers recover aggressively. They guess at what you meant and usually guess right, but two browsers can guess differently, which is where the odd bug comes from.' },
+  { q: 'Does it check accessibility?', a: 'No, that is a separate question. Valid markup is a prerequisite for accessible markup, not a substitute for checking labels, roles and contrast.' },
+  { q: 'Is this the same as the W3C validator?', a: 'It covers the structural errors that matter in practice and runs locally. The W3C service is more exhaustive and is worth running before a release.' },
+]
+const relatedTools = [{ slug: 'html-beautifier', name: 'html-beautifier' }, { slug: 'html-minifier', name: 'html-minifier' }, { slug: 'schema-validator', name: 'schema-validator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Web', href: '/developer/web' },
+  { label: 'HTML Structure Validator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="html-validator" name="HTML Structure Validator" description="Check markup for unclosed tags, badly nested elements and misplaced block content, the structural errors browsers silently paper over." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="html-validator">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/html-validator.js"></script>
