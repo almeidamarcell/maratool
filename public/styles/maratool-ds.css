@@ -270,6 +270,11 @@ h1, h2 {
   color: var(--mt-ink);
   box-shadow: 0 0 0 4px var(--mt-lime-ring);
 }
+@media (max-width: 600px) {
+  /* Keep navigation and tool search inside narrow viewports. The extension
+     remains reachable through the shared footer. */
+  .topbar-plugin { display: none; }
+}
 .footer {
   background: var(--mt-bg);
   border-top: 1px dotted var(--mt-border);
