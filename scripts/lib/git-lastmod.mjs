@@ -30,18 +30,31 @@ export function buildLastModMap(root) {
   if (cache.has(root)) return cache.get(root)
   const map = new Map()
   try {
-    const out = execSync('git log --format=%x01%aI --name-only -- src/pages', {
+    const out = execSync('git log --format=%x01%aI --name-status --find-renames -- src/pages', {
       encoding: 'utf-8',
       stdio: ['pipe', 'pipe', 'ignore'],
       cwd: root,
       maxBuffer: 128 * 1024 * 1024,
     })
     let currentDate = null
+    const movedTargets = new Map()
     for (const line of out.split('\n')) {
       if (line.charCodeAt(0) === 1) {
         currentDate = line.slice(1).split('T')[0]
-      } else if (line && currentDate && !map.has(line)) {
-        map.set(line, currentDate)
+      } else if (line && currentDate) {
+        const [status, file, destination] = line.split('\t')
+        if (status.startsWith('R') && destination === file.replace(/^src\/pages\//, 'src/pages/web-tools/')) {
+          // A directory migration changes imports and URLs, not the tool's
+          // content date. Follow its earlier history in this same git pass.
+          movedTargets.set(file, destination)
+          continue
+        }
+        if (status === 'D') continue
+        const path = destination || file
+        if (!path) continue
+        if (!map.has(path)) map.set(path, currentDate)
+        const moved = movedTargets.get(path)
+        if (moved && !map.has(moved)) map.set(moved, currentDate)
       }
     }
   } catch (err) {

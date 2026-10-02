@@ -50,7 +50,7 @@ async function getJSON(path) {
 export function renderPrice(price, links) {
   const amountEl = document.getElementById('ext-price-amount')
   const wasEl = document.getElementById('ext-price-was')
-  const buyEl = document.getElementById('ext-buy')
+  let buyEl = document.getElementById('ext-buy')
   if (!amountEl) return
 
   amountEl.textContent = money(price.amount)
@@ -65,12 +65,24 @@ export function renderPrice(price, links) {
 
   if (!buyEl) return
   const href = links[price.amount]
-  if (href && buyEl.tagName === 'A') {
+  if (href) {
+    if (buyEl.tagName !== 'A') {
+      const link = document.createElement('a')
+      link.id = buyEl.id
+      link.setAttribute('data-ext-buy', '')
+      buyEl.replaceWith(link)
+      buyEl = link
+    }
+    buyEl.className = 'ext-btn-solid'
+    buyEl.removeAttribute('aria-disabled')
     buyEl.href = href
     buyEl.textContent = 'Get it for ' + money(price.amount) + ' ›'
-  } else if (buyEl.tagName === 'A') {
+  } else {
     // A price we have no Payment Link for must not keep the previous link:
     // that would charge a different amount than the one on screen.
+    buyEl.removeAttribute('href')
+    buyEl.setAttribute('aria-disabled', 'true')
+    buyEl.className = 'ext-btn-pending ext-btn-pending-primary'
     buyEl.textContent = 'Checkout opens at launch'
   }
 
@@ -113,7 +125,14 @@ export function renderCounter(price) {
   // disappears rather than turning into a "sold out" badge: the offer simply
   // ended, and announcing it is manufactured urgency for a price nobody can
   // still get.
-  if (price.launchRemaining === null || !price.launchOpen) return
+  if (price.launchRemaining === null || !price.launchOpen) {
+    wrap.setAttribute('data-empty', '')
+    document.getElementById('ext-scarcity-track').hidden = true
+    for (const id of ['ext-scarcity-label', 'ext-scarcity-left', 'ext-scarcity-claimed']) {
+      document.getElementById(id).textContent = ''
+    }
+    return
+  }
 
   const claimed = price.launchCap - price.launchRemaining
   document.getElementById('ext-scarcity-label').textContent =

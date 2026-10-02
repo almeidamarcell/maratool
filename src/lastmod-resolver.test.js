@@ -100,6 +100,31 @@ describe('isShallowRepo', () => {
 })
 
 describe('loadPageLastMod', () => {
+  test('preserves history through a committed web-tools move and dates later edits', () => {
+    const git = (args, date) => execFileSync('git', args, {
+      cwd: root, stdio: 'ignore',
+      env: { ...process.env, ...(date ? { GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date } : {}) },
+    })
+    git(['init', '-q'])
+    git(['config', 'user.email', 'test@example.com'])
+    git(['config', 'user.name', 'Test'])
+    git(['config', 'commit.gpgsign', 'false'])
+    write('src/pages/alpha.astro', 'Original alpha content\n')
+    write('src/pages/beta.astro', 'Original beta content\n')
+    git(['add', '-A'])
+    git(['commit', '-qm', 'original tools'], '2026-05-01T12:00:00Z')
+    mkdirSync(resolve(root, 'src/pages/web-tools'))
+    git(['mv', 'src/pages/alpha.astro', 'src/pages/web-tools/alpha.astro'])
+    git(['mv', 'src/pages/beta.astro', 'src/pages/web-tools/beta.astro'])
+    git(['commit', '-qm', 'move routes'], '2026-09-01T12:00:00Z')
+    write('src/pages/web-tools/beta.astro', 'Updated beta content\n')
+    git(['add', '-A'])
+    git(['commit', '-qm', 'edit beta'], '2026-09-20T12:00:00Z')
+    const dates = loadPageLastMod(root)
+    expect(dates.get('src/pages/web-tools/alpha.astro')).toBe('2026-05-01')
+    expect(dates.get('src/pages/web-tools/beta.astro')).toBe('2026-09-20')
+  })
+
   test('uses the committed snapshot when git history is unreadable', () => {
     write('src/pages/base64.astro', '')
     write('src/pages/jwt-decoder.astro', '')

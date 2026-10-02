@@ -23,6 +23,7 @@ const isTools = path === '/web-tools' || path.startsWith('/web-tools/')
 const initialPrice = resolvePrice(pricing, null, undefined).amount
 ---
 <header class="topbar">
+  {!isHome && (
   <button
     type="button"
     id="sidebar-menu-toggle"
@@ -37,6 +38,7 @@ const initialPrice = resolvePrice(pricing, null, undefined).amount
       <line x1="3" y1="18" x2="21" y2="18"/>
     </svg>
   </button>
+  )}
   <a
     href={isTools ? '/web-tools/' : '/'}
     class="topbar-logo"

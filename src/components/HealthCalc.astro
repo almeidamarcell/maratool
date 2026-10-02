@@ -81,7 +81,7 @@ const calcSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': ['MedicalRiskCalculator', 'WebApplication'],
   name: schemaName,
-  url: `https://maratool.com/${slug}`,
+  url: `https://maratool.com/web-tools/${slug}`,
   applicationCategory: 'HealthApplication',
   operatingSystem: 'Any',
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -125,7 +125,7 @@ const seo = {
       { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
       { '@type': 'ListItem', position: 2, name: 'Health', item: 'https://maratool.com/health' },
       { '@type': 'ListItem', position: 3, name: subcategory, item: `https://maratool.com/health/${subcategorySlug}` },
-      { '@type': 'ListItem', position: 4, name: schemaName, item: `https://maratool.com/${slug}` },
+      { '@type': 'ListItem', position: 4, name: schemaName, item: `https://maratool.com/web-tools/${slug}` },
     ],
   },
   faqSchema: {

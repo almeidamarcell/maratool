@@ -1,5 +1,12 @@
 # Design System — maratool
 
+> Current implementation (October 2026): v2 “Frame”, from the “Maratool new
+> design” handoff. Tokens are defined in `public/styles/maratool-ds.css`, loaded
+> last by `Base.astro`: Albert Sans, JetBrains Mono, white/stone surfaces,
+> green/lime actions and dotted borders. The extension home uses dark bands;
+> tool pages keep their functional layout. The original system below remains
+> as historical context and is superseded where these tokens differ.
+
 ## Product Context
 - **What this is:** Free, browser-based tools for developers, designers, writers, and clinicians (235 tools, growing — aim: huge compendium)
 - **Who it's for:** Two distinct audiences sharing one shell:

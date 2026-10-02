@@ -56,7 +56,7 @@ export default defineConfig({
       // Google not to index it is a contradiction GSC reports back as an error.
       filter(page) {
         if (new URL(page).pathname === '/extension/license/') return false
-        const slug = new URL(page).pathname.replace(/^\/(blog\/)?/, '').replace(/\/$/, '')
+        const slug = new URL(page).pathname.replace(/^\/(?:blog\/|web-tools\/)?/, '').replace(/\/$/, '')
         return !heldBackSlugs.has(slug)
       },
       serialize(item) {

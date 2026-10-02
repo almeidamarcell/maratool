@@ -52,10 +52,12 @@ async function stripeSignature(payload, secret, timestamp) {
   return `t=${timestamp},v1=${hex}`
 }
 
-function completedEvent(sessionId) {
+function completedEvent(sessionId, session = {}, event = {}) {
   return JSON.stringify({
     type: 'checkout.session.completed',
-    data: { object: { id: sessionId } },
+    livemode: true,
+    data: { object: { id: sessionId, mode: 'payment', payment_status: 'paid', metadata: { maratool_offer: 'extension_launch' }, ...session } },
+    ...event,
   })
 }
 
@@ -136,6 +138,31 @@ describe('/api/stripe-webhook', () => {
     await post(completedEvent('cs_1'))
     await post(completedEvent('cs_2'))
     expect(env.EXTENSION.store.get('launch:claimed')).toBe('2')
+  })
+
+  test.each([
+    [{ payment_status: 'unpaid' }, {}],
+    [{ metadata: {} }, {}],
+    [{ mode: 'subscription' }, {}],
+    [{}, { livemode: false }],
+  ])('does not count unpaid, unrelated, subscription or test purchases', async (session, event) => {
+    const res = await post(completedEvent('cs_other', session, event))
+    expect(res.status).toBe(200)
+    expect(env.EXTENSION.store.has('launch:claimed')).toBe(false)
+  })
+
+  test('delayed payments count only once they succeed', async () => {
+    await post(completedEvent('cs_delayed', { payment_status: 'unpaid' }))
+    await post(completedEvent('cs_delayed', {}, { type: 'checkout.session.async_payment_succeeded' }))
+    await post(completedEvent('cs_delayed'))
+    expect(env.EXTENSION.store.get('launch:claimed')).toBe('1')
+  })
+
+  test('a malformed counter does not create a receipt or invent a sale total', async () => {
+    env.EXTENSION.store.set('launch:claimed', 'broken')
+    expect((await post(completedEvent('cs_1'))).status).toBe(503)
+    expect(env.EXTENSION.store.has('stripe:session:cs_1')).toBe(false)
+    expect((await worker.fetch(req('/api/launch-count'), env)).status).toBe(503)
   })
 
   test('an unsigned request is refused', async () => {

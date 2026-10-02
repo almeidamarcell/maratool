@@ -44,5 +44,6 @@ BUILD_NOTES.md
 .superpowers/
 
 # wrangler dev/build detritus for the CRX download proxy
+.wrangler/
 worker-crx/.wrangler/
 worker-crx/node_modules/

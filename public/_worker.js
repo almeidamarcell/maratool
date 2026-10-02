@@ -61,9 +61,12 @@ function handleGeo(request) {
 async function handleLaunchCount(env) {
   if (!env.EXTENSION) return json({ error: "counter unavailable" }, { status: 503 });
   const raw = await env.EXTENSION.get(CLAIMED_KEY);
-  const claimed = Number.parseInt(raw ?? "0", 10);
+  const claimed = Number(raw ?? "0");
+  if (!Number.isSafeInteger(claimed) || claimed < 0) {
+    return json({ error: "counter unavailable" }, { status: 503 });
+  }
   return json(
-    { claimed: Number.isFinite(claimed) ? claimed : 0, cap: pricing.launch.cap },
+    { claimed, cap: pricing.launch.cap },
     { cache: "public, max-age=60" },
   );
 }
@@ -123,13 +126,14 @@ async function verifyStripeSignature(payload, header, secret) {
 /**
  * Count one completed checkout.
  *
- * Idempotent on the session id, because Stripe retries a delivery it did not
+ * Deduplicates sequential deliveries by session id, because Stripe retries a delivery it did not
  * get a 2xx for and keeps retrying for three days — without the receipt key
  * the counter would climb on retries alone.
  *
- * KV has no atomic increment, so a read-then-write can lose a write when two
- * checkouts complete in the same instant. At 300 copies that is an accepted
- * risk and it errs low, which is the safe direction for a scarcity counter.
+ * KV is eventually consistent and has no atomic increment: concurrent or
+ * cross-region deliveries can undercount OR double-count. This is a preview
+ * counter, not inventory enforcement. Checkout stays unconfigured until an
+ * atomic receipt/counter and a server-enforced launch cap are in place.
  */
 async function handleStripeWebhook(request, env) {
   if (!env.EXTENSION || !env.STRIPE_WEBHOOK_SECRET) {
@@ -151,20 +155,32 @@ async function handleStripeWebhook(request, env) {
     return json({ error: "bad payload" }, { status: 400 });
   }
 
-  if (event?.type !== "checkout.session.completed") {
+  if (!["checkout.session.completed", "checkout.session.async_payment_succeeded"].includes(event?.type)) {
     // Acknowledge anything else, or Stripe retries it forever.
     return json({ ignored: event?.type ?? null });
   }
 
-  const id = event?.data?.object?.id;
+  const session = event?.data?.object;
+  // Payment Links copy their metadata onto the Checkout Session. Count only
+  // paid, live, one-time launch purchases of this product. Completing a
+  // delayed-payment checkout is not yet a sale; its async success is.
+  if (event.livemode !== true || session?.mode !== "payment" ||
+      session?.payment_status !== "paid" ||
+      session?.metadata?.maratool_offer !== "extension_launch") {
+    return json({ ignored: "not a paid extension launch purchase" });
+  }
+  const id = session.id;
   const key = sessionKey(id);
   if (!key) return json({ error: "no session id" }, { status: 400 });
 
   const seen = await env.EXTENSION.get(key);
   if (!shouldCountSession(id, seen)) return json({ duplicate: true });
 
-  const claimed = Number.parseInt((await env.EXTENSION.get(CLAIMED_KEY)) ?? "0", 10);
-  const next = (Number.isFinite(claimed) ? claimed : 0) + 1;
+  const claimed = Number((await env.EXTENSION.get(CLAIMED_KEY)) ?? "0");
+  if (!Number.isSafeInteger(claimed) || claimed < 0) {
+    return json({ error: "counter unavailable" }, { status: 503 });
+  }
+  const next = claimed + 1;
 
   // Receipt first. If the second write fails Stripe retries, sees the receipt
   // and skips — the counter stays one short, which beats counting twice.

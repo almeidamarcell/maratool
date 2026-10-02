@@ -191,8 +191,26 @@ describe('the buy button never points at the wrong amount', () => {
   test('a price with no Payment Link does not keep the previous link', () => {
     // Band 3 resolves to a different amount. Reusing the launch link would
     // charge the buyer something other than the number on the screen.
+    render('US', { claimed: 0, cap: 300 }, { 19: 'https://buy.stripe.com/launch' })
     render('IN', { claimed: 0, cap: 300 }, { 19: 'https://buy.stripe.com/launch' })
     expect($('ext-buy').textContent).toBe('Checkout opens at launch')
+    expect($('ext-buy').hasAttribute('href')).toBe(false)
+    expect($('ext-buy').getAttribute('aria-disabled')).toBe('true')
+  })
+
+  test('a regional checkout can activate even if the initial launch checkout is missing', () => {
+    $('ext-buy').outerHTML = '<p id="ext-buy" data-ext-buy>Checkout opens at launch</p>'
+    render('IN', { claimed: 0, cap: 300 }, { 15: 'https://buy.stripe.com/regional' })
+    expect($('ext-buy').tagName).toBe('A')
+    expect($('ext-buy').getAttribute('href')).toBe('https://buy.stripe.com/regional')
+  })
+
+  test('an updated exhausted counter clears the previously displayed scarcity', () => {
+    render('US', { claimed: 217 })
+    render('US', { claimed: 300 })
+    expect($('ext-scarcity').hasAttribute('data-empty')).toBe(true)
+    expect($('ext-scarcity-left').textContent).toBe('')
+    expect($('ext-scarcity-track').hidden).toBe(true)
   })
 
   test('every [data-ext-price] on the page follows the resolved amount', () => {

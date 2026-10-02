@@ -54,7 +54,7 @@ export function resolvePrice(pricing, country, count) {
   const off = pricing.bands[band]?.off ?? 0;
   const regional = Math.round(pricing.list * (1 - off));
 
-  const claimed = count && typeof count.claimed === "number" ? count.claimed : null;
+  const claimed = Number.isSafeInteger(count?.claimed) && count.claimed >= 0 ? count.claimed : null;
   const launchRemaining = claimed === null ? null : Math.max(0, pricing.launch.cap - claimed);
   // Unknown count keeps the launch offer open. The alternative is quietly
   // charging the list price because an endpoint was down.

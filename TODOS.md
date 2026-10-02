@@ -8,11 +8,13 @@ Real open items, pulled from the README's "Contributing" section and open GitHub
 
 ## Extension storefront — before it can take money
 
-The storefront pages ship complete and are one config edit each away from live.
-Until these land, the pricing block says so on the page rather than rendering a
+The storefront ships as a preview. Payment activation needs the following
+configuration and backend work. Until these land, the pricing block says so on the page rather than rendering a
 button that goes nowhere.
 
 - **Stripe Payment Links.** `paymentLinks` in `src/data/extension.ts` is empty, so every buy button reads "Checkout opens at launch". Needs one link per price the bands and the launch cap can produce (currently $19, $49, $25, $15).
+- **Launch enforcement and atomic accounting (required before selling).** KV is eventually consistent, so concurrent webhook deliveries can lose increments or count a session twice. Replace the receipt/counter writes with an atomic store and enforce the shared 300-copy cap server-side, including already-open or shared Payment Links. The current UI counter does not deactivate a Stripe link. Keep `paymentLinks` empty until this is verified.
+- **Stripe webhook filtering.** Launch Payment Links must copy `metadata.maratool_offer=extension_launch` into Checkout Sessions, sell exactly one licence, and deliver both `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Only live, paid, one-time sessions with that marker count; test, unpaid and unrelated purchases are ignored.
 - **KV namespace + webhook secret.** `/api/launch-count` and `/api/stripe-webhook` in `public/_worker.js` need the `EXTENSION` KV binding and the `STRIPE_WEBHOOK_SECRET` secret. Without them the launch counter simply does not render — never a fake number.
 - **Store listings.** `storeLinks` is empty because the extension has not been submitted (see `docs/STORE-LISTING.md` in `almeidamarcell/maraplugin`, where the Tab Cleaner single-purpose question is still open). The free tier's button reads "Store listing in preparation" until a URL is pasted in.
 - **Licence re-send endpoint.** `RESEND_ENDPOINT` in `src/pages/extension/license.astro` is empty, so the form is disabled behind a `mailto:` fallback.

@@ -23,14 +23,15 @@ const loadDiscoveryCSS = scope !== 'tool'
 // Inject dateModified into the page schema if we can match this page's URL
 // to a known tool slug. Schema can opt out by setting dateModified themselves.
 const canonicalSlug = canonical.replace(/^https?:\/\/maratool\.com\//, '').replace(/\/$/, '')
-const inferredLastmod = lastmodBySlug[canonicalSlug]
+const toolSlug = canonicalSlug.replace(/^web-tools\//, '')
+const inferredLastmod = lastmodBySlug[toolSlug]
 
 // health-tools.css only styles HealthCalc/ScoreCalc pages. Loading it on the
 // other ~400 pages is a wasted request on every one of them.
 const loadHealthCSS =
   canonicalSlug === 'health' ||
   canonicalSlug.startsWith('health/') ||
-  tools.find(t => t.slug === canonicalSlug)?.category === 'Health'
+  tools.find(t => t.slug === toolSlug)?.category === 'Health'
 const enrichedSchema = (
   inferredLastmod && !('dateModified' in schema)
     ? { ...schema, dateModified: inferredLastmod }
@@ -54,7 +55,7 @@ function ogImageForCanonical(): string {
     return `https://maratool.com/og/${first}.png`
   }
   // Tool slug — look up category.
-  const tool = tools.find(t => t.slug === path)
+  const tool = tools.find(t => t.slug === toolSlug)
   if (tool) {
     const cat = tool.category.toLowerCase()
     if (VERTICAL_OG.includes(cat)) {

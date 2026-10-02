@@ -1,5 +1,20 @@
 # Extension storefront and product-first home — design
 
+> **Implementation status, 2026-10-02:** The current storefront uses the v2
+> “Frame” design handoff (Albert Sans, JetBrains Mono, green/lime and stone
+> neutrals), shared through `public/styles/maratool-ds.css`. Tool routes and
+> the browse directory now live under `/web-tools/`, with permanent redirects
+> from all previous tool paths; category hubs retain their existing URLs.
+> The pricing and refund copy use `src/data/extension.ts` (currently a 7-day
+> refund window). These changes supersede the original scope and visual rules below.
+>
+> Checkout remains disabled. Before accepting money, replace the KV receipt
+> and counter writes with an atomic store and enforce the launch inventory
+> server-side. The current counter cannot enforce a 300-copy cap or guarantee
+> idempotency across concurrent deliveries. The webhook filters for live,
+> paid, one-time launch sessions with `metadata.maratool_offer=extension_launch`
+> and handles delayed-payment success. See `TODOS.md` for the activation gates.
+
 > **Amendments, 2026-09-22 (after review of the first build):**
 >
 > - **D6 reversed.** The extension is called **maratool** — "maratool for

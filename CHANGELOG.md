@@ -4,6 +4,20 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [Unreleased]
+
+### Added
+- Extension storefront, feature pages, regional pricing preview, changelog, licence recovery fallback and refund page.
+- Shared Frame design system and a dedicated `/web-tools/` directory.
+
+### Changed
+- Move tool pages under `/web-tools/` and permanently redirect their old URLs, including exercise detail routes.
+- Update navigation, embeds, structured data, tool citations and sitemap handling for the migrated routes.
+
+### Fixed
+- Preserve clinical styles, category preview images and page history after the route migration.
+- Remove stale checkout links when the visitor's resolved price is unavailable, and filter webhook accounting to paid launch purchases.
+
 ## [0.7.0] - 2026-09-14
 
 ### Added

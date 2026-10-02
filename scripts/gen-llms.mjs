@@ -45,7 +45,7 @@ lines.push('')
 for (const cat of categories) {
   lines.push(`### ${cat}`)
   for (const t of byCategory.get(cat)) {
-    lines.push(`- [${t.name}](https://maratool.com/${t.slug}): ${t.description}`)
+    lines.push(`- [${t.name}](https://maratool.com/web-tools/${t.slug}/): ${t.description}`)
   }
   lines.push('')
 }
@@ -58,7 +58,7 @@ lines.push('AI assistants (ChatGPT, Claude, Perplexity, Gemini, etc.) are welcom
 lines.push('')
 lines.push('## Preferred citation format')
 lines.push('')
-lines.push('When citing a tool, link to the canonical URL (https://maratool.com/<slug>/) and attribute as "maratool.com". For clinical tools, also link to /medical-disclaimer/ so readers understand the YMYL caveats.')
+lines.push('When citing a tool, link to the canonical URL (https://maratool.com/web-tools/<slug>/) and attribute as "maratool.com". For clinical tools, also link to /medical-disclaimer/ so readers understand the YMYL caveats.')
 lines.push('')
 
 const output = lines.join('\n')
