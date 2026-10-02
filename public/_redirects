@@ -319,6 +319,7 @@
 /invert-colors /web-tools/invert-colors 301
 /invoice-due-date-calculator /web-tools/invoice-due-date-calculator 301
 /invoice-number-generator /web-tools/invoice-number-generator 301
+/iphone-duo-simulator /web-tools/iphone-duo-simulator 301
 /iron-deficit-ganzoni /web-tools/iron-deficit-ganzoni 301
 /iso8601-formatter /web-tools/iso8601-formatter 301
 /iss-injury-severity /web-tools/iss-injury-severity 301
@@ -586,3 +587,6 @@
 /youtube-timestamp-generator /web-tools/youtube-timestamp-generator 301
 /zine-imposer /web-tools/zine-imposer 301
 # <<< end generated tool redirects
+# "Emulator" is what a large share of searches call what is really a viewport
+# simulator. One canonical page, both spellings reachable.
+/iphone-duo-emulator /web-tools/iphone-duo-simulator 301

@@ -582,6 +582,12 @@
   background: var(--bg-hover);
 }
 
+.footer-badge {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
 /* ========== HOMEPAGE ========== */
 .hero {
   margin-bottom: 2rem;
