@@ -1,0 +1,120 @@
+# Program mode on the 12C: keying every kind of step, the step display,
+# navigation with SST/BST/GTO, clearing and a full program memory.
+pace 50
+key 42
+key 31    # f P/R: program mode, "00-"
+key 1     # 01 digit
+key 2     # 02 digit
+key 36    # ENTER
+key 40    # +
+key 30    # -
+key 20    # x
+key 10    # /
+key 44
+key 1     # STO 1
+key 44
+key 48
+key 2     # STO .2
+key 44
+key 40
+key 3     # STO+ 3
+key 44
+key 30
+key 4     # STO- 4
+key 44
+key 20
+key 5     # STO x 5
+key 44
+key 10
+key 6     # STO / 6
+key 45
+key 7     # RCL 7
+key 45
+key 48
+key 8     # RCL .8
+key 42
+key 4     # FIX 4
+key 42
+key 48    # f . (scientific)
+key 43
+key 34    # x<=y
+key 43
+key 35    # x=0
+key 43
+key 31    # PSE
+key 43
+key 36    # LSTx
+key 43
+key 21    # sqrt
+key 44
+key 26    # STO EEX
+key 45
+key 43
+key 11    # RCL g n
+key 43
+key 33
+key 0
+key 3     # GTO 03
+key 31    # R/S
+key 42
+key 49    # f with no function: the plain key is stored
+key 44
+key 40
+key 48    # STO + . : the point is stored
+key 42
+key 36    # CLEAR PREFIX can't be programmed: nothing stored
+key 43
+key 30    # g - (backspace) can't be programmed
+key 41    # ON can't be programmed
+key 42
+key 35    # CLEAR REG can't be programmed
+key 43
+key 33
+key 1
+key 40    # one GTO digit, then +: GTO abandoned, + stored
+key 43
+key 9     # MEM in program mode
+key 7     # dismisses
+key 32    # SST
+key 32
+key 43
+key 32    # BST
+key 98    # backspace is BST in program mode
+key 98
+key 43
+key 33
+key 48
+key 0
+key 2     # GTO . 02: move to step 02
+key 32
+key 43
+key 33
+key 48
+key 9
+key 9     # GTO . 99
+key 32    # SST wraps 99 -> 00
+key 32
+key 43
+key 32    # BST
+key 43
+key 32    # BST wraps 00 -> 99
+key 43
+key 33
+key 48
+key 9
+key 7     # GTO . 97
+key 5     # step 98
+key 6     # step 99
+key 7     # no room: error, pointer back to 00
+key 8     # dismisses the error
+key 32
+key 32
+key 42
+key 33    # f R-down: clear the program
+key 32
+key 3
+key 42
+key 31    # f P/R: back to run mode
+key 32    # SST in run mode on the cleared program
+key 1     # next key finishes the step
+wait 200

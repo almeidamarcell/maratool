@@ -14,6 +14,10 @@
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
+# The HP calculator app's Vite bundles (JS, CSS, WebAssembly) are content-hashed too
+/hp-calculators/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # CSS is versioned by content hash (?v=…) in the page <link> tags, so a long
 # cache is safe: a changed file gets a new URL and busts the edge cache.
 /styles/*

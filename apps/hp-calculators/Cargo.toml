@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/rpn-core", "crates/rpn-wasm"]
+
+[workspace.package]
+edition = "2024"
+license = "UNLICENSED"
+publish = false
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1

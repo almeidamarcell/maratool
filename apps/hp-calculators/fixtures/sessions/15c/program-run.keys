@@ -1,0 +1,184 @@
+# Running programs on the 15C: subroutines and the return stack, its depth
+# limit, a missing label, ISG/DSE loops, flags, x tests and TEST n, PSE,
+# stopping with a key, resuming with R/S, and running off the end.
+pace 50
+key 43
+key 31    # g P/R
+key 42
+key 21
+key 11    # 001 LBL A
+key 32
+key 1     # 002 GSB 1
+key 3     # 003 3
+key 43
+key 32    # 004 RTN
+key 42
+key 21
+key 1     # 005 LBL 1
+key 2     # 006 2
+key 43
+key 32    # 007 RTN
+key 42
+key 21
+key 2     # 008 LBL 2
+key 1     # 009 1
+key 40    # 010 +
+key 32
+key 2     # 011 GSB 2 (recursive)
+key 42
+key 21
+key 12    # 012 LBL B
+key 22
+key 7     # 013 GTO 7 (no such label)
+key 42
+key 21
+key 13    # 014 LBL C
+key 42
+key 6
+key 0     # 015 ISG 0
+key 22
+key 13    # 016 GTO C
+key 45
+key 0     # 017 RCL 0
+key 43
+key 32    # 018 RTN
+key 42
+key 21
+key 14    # 019 LBL D
+key 42
+key 31    # 020 PSE
+key 42
+key 5
+key 1     # 021 DSE 1
+key 22
+key 14    # 022 GTO D
+key 43
+key 32    # 023 RTN
+key 42
+key 21
+key 3     # 024 LBL 3
+key 32
+key 15    # 025 GSB E
+key 31    # 026 R/S
+key 8     # 027 8
+key 43
+key 32    # 028 RTN
+key 42
+key 21
+key 15    # 029 LBL E
+key 43
+key 4
+key 1     # 030 SF 1
+key 43
+key 6
+key 1     # 031 F? 1 (true)
+key 1     # 032 1
+key 43
+key 5
+key 1     # 033 CF 1
+key 43
+key 6
+key 1     # 034 F? 1 (false: skips)
+key 2     # 035 2
+key 36    # 036 ENTER
+key 43
+key 30
+key 5     # 037 TEST 5 x=y (true)
+key 3     # 038 3
+key 43
+key 10    # 039 x<=y (false: skips)
+key 4     # 040 4
+key 43
+key 30
+key 1     # 041 TEST 1 x>0 (true)
+key 43
+key 20    # 042 x=0 (false: skips)
+key 5     # 043 5
+key 43
+key 30
+key 2     # 044 TEST 2 x<0 (false: skips)
+key 6     # 045 6
+key 7     # 046 7 (last line: running off the end returns)
+key 43
+key 31    # g P/R: run mode
+wait 50
+pace 0
+# Each run is observed early (one step at most, 80 ms per step) and again
+# once it has finished.
+key 42
+key 11    # f A: GSB A
+wait 30
+wait 70
+wait 1000
+key 35    # backspace clears x
+wait 50
+key 32
+key 2     # GSB 2: recursion until the return stack is full
+wait 30
+wait 70
+wait 4000 # Error 5
+key 1     # clears the error
+wait 50
+key 42
+key 12    # f B: GTO 7 inside the program, Error 4
+wait 30
+wait 1000
+key 1
+wait 50
+key 1
+key 48
+key 0
+key 0
+key 5
+key 44
+key 0     # R0 = 1.005
+wait 50
+key 42
+key 13    # f C: ISG loop
+wait 30
+wait 220
+key 9     # a key stops it (swallowed)
+key 31    # R/S at the same instant waits for the flicker, then resumes
+wait 2000
+key 2
+key 44
+key 1     # R1 = 2
+wait 50
+key 42
+key 14    # f D: PSE and DSE loop
+wait 30
+wait 70
+wait 600
+key 5     # pressed during the pause: buffered, stops the program after it
+wait 1500
+key 31    # R/S resumes
+wait 30
+wait 4000
+key 32
+key 3     # GSB 3: E runs off the end and returns, then R/S
+wait 30
+wait 70
+wait 3000
+key 31    # R/S resumes after the stop
+wait 30
+wait 1000
+key 22
+key 11    # GTO A in run mode
+wait 50
+key 21    # SST: Press
+wait 50
+key 1     # runs line 001
+wait 200
+key 21
+wait 50
+key 1     # runs line 002 (GSB 1)
+wait 200
+key 31    # R/S continues with the return stack
+wait 30
+wait 1000
+key 43
+key 32    # RTN typed in run mode: line 000
+wait 50
+key 31    # R/S from line 000 runs from line 001
+wait 30
+wait 1000

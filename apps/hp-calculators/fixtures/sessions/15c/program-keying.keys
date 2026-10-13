@@ -1,0 +1,185 @@
+# Program mode on the 15C: labels, steps with prefixes, the line display,
+# inserting in the middle, deleting lines, navigation and clearing.
+pace 50
+key 43
+key 31    # g P/R: program mode, "000-"
+key 42
+key 21
+key 11    # LBL A
+key 42
+key 21
+key 15    # LBL E
+key 42
+key 21
+key 3     # LBL 3
+key 42
+key 21
+key 48
+key 7     # LBL .7
+key 1     # digit
+key 48    # point
+key 5
+key 26    # EEX
+key 16    # CHS
+key 36    # ENTER
+key 40    # +
+key 44
+key 1     # STO 1
+key 44
+key 48
+key 3     # STO .3
+key 44
+key 40
+key 2     # STO + 2
+key 44
+key 24    # STO (i)
+key 44
+key 25    # STO I
+key 44
+key 11    # STO A (matrix element, user off)
+key 45
+key 2     # RCL 2
+key 45
+key 48
+key 9     # RCL .9
+key 45
+key 30
+key 4     # RCL - 4
+key 45
+key 24    # RCL (i)
+key 22
+key 12    # GTO B
+key 22
+key 4     # GTO 4
+key 22
+key 48
+key 1     # GTO .1
+key 22
+key 25    # GTO I
+key 32
+key 13    # GSB C
+key 32
+key 6     # GSB 6
+key 32
+key 48
+key 2     # GSB .2
+key 42
+key 14    # f D: GSB D
+key 42
+key 7
+key 4     # FIX 4
+key 42
+key 8
+key 2     # SCI 2
+key 42
+key 9
+key 3     # ENG 3
+key 42
+key 7
+key 25    # FIX I
+key 43
+key 10    # x<=y
+key 43
+key 20    # x=0
+key 43
+key 30
+key 0     # TEST 0
+key 43
+key 30
+key 9     # TEST 9
+key 43
+key 4
+key 1     # SF 1
+key 43
+key 5
+key 8     # CF 8
+key 43
+key 6
+key 9     # F? 9
+key 43
+key 4
+key 25    # SF I
+key 42
+key 6
+key 1     # ISG 1
+key 42
+key 6
+key 48
+key 2     # ISG .2
+key 42
+key 5
+key 25    # DSE I
+key 42
+key 5
+key 24    # DSE (i)
+key 43
+key 32    # RTN
+key 42
+key 31    # PSE
+key 31    # R/S
+key 43
+key 11    # x squared
+key 42
+key 22
+key 23    # HYP SIN
+key 42
+key 35    # CLEAR PREFIX can't be programmed
+key 41    # ON can't be programmed
+key 43
+key 21    # BST
+key 21    # SST
+key 21    # SST past the last line wraps to 000
+key 21
+key 43
+key 21    # BST
+key 43
+key 21    # BST from 000 wraps to the last line
+key 22
+key 16
+key 0
+key 0
+key 5     # GTO CHS 005
+key 7     # inserted after line 005
+key 8
+key 35    # backspace deletes the current line
+key 35
+key 22
+key 16
+key 4
+key 9
+key 9     # GTO CHS 499: beyond the program, error
+key 1     # dismisses
+key 22
+key 16
+key 0
+key 0
+key 0     # GTO CHS 000
+key 35    # backspace on line 000
+key 42
+key 21
+key 22    # LBL followed by a non-label key
+key 22
+key 33    # GTO followed by a non-label key
+key 32
+key 34    # GSB followed by a non-label key
+key 42
+key 45    # USER on
+key 44
+key 11    # STO A with USER on
+key 11    # A with USER on: GSB A
+key 42
+key 11    # f A with USER on: square root
+key 42
+key 45    # USER off
+key 43
+key 45    # MEM
+key 1
+key 43
+key 31    # g P/R: run mode keeps the line pointer
+key 43
+key 31    # g P/R again
+key 42
+key 33    # f CLEAR PRGM in program mode: everything erased
+key 21
+key 43
+key 31

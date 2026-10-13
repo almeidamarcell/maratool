@@ -4,6 +4,15 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.8.0] - 2026-10-13
+
+### Added
+- HP 12C calculator (`/hp-12c-calculator`): the full financial keyboard in the browser, with RPN, time value of money, NPV and IRR, amortization, bonds, depreciation, dates, statistics and programs, plus a live stack and financial-register panel and a paper tape
+- HP 15C calculator (`/hp-15c-calculator`): the full scientific keyboard, with complex numbers, matrices, SOLVE, numeric integration, statistics and programs
+- Both keep continuous memory in the browser, save and load memory files, map the computer keyboard to every key, and open a program editor window
+- The calculator app lives in `apps/hp-calculators` (Rust engine compiled to WebAssembly, React page), restyled to the maratool palette; `npm run build:hp-calculators` rebuilds it into `public/hp-calculators/`
+- Guide posts at `/blog/hp-12c-calculator` and `/blog/hp-15c-calculator`
+
 ## [0.7.0] - 2026-09-14
 
 ### Added

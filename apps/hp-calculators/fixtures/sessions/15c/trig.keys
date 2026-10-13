@@ -1,0 +1,355 @@
+# Trigonometry on the 15C: SIN, COS, TAN and their inverses in DEG, RAD and
+# GRD at special angles, multiples, huge and tiny arguments; out-of-range
+# inverses (Error 0); hyperbolics and their inverses (HYP, HYP-1) with
+# domain errors and overflow; pi.
+pace 50
+key 42
+key 7
+key 9    # f 7 9 — FIX 9
+# DEG
+key 0
+key 23    # 0 SIN
+key 0
+key 24    # 0 COS
+key 0
+key 25    # 0 TAN
+key 3
+key 0
+key 23    # 30 SIN
+key 3
+key 0
+key 24    # 30 COS
+key 3
+key 0
+key 25    # 30 TAN
+key 4
+key 5
+key 23    # 45 SIN
+key 4
+key 5
+key 25    # 45 TAN
+key 6
+key 0
+key 24    # 60 COS
+key 9
+key 0
+key 23    # 90 SIN
+key 9
+key 0
+key 24    # 90 COS
+key 9
+key 0
+key 25    # 90 TAN — overflow: clamped, blinks
+key 35    # BSP — clears the overflow flag
+key 1
+key 8
+key 0
+key 23    # 180 SIN
+key 1
+key 8
+key 0
+key 24    # 180 COS
+key 1
+key 8
+key 0
+key 25    # 180 TAN
+key 2
+key 7
+key 0
+key 23    # 270 SIN
+key 2
+key 7
+key 0
+key 24    # 270 COS
+key 2
+key 7
+key 0
+key 25    # 270 TAN
+key 35    # BSP
+key 3
+key 6
+key 0
+key 23    # 360 SIN
+key 3
+key 6
+key 0
+key 24    # 360 COS
+key 7
+key 2
+key 0
+key 25    # 720 TAN
+key 3
+key 0
+key 16
+key 23    # 30 CHS SIN
+key 4
+key 5
+key 16
+key 25    # 45 CHS TAN
+key 1
+key 26
+key 2
+key 0
+key 23    # 1 EEX 20 SIN
+key 1
+key 26
+key 2
+key 0
+key 24    # 1 EEX 20 COS
+key 1
+key 26
+key 2
+key 0
+key 25    # 1 EEX 20 TAN
+key 1
+key 26
+key 2
+key 0
+key 16
+key 23    # 1 EEX 20 CHS SIN
+key 1
+key 26
+key 2
+key 0
+key 16
+key 24    # 1 EEX 20 CHS COS
+key 1
+key 2
+key 3
+key 4
+key 5
+key 6
+key 7
+key 8
+key 9
+key 23    # 123456789 SIN
+key 48
+key 5
+key 43
+key 23    # .5 g SIN
+key 48
+key 5
+key 43
+key 24    # .5 g COS
+key 1
+key 43
+key 25    # 1 g TAN
+key 1
+key 43
+key 23    # 1 g SIN
+key 1
+key 16
+key 43
+key 24    # 1 CHS g COS
+key 2
+key 43
+key 23    # 2 g SIN — Error 0
+key 35    # BSP
+key 2
+key 16
+key 43
+key 24    # 2 CHS g COS — Error 0
+key 35    # BSP
+key 1
+key 26
+key 5
+key 0
+key 43
+key 25    # 1 EEX 50 g TAN
+key 42
+key 7
+key 4    # f 7 4 — FIX 4
+# RAD
+key 43
+key 8    # g 8
+key 43
+key 26    # g EEX — pi
+key 23    # SIN
+key 43
+key 26
+key 24    # g EEX COS
+key 43
+key 26
+key 25    # g EEX TAN
+key 43
+key 26
+key 2
+key 10
+key 23    # g EEX 2 DIV SIN
+key 43
+key 26
+key 2
+key 10
+key 24    # g EEX 2 DIV COS
+key 43
+key 26
+key 2
+key 10
+key 25    # g EEX 2 DIV TAN
+key 35    # BSP
+key 43
+key 26
+key 6
+key 10
+key 23    # g EEX 6 DIV SIN
+key 1
+key 26
+key 1
+key 0
+key 23    # 1 EEX 10 SIN
+key 1
+key 26
+key 2
+key 0
+key 16
+key 25    # 1 EEX 20 CHS TAN
+key 48
+key 5
+key 43
+key 23    # .5 g SIN
+key 48
+key 5
+key 43
+key 24    # .5 g COS
+key 1
+key 43
+key 25    # 1 g TAN
+# GRD
+key 43
+key 9    # g 9
+key 5
+key 0
+key 23    # 50 SIN
+key 5
+key 0
+key 25    # 50 TAN
+key 1
+key 0
+key 0
+key 23    # 100 SIN
+key 1
+key 0
+key 0
+key 24    # 100 COS
+key 1
+key 0
+key 0
+key 25    # 100 TAN
+key 35    # BSP
+key 2
+key 0
+key 0
+key 24    # 200 COS
+key 3
+key 0
+key 0
+key 23    # 300 SIN
+key 4
+key 0
+key 0
+key 23    # 400 SIN
+key 1
+key 0
+key 0
+key 16
+key 24    # 100 CHS COS
+key 48
+key 5
+key 43
+key 23    # .5 g SIN
+key 1
+key 43
+key 25    # 1 g TAN
+key 1
+key 43
+key 24    # 1 g COS
+# hyperbolics (angle mode does not matter)
+key 43
+key 7    # g 7
+key 1
+key 42
+key 22
+key 23    # 1 f GTO SIN
+key 1
+key 42
+key 22
+key 24    # 1 f GTO COS
+key 1
+key 42
+key 22
+key 25    # 1 f GTO TAN
+key 0
+key 42
+key 22
+key 23    # 0 f GTO SIN
+key 48
+key 5
+key 16
+key 42
+key 22
+key 25    # .5 CHS f GTO TAN
+key 2
+key 0
+key 42
+key 22
+key 25    # 20 f GTO TAN
+key 1
+key 43
+key 22
+key 23    # 1 g GTO SIN
+key 1
+key 43
+key 22
+key 24    # 1 g GTO COS
+key 48
+key 5
+key 43
+key 22
+key 25    # .5 g GTO TAN
+key 2
+key 43
+key 22
+key 24    # 2 g GTO COS
+key 48
+key 5
+key 43
+key 22
+key 24    # .5 g GTO COS — Error 0
+key 35    # BSP
+key 1
+key 43
+key 22
+key 25    # 1 g GTO TAN — Error 0
+key 35    # BSP
+key 2
+key 43
+key 22
+key 25    # 2 g GTO TAN — Error 0
+key 35    # BSP
+key 1
+key 0
+key 0
+key 0
+key 42
+key 22
+key 23    # 1000 f GTO SIN — overflow: clamped, blinks
+key 43
+key 5
+key 9    # g 5 9 — CF 9 shows X again, which sets it again
+key 35    # BSP
+key 1
+key 0
+key 0
+key 0
+key 16
+key 42
+key 22
+key 24    # 1000 CHS f GTO COS
+key 35    # BSP
+key 43
+key 26    # g EEX
+key 42
+key 7
+key 9    # f 7 9
+key 43
+key 26    # g EEX

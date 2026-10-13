@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro'
+import Layout from '../components/Layout.astro'
+import ToolShell from '../components/ToolShell.astro'
+
+const seo = {
+  title: 'HP 12C Calculator Online — RPN Financial Calculator | maratool',
+  description: 'Use the HP 12C financial calculator online for free. RPN keys, TVM, NPV, IRR, amortization, bonds, dates and programs, with a live stack and a paper tape.',
+  canonical: 'https://maratool.com/hp-12c-calculator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'HP 12C Calculator Online',
+    url: 'https://maratool.com/hp-12c-calculator',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Use the HP 12C financial calculator online for free. RPN keys, TVM, NPV, IRR, amortization, bonds, dates and programs, with a live stack and a paper tape.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Finance', item: 'https://maratool.com/finance' },
+      { '@type': 'ListItem', position: 3, name: 'Investment', item: 'https://maratool.com/finance/investment' },
+      { '@type': 'ListItem', position: 4, name: 'HP 12C Calculator Online', item: 'https://maratool.com/hp-12c-calculator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How do I calculate a loan payment on the HP 12C?', acceptedAnswer: { '@type': 'Answer', text: 'Clear the financial registers with f FIN, then key the term into n, the periodic rate into i and the loan amount into PV, and press PMT. For a 30-year mortgage at 6% a year, enter 360 n, 0.5 i, 250000 PV, then PMT shows -1,498.88. The sign is negative because the payment is money leaving your pocket.' } },
+      { '@type': 'Question', name: 'Why does the HP 12C have no equals key?', acceptedAnswer: { '@type': 'Answer', text: 'It uses RPN (Reverse Polish Notation). You key the first number, press ENTER, key the second number and then the operation, so 5 ENTER 3 + gives 8. Intermediate results stay on a four-level stack (X, Y, Z, T) and you never need parentheses. The stack panel next to the calculator shows all four levels as you go.' } },
+      { '@type': 'Question', name: 'Can I use my computer keyboard?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Click the calculator once to give it focus, then type digits, + - * /, Enter for ENTER, f and g for the shift keys, and n, i, P, M, V for n, i, PV, PMT and FV. Open Keyboard Shortcuts under the calculator for the full map of every key.' } },
+      { '@type': 'Question', name: 'Are my registers and programs kept when I close the page?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Like the real continuous-memory 12C, the stack, the storage and financial registers, the settings and any program you keyed in are saved in your browser and come back the next time you open the page. Save memory downloads them as a file you can load on another computer.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Click the calculator, then press its keys or type on your keyboard.',
+  'Key a number, press ENTER, key the next number and press an operation or a financial key.',
+  'Read the result on the display, with the stack and the paper tape alongside.',
+]
+
+const faq = [
+  { q: 'How do I calculate a loan payment on the HP 12C?', a: 'Clear the financial registers with f FIN, then key the term into n, the periodic rate into i and the loan amount into PV, and press PMT. For a 30-year mortgage at 6% a year, enter 360 n, 0.5 i, 250000 PV, then PMT shows -1,498.88. The sign is negative because the payment is money leaving your pocket.' },
+  { q: 'Why does the HP 12C have no equals key?', a: 'It uses RPN (Reverse Polish Notation). You key the first number, press ENTER, key the second number and then the operation, so 5 ENTER 3 + gives 8. Intermediate results stay on a four-level stack (X, Y, Z, T) and you never need parentheses. The stack panel next to the calculator shows all four levels as you go.' },
+  { q: 'Can I use my computer keyboard?', a: 'Yes. Click the calculator once to give it focus, then type digits, + - * /, Enter for ENTER, f and g for the shift keys, and n, i, P, M, V for n, i, PV, PMT and FV. Open Keyboard Shortcuts under the calculator for the full map of every key.' },
+  { q: 'Are my registers and programs kept when I close the page?', a: 'Yes. Like the real continuous-memory 12C, the stack, the storage and financial registers, the settings and any program you keyed in are saved in your browser and come back the next time you open the page. Save memory downloads them as a file you can load on another computer.' },
+]
+
+const relatedTools = [
+  { slug: 'hp-15c-calculator', name: 'HP 15C Calculator Online' },
+  { slug: 'loan-calculator', name: 'Loan Calculator' },
+  { slug: 'compound-interest-calculator', name: 'Compound Interest Calculator' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Finance', href: '/finance/' },
+  { label: 'Investment', href: '/finance/investment/' },
+  { label: 'HP 12C Calculator Online' },
+]
+
+const whatIs = 'The HP 12C is the RPN financial calculator HP has sold since 1981, still the standard in banking, real estate and finance courses. This HP 12C calculator online runs the full keyboard in your browser: time value of money (n, i, PV, PMT, FV), NPV and IRR on uneven cash flows, amortization, bond price and yield, depreciation, date arithmetic, statistics and keystroke programs. A side panel shows the four-level stack and the financial registers, and a paper tape logs every result.'
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="hp-12c-calculator" name="HP 12C Calculator Online" description="The HP 12C financial calculator in your browser, every key working. Click it or type on your keyboard, and watch the RPN stack, the financial registers and a paper tape update as you go." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs} whatIs={whatIs}>
+      <div class="tool-container hp-calc" style="min-height:760px">
+        <iframe
+          id="hp-calc-frame"
+          class="hp-calc-frame"
+          src="/hp-calculators/hp12c/"
+          title="HP 12C financial calculator"
+          height="760"
+        ></iframe>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .hp-calc-frame {
+    display: block;
+    width: 100%;
+    height: 760px;
+    border: 0;
+    background: transparent;
+    color-scheme: light;
+  }
+</style>
+
+<script src="../tools/hp-calculator-frame.js"></script>

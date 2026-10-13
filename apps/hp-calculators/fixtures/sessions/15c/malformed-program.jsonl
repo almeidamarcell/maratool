@@ -1,0 +1,1201 @@
+{"model":"15c","session":"malformed-program","timezone":"UTC","settle_ms":100,"math":{"log":[["3fe5555555555555","bfd9f323ecbf984d"],["3ff0000000000000","0000000000000000"],["401c000000000000","3fff2272ae325a57"],["4024000000000000","40026bb1bbb55516"]],"exp":[],"pow":[["4024000000000000,0000000000000000","3ff0000000000000"],["4024000000000000,bff0000000000000","3fb999999999999a"]],"sin":[],"cos":[],"atan2":[]}}
+{"cmd":"load malformed_00.txt","set":{"display.text":" 0.00","display.segments":[0,247,119,119,0,0,0,0,0,0,0],"display.blink":false,"ann.prefix":"","ann.prgm":"","ann.user":"","ann.angle":"","ann.complex":"","error":null,"stack.x":0.6666666666666666,"stack.y":0,"stack.z":0,"stack.t":0,"stack.lastx":3,"regs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"reg_i":0,"program":["99.99","31"],"program.line":0,"mode.program":"run","mode.notation":"sci","mode.digits":3,"mode.separator":"point","mode.fast":false,"mode.angle":"deg","mode.user":false,"mode.complex":false,"flags":[false,false,false,false,false,false,false,false,false,false],"random_seed":0,"matrix.A.dims":[0,0],"matrix.A.values":[],"matrix.B.dims":[0,0],"matrix.B.values":[],"matrix.C.dims":[0,0],"matrix.C.values":[],"matrix.D.dims":[0,0],"matrix.D.values":[],"matrix.E.dims":[0,0],"matrix.E.values":[],"matrix.result":"A"}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-99.99","display.segments":[119,119,36,8,111,239,111,111,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-99.99","display.segments":[119,119,36,8,111,239,111,111,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_01.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-","display.segments":[119,119,36,8,0,0,0,0,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-","display.segments":[119,119,36,8,0,0,0,0,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_02.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["43.33.999","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-43.33.999","display.segments":[119,119,36,8,46,237,109,237,111,111,111],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-43.33.999","display.segments":[119,119,36,8,46,237,109,237,111,111,111],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","stack.y":0,"stack.z":0.6666666666666666,"program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","stack.z":0,"stack.t":0.6666666666666666,"program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_03.txt","set":{"stack.x":0.6666666666666666,"stack.t":0,"program":["7","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-7","display.segments":[119,119,36,8,37,0,0,0,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-7","display.segments":[119,119,36,8,37,0,0,0,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"display.text":" 7.000    00","display.segments":[0,165,119,119,119,0,0,0,0,119,119],"ann.prgm":"","stack.x":7,"stack.y":0,"stack.z":0.6666666666666666,"program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","stack.y":7,"stack.z":0,"stack.t":0.6666666666666666,"program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_04.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"stack.t":0,"program":["36","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-36","display.segments":[119,119,36,8,109,123,0,0,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-36","display.segments":[119,119,36,8,109,123,0,0,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","stack.y":0,"stack.z":0.6666666666666666,"program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","stack.z":0,"stack.t":0.6666666666666666,"program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_05.txt","set":{"stack.x":0.6666666666666666,"stack.t":0,"program":["45.99","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-45.99","display.segments":[119,119,36,8,46,235,111,111,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-45.99","display.segments":[119,119,36,8,46,235,111,111,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_06.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["44.40.42","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-44.40.42","display.segments":[119,119,36,8,46,174,46,247,46,93,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-44.40.42","display.segments":[119,119,36,8,46,174,46,247,46,93,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_07.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","display.segments":[119,119,36,8,119,119,119,119,119,119,119],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","display.segments":[119,119,36,8,119,119,119,119,119,119,119],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","stack.y":0,"stack.z":0.6666666666666666,"program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","stack.z":0,"stack.t":0.6666666666666666,"program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_08.txt","set":{"stack.x":0.6666666666666666,"stack.t":0,"program":["x.y.z","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-x.y.z","display.segments":[119,119,36,8,128,128,0,0,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-x.y.z","display.segments":[119,119,36,8,128,128,0,0,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_09.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":[".","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-.","display.segments":[119,119,36,136,0,0,0,0,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-.","display.segments":[119,119,36,136,0,0,0,0,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_10.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["..","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-..","display.segments":[119,119,36,136,0,0,0,0,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-..","display.segments":[119,119,36,136,0,0,0,0,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_11.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["-1","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001--1","display.segments":[119,119,36,8,8,36,0,0,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001--1","display.segments":[119,119,36,8,8,36,0,0,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_12.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["1e400","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-1e400","display.segments":[119,119,36,8,36,91,46,119,119,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-1e400","display.segments":[119,119,36,8,36,91,46,119,119,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"display.text":" 1.000    00","display.segments":[0,164,119,119,119,0,0,0,0,119,119],"ann.prgm":"","stack.x":1,"stack.y":0,"stack.z":0.6666666666666666,"program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","stack.y":1,"stack.z":0,"stack.t":0.6666666666666666,"program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_13.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"stack.t":0,"program":["42.21.","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-42.21.","display.segments":[119,119,36,8,46,221,93,164,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-42.21.","display.segments":[119,119,36,8,46,221,93,164,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_14.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["32.99","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-32.99","display.segments":[119,119,36,8,109,221,111,111,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-32.99","display.segments":[119,119,36,8,109,221,111,111,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"display.text":"ERROR 4","display.segments":[91,24,24,120,24,0,46,0,0,0,0],"ann.prgm":"","error":4,"mode.program":"run"}}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"error":null}}
+{"cmd":"wait 50","set":{"display.segments":[0,247,119,119,119,0,0,0,0,119,119]}}
+{"cmd":"wait 300"}
+{"cmd":"load malformed_15.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["22.16","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-22.16","display.segments":[119,119,36,8,93,221,36,123,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-22.16","display.segments":[119,119,36,8,93,221,36,123,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"display.text":"ERROR 4","display.segments":[91,24,24,120,24,0,46,0,0,0,0],"ann.prgm":"","error":4,"mode.program":"run"}}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"error":null}}
+{"cmd":"wait 50","set":{"display.segments":[0,247,119,119,119,0,0,0,0,119,119]}}
+{"cmd":"wait 300"}
+{"cmd":"load malformed_16.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["45.48.99","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-45.48.99","display.segments":[119,119,36,8,46,235,46,255,111,111,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-45.48.99","display.segments":[119,119,36,8,46,235,46,255,111,111,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_17.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["44.40.-5","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-44.40.-5","display.segments":[119,119,36,8,46,174,46,247,8,107,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-44.40.-5","display.segments":[119,119,36,8,46,174,46,247,8,107,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_18.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["31.31.31.31","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-31.31.31.31","display.segments":[119,119,36,8,109,164,109,164,109,164,109],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-31.31.31.31","display.segments":[119,119,36,8,109,164,109,164,109,164,109],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_19.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["NaN","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-NaN","display.segments":[119,119,36,8,0,63,0,0,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-NaN","display.segments":[119,119,36,8,0,63,0,0,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_20.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["Infinity","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-Infinity","display.segments":[119,119,36,8,0,7,27,2,7,2,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-Infinity","display.segments":[119,119,36,8,0,7,27,2,7,2,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_21.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["😀","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-😀","display.segments":[119,119,36,8,0,0,0,0,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-😀","display.segments":[119,119,36,8,0,0,0,0,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"ann.prgm":"RUN 01","program.line":1,"mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300","set":{"ann.prgm":"","program.line":0,"mode.program":"run"}}
+{"cmd":"load malformed_22.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["22.99","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":""}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-22.99","display.segments":[119,119,36,8,93,221,111,111,0,0,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-22.99","display.segments":[119,119,36,8,93,221,111,111,0,0,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"display.text":"ERROR 4","display.segments":[91,24,24,120,24,0,46,0,0,0,0],"ann.prgm":"","error":4,"mode.program":"run"}}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"error":null}}
+{"cmd":"wait 50","set":{"display.segments":[0,247,119,119,119,0,0,0,0,119,119]}}
+{"cmd":"wait 300"}
+{"cmd":"load malformed_23.txt","set":{"stack.x":0.6666666666666666,"stack.y":0,"program":["32.11.11","31"]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":"000-","display.segments":[119,119,119,8,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"PRGM","mode.program":"program"}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-32.11.11","display.segments":[119,119,36,8,109,221,36,164,36,36,0],"program.line":1}}
+{"cmd":"wait 50"}
+{"cmd":"key 43","set":{"ann.prefix":"g"}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 22","set":{"ann.prefix":"GTO"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"ann.prefix":"GTO★"}}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0"}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"ann.prefix":"","program.line":0}}
+{"cmd":"wait 50"}
+{"cmd":"key 21","set":{"display.text":"001-32.11.11","display.segments":[119,119,36,8,109,221,36,164,36,36,0],"ann.prefix":"Press","program.line":1,"mode.program":"step-pending"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 300"}
+{"cmd":"key 22","set":{"ann.prefix":"","ann.prgm":"RUN 01","mode.program":"step"}}
+{"cmd":"wait 50"}
+{"cmd":"key 16","set":{"display.text":" 6.667   -01","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prgm":"","mode.program":"run"}}
+{"cmd":"wait 50","set":{"display.segments":[0,251,123,123,37,0,0,0,8,119,36]}}
+{"cmd":"key 0","set":{"display.text":" 0","display.segments":[0,119,0,0,0,0,0,0,0,0,0],"stack.x":0,"stack.y":0.6666666666666666}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 00","display.segments":[0,119,119,0,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 0","set":{"display.text":" 000","display.segments":[0,119,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"wait 50"}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,247,119,119,119,0,0,0,0,119,119],"ann.prgm":"RUN 01","mode.program":"running"}}
+{"cmd":"wait 50"}
+{"cmd":"wait 500","set":{"display.text":"ERROR 4","display.segments":[91,24,24,120,24,0,46,0,0,0,0],"ann.prefix":"GSB","ann.prgm":"","error":4,"stack.lastx":0,"mode.program":"run"}}
+{"cmd":"key 31","set":{"display.text":" 0.000    00","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"ann.prefix":"","error":null}}
+{"cmd":"wait 50","set":{"display.segments":[0,247,119,119,119,0,0,0,0,119,119]}}
+{"cmd":"wait 300"}

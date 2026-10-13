@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import BlogPostShell from '../../components/BlogPostShell.astro'
+import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
+
+const slug = 'hp-12c-calculator'
+const seo = {
+  title: 'How to use the HP 12C online: loans, NPV and IRR | maratool',
+  description: 'Exact HP 12C keystrokes for a car loan payment, an NPV and an IRR, plus a short RPN primer. Every example was checked on a working 12C in a browser tab.',
+  canonical: `https://maratool.com/blog/${slug}`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: 'How to use the HP 12C online: loans, NPV and IRR',
+    image: 'https://maratool.com/og-image.png',
+    datePublished: '2026-10-13',
+    dateModified: '2026-10-13',
+    author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'maratool',
+      url: 'https://maratool.com',
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
+    url: `https://maratool.com/blog/${slug}`,
+    description: 'Exact HP 12C keystrokes for a car loan payment, an NPV and an IRR, plus a short RPN primer. Every example was checked on a working 12C in a browser tab.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://maratool.com/blog' },
+      { '@type': 'ListItem', position: 3, name: 'HP 12C online guide', item: `https://maratool.com/blog/${slug}` },
+    ],
+  },
+}
+---
+<Base {...seo}>
+  <Layout>
+    <BlogPostShell
+      title="How to use the HP 12C online: loans, NPV and IRR"
+      lead="Work out a loan payment, an NPV and an IRR on a real HP 12C keyboard, one keystroke at a time."
+      date="October 13, 2026"
+      dateIso="2026-10-13"
+    >
+      <p>The HP 12C went on sale in 1981, and finance professors still put it on the syllabus as if nothing had changed since. If you don't have one in your bag, the <a href="/hp-12c-calculator/">HP 12C calculator online</a> gives you the full keyboard in a browser tab. The examples below were all run on it, so the numbers you see are the numbers you should get.</p>
+
+      <BlogToolEmbed slug="hp-12c-calculator" title="Try it: click the calculator, then type" height={780} />
+
+      <h2>How it works</h2>
+      <ol>
+        <li>Click the calculator once so it takes your keyboard.</li>
+        <li>Key the first number, press ENTER, key the second number, then press the operation or the financial key.</li>
+        <li>Read the answer on the display. The stack panel and the paper tape below it show how you got there.</li>
+      </ol>
+
+      <h2>RPN in one minute</h2>
+      <p>The 12C has no equals key. You give it the numbers first and the operation last, so 5 ENTER 3 + shows 8. Each number you key lands in X, the bottom of a four-level stack, and ENTER pushes it up to Y so the next one has room. An operation takes X and Y and leaves the result in X.</p>
+      <p>That is also why you never need parentheses. To get (2 + 3) × 4, press 2 ENTER 3 + 4 ×. The 5 from the first step waits in the stack until the × picks it up. It feels odd for about ten minutes. After that, calculators with an equals key start to feel slow.</p>
+
+      <h2>A car loan payment</h2>
+      <p>Say you borrow $25,000 for 60 months at 7.2% a year. Clear the financial registers first with f CLEAR FIN, because the 12C remembers the last problem and will happily mix it into this one. Then:</p>
+      <p><code>60 n</code> &nbsp; <code>7.2 g 12÷</code> &nbsp; <code>25000 PV</code> &nbsp; <code>PMT</code></p>
+      <p>The display shows <strong>-497.39</strong>. g 12÷ divides the annual rate by 12 and stores it in i, which saves you doing it by hand. The minus sign isn't an error. The 12C follows the cash: the $25,000 you receive is positive, the payments you send back are negative. Get a sign wrong when you solve for a rate or a term and the calculator answers with Error 5.</p>
+      <p>Any of the five keys can be the unknown. Key four of them and press the fifth. With the same loan, typing 450 CHS PMT and then n answers 68: that's how many months it takes at $450 a month. The 12C rounds n up to a whole period, so the last payment is a little smaller than the others.</p>
+
+      <h2>NPV and IRR on uneven cash flows</h2>
+      <p>A project costs $10,000 today and returns $3,000, $4,000 and $5,000 over the next three years. Is it worth it at a 10% cost of capital?</p>
+      <p><code>f CLEAR FIN</code> &nbsp; <code>10000 CHS g CF0</code> &nbsp; <code>3000 g CFj</code> &nbsp; <code>4000 g CFj</code> &nbsp; <code>5000 g CFj</code> &nbsp; <code>10 i</code> &nbsp; <code>f NPV</code></p>
+      <p>NPV comes out at <strong>-210.37</strong>, so at 10% the project destroys a little value. Press <code>f IRR</code> straight after and the display shows <strong>8.90</strong>: that is the rate at which the same cash flows break even.</p>
+      <p>If several years repeat the same amount, key the amount once with g CFj and then the count with g Nj. Twelve identical months take two keystrokes, not twelve.</p>
+
+      <h2>Typing instead of clicking</h2>
+      <p>Clicking keys gets old fast. Once the calculator has focus, digits, the four operators and Enter do what you'd expect, f and g are the shift keys, and n, i, P, M and V map to n, i, PV, PMT and FV. H is CHS. The full map sits in Keyboard Shortcuts under the calculator.</p>
+      <p>Like the hardware, it never forgets. Close the tab, come back tomorrow, and your registers and programs are where you left them. Save memory writes everything to a small text file you can load on another machine, and Program editor opens a separate window that lists your program step by step.</p>
+
+      <hr class="blog-divider" />
+      <p class="blog-footer-note">The <a href="/hp-12c-calculator/">HP 12C calculator online</a> runs entirely in your browser. More money tools at <a href="/finance/">maratool finance calculators</a>.</p>
+    </BlogPostShell>
+  </Layout>
+</Base>

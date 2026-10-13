@@ -1,0 +1,401 @@
+# Statistics: sums with S+ and S-, means, standard deviations, weighted
+# mean, linear estimates with r, the Error 2 cases and CLEAR S.
+pace 50
+key 42     # f
+key 32     # SST
+# Error 2 with no data
+key 43     # g
+key 0     # 0
+key 36
+key 43     # g
+key 48     # .
+key 36
+key 43     # g
+key 6     # 6
+key 36
+key 4     # 4
+key 43     # g
+key 2     # 2
+key 36
+key 4     # 4
+key 43     # g
+key 1     # 1
+key 36
+# One point: mean works, s and regression don't
+key 2     # 2
+key 36     # ENTER
+key 1     # 1
+key 49     # S+
+key 43     # g
+key 0     # 0
+key 34     # XY
+key 43     # g
+key 48     # .
+key 36
+key 4     # 4
+key 43     # g
+key 2     # 2
+key 36
+# More points (y ENTER x S+)
+key 4     # 4
+key 36     # ENTER
+key 3     # 3
+key 49     # S+
+key 7     # 7
+key 36     # ENTER
+key 5     # 5
+key 49     # S+
+key 45     # RCL
+key 1     # 1
+key 45     # RCL
+key 2     # 2
+key 45     # RCL
+key 3     # 3
+key 45     # RCL
+key 4     # 4
+key 45     # RCL
+key 5     # 5
+key 45     # RCL
+key 6     # 6
+key 43     # g
+key 0     # 0
+key 34     # XY
+key 43     # g
+key 48     # .
+key 34     # XY
+key 43     # g
+key 6     # 6
+key 4     # 4
+key 43     # g
+key 2     # 2
+key 34     # XY
+key 6     # 6
+key 43     # g
+key 1     # 1
+key 34     # XY
+key 0     # 0
+key 43     # g
+key 2     # 2
+key 34     # XY
+# Removing a point with S-
+key 7     # 7
+key 36     # ENTER
+key 5     # 5
+key 43     # g
+key 49     # S+
+key 45     # RCL
+key 1     # 1
+key 43     # g
+key 0     # 0
+key 34     # XY
+key 7     # 7
+key 36     # ENTER
+key 5     # 5
+key 49     # S+
+# Zero variance in x or y: Error 2 for the regression and x-hat
+key 42     # f
+key 32     # SST
+key 1     # 1
+key 36     # ENTER
+key 2     # 2
+key 49     # S+
+key 1     # 1
+key 36     # ENTER
+key 2     # 2
+key 49     # S+
+key 1     # 1
+key 36     # ENTER
+key 2     # 2
+key 49     # S+
+key 43     # g
+key 0     # 0
+key 43     # g
+key 48     # .
+key 34     # XY
+key 3     # 3
+key 43     # g
+key 2     # 2
+key 36
+key 42     # f
+key 32     # SST
+key 2     # 2
+key 36     # ENTER
+key 1     # 1
+key 49     # S+
+key 2     # 2
+key 36     # ENTER
+key 3     # 3
+key 49     # S+
+key 2     # 2
+key 36     # ENTER
+key 5     # 5
+key 49     # S+
+key 43     # g
+key 48     # .
+key 34     # XY
+key 3     # 3
+key 43     # g
+key 2     # 2
+key 36
+key 3     # 3
+key 43     # g
+key 1     # 1
+key 36
+# Weighted mean with zero weights sum
+key 42     # f
+key 32     # SST
+key 5     # 5
+key 36     # ENTER
+key 0     # 0
+key 49     # S+
+key 43     # g
+key 6     # 6
+key 36
+key 5     # 5
+key 36     # ENTER
+key 2     # 2
+key 49     # S+
+key 5     # 5
+key 36     # ENTER
+key 2     # 2
+key 16     # CHS
+key 49     # S+
+key 43     # g
+key 6     # 6
+key 36
+key 42     # f
+key 32     # SST
+key 1     # 10
+key 0
+key 36     # ENTER
+key 2     # 2
+key 49     # S+
+key 2     # 20
+key 0
+key 36     # ENTER
+key 3     # 3
+key 49     # S+
+key 43     # g
+key 6     # 6
+# Negative counts after S-
+key 42     # f
+key 32     # SST
+key 1     # 1
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 49     # S+
+key 2     # 2
+key 36     # ENTER
+key 2     # 2
+key 43     # g
+key 49     # S+
+key 45     # RCL
+key 1     # 1
+key 43     # g
+key 0     # 0
+key 34     # XY
+key 43     # g
+key 48     # .
+key 36
+key 3     # 3
+key 43     # g
+key 2     # 2
+key 36
+# Large and tiny values
+key 42     # f
+key 32     # SST
+key 1     # 1
+key 26     # EEX
+key 5     # 50
+key 0
+key 36     # ENTER
+key 1     # 1
+key 26     # EEX
+key 5     # 50
+key 0
+key 49     # S+
+key 2     # 2
+key 26     # EEX
+key 5     # 50
+key 0
+key 36     # ENTER
+key 3     # 3
+key 26     # EEX
+key 5     # 50
+key 0
+key 49     # S+
+key 43     # g
+key 0     # 0
+key 34     # XY
+key 43     # g
+key 48     # .
+key 34     # XY
+key 1     # 1
+key 43     # g
+key 2     # 2
+key 34     # XY
+key 42     # f
+key 32     # SST
+key 1     # 1
+key 26     # EEX
+key 6     # 60
+key 0
+key 36     # ENTER
+key 1     # 1
+key 49     # S+
+key 1     # 1
+key 26     # EEX
+key 6     # 60
+key 0
+key 16     # CHS
+key 36     # ENTER
+key 2     # 2
+key 49     # S+
+key 0     # 0
+key 36     # ENTER
+key 3     # 3
+key 49     # S+
+key 43     # g
+key 48     # .
+key 34     # XY
+key 5     # 5
+key 43     # g
+key 2     # 2
+key 34     # XY
+key 5     # 5
+key 43     # g
+key 1     # 1
+key 34     # XY
+# Exact fit, r = 1 and -1
+key 42     # f
+key 32     # SST
+key 3     # 3
+key 36     # ENTER
+key 1     # 1
+key 49     # S+
+key 5     # 5
+key 36     # ENTER
+key 2     # 2
+key 49     # S+
+key 7     # 7
+key 36     # ENTER
+key 3     # 3
+key 49     # S+
+key 1     # 10
+key 0
+key 43     # g
+key 2     # 2
+key 34     # XY
+key 9     # 9
+key 43     # g
+key 1     # 1
+key 34     # XY
+key 42     # f
+key 32     # SST
+key 3     # 3
+key 36     # ENTER
+key 1     # 1
+key 49     # S+
+key 1     # 1
+key 36     # ENTER
+key 2     # 2
+key 49     # S+
+key 1     # 1
+key 16     # CHS
+key 36     # ENTER
+key 3     # 3
+key 49     # S+
+key 1     # 10
+key 0
+key 43     # g
+key 2     # 2
+key 34     # XY
+key 9     # 9
+key 43     # g
+key 1     # 1
+key 34     # XY
+# Stack lift: means push one or two values, S+ disables the lift
+key 42     # f
+key 32     # SST
+key 1     # 1
+key 36     # ENTER
+key 2     # 2
+key 36     # ENTER
+key 3     # 3
+key 36     # ENTER
+key 4     # 4
+key 49     # S+
+key 5     # 5
+key 33     # Rv
+key 33     # Rv
+key 33     # Rv
+key 1     # 1
+key 36     # ENTER
+key 2     # 2
+key 36     # ENTER
+key 3     # 3
+key 36     # ENTER
+key 43     # g
+key 0     # 0
+key 33     # Rv
+key 33     # Rv
+key 33     # Rv
+key 1     # 1
+key 36     # ENTER
+key 2     # 2
+key 36     # ENTER
+key 3     # 3
+key 36     # ENTER
+key 4     # 4
+key 43     # g
+key 2     # 2
+key 33     # Rv
+key 33     # Rv
+key 33     # Rv
+key 43     # g
+key 36     # ENTER
+# CLEAR S clears the stack and R1-R6 only
+key 7     # 7
+key 44     # STO
+key 0     # 0
+key 8     # 8
+key 44     # STO
+key 7     # 7
+key 1     # 1
+key 36     # ENTER
+key 2     # 2
+key 36     # ENTER
+key 3     # 3
+key 42     # f
+key 32     # SST
+key 45     # RCL
+key 0     # 0
+key 45     # RCL
+key 7     # 7
+key 45     # RCL
+key 1     # 1
+key 43     # g
+key 36     # ENTER
+# Statistics inside a program
+key 42     # f
+key 31     # R/S
+key 42     # f
+key 33     # Rv
+key 49     # S+
+key 43     # g
+key 0     # 0
+key 42     # f
+key 31     # R/S
+key 42     # f
+key 32     # SST
+key 4     # 4
+key 36     # ENTER
+key 3     # 3
+key 31     # R/S
+wait 800
+key 7     # 7
+key 36     # ENTER
+key 5     # 5
+key 31     # R/S
+wait 800
