@@ -5979,6 +5979,30 @@ export const tools: Tool[] = [
     blogPost: true,
     tags: ['instant', 'no-upload'],
   },
+  {
+    slug: 'hp-12c-calculator',
+    name: 'HP 12C Calculator Online',
+    emoji: '🧮',
+    description: 'Use the HP 12C financial calculator online: RPN keys, TVM, NPV, IRR, amortization, bonds and programs, with a live stack and paper tape.',
+    category: 'Finance',
+    subcategory: 'Investment',
+    keywords: ['hp 12c calculator online', 'hp 12c online', 'hp12c online', 'hp 12c emulator', 'hp 12c simulator', 'online financial calculator', 'rpn financial calculator', 'hp 12c financial calculator'],
+    live: true,
+    blogPost: true,
+    tags: ['instant', 'no-upload'],
+  },
+  {
+    slug: 'hp-15c-calculator',
+    name: 'HP 15C Calculator Online',
+    emoji: '🧮',
+    description: 'Use the HP 15C scientific calculator online: RPN keys, complex numbers, matrices, SOLVE, numeric integration and programs, with a live stack.',
+    category: 'Education',
+    subcategory: 'Calculator',
+    keywords: ['hp 15c calculator online', 'hp 15c online', 'hp15c online', 'hp 15c emulator', 'hp 15c simulator', 'rpn scientific calculator', 'online rpn calculator', 'hp 15c scientific calculator'],
+    live: true,
+    blogPost: true,
+    tags: ['instant', 'no-upload'],
+  },
 ]
 
 // Ordered categories and their subcategories

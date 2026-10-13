@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro'
+import Layout from '../components/Layout.astro'
+import ToolShell from '../components/ToolShell.astro'
+
+const seo = {
+  title: 'HP 15C Calculator Online — RPN Scientific Calculator | maratool',
+  description: 'Use the HP 15C scientific calculator online for free. RPN keys, complex numbers, matrices, SOLVE, numeric integration and programs, with a live stack view.',
+  canonical: 'https://maratool.com/hp-15c-calculator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'HP 15C Calculator Online',
+    url: 'https://maratool.com/hp-15c-calculator',
+    applicationCategory: 'EducationApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Use the HP 15C scientific calculator online for free. RPN keys, complex numbers, matrices, SOLVE, numeric integration and programs, with a live stack view.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Education', item: 'https://maratool.com/education' },
+      { '@type': 'ListItem', position: 3, name: 'Calculator', item: 'https://maratool.com/education/calculator' },
+      { '@type': 'ListItem', position: 4, name: 'HP 15C Calculator Online', item: 'https://maratool.com/hp-15c-calculator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How do I enter a complex number on the HP 15C?', acceptedAnswer: { '@type': 'Answer', text: 'Key the real part, press ENTER, key the imaginary part, then press f I. The C annunciator lights to show complex mode is on, and the display shows the real part. Hold f (i) to see the imaginary part. Every function that accepts complex input, including SIN, LN and square root, then works on the whole number.' } },
+      { '@type': 'Question', name: 'How does SOLVE find a root?', acceptedAnswer: { '@type': 'Answer', text: 'Write the function as a program under a label, put two initial guesses in Y and X, and press f SOLVE followed by the label. The calculator samples the function, narrows the interval and returns the root in X. If it cannot find one it shows Error 8, which usually means the guesses need to be closer to a sign change.' } },
+      { '@type': 'Question', name: 'Can I use my computer keyboard?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. Click the calculator once to give it focus, then type digits, + - * /, Enter for ENTER, and f and g for the shift keys. The letters A to E press the top-row keys. Open Keyboard Shortcuts under the calculator for the full map of every key.' } },
+      { '@type': 'Question', name: 'Are my programs and matrices kept when I close the page?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The stack, the storage registers, matrices, flags and program memory are saved in your browser, the same way the real 15C keeps its continuous memory with the power off. Save memory downloads everything as a file, and Load memory restores it on another computer.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Click the calculator, then press its keys or type on your keyboard.',
+  'Key a number, press ENTER, key the next number and press an operation.',
+  'Read the result on the display, with the four-level stack and the paper tape alongside.',
+]
+
+const faq = [
+  { q: 'How do I enter a complex number on the HP 15C?', a: 'Key the real part, press ENTER, key the imaginary part, then press f I. The C annunciator lights to show complex mode is on, and the display shows the real part. Hold f (i) to see the imaginary part. Every function that accepts complex input, including SIN, LN and square root, then works on the whole number.' },
+  { q: 'How does SOLVE find a root?', a: 'Write the function as a program under a label, put two initial guesses in Y and X, and press f SOLVE followed by the label. The calculator samples the function, narrows the interval and returns the root in X. If it cannot find one it shows Error 8, which usually means the guesses need to be closer to a sign change.' },
+  { q: 'Can I use my computer keyboard?', a: 'Yes. Click the calculator once to give it focus, then type digits, + - * /, Enter for ENTER, and f and g for the shift keys. The letters A to E press the top-row keys. Open Keyboard Shortcuts under the calculator for the full map of every key.' },
+  { q: 'Are my programs and matrices kept when I close the page?', a: 'Yes. The stack, the storage registers, matrices, flags and program memory are saved in your browser, the same way the real 15C keeps its continuous memory with the power off. Save memory downloads everything as a file, and Load memory restores it on another computer.' },
+]
+
+const relatedTools = [
+  { slug: 'hp-12c-calculator', name: 'HP 12C Calculator Online' },
+  { slug: 'scientific-calculator', name: 'Scientific Calculator Online' },
+  { slug: 'graph-calculator', name: 'Graph Calculator' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Education', href: '/education/' },
+  { label: 'Calculator', href: '/education/calculator/' },
+  { label: 'HP 15C Calculator Online' },
+]
+
+const whatIs = 'The HP 15C is HP’s programmable RPN scientific calculator from 1982, known for doing complex arithmetic, matrix operations, root finding and numeric integration on a pocket keyboard. This HP 15C calculator online gives you the whole keyboard in the browser: trigonometry in degrees, radians or grads, complex mode, matrices up to the memory limit, SOLVE and ∫xy, statistics, flags and keystroke programs with labels and subroutines. A side panel shows the four-level stack while you work.'
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="hp-15c-calculator" name="HP 15C Calculator Online" description="The HP 15C scientific calculator in your browser, every key working. Click it or type on your keyboard: complex numbers, matrices, SOLVE, integration and programs, with the RPN stack shown as you go." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs} whatIs={whatIs}>
+      <div class="tool-container hp-calc" style="min-height:760px">
+        <iframe
+          id="hp-calc-frame"
+          class="hp-calc-frame"
+          src="/hp-calculators/hp15c/"
+          title="HP 15C scientific calculator"
+          height="760"
+        ></iframe>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .hp-calc-frame {
+    display: block;
+    width: 100%;
+    height: 760px;
+    border: 0;
+    background: transparent;
+    color-scheme: light;
+  }
+</style>
+
+<script src="../tools/hp-calculator-frame.js"></script>

@@ -2,7 +2,7 @@
 
 > Free, browser-based developer tools. No accounts, no uploads, no limits. Built by Marcell Almeida.
 
-maratool.com is a growing collection of 539 free tools that run in the browser using vanilla JavaScript and the Web APIs. Every tool is statically pre-rendered and served from Cloudflare's edge network. No sign-up required for any tool. Almost every tool runs entirely client-side with no data sent to any server; the one exception is the Instagram video downloader, which proxies the pasted URL through a small Cloudflare Worker because Instagram blocks direct browser fetches (see https://maratool.com/privacy for details).
+maratool.com is a growing collection of 541 free tools that run in the browser using vanilla JavaScript and the Web APIs. Every tool is statically pre-rendered and served from Cloudflare's edge network. No sign-up required for any tool. Almost every tool runs entirely client-side with no data sent to any server; the one exception is the Instagram video downloader, which proxies the pasted URL through a small Cloudflare Worker because Instagram blocks direct browser fetches (see https://maratool.com/privacy for details).
 
 ## Tools
 
@@ -528,6 +528,7 @@ maratool.com is a growing collection of 539 free tools that run in the browser u
 - [APA to MLA Citation Converter](https://maratool.com/apa-mla-converter): Paste a reference formatted in APA and get the MLA version back, with author order, title case and the date position all moved to where MLA puts them.
 - [Roman Numeral Converter](https://maratool.com/roman-numeral-converter): Convert numbers to Roman numerals and back, following the subtractive rules so 4 comes out as IV and 1994 as MCMXCIV rather than as a row of ones.
 - [Excel Formula Translator](https://maratool.com/excel-formula-translator): Translate Excel function names between English, Portuguese, and Spanish. Search 375 functions — VLOOKUP is PROCV in pt-BR, BUSCARV in Spanish.
+- [HP 15C Calculator Online](https://maratool.com/hp-15c-calculator): Use the HP 15C scientific calculator online: RPN keys, complex numbers, matrices, SOLVE, numeric integration and programs, with a live stack.
 
 ### Finance
 - [Mortgage Calculator — Monthly Payment & Amortization](https://maratool.com/mortgage-calculator): Calculate monthly mortgage payments, total interest, and full amortization schedule. Enter loan amount, rate, and term.
@@ -547,6 +548,7 @@ maratool.com is a growing collection of 539 free tools that run in the browser u
 - [Mortgage Refinance Calculator](https://maratool.com/mortgage-refinance-calculator): Should you refinance? Compare current vs new rate and term: monthly savings, break-even point on closing costs, and lifetime savings.
 - [Debt Payoff Calculator](https://maratool.com/debt-payoff-calculator): Plan your debt-free date. List balances, APRs, and minimums, add an extra budget, and compare snowball vs avalanche strategies.
 - [Rent vs Buy Calculator](https://maratool.com/rent-vs-buy-calculator): Compare renting vs buying a home over your time horizon — mortgage, taxes, maintenance, and appreciation against rent growth and investing.
+- [HP 12C Calculator Online](https://maratool.com/hp-12c-calculator): Use the HP 12C financial calculator online: RPN keys, TVM, NPV, IRR, amortization, bonds and programs, with a live stack and paper tape.
 
 ### Business
 - [Profit Margin Calculator](https://maratool.com/profit-margin-calculator): Calculate gross profit, net profit, and margin percentage from revenue and costs. Updates instantly.
