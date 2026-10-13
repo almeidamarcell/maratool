@@ -1,6 +1,6 @@
 {
   "name": "maratool",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "type": "module",
   "description": "A collection of free, browser-based developer, design, and productivity tools. All client-side, no uploads, no accounts.",
   "homepage": "https://maratool.com",
@@ -30,7 +30,8 @@
     "gen:palette": "node scripts/gen-palette.mjs",
     "gen:lastmod": "node scripts/gen-lastmod.mjs",
     "gen:og": "node scripts/gen-og-images.mjs",
-    "gen:exercises": "node scripts/gen-exercises.mjs"
+    "gen:exercises": "node scripts/gen-exercises.mjs",
+    "build:hp-calculators": "node scripts/build-hp-calculators.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

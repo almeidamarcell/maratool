@@ -1,0 +1,42 @@
+# Basic arithmetic, errors and CLx on the 12C.
+pace 50
+key 1
+key 2
+key 36    # ENTER
+key 3
+key 40    # +  -> 15
+wait 30
+key 7
+key 36
+key 2
+key 30    # -  -> 5
+wait 30
+key 6
+key 36
+key 7
+key 20    # x  -> 42
+wait 30
+key 1
+key 36
+key 3
+key 10    # /  -> 0.333
+wait 30
+key 2
+key 36
+key 0
+key 10    # / by zero -> Error 0
+wait 30
+key 5     # clears the error only
+wait 30
+key 5
+key 35    # CLx
+wait 30
+key 4
+key 16    # CHS while typing
+key 36
+wait 30
+key 16    # CHS on a result
+wait 30
+key 9
+key 40
+wait 30

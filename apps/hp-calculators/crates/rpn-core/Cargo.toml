@@ -1,0 +1,15 @@
+[package]
+name = "rpn-core"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+libm = "0.2.16"
+num-bigint = "0.5.1"
+num-traits = "0.2.19"
+ryu-js = "1.0.3"
+serde = { version = "1.0.229", features = ["derive"] }
+
+[dev-dependencies]
+flate2 = "1.1.10"
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }

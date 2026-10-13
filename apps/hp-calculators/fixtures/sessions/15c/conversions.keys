@@ -1,0 +1,482 @@
+# Conversions on the 15C: ->P and ->R in every angle mode, ->H.MS and ->H
+# (including negative values and rounding edges), ->RAD and ->DEG, %, D%
+# (incl. Error 0), ABS, FRAC and INT near whole numbers, RND in FIX, SCI
+# and ENG, and LSTx after each.
+pace 50
+key 42
+key 7
+key 6    # f 7 6 — FIX 6
+# ->P (g 1): Y ENTER X
+key 4
+key 36
+key 3
+key 43
+key 1    # 4 ENTER 3 g 1
+key 34    # XY
+key 1
+key 36
+key 1
+key 16
+key 43
+key 1    # 1 ENTER 1 CHS g 1
+key 34    # XY
+key 0
+key 36
+key 1
+key 16
+key 43
+key 1    # 0 ENTER 1 CHS g 1
+key 34    # XY
+key 5
+key 16
+key 36
+key 0
+key 43
+key 1    # 5 CHS ENTER 0 g 1
+key 34    # XY
+key 0
+key 36
+key 0
+key 43
+key 1    # 0 ENTER 0 g 1
+key 34    # XY
+key 1
+key 26
+key 6
+key 0
+key 36
+key 1
+key 26
+key 6
+key 0
+key 43
+key 1    # 1 EEX 60 ENTER 1 EEX 60 g 1 — magnitude overflows the double
+key 34    # XY
+key 35    # BSP
+# ->R (f 1): theta ENTER r
+key 3
+key 0
+key 36
+key 2
+key 42
+key 1    # 30 ENTER 2 f 1
+key 34    # XY
+key 9
+key 0
+key 36
+key 1
+key 42
+key 1    # 90 ENTER 1 f 1
+key 34    # XY
+key 1
+key 8
+key 0
+key 16
+key 36
+key 3
+key 42
+key 1    # 180 CHS ENTER 3 f 1
+key 34    # XY
+key 43
+key 8    # g 8 — RAD
+key 4
+key 36
+key 3
+key 43
+key 1    # 4 ENTER 3 g 1
+key 34    # XY
+key 43
+key 26
+key 4
+key 10
+key 36
+key 2
+key 42
+key 1    # g EEX 4 DIV ENTER 2 f 1
+key 34    # XY
+key 43
+key 9    # g 9 — GRD
+key 4
+key 36
+key 3
+key 43
+key 1    # 4 ENTER 3 g 1
+key 34    # XY
+key 5
+key 0
+key 36
+key 2
+key 42
+key 1    # 50 ENTER 2 f 1
+key 34    # XY
+key 43
+key 7    # g 7 — DEG
+key 43
+key 36    # g ENTER
+# ->H.MS (f 2) and ->H (g 2)
+key 1
+key 48
+key 5
+key 42
+key 2    # 1.5 f 2
+key 1
+key 0
+key 48
+key 7
+key 5
+key 8
+key 3
+key 3
+key 3
+key 3
+key 3
+key 3
+key 42
+key 2    # 10.758333333 f 2
+key 2
+key 48
+key 2
+key 5
+key 16
+key 42
+key 2    # 2.25 CHS f 2
+key 48
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 42
+key 2    # .999999999 f 2
+key 5
+key 9
+key 48
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 42
+key 2    # 59.9999999 f 2
+key 1
+key 48
+key 3
+key 43
+key 2    # 1.3 g 2
+key 1
+key 0
+key 48
+key 4
+key 5
+key 3
+key 0
+key 43
+key 2    # 10.4530 g 2
+key 2
+key 48
+key 1
+key 5
+key 16
+key 43
+key 2    # 2.15 CHS g 2
+key 1
+key 48
+key 5
+key 9
+key 5
+key 9
+key 9
+key 9
+key 9
+key 43
+key 2    # 1.5959999 g 2
+key 48
+key 0
+key 0
+key 6
+key 0
+key 43
+key 2    # .0060 g 2
+key 1
+key 2
+key 48
+key 3
+key 4
+key 5
+key 6
+key 7
+key 8
+key 9
+key 42
+key 2    # 12.3456789 f 2
+key 43
+key 2    # g 2
+# ->RAD (f 3), ->DEG (g 3)
+key 1
+key 8
+key 0
+key 42
+key 3    # 180 f 3
+key 9
+key 0
+key 16
+key 42
+key 3    # 90 CHS f 3
+key 43
+key 26
+key 43
+key 3    # g EEX g 3
+key 1
+key 43
+key 3    # 1 g 3
+key 1
+key 26
+key 9
+key 9
+key 42
+key 3    # 1 EEX 99 f 3
+# % (g yx) and D% (g 1/x)
+key 2
+key 0
+key 0
+key 36
+key 1
+key 5
+key 43
+key 14    # 200 ENTER 15 g YX
+key 43
+key 36    # g ENTER
+key 2
+key 0
+key 0
+key 36
+key 1
+key 5
+key 16
+key 43
+key 14    # 200 ENTER 15 CHS g YX
+key 1
+key 26
+key 9
+key 9
+key 36
+key 1
+key 26
+key 9
+key 9
+key 43
+key 14    # 1 EEX 99 ENTER 1 EEX 99 g YX
+key 35    # BSP
+key 5
+key 0
+key 36
+key 7
+key 5
+key 43
+key 15    # 50 ENTER 75 g INV
+key 7
+key 5
+key 36
+key 5
+key 0
+key 43
+key 15    # 75 ENTER 50 g INV
+key 0
+key 36
+key 5
+key 43
+key 15    # 0 ENTER 5 g INV — Error 0
+key 35    # BSP
+# ABS (g CHS)
+key 5
+key 16
+key 43
+key 16    # 5 CHS g CHS
+key 0
+key 43
+key 16    # 0 g CHS
+key 3
+key 48
+key 2
+key 5
+key 43
+key 16    # 3.25 g CHS
+# FRAC (f STO) and INT (g STO)
+key 2
+key 48
+key 7
+key 5
+key 42
+key 44    # 2.75 f STO
+key 2
+key 48
+key 7
+key 5
+key 43
+key 44    # 2.75 g STO
+key 2
+key 48
+key 7
+key 5
+key 16
+key 42
+key 44    # 2.75 CHS f STO
+key 2
+key 48
+key 7
+key 5
+key 16
+key 43
+key 44    # 2.75 CHS g STO
+key 2
+key 48
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 43
+key 44    # 2.99999999999 g STO
+key 2
+key 48
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 42
+key 44    # 2.99999999999 f STO
+key 1
+key 26
+key 1
+key 2
+key 36
+key 48
+key 5
+key 40
+key 43
+key 44    # 1 EEX 12 ENTER .5 ADD g STO
+key 1
+key 26
+key 1
+key 2
+key 36
+key 48
+key 5
+key 40
+key 42
+key 44    # 1 EEX 12 ENTER .5 ADD f STO
+key 0
+key 42
+key 44    # 0 f STO
+# RND (g x<>y)
+key 42
+key 7
+key 2    # f 7 2
+key 1
+key 48
+key 2
+key 3
+key 4
+key 5
+key 6
+key 43
+key 34    # 1.23456 g XY
+key 1
+key 48
+key 2
+key 3
+key 5
+key 43
+key 34    # 1.235 g XY
+key 2
+key 48
+key 5
+key 16
+key 43
+key 34    # 2.5 CHS g XY
+key 42
+key 8
+key 2    # f 8 2 — SCI 2
+key 1
+key 48
+key 2
+key 3
+key 4
+key 5
+key 6
+key 43
+key 34    # 1.23456 g XY
+key 1
+key 2
+key 3
+key 4
+key 5
+key 6
+key 48
+key 7
+key 8
+key 9
+key 43
+key 34    # 123456.789 g XY
+key 42
+key 9
+key 3    # f 9 3 — ENG 3
+key 1
+key 48
+key 2
+key 3
+key 4
+key 5
+key 6
+key 7
+key 8
+key 9
+key 43
+key 34    # 1.23456789 g XY
+key 42
+key 7
+key 0    # f 7 0 — FIX 0
+key 2
+key 48
+key 5
+key 43
+key 34    # 2.5 g XY
+key 3
+key 48
+key 5
+key 16
+key 43
+key 34    # 3.5 CHS g XY
+key 42
+key 7
+key 9    # f 7 9
+key 2
+key 36
+key 3
+key 10
+key 43
+key 34    # 2 ENTER 3 DIV g XY
+key 43
+key 36    # g ENTER
+key 42
+key 7
+key 4    # f 7 4

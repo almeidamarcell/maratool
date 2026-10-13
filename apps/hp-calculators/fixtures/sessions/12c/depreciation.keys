@@ -1,0 +1,338 @@
+# Depreciation: SL, SOYD and DB for several years and lives; the
+# depreciation in X and the remaining value in Y; errors.
+pace 50
+key 5     # 50000
+key 0
+key 0
+key 0
+key 0
+key 13     # PV
+key 5     # 5000
+key 0
+key 0
+key 0
+key 15     # FV
+key 5     # 5
+key 11     # n
+key 1     # 125
+key 2
+key 5
+key 12     # i
+key 1     # 1
+key 42     # f
+key 23     # %T
+key 34     # XY
+key 2     # 2
+key 42     # f
+key 23     # %T
+key 34     # XY
+key 5     # 5
+key 42     # f
+key 23     # %T
+key 34     # XY
+key 6     # 6
+key 42     # f
+key 23     # %T
+key 34     # XY
+key 1     # 1
+key 42     # f
+key 24     # D%
+key 34     # XY
+key 2     # 2
+key 42     # f
+key 24     # D%
+key 34     # XY
+key 5     # 5
+key 42     # f
+key 24     # D%
+key 34     # XY
+key 6     # 6
+key 42     # f
+key 24     # D%
+key 34     # XY
+key 1     # 1
+key 42     # f
+key 25     # %
+key 34     # XY
+key 2     # 2
+key 42     # f
+key 25     # %
+key 34     # XY
+key 4     # 4
+key 42     # f
+key 25     # %
+key 34     # XY
+key 5     # 5
+key 42     # f
+key 25     # %
+key 34     # XY
+key 6     # 6
+key 42     # f
+key 25     # %
+key 34     # XY
+key 0     # 0
+key 42     # f
+key 23     # %T
+key 34     # XY
+key 0     # 0
+key 42     # f
+key 24     # D%
+key 34     # XY
+key 0     # 0
+key 42     # f
+key 25     # %
+key 34     # XY
+# Fractional and long lives
+key 5     # 5.5
+key 48
+key 5
+key 11     # n
+key 5     # 5
+key 42     # f
+key 23     # %T
+key 34     # XY
+key 5     # 5
+key 42     # f
+key 24     # D%
+key 34     # XY
+key 5     # 5
+key 42     # f
+key 25     # %
+key 34     # XY
+key 1     # 1
+key 26     # EEX
+key 1     # 10
+key 0
+key 11     # n
+key 3     # 3
+key 42     # f
+key 23     # %T
+key 34     # XY
+key 3     # 3
+key 42     # f
+key 24     # D%
+key 34     # XY
+key 3     # 3
+key 42     # f
+key 25     # %
+key 34     # XY
+key 2     # 250
+key 5
+key 0
+key 11     # n
+key 2     # 200
+key 0
+key 0
+key 12     # i
+key 1     # 100
+key 0
+key 0
+key 42     # f
+key 23     # %T
+key 34     # XY
+key 1     # 100
+key 0
+key 0
+key 42     # f
+key 24     # D%
+key 34     # XY
+key 1     # 100
+key 0
+key 0
+key 42     # f
+key 25     # %
+key 34     # XY
+key 2     # 249
+key 4
+key 9
+key 42     # f
+key 25     # %
+key 34     # XY
+key 2     # 250
+key 5
+key 0
+key 42     # f
+key 25     # %
+key 34     # XY
+# Salvage above cost, negative values, zero factor
+key 42     # f
+key 34     # XY
+key 1     # 1000
+key 0
+key 0
+key 0
+key 13     # PV
+key 2     # 2000
+key 0
+key 0
+key 0
+key 15     # FV
+key 1     # 10
+key 0
+key 11     # n
+key 1     # 150
+key 5
+key 0
+key 12     # i
+key 3     # 3
+key 42     # f
+key 23     # %T
+key 34     # XY
+key 3     # 3
+key 42     # f
+key 24     # D%
+key 34     # XY
+key 3     # 3
+key 42     # f
+key 25     # %
+key 34     # XY
+key 1     # 1000
+key 0
+key 0
+key 0
+key 16     # CHS
+key 13     # PV
+key 0     # 0
+key 15     # FV
+key 3     # 3
+key 42     # f
+key 23     # %T
+key 34     # XY
+key 3     # 3
+key 42     # f
+key 24     # D%
+key 34     # XY
+key 3     # 3
+key 42     # f
+key 25     # %
+key 34     # XY
+key 1     # 1000
+key 0
+key 0
+key 0
+key 13     # PV
+key 0     # 0
+key 12     # i
+key 3     # 3
+key 42     # f
+key 25     # %
+key 34     # XY
+# A remaining value that goes below zero is cut at zero
+key 1     # 1000
+key 0
+key 0
+key 0
+key 13     # PV
+key 0     # 0
+key 15     # FV
+key 3     # 3
+key 11     # n
+key 5     # 500
+key 0
+key 0
+key 12     # i
+key 1     # 1
+key 42     # f
+key 25     # %
+key 34     # XY
+key 2     # 2
+key 42     # f
+key 25     # %
+key 34     # XY
+key 3     # 3
+key 42     # f
+key 25     # %
+key 34     # XY
+# Errors: negative or fractional year, life not positive or too long
+key 5     # 50000
+key 0
+key 0
+key 0
+key 0
+key 13     # PV
+key 5     # 5000
+key 0
+key 0
+key 0
+key 15     # FV
+key 5     # 5
+key 11     # n
+key 1     # 125
+key 2
+key 5
+key 12     # i
+key 1     # 1
+key 16     # CHS
+key 42     # f
+key 23     # %T
+key 36
+key 2     # 2.5
+key 48
+key 5
+key 42     # f
+key 24     # D%
+key 36
+key 0     # 0.5
+key 48
+key 5
+key 42     # f
+key 25     # %
+key 36
+key 0     # 0
+key 11     # n
+key 1     # 1
+key 42     # f
+key 23     # %T
+key 36
+key 5     # 5
+key 16     # CHS
+key 11     # n
+key 1     # 1
+key 42     # f
+key 24     # D%
+key 36
+key 1     # 1.1
+key 48
+key 1
+key 26     # EEX
+key 1     # 10
+key 0
+key 11     # n
+key 1     # 1
+key 42     # f
+key 25     # %
+key 36
+# The stack lifts twice
+key 5     # 5
+key 11     # n
+key 1     # 1
+key 36     # ENTER
+key 2     # 2
+key 36     # ENTER
+key 3     # 3
+key 36     # ENTER
+key 2     # 2
+key 42     # f
+key 23     # %T
+key 33     # Rv
+key 33     # Rv
+key 33     # Rv
+# Inside a program
+key 42     # f
+key 31     # R/S
+key 42     # f
+key 33     # Rv
+key 42     # f
+key 23     # %T
+key 42     # f
+key 24     # D%
+key 42     # f
+key 25     # %
+key 42     # f
+key 31     # R/S
+key 2     # 2
+key 31     # R/S
+wait 800
+key 33     # Rv
+key 33     # Rv
+key 33     # Rv

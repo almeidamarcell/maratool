@@ -1,0 +1,12 @@
+target/
+node_modules/
+dist/
+pkg/
+.DS_Store
+.context/
+.superpowers/
+tools/.wasm/
+tools/node_modules/
+web/src/wasm/
+web/test-results/
+web/playwright-report/

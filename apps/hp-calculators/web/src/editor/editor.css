@@ -1,0 +1,363 @@
+/* Program editor window: a dark workbench with a fixed-width code font. */
+@font-face {
+  font-family: "Source Code Pro";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url(/fonts/SourceCodePro-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(/fonts/OpenSans-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg-color: #212120;
+  --input-bg-color: #292929;
+  --text-color: #d0d0d0;
+  --main-font: "Open Sans", "Trebuchet MS", "Tahoma", "Verdana", sans-serif;
+  --fixed-font: "Source Code Pro", monospace;
+}
+
+* {
+  color: var(--text-color);
+}
+
+body {
+  background-color: var(--bg-color);
+  margin: 0;
+  padding: 0;
+  font-family: var(--main-font);
+  text-align: left;
+  letter-spacing: 0.01em;
+  word-spacing: 0.1em;
+  -webkit-text-size-adjust: none;
+  user-select: none;
+}
+
+@media screen and (min-width: 800px) {
+  body {
+    font-size: 110%;
+  }
+}
+
+table {
+  margin-left: 0;
+  border-width: 0;
+}
+
+td {
+  padding-right: 1em;
+  padding-bottom: 0.5em;
+}
+
+div.editormain {
+  display: flex;
+  flex-direction: row;
+}
+
+div.editorprogram {
+  padding: 1em;
+}
+
+div.editorctable {
+  height: calc(100vh - 5em);
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+div {
+  scrollbar-width: thin;
+  scrollbar-color: #000 #888;
+}
+
+table.editortable tr td:nth-child(1) {
+  padding: 0.2em 0.4em;
+  font-family: var(--fixed-font);
+  color: #aaf;
+}
+
+table.editortable tr td:nth-child(2),
+table.editortable tr td:nth-child(3) {
+  padding: 0;
+}
+
+table.editortable tr td:nth-child(4) {
+  padding: 0.2em 0.4em;
+  /* Keep + and − side by side, so lines stay one text line tall. */
+  white-space: nowrap;
+}
+
+table.editortable tr:first-child td:nth-child(2),
+table.editortable tr:first-child td:nth-child(3) {
+  text-align: center;
+}
+
+table.editortable tr:nth-child(even) {
+  background-color: #333;
+}
+
+tr.instruction_highlight {
+  background-color: #009 !important;
+}
+
+.editor-orphan {
+  padding: 2em;
+}
+
+.link-status {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  margin: 0;
+  padding: 0.4em 1em;
+  font-size: 90%;
+  background: #4a3a10;
+}
+
+.link-status.lost {
+  background: #7a1010;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+div.dbgregs {
+  padding: 1em 1em 1em 0;
+}
+
+div.dbgmem {
+  padding: 1em 0;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+div.dbgctable {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-bottom: 1em;
+}
+
+div.dbgcmemory {
+  height: calc(100vh - 6em);
+}
+
+div::-webkit-scrollbar {
+  width: 0.75em;
+}
+
+div::-webkit-scrollbar-track {
+  background: #333;
+}
+
+div::-webkit-scrollbar-thumb {
+  background-color: #000;
+  border-radius: 20px;
+  border: 3px solid #888;
+}
+
+div.editorctrl {
+  padding-bottom: 1em;
+}
+
+input,
+textarea {
+  background-color: var(--input-bg-color);
+  font-size: 90%;
+  margin: 3px;
+  padding: 4px;
+}
+
+input.ramopcode,
+input.rammnemonic {
+  font-family: var(--fixed-font);
+  background-color: transparent;
+  font-size: 100%;
+  padding: 0.2em 0.4em;
+  border-width: 0;
+}
+
+input.ramopcode {
+  width: 6.5em;
+}
+
+input.rammnemonic {
+  width: 7em;
+}
+
+input.ramopcode:disabled,
+input.rammnemonic:disabled {
+  color: var(--text-color);
+}
+
+input.badvalue {
+  background-color: #a00 !important;
+}
+
+button {
+  margin: 3px;
+  border: solid 1px #000;
+  border-radius: 3px;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 1);
+  color: #e0e0e0;
+  font-size: 90%;
+  font-family: var(--main-font);
+  padding: 5px;
+  background: linear-gradient(to bottom, #5f6166 0%, #20262a 100%);
+}
+
+button:disabled {
+  color: #e0e0e0;
+}
+
+table.dbgtable td {
+  padding-right: 0;
+  padding-bottom: 0;
+}
+
+table.dbgtable th {
+  text-align: left;
+}
+
+table.dbgstack tr td {
+  padding: 0.1em 0.5em 0.2em 0.5em;
+}
+
+table.dbgstack tr td:nth-child(2) {
+  font-family: var(--fixed-font);
+  width: 12em;
+}
+
+table.dbgstack tr td:nth-child(1) {
+  color: #aaf;
+}
+
+table.dbgstack tr:nth-child(even) {
+  background-color: #333;
+}
+
+table.dbgmemory tr td {
+  font-family: var(--fixed-font);
+  padding: 0.1em 0.5em 0.2em 0.5em;
+}
+
+table.dbgmemory tr td:nth-child(1),
+table.dbgmemory tr td:nth-child(2) {
+  color: #aaf;
+}
+
+table.dbgmemory tr td:nth-child(3) {
+  width: 12em;
+}
+
+table.dbgmemory tr td:nth-child(4) {
+  width: 3.5em;
+}
+
+table.dbgmemory tr:nth-child(even) {
+  background-color: #333;
+}
+
+table.dbgmemory tr th:nth-child(3),
+table.dbgmemory tr th:nth-child(4) {
+  text-align: center;
+  font-weight: normal;
+}
+
+/* Insert and delete look like the plain signs they are. */
+button.cmd_ins,
+button.cmd_del {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  font-size: 115%;
+  font-weight: bold;
+  font-family: var(--main-font);
+  cursor: pointer;
+}
+
+button.cmd_ins {
+  color: #0f0;
+}
+
+button.cmd_del {
+  color: #c00;
+  padding-right: 0.5em;
+}
+
+button.cmd_ins:disabled,
+button.cmd_del:disabled {
+  cursor: default;
+}
+
+button.cmd_ins:disabled {
+  color: #0f0;
+}
+
+button.cmd_del:disabled {
+  color: #c00;
+}
+
+td.addr {
+  cursor: pointer;
+}
+
+label.show_hints span {
+  font-size: 90%;
+}
+
+label.show_hints input {
+  margin: 3px 3px 3px 4px;
+}
+
+/* Hints while editing a cell */
+.dbgchints {
+  max-height: calc(100vh - 2em);
+  overflow-y: auto;
+}
+.dbghints .hintrow {
+  cursor: pointer;
+}
+.dbghints .hintrow:hover td {
+  background: #009;
+}
+.dbghints td {
+  font-family: var(--fixed-font);
+  padding: 1px 0.6em;
+  white-space: pre;
+}
+div.dbgkhints {
+  /* Up to 430 px, shrinking to fit the window. */
+  max-width: 430px;
+  padding-right: 1em;
+}
+#hintimg {
+  width: 100%;
+  display: block;
+}
+.dbgkhint_text {
+  font-family: var(--fixed-font);
+  margin-top: 0.8em;
+  min-height: 6em;
+}
+.keyhintline {
+  white-space: pre;
+}
+.keyhintop {
+  display: inline-block;
+  min-width: 9ch;
+  margin-right: 1.5ch;
+}

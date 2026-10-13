@@ -1,0 +1,19 @@
+# Saving and loading memory files.
+pace 50
+key 7
+key 36
+key 8
+key 40
+save
+key 42
+key 3
+save
+load sample.txt
+save
+load garbage.txt
+save
+load other_model.txt
+save
+key 1
+key 40
+save
