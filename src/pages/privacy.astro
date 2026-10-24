@@ -4,7 +4,7 @@ import Layout from '../components/Layout.astro'
 
 const seo = {
   title: 'Privacy policy — maratool',
-  description: 'maratool collects no personal data. Tools run in your browser, page views use cookieless Cloudflare Web Analytics, and tool input is never sent to us.',
+  description: 'maratool collects no personal data. Tools run in your browser, page views are measured with Cloudflare Web Analytics and Google Analytics, and tool input is never sent to us.',
   canonical: 'https://maratool.com/privacy',
   schema: {
     '@context': 'https://schema.org',
@@ -27,14 +27,14 @@ const seo = {
   <Layout>
     <article class="trust-page">
       <header class="trust-header">
-        <p class="trust-eyebrow">Last updated 2026-09-12</p>
+        <p class="trust-eyebrow">Last updated 2026-10-24</p>
         <h1 class="trust-title">Privacy policy</h1>
         <p class="trust-lead">maratool is built around a single principle: your data should not leave your device. This page explains what that means in practice, and the narrow exceptions.</p>
       </header>
 
       <div class="trust-body">
         <h2>What we collect, and what we don&rsquo;t</h2>
-        <p>maratool does not have user accounts. There is nothing to sign up for, nothing to log into, and no profile data to leak. There is no Google Analytics, no PostHog, no Mixpanel, no Plausible, no Fathom. Three third parties do get a request on every page: Cloudflare Web Analytics, the feedback button, and Google Fonts (the Inter and Instrument Serif web fonts, served from <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>). None of them sets a cookie, and the analytics and feedback scripts are described below.</p>
+        <p>maratool does not have user accounts. There is nothing to sign up for, nothing to log into, and no profile data to leak. There is no PostHog, no Mixpanel, no Plausible, no Fathom. Four third parties do get a request on every page: Cloudflare Web Analytics, Google Analytics, the feedback button, and Google Fonts (the Inter and Instrument Serif web fonts, served from <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>). Google Analytics sets first-party cookies; the others set none. The analytics and feedback scripts are described below.</p>
         <p>Almost every tool runs entirely in your browser using JavaScript and the standard Web APIs (Web Crypto, DOMParser, FileReader, Canvas, etc.). Inputs you type or files you drop into a tool stay on your device. For these tools, there is no server-side processing of any input.</p>
 
         <h2>The one tool that talks to a server: Instagram video downloader</h2>
@@ -60,7 +60,13 @@ const seo = {
           <li><strong>What it does not do</strong> &mdash; it sets no cookie, writes nothing to <code>localStorage</code>, and stores no visitor ID. There is no identifier tying one page view to the next, so what we read is aggregate: which pages get traffic, which referrers they come from, how fast they render.</li>
           <li><strong>Your tool input is not in it</strong> &mdash; the beacon reports the path only, dropping the query string and the <code>#</code> fragment. That matters because several tools keep your work in the URL fragment. This is Cloudflare&rsquo;s code rather than ours, and the file updates on their schedule, so treat it as a description of the beacon we checked rather than a guarantee we enforce.</li>
         </ul>
-        <p>A tool embedded inside a blog post is not counted a second time.</p>
+        <p>Every page also loads <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google Analytics 4</a>, which we use to see which tools people use and where they come from:</p>
+        <ul>
+          <li><strong>What it sends</strong> &mdash; one page view per page with the page path and title, the referring URL, and Google&rsquo;s standard engagement events (scrolls, outbound clicks, time on page). The request carries your IP address and user-agent; Google Analytics 4 does not log or store IP addresses.</li>
+          <li><strong>What it stores</strong> &mdash; first-party <code>_ga</code> cookies with a random ID, so repeat visits can be counted. You can block them in your browser or with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics opt-out add-on</a>.</li>
+          <li><strong>Your tool input is not in it</strong> &mdash; we send the page address reduced to the path, with the query string and the <code>#</code> fragment removed before anything reaches Google.</li>
+        </ul>
+        <p>A tool embedded inside a blog post is not counted a second time by either service.</p>
 
         <h2>Feedback button</h2>
         <p>The feedback button in the corner of every page is loaded from <a href="https://marapulse.com" target="_blank" rel="noopener noreferrer">marapulse.com</a>. Fetching it tells that host your IP address, user-agent, and which page you were on, the same as fetching any other file. It sets no cookie and writes nothing to <code>localStorage</code>. Opening it loads the feedback form in an iframe from the same host; nothing is sent until you submit it.</p>
