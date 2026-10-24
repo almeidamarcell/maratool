@@ -4,6 +4,12 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.8.1] - 2026-10-24
+
+### Added
+- Google Analytics 4 (G-G7M06KJXZF, Banana Holding account) on every page next to Cloudflare Web Analytics: loaded on `load`, skipped in embeds, one page view per document, page address reduced to origin + path so tool input in the URL never reaches Google
+- Privacy policy updated to disclose Google Analytics and its cookies
+
 ## [0.8.0] - 2026-10-13
 
 ### Added
