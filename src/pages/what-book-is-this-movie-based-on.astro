@@ -1,0 +1,328 @@
+---
+import Base from '../layouts/Base.astro'
+import Layout from '../components/Layout.astro'
+import ToolShell from '../components/ToolShell.astro'
+import mb from '../data/moviesbooks.json'
+
+// Snapshot of moviesbooks.com, refreshed by scripts/sync-moviesbooks.mjs.
+// The tool never calls their site at runtime; it only links to it.
+const mbData = { sagas: mb.sagas, movies: mb.movies }
+const movieCount = mb.movies.length
+const sagaCount = mb.sagas.length
+
+const popular = [
+  'dune-part-three-2026',
+  'harry-potter-hbo-series',
+  'heated-rivalry-series',
+  'house-of-the-dragon',
+  'sunrise-on-the-reaping-2026',
+  'the-housemaid-2025',
+  'silo-apple-tv',
+  'verity-2026',
+]
+  .map((slug) => mb.movies.find((m) => m.slug === slug))
+  .filter(Boolean)
+
+const browse = mb.sagas
+  .map((s) => ({ ...s, movies: mb.movies.filter((m) => m.saga === s.slug) }))
+  .sort((a, b) => a.name.localeCompare(b.name))
+
+const seo = {
+  title: 'What Book Is This Movie Based On? Book Finder | maratool',
+  description: 'Type a movie or TV series and see the book it is based on, who wrote it, and the order to read the series. Covers Dune, Harry Potter, Silo and 50+ more titles.',
+  canonical: 'https://maratool.com/what-book-is-this-movie-based-on',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'What Book Is This Movie Based On?',
+    url: 'https://maratool.com/what-book-is-this-movie-based-on',
+    applicationCategory: 'EducationApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Look up the book behind a movie or TV series, its author, and the reading order of the book series. Data from MoviesBooks.',
+    isBasedOn: { '@type': 'Dataset', name: 'MoviesBooks', url: 'https://moviesbooks.com/' },
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Education', item: 'https://maratool.com/education' },
+      { '@type': 'ListItem', position: 3, name: 'Reference', item: 'https://maratool.com/education/reference' },
+      { '@type': 'ListItem', position: 4, name: 'What Book Is This Movie Based On?', item: 'https://maratool.com/what-book-is-this-movie-based-on' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How do I find out what book a movie is based on?', acceptedAnswer: { '@type': 'Answer', text: 'Type the movie or series title in the search box and pick it from the list. The result names the book, the year it came out and the author, and shows where that book sits in its series.' } },
+      { '@type': 'Question', name: 'Should I read the book before watching the movie?', acceptedAnswer: { '@type': 'Answer', text: 'It depends on the adaptation. Some films cover only half a book, like Dune (2021), and some series change the order of events. The reading order list shows which book each movie or season adapts, so you can read up to the point you are about to watch.' } },
+      { '@type': 'Question', name: 'In what order should I read a book series that became a show?', acceptedAnswer: { '@type': 'Answer', text: 'Pick any movie or episode of the show and the result lists every book of the series in reading order, with the adaptations of each book next to it. The book behind the title you searched is marked so you can see what comes next.' } },
+      { '@type': 'Question', name: 'Where does the data come from?', acceptedAnswer: { '@type': 'Answer', text: 'The book and reading-order data comes from MoviesBooks (moviesbooks.com), a site with one page per saga, author, movie and series. Each result links to the matching MoviesBooks page with the full answer.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Type the title of a movie or TV series, or the name of the author, in the search box.',
+  'Pick the right title from the list, using the year to tell remakes and seasons apart.',
+  'Read which book it adapts, then follow the reading order to see what to read next.',
+]
+
+const faq = [
+  { q: 'How do I find out what book a movie is based on?', a: 'Type the movie or series title in the search box and pick it from the list. The result names the book, the year it came out and the author, and shows where that book sits in its series.' },
+  { q: 'Should I read the book before watching the movie?', a: 'It depends on the adaptation. Some films cover only half a book, like Dune (2021), and some series change the order of events. The reading order list shows which book each movie or season adapts, so you can read up to the point you are about to watch.' },
+  { q: 'In what order should I read a book series that became a show?', a: 'Pick any movie or episode of the show and the result lists every book of the series in reading order, with the adaptations of each book next to it. The book behind the title you searched is marked so you can see what comes next.' },
+  { q: 'Where does the data come from?', a: 'The book and reading-order data comes from MoviesBooks (moviesbooks.com), a site with one page per saga, author, movie and series. Each result links to the matching MoviesBooks page with the full answer.' },
+]
+
+const relatedTools = [
+  { slug: 'reading-time', name: 'Reading Time Calculator' },
+  { slug: 'citation-generator', name: 'Citation Generator — APA & MLA' },
+  { slug: 'reading-level-calculator', name: 'Reading Level Calculator' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Education', href: '/education' },
+  { label: 'Reference', href: '/education/reference' },
+  { label: 'What Book Is This Movie Based On?' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell
+      slug="what-book-is-this-movie-based-on"
+      name="What Book Is This Movie Based On?"
+      description={`Search ${movieCount} movies and TV series adapted from books. See the book behind each one, who wrote it, and the order to read the ${sagaCount} series they come from.`}
+      howTo={howTo}
+      faq={faq}
+      relatedTools={relatedTools}
+      breadcrumbs={breadcrumbs}
+    >
+      <div class="tool-container bmf" id="bmf" style="min-height:420px;">
+        <div class="bmf-search">
+          <label for="bmf-q" class="bmf-label">Movie or TV series</label>
+          <div class="bmf-combo">
+            <input
+              id="bmf-q"
+              class="bmf-input"
+              type="search"
+              placeholder="e.g. Dune: Part Three, Heated Rivalry, Silo…"
+              autocomplete="off"
+              spellcheck="false"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="bmf-list"
+            />
+            <ul id="bmf-list" class="bmf-list" role="listbox" hidden style="display:none;"></ul>
+          </div>
+          <p id="bmf-empty" class="bmf-empty" hidden style="display:none;">
+            Not in the list yet. Try the book title or the author's name.
+          </p>
+        </div>
+
+        <div class="bmf-popular">
+          <span class="bmf-popular-label">Popular:</span>
+          {popular.map((m) => (
+            <button type="button" class="bmf-chip" data-slug={m.slug}>{m.title}</button>
+          ))}
+        </div>
+
+        <div id="bmf-placeholder" class="bmf-placeholder">
+          <p>Pick a title to see the book it is based on and the order to read the series.</p>
+        </div>
+
+        <section id="bmf-result" class="bmf-result" aria-live="polite" hidden style="display:none;">
+          <div id="bmf-result-body"></div>
+          <div class="bmf-actions">
+            <button type="button" class="copy-btn" id="bmf-copy">Copy answer</button>
+          </div>
+        </section>
+
+        <p class="bmf-credit">
+          Book data from <a href="https://moviesbooks.com/" target="_blank" rel="noopener"><strong>MoviesBooks</strong></a>,
+          the book behind every movie and series, and the order to read it.
+        </p>
+      </div>
+
+      <section class="bmf-browse" aria-labelledby="bmf-browse-h">
+        <h2 id="bmf-browse-h">All {movieCount} adaptations, by book series</h2>
+        <div class="bmf-browse-grid">
+          {browse.map((s) => (
+            <div class="bmf-browse-saga">
+              <h3>
+                <a href={s.url} target="_blank" rel="noopener">{s.name} books in order</a>
+              </h3>
+              <p class="bmf-browse-author">{s.author} · {s.books.length} {s.books.length === 1 ? 'book' : 'books'}</p>
+              <ul>
+                {s.movies.map((m) => (
+                  <li>
+                    <button type="button" data-slug={m.slug}>{m.title}{m.year ? ` (${m.year})` : ''}</button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<script define:vars={{ mbData }}>
+  window.__mbData = mbData
+</script>
+<script src="../tools/book-movie-finder.js"></script>
+
+<style is:global>
+  .bmf-search { position: relative; margin-bottom: 0.75rem; }
+  .bmf-label { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+  .bmf-combo { position: relative; }
+  .bmf-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 14px;
+    font-size: 15px;
+    font-family: var(--font);
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .bmf-input:focus { border-color: var(--accent); }
+  .bmf-list {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    margin: 0;
+    padding: 4px;
+    list-style: none;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    max-height: 320px;
+    overflow-y: auto;
+  }
+  .bmf-opt {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  .bmf-opt.active, .bmf-opt:hover { background: var(--bg-hover); }
+  .bmf-opt-title { font-size: 14px; color: var(--text); }
+  .bmf-opt-meta { font-size: 12px; color: var(--text-2); }
+  .bmf-empty { font-size: 13px; color: var(--text-2); margin: 6px 0 0; }
+
+  .bmf-popular { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 1rem; }
+  .bmf-popular-label { font-size: 12px; color: var(--text-3); margin-right: 2px; }
+  .bmf-chip {
+    font-family: var(--font);
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: var(--bg);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: background 0.1s, color 0.1s, border-color 0.15s;
+  }
+  .bmf-chip:hover { background: var(--bg-hover); color: var(--text); }
+
+  .bmf-placeholder {
+    min-height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.5rem;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    color: var(--text-2);
+    font-size: 14px;
+  }
+  .bmf-placeholder p { margin: 0; max-width: 360px; }
+
+  .bmf-result {
+    min-height: 220px;
+    padding: 1.25rem 1.25rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--bg-soft);
+  }
+  .bmf-eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-3); margin: 0 0 4px; }
+  .bmf-q-title { font-size: 1.125rem; font-weight: 600; margin: 0 0 0.5rem; color: var(--text); }
+  .bmf-book { font-size: 1.25rem; margin: 0 0 0.5rem; color: var(--text); }
+  .bmf-book strong { font-weight: 700; }
+  .bmf-answer { font-size: 14px; line-height: 1.55; color: var(--text-2); margin: 0 0 0.75rem; }
+  .bmf-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: var(--accent);
+    color: #fff;
+    margin: 0 0 1rem;
+  }
+  .bmf-h3 { font-size: 13px; font-weight: 600; color: var(--text); margin: 0.5rem 0 0.5rem; }
+  .bmf-order { margin: 0 0 1rem; padding-left: 1.5rem; }
+  .bmf-order li { padding: 6px 8px; margin-bottom: 2px; border-radius: 6px; font-size: 14px; }
+  .bmf-order li.current { background: var(--bg); box-shadow: inset 3px 0 0 var(--accent); }
+  .bmf-order-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .bmf-order-title { color: var(--text); }
+  .bmf-order li.current .bmf-order-title { font-weight: 600; }
+  .bmf-order-year { font-family: 'Fira Mono', monospace; font-size: 12px; color: var(--text-3); }
+  .bmf-order-here { font-size: 11px; color: var(--accent); font-weight: 600; }
+  .bmf-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .bmf-tag {
+    font-family: var(--font);
+    font-size: 11px;
+    padding: 2px 8px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: var(--bg);
+    color: var(--text-2);
+    cursor: pointer;
+  }
+  .bmf-tag:hover { color: var(--text); background: var(--bg-hover); }
+  .bmf-tag.on { border-color: var(--accent); color: var(--accent); }
+  .bmf-next { font-size: 14px; font-weight: 600; color: var(--text); margin: 0 0 0.75rem; }
+  .bmf-links { font-size: 13px; color: var(--text-2); margin: 0 0 0.75rem; line-height: 1.6; }
+  .bmf-out { color: var(--accent); }
+  .bmf-actions { display: flex; gap: 8px; }
+
+  .bmf-credit { font-size: 12px; color: var(--text-3); margin: 0.75rem 0 0; }
+  .bmf-credit a { color: var(--text-2); }
+
+  .bmf-browse { margin: 2rem 0 2.5rem; }
+  .bmf-browse h2 { font-size: 1.125rem; margin: 0 0 1rem; }
+  .bmf-browse-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem 1.5rem; }
+  .bmf-browse-saga h3 { font-size: 14px; margin: 0 0 2px; }
+  .bmf-browse-saga h3 a { color: var(--text); }
+  .bmf-browse-saga h3 a:hover { color: var(--accent); }
+  .bmf-browse-author { font-size: 12px; color: var(--text-3); margin: 0 0 6px; }
+  .bmf-browse-saga ul { list-style: none; margin: 0; padding: 0; }
+  .bmf-browse-saga li { margin: 0; }
+  .bmf-browse-saga button {
+    font-family: var(--font);
+    font-size: 13px;
+    color: var(--text-2);
+    background: none;
+    border: none;
+    padding: 2px 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  .bmf-browse-saga button:hover { color: var(--accent); text-decoration: underline; }
+</style>

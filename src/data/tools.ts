@@ -4230,6 +4230,18 @@ export const tools: Tool[] = [
     blogPost: true,
   },
   {
+    slug: 'what-book-is-this-movie-based-on',
+    name: 'What Book Is This Movie Based On?',
+    emoji: '🎬',
+    description: 'Find the book a movie or TV series is based on, who wrote it, and the order to read the whole series, from Dune and Harry Potter to Silo and Heated Rivalry.',
+    category: 'Education',
+    subcategory: 'Reference',
+    keywords: ['what book is this movie based on', 'movie based on book finder', 'what book is the movie based on', 'book to movie lookup', 'tv series based on books', 'books in order', 'reading order before watching', 'which book does the movie cover'],
+    live: true,
+    sitemapFrom: '2026-11-05',
+    blogPost: true,
+  },
+  {
     slug: 'roman-numeral-converter',
     name: 'Roman Numeral Converter',
     emoji: '🏛️',

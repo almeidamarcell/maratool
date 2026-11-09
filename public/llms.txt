@@ -2,7 +2,7 @@
 
 > Free, browser-based developer tools. No accounts, no uploads, no limits. Built by Marcell Almeida.
 
-maratool.com is a growing collection of 541 free tools that run in the browser using vanilla JavaScript and the Web APIs. Every tool is statically pre-rendered and served from Cloudflare's edge network. No sign-up required for any tool. Almost every tool runs entirely client-side with no data sent to any server; the one exception is the Instagram video downloader, which proxies the pasted URL through a small Cloudflare Worker because Instagram blocks direct browser fetches (see https://maratool.com/privacy for details).
+maratool.com is a growing collection of 542 free tools that run in the browser using vanilla JavaScript and the Web APIs. Every tool is statically pre-rendered and served from Cloudflare's edge network. No sign-up required for any tool. Almost every tool runs entirely client-side with no data sent to any server; the one exception is the Instagram video downloader, which proxies the pasted URL through a small Cloudflare Worker because Instagram blocks direct browser fetches (see https://maratool.com/privacy for details).
 
 ## Tools
 
@@ -526,6 +526,7 @@ maratool.com is a growing collection of 541 free tools that run in the browser u
 - [Citation Generator — APA & MLA](https://maratool.com/citation-generator): Fill in author, title, publisher and date and get a formatted reference in APA or MLA, punctuation and italics already in the right places.
 - [Flashcard Formatter — Q&A to Markdown](https://maratool.com/flashcard-formatter): Turn a list of questions and answers into Markdown that Anki, Obsidian or Notion will read as cards rather than as one undifferentiated block.
 - [APA to MLA Citation Converter](https://maratool.com/apa-mla-converter): Paste a reference formatted in APA and get the MLA version back, with author order, title case and the date position all moved to where MLA puts them.
+- [What Book Is This Movie Based On?](https://maratool.com/what-book-is-this-movie-based-on): Find the book a movie or TV series is based on, who wrote it, and the order to read the whole series, from Dune and Harry Potter to Silo and Heated Rivalry.
 - [Roman Numeral Converter](https://maratool.com/roman-numeral-converter): Convert numbers to Roman numerals and back, following the subtractive rules so 4 comes out as IV and 1994 as MCMXCIV rather than as a row of ones.
 - [Excel Formula Translator](https://maratool.com/excel-formula-translator): Translate Excel function names between English, Portuguese, and Spanish. Search 375 functions — VLOOKUP is PROCV in pt-BR, BUSCARV in Spanish.
 - [HP 15C Calculator Online](https://maratool.com/hp-15c-calculator): Use the HP 15C scientific calculator online: RPN keys, complex numbers, matrices, SOLVE, numeric integration and programs, with a live stack.
