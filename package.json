@@ -38,7 +38,7 @@
     "@imagemagick/magick-wasm": "^0.0.41",
     "astro": "^7.1.0",
     "pandoc-wasm": "^1.1.0",
-    "sharp": "^0.35.0"
+    "sharp": "^0.35.5"
   },
   "devDependencies": {
     "emoji.json": "^16.0.0",
