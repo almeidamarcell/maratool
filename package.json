@@ -34,9 +34,9 @@
     "build:hp-calculators": "node scripts/build-hp-calculators.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.3",
+    "@astrojs/sitemap": "^3.7.4",
     "@imagemagick/magick-wasm": "^0.0.41",
-    "astro": "^7.1.0",
+    "astro": "^7.4.7",
     "pandoc-wasm": "^1.1.0",
     "sharp": "^0.35.0"
   },
