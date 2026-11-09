@@ -1,0 +1,72 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import BlogPostShell from '../../components/BlogPostShell.astro'
+import BlogToolEmbed from '../../components/BlogToolEmbed.astro'
+
+const slug = 'what-book-is-this-movie-based-on'
+const seo = {
+  title: 'Find the book behind a movie, and what to read next | maratool',
+  description: 'Dune: Part Three covers Dune Messiah, and Heated Rivalry is book 2 of six. Search a title, see which book it adapts, and read the series in the right order.',
+  canonical: `https://maratool.com/blog/${slug}`,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: 'Find the book behind a movie, and what to read next',
+    image: 'https://maratool.com/og/text.png',
+    datePublished: '2026-11-05',
+    dateModified: '2026-11-05',
+    author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'maratool',
+      url: 'https://maratool.com',
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `https://maratool.com/blog/${slug}` },
+    url: `https://maratool.com/blog/${slug}`,
+    description: 'Dune: Part Three covers Dune Messiah, and Heated Rivalry is book 2 of six. Search a title, see which book it adapts, and read the series in the right order.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://maratool.com/blog' },
+      { '@type': 'ListItem', position: 3, name: 'Find the book behind a movie, and what to read next', item: `https://maratool.com/blog/${slug}` },
+    ],
+  },
+}
+---
+<Base {...seo}>
+  <Layout>
+    <BlogPostShell
+      title="Find the book behind a movie, and what to read next"
+      lead="Search the movie or show you just watched and get the book it adapts, the author, and where that book sits in the series."
+      date="November 5, 2026"
+      dateIso="2026-11-05"
+    >
+      <p>The credits say "based on the novel by", and then you are on your own. Was it the first book or the third? Does the series skip one? Is the sequel already out in paperback? The <a href="/what-book-is-this-movie-based-on/">What Book Is This Movie Based On?</a> finder answers that in one search, for 62 movies and series adapted from 24 book series.</p>
+
+      <BlogToolEmbed slug="what-book-is-this-movie-based-on" title="Try it: search a movie or TV series" height={680} />
+
+      <h2>How it works</h2>
+      <ol>
+        <li>Type a movie or series title, or an author's name, and pick the match from the list.</li>
+        <li>Read the answer: the book, the year it came out, who wrote it, and which number it is in the series.</li>
+        <li>Scan the reading order below it. The book you searched is marked, every other adaptation sits next to its book, and the next one to read is spelled out.</li>
+      </ol>
+
+      <h2>One movie is rarely one book</h2>
+      <p>Adaptations don't map cleanly onto books, which is why the question keeps coming up. Dune (2021) and Dune: Part Two split the first novel down the middle, and Part Three moves on to Dune Messiah. Mockingjay became two films. The Rings of Power and The War of the Rohirrim come from the appendices of The Return of the King, not from a novel of their own. Heated Rivalry, the hockey romance series, adapts book 2 of Rachel Reid's Game Changers, and the story of its two leads picks up again in book 6. Dune: Prophecy isn't based on a Frank Herbert book at all; it borrows from a prequel his son co-wrote decades later.</p>
+      <p>So the result shows the whole series instead of one title. You see what you already watched, where the show is heading, and how far ahead of it you can read without spoiling the next season.</p>
+
+      <h2>Where the answers come from</h2>
+      <p>The data is a snapshot of <a href="https://moviesbooks.com/" target="_blank" rel="noopener">MoviesBooks</a>, a site built around this exact question, with one page per saga, author, movie and series. Every result links to the matching MoviesBooks page, where you'll find the long answer and the rest of the series with buying links. If you want the plain list for a series, their <a href="https://moviesbooks.com/sagas/" target="_blank" rel="noopener">book sagas in reading order</a> index has all of them on one page. The lookup itself runs in your browser and sends nothing anywhere; the snapshot gets refreshed whenever new sagas appear there.</p>
+      <p>The list covers what MoviesBooks covers today: big fantasy and sci-fi series like The Wheel of Time, The Witcher and Silo, thrillers like The Housemaid and Verity, and romance like Bridgerton and Off-Campus. If a title is missing, try the book or the author's name, since a series often shows up under both.</p>
+
+      <hr class="blog-divider" />
+      <p class="blog-footer-note">The <a href="/what-book-is-this-movie-based-on/">What Book Is This Movie Based On?</a> finder is free and runs in your browser. Planning how long the series will take? Paste a chapter into the <a href="/reading-time/">Reading Time Calculator</a>. More <a href="/education/">education tools</a> at <a href="/">maratool.com</a>.</p>
+    </BlogPostShell>
+  </Layout>
+</Base>

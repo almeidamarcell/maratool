@@ -4,6 +4,14 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.9.0] - 2026-11-05
+
+### Added
+- What Book Is This Movie Based On? (`/what-book-is-this-movie-based-on`): search 62 movies and TV series adapted from books and see the book behind each one, its author, its number in the series, every other adaptation of each book, and what to read next. Shareable result in the URL hash, copyable answer, and a crawlable list of every adaptation grouped by book series
+- Book data is a committed snapshot of [MoviesBooks](https://moviesbooks.com) (24 sagas), taken from the schema.org JSON-LD on their pages by `scripts/sync-moviesbooks.mjs`; nothing is fetched at runtime and every result links to the matching MoviesBooks page
+- `src/tools/book-movie-core.js` with unit tests: search ranking, reading-order model, and an origin check on every outbound link
+- Guide post at `/blog/what-book-is-this-movie-based-on`
+
 ## [0.8.1] - 2026-10-24
 
 ### Added
