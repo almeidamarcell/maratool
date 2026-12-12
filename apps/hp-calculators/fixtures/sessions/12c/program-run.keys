@@ -1,0 +1,166 @@
+# Running programs on the 12C: the 100 ms step clock, conditional skips,
+# GTO, PSE, stopping with a key, an error stopping the program, single steps
+# in run mode, GTO nn in run mode, and the fast mode.
+pace 50
+key 42
+key 31    # f P/R
+key 1     # 01 1
+key 40    # 02 +
+key 44
+key 1     # 03 STO 1
+key 3     # 04 3
+key 43
+key 34    # 05 x<=y: 3 <= count?
+key 43
+key 33
+key 0
+key 9     # 06 GTO 09 (done)
+key 33    # 07 R-down
+key 43
+key 33
+key 0
+key 1     # 08 GTO 01
+key 33    # 09 R-down
+key 31    # 10 R/S
+key 43
+key 31    # 11 PSE
+key 7     # 12 7
+key 31    # 13 R/S
+key 43
+key 33
+key 1
+key 4     # 14 GTO 14 (endless)
+key 0     # 15 0
+key 10    # 16 divide by zero
+key 43
+key 35    # 17 x=0
+key 31    # 18 R/S
+key 2     # 19 2
+key 31    # 20 R/S
+key 42
+key 31    # f P/R: run mode, pointer at 00
+wait 50
+key 31    # R/S: counting loop, one step per 100 ms
+wait 100
+wait 100
+wait 3000 # runs to the R/S at step 10
+key 31    # R/S: PSE from step 11
+wait 100
+wait 600
+wait 1000
+key 31    # R/S: endless loop at step 14
+wait 200
+wait 250
+key 5     # any key stops it and is swallowed
+wait 100
+key 31    # still at 14: run again
+wait 400
+key 31    # R/S stops it too
+wait 100
+key 43
+key 33
+key 1
+key 5     # GTO 15 in run mode
+key 31    # R/S: 0 divide -> error stops the program at 16
+wait 400
+key 1     # clears the error
+key 43
+key 33
+key 1
+key 7     # GTO 17
+key 32    # SST: shows step 17, Press
+wait 100
+key 9     # the next key runs the step (x=0 test is true)
+wait 100
+key 32    # SST: step 18 (R/S)
+wait 100
+key 9
+wait 200
+key 43
+key 32    # BST: shows the previous step, Press
+wait 100
+key 4     # dismisses
+wait 100
+key 43
+key 33
+key 9
+key 9     # GTO 99
+key 32    # SST on the last step (GTO 00)
+key 5
+wait 300
+key 43
+key 33
+key 1
+key 7     # GTO 17
+key 5
+key 32    # SST of the x=0 test with x = 5 typed
+key 1
+wait 300
+key 32    # SST of the skipped step's successor
+key 6     # a key pressed while the single step runs stops it
+wait 300
+key 35    # CLx ends the typing the step started
+key 2
+key 5
+key 6
+key 2
+key 0
+key 9
+key 1
+key 8
+key 7
+key 36    # fast mode on
+key 43
+key 33
+key 1
+key 4     # GTO 14
+key 31    # endless loop in fast mode
+wait 100
+wait 300
+key 31    # R/S stops it
+wait 100
+key 43
+key 33
+key 0
+key 1     # GTO 01
+key 35    # CLx
+key 31    # counting loop in fast mode runs to the R/S at step 10
+wait 500
+key 31    # PSE in fast mode
+wait 1300
+key 2
+key 5
+key 6
+key 2
+key 0
+key 9
+key 1
+key 8
+key 6
+key 36    # fast mode off
+wait 100
+# Conditions from the keyboard move the program pointer too.
+key 43
+key 33
+key 0
+key 5     # GTO 05
+key 3
+key 36
+key 5     # x = 5, y = 3
+key 43
+key 34    # x<=y is false: skips a line
+key 43
+key 35    # x=0 is false: skips a line
+key 35    # CLx
+key 43
+key 35    # x=0 is true: stays
+key 43
+key 33
+key 48    # GTO . in run mode does nothing
+key 43
+key 33
+key 9
+key 9
+key 43
+key 34    # at the last line the pointer stays at 99
+wait 100

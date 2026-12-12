@@ -1,0 +1,131 @@
+# The program editor's commands on the 12C: poke (valid, invalid, out of
+# range), insert and delete (including the last line and the ends), set the
+# line pointer, run/stop and single step, and every command refused while
+# the calculator is in program mode, running, or waiting to run a step.
+# Listings of malformed steps loaded from memory files.
+pace 50
+
+# Keying a program, then editing it.
+editor set_ip 5
+editor poke 1 01
+editor poke 2 40
+editor poke 3 43.33.01
+editor poke 4 44.40.01
+editor poke 5 45.43.12
+editor poke 6 42.48
+# Invalid opcodes leave the line unchanged.
+editor poke 4 43.334.00
+editor poke 4 abc
+editor poke 4 0
+editor poke 4 43.33.100
+editor poke 4 42.31
+editor poke 4 41
+# Lines out of range.
+editor poke 0 01
+editor poke -1 01
+editor poke 100 01
+editor poke 99 36
+# Insert and delete, then the edges (editor_edges).
+editor ins 2
+editor del 2
+editor ins 1
+editor ins 99
+editor del 99
+editor del 1
+editor ins 0
+editor ins 100
+editor del 0
+editor del 100
+editor del -3
+# The line pointer.
+editor set_ip 0
+editor set_ip -1
+editor set_ip 100
+editor set_ip 99
+editor set_ip 7
+editor set_ip 1
+
+# Run/stop: the loop 1 + GTO 01 counts up.
+editor runstop
+wait 450
+# Refused while running.
+editor poke 7 01
+editor ins 1
+editor del 1
+editor set_ip 3
+editor sst
+wait 200
+editor runstop
+wait 300
+# Single steps from line 1, and from line 0.
+editor sst
+wait 50
+wait 100
+editor sst
+wait 150
+editor sst
+wait 150
+editor set_ip 0
+editor sst
+wait 150
+# A step that stops at R/S.
+editor poke 8 31
+editor set_ip 8
+editor sst
+wait 150
+
+# Program mode: everything refused, run/stop and step do nothing.
+key 42
+key 31
+editor poke 9 01
+editor ins 2
+editor del 2
+editor set_ip 4
+editor runstop
+editor sst
+wait 200
+key 42
+key 31
+
+# SST from the keyboard waits for the next key: the editor's run/stop
+# stops it; edits are refused meanwhile.
+key 32
+editor poke 9 01
+editor set_ip 2
+editor sst
+editor runstop
+wait 200
+key 32
+wait 300
+key 32
+wait 300
+
+# Run/stop from line 0 starts at line 1; a key stops it.
+editor set_ip 0
+editor runstop
+wait 250
+key 5
+wait 200
+
+# Clearing the program from the keyboard, seen by the editor.
+key 42
+key 31
+key 42
+key 33
+key 42
+key 31
+editor set_ip 0
+
+# Malformed steps from memory files, listed and edited.
+load malformed_00.txt
+editor set_ip 1
+load malformed_02.txt
+editor ins 1
+load malformed_04.txt
+editor del 1
+load malformed_08.txt
+editor poke 2 01
+load malformed_21.txt
+editor set_ip 0
+load sample.txt
+editor set_ip 0

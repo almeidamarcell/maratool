@@ -1,0 +1,17 @@
+{"model":"15c","session":"flicker","timezone":"UTC","settle_ms":100,"math":{"log":[["3ff0000000000000","0000000000000000"],["4000000000000000","3fe62e42fefa39ef"],["4014000000000000","3ff9c041f7ed8d33"],["4024000000000000","40026bb1bbb55516"]],"exp":[],"pow":[["4024000000000000,0000000000000000","3ff0000000000000"]],"sin":[],"cos":[],"atan2":[]}}
+{"cmd":"key 2","set":{"display.text":" 2","display.segments":[0,93,0,0,0,0,0,0,0,0,0],"display.blink":false,"ann.prefix":"","ann.prgm":"","ann.user":"","ann.angle":"","ann.complex":"","error":null,"stack.x":2,"stack.y":0,"stack.z":0,"stack.t":0,"stack.lastx":0,"regs":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"reg_i":0,"program":[],"program.line":0,"mode.program":"run","mode.notation":"fix","mode.digits":2,"mode.separator":"point","mode.fast":false,"mode.angle":"deg","mode.user":false,"mode.complex":false,"flags":[false,false,false,false,false,false,false,false,false,false],"random_seed":0,"matrix.A.dims":[0,0],"matrix.A.values":[],"matrix.B.dims":[0,0],"matrix.B.values":[],"matrix.C.dims":[0,0],"matrix.C.values":[],"matrix.D.dims":[0,0],"matrix.D.values":[],"matrix.E.dims":[0,0],"matrix.E.values":[],"matrix.result":"A"}}
+{"cmd":"key 36","set":{"display.text":" 2.00","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"stack.y":2}}
+{"cmd":"key 3"}
+{"cmd":"key 40"}
+{"cmd":"key 4"}
+{"cmd":"key 5"}
+{"cmd":"wait 30","set":{"display.text":" 5","display.segments":[0,107,0,0,0,0,0,0,0,0,0],"stack.x":5}}
+{"cmd":"key 36","set":{"display.text":" 5.00","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"stack.y":5,"stack.z":2}}
+{"cmd":"key 0"}
+{"cmd":"wait 30","set":{"display.segments":[0,235,119,119,0,0,0,0,0,0,0]}}
+{"cmd":"key 1","set":{"display.text":" 1","display.segments":[0,36,0,0,0,0,0,0,0,0,0],"stack.x":1}}
+{"cmd":"key 36","set":{"display.text":" 1.00","display.segments":[0,0,0,0,0,0,0,0,0,0,0],"stack.y":1,"stack.z":5,"stack.t":2}}
+{"cmd":"key 9"}
+{"cmd":"wait 10"}
+{"cmd":"key 8"}
+{"cmd":"wait 30","set":{"display.text":" 8","display.segments":[0,127,0,0,0,0,0,0,0,0,0],"stack.x":8}}

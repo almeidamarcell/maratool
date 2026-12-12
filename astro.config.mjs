@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config'
 import sitemap from '@astrojs/sitemap'
 import { createPageLastModResolver } from './scripts/lib/git-lastmod.mjs'
 import { loadTools } from './scripts/lib/load-tools.mjs'
+import { publicFolderIndex } from './scripts/lib/public-folder-index.mjs'
 
 // Staged sitemap release. Every large drop this project made (131 pages on
 // 18/May, 235 on 23/May, 101 on 24/Jul) was followed by the indexed-page count
@@ -40,6 +41,8 @@ function getPageLastMod(url) {
 export default defineConfig({
   vite: {
     assetsInclude: ['**/*.wasm'],
+    // Serves public/hp-calculators/<page>/index.html at <page>/ in `astro dev`.
+    plugins: [publicFolderIndex('/hp-calculators/')],
   },
   output: 'static',
   // No adapter needed — output is pure static HTML served directly by

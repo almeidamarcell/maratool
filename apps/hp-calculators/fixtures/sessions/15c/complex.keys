@@ -1,0 +1,526 @@
+# Complex mode on the 15C: entering it with I and Re<>Im (flag 8, "C"),
+# showing the imaginary part, arithmetic, sqrt/LN/e^x/y^x/1/x/ABS/x^2/10^x/
+# LOG, trig and hyperbolics of complex values and their inverses at branch
+# cuts (sqrt of negative reals, LN 0, asin/acos outside [-1,1]), ->P/->R,
+# CHS/CLx/BSP keeping the imaginary part, functions that drop it, tests,
+# toggling the mode with values on the stack, and leaving it.
+pace 50
+key 42
+key 7
+key 4    # f 7 4
+key 3
+key 36
+key 4
+key 42
+key 25    # 3 ENTER 4 f TAN — I: 3+4i
+key 42
+key 24    # f COS — (i) shows the imaginary part
+key 35    # BSP
+key 42
+key 30    # f SUB — Re<>Im
+key 42
+key 30    # f SUB
+key 1
+key 36
+key 2
+key 42
+key 25    # 1 ENTER 2 f TAN — 1+2i
+key 40    # ADD
+key 42
+key 24    # f COS
+key 35    # BSP
+key 1
+key 36
+key 2
+key 42
+key 25    # 1 ENTER 2 f TAN
+key 30    # SUB
+key 1
+key 36
+key 2
+key 42
+key 25    # 1 ENTER 2 f TAN
+key 20    # MUL
+key 42
+key 24    # f COS
+key 35    # BSP
+key 1
+key 36
+key 2
+key 42
+key 25    # 1 ENTER 2 f TAN
+key 10    # DIV
+key 42
+key 24    # f COS
+key 35    # BSP
+key 0
+key 36
+key 0
+key 42
+key 25    # 0 ENTER 0 f TAN
+key 10    # DIV — Error 0
+key 35    # BSP
+key 43
+key 36    # g ENTER
+key 16    # CHS
+key 42
+key 24    # f COS
+key 35    # BSP
+key 43
+key 35    # g BSP — CLx keeps the imaginary part
+key 42
+key 24    # f COS
+key 35    # BSP
+key 5    # 5
+key 42
+key 24    # f COS
+key 35    # BSP
+key 35    # BSP
+key 35    # BSP — backspace when not typing: real part 0, keeps i
+key 42
+key 24    # f COS
+key 35    # BSP
+# square roots and logs of negative reals
+key 4
+key 16
+key 36
+key 0
+key 42
+key 25    # 4 CHS ENTER 0 f TAN
+key 11    # SQRT
+key 42
+key 24    # f COS
+key 35    # BSP
+key 1
+key 16
+key 36
+key 0
+key 42
+key 25    # 1 CHS ENTER 0 f TAN
+key 43
+key 12    # g EXP — LN(-1)
+key 42
+key 24    # f COS
+key 35    # BSP
+key 0
+key 36
+key 0
+key 42
+key 25    # 0 ENTER 0 f TAN
+key 43
+key 12    # g EXP — LN 0: Error 0
+key 35    # BSP
+key 0
+key 36
+key 0
+key 42
+key 25    # 0 ENTER 0 f TAN
+key 15    # INV — 1/0: Error 0
+key 35    # BSP
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 12    # EXP
+key 42
+key 24    # f COS
+key 35    # BSP
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 13    # TENX
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 43
+key 13    # g TENX — LOG
+key 42
+key 24    # f COS
+key 35    # BSP
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 43
+key 11    # g SQRT — x^2
+key 3
+key 36
+key 4
+key 42
+key 25    # 3 ENTER 4 f TAN
+key 43
+key 16    # g CHS — ABS
+key 42
+key 24    # f COS
+key 35    # BSP
+key 2
+key 36
+key 1
+key 42
+key 25    # 2 ENTER 1 f TAN — (2+i)^(1-i)
+key 1
+key 36
+key 1
+key 16
+key 42
+key 25    # 1 ENTER 1 CHS f TAN
+key 14    # YX
+key 42
+key 24    # f COS
+key 35    # BSP
+key 0
+key 36
+key 0
+key 42
+key 25    # 0 ENTER 0 f TAN
+key 0
+key 36
+key 0
+key 42
+key 25    # 0 ENTER 0 f TAN
+key 14    # YX — 0^0: Error 0
+key 35    # BSP
+key 0
+key 36
+key 0
+key 42
+key 25    # 0 ENTER 0 f TAN
+key 2
+key 36
+key 0
+key 42
+key 25    # 2 ENTER 0 f TAN
+key 14    # YX
+key 2
+key 16
+key 36
+key 0
+key 42
+key 25    # 2 CHS ENTER 0 f TAN
+key 48
+key 5
+key 36
+key 0
+key 42
+key 25    # .5 ENTER 0 f TAN
+key 14    # YX
+key 42
+key 24    # f COS
+key 35    # BSP
+# trig of complex values (always radians)
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 23    # SIN
+key 42
+key 24    # f COS
+key 35    # BSP
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 24    # COS
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 25    # TAN
+key 42
+key 24    # f COS
+key 35    # BSP
+key 2
+key 36
+key 0
+key 42
+key 25    # 2 ENTER 0 f TAN
+key 43
+key 23    # g SIN — asin(2)
+key 42
+key 24    # f COS
+key 35    # BSP
+key 2
+key 36
+key 0
+key 42
+key 25    # 2 ENTER 0 f TAN
+key 43
+key 24    # g COS — acos(2)
+key 42
+key 24    # f COS
+key 35    # BSP
+key 2
+key 16
+key 36
+key 0
+key 42
+key 25    # 2 CHS ENTER 0 f TAN
+key 43
+key 24    # g COS
+key 48
+key 5
+key 36
+key 48
+key 5
+key 42
+key 25    # .5 ENTER .5 f TAN
+key 43
+key 25    # g TAN
+key 42
+key 24    # f COS
+key 35    # BSP
+key 0
+key 36
+key 1
+key 42
+key 25    # 0 ENTER 1 f TAN
+key 43
+key 25    # g TAN — atan(i): Error 0
+key 35    # BSP
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 42
+key 22
+key 23    # f GTO SIN
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 42
+key 22
+key 24    # f GTO COS
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 42
+key 22
+key 25    # f GTO TAN
+key 42
+key 24    # f COS
+key 35    # BSP
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 43
+key 22
+key 23    # g GTO SIN
+key 48
+key 5
+key 36
+key 48
+key 5
+key 42
+key 25    # .5 ENTER .5 f TAN
+key 43
+key 22
+key 24    # g GTO COS
+key 42
+key 24    # f COS
+key 35    # BSP
+key 1
+key 36
+key 0
+key 42
+key 25    # 1 ENTER 0 f TAN
+key 43
+key 22
+key 25    # g GTO TAN — atanh(1): Error 0
+key 35    # BSP
+key 2
+key 36
+key 0
+key 42
+key 25    # 2 ENTER 0 f TAN
+key 43
+key 22
+key 25    # g GTO TAN
+key 42
+key 24    # f COS
+key 35    # BSP
+# polar and rectangular
+key 43
+key 8    # g 8
+key 3
+key 36
+key 4
+key 42
+key 25    # 3 ENTER 4 f TAN
+key 43
+key 1    # g 1
+key 42
+key 24    # f COS
+key 35    # BSP
+key 42
+key 1    # f 1
+key 42
+key 24    # f COS
+key 35    # BSP
+key 43
+key 7    # g 7
+key 1
+key 36
+key 1
+key 42
+key 25    # 1 ENTER 1 f TAN
+key 43
+key 1    # g 1
+key 42
+key 24    # f COS
+key 35    # BSP
+key 42
+key 1    # f 1
+# functions that drop the imaginary part
+key 2
+key 36
+key 3
+key 42
+key 25    # 2 ENTER 3 f TAN
+key 4
+key 36
+key 5
+key 42
+key 25    # 4 ENTER 5 f TAN
+key 43
+key 14    # g YX — %
+key 42
+key 24    # f COS
+key 35    # BSP
+key 3
+key 36
+key 4
+key 42
+key 25    # 3 ENTER 4 f TAN
+key 42
+key 0    # f 0 — x!
+key 42
+key 24    # f COS
+key 35    # BSP
+key 3
+key 48
+key 5
+key 36
+key 4
+key 42
+key 25    # 3.5 ENTER 4 f TAN
+key 43
+key 44    # g STO — INT
+key 42
+key 24    # f COS
+key 35    # BSP
+key 3
+key 48
+key 5
+key 36
+key 4
+key 42
+key 25    # 3.5 ENTER 4 f TAN
+key 42
+key 2    # f 2 — ->H.MS
+key 42
+key 24    # f COS
+key 35    # BSP
+# stack moves carry the imaginary parts
+key 1
+key 36
+key 2
+key 42
+key 25    # 1 ENTER 2 f TAN
+key 3
+key 36
+key 4
+key 42
+key 25    # 3 ENTER 4 f TAN
+key 34    # XY
+key 42
+key 24    # f COS
+key 35    # BSP
+key 33    # RDN
+key 42
+key 24    # f COS
+key 35    # BSP
+key 43
+key 33    # g RDN
+key 44
+key 1    # STO 1
+key 45
+key 1    # RCL 1
+key 42
+key 24    # f COS
+key 35    # BSP
+# tests
+key 0
+key 36
+key 1
+key 42
+key 25    # 0 ENTER 1 f TAN
+key 43
+key 20    # g MUL — x=0 (complex-aware)
+key 43
+key 30
+key 0    # g SUB 0 — TEST 0: x!=0
+key 1
+key 36
+key 2
+key 42
+key 25    # 1 ENTER 2 f TAN
+key 1
+key 36
+key 2
+key 42
+key 25    # 1 ENTER 2 f TAN
+key 43
+key 30
+key 5    # g SUB 5 — TEST 5: x=y
+key 43
+key 30
+key 6    # g SUB 6
+# toggling the mode with values on the stack
+key 43
+key 5
+key 8    # g 5 8 — CF 8 clears every imaginary part
+key 42
+key 24    # f COS
+key 35    # BSP
+key 43
+key 4
+key 8    # g 4 8 — SF 8
+key 42
+key 24    # f COS
+key 35    # BSP
+key 1
+key 36
+key 2
+key 42
+key 25    # 1 ENTER 2 f TAN
+key 43
+key 5
+key 8    # g 5 8
+key 43
+key 4
+key 8    # g 4 8
+key 42
+key 24    # f COS
+key 35    # BSP
+key 43
+key 5
+key 8    # g 5 8
+key 42
+key 24    # f COS — (i) outside complex mode
+key 35    # BSP

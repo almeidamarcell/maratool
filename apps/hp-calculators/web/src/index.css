@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/Inter-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(/fonts/Inter-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Metric-matched fallback while Inter loads, so the layout doesn't shift. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial");
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  size-adjust: 107.12%;
+}
+
+/* A fixed sRGB palette, so every browser paints the same colors. */
+@theme {
+  --color-gray-50: #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-green-200: #bbf7d0;
+  --color-green-400: #4ade80;
+  --color-green-500: #22c55e;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-400: #818cf8;
+  --color-indigo-500: #6366f1;
+  --color-orange-200: #fed7aa;
+  --color-orange-400: #fb923c;
+  --color-orange-500: #f97316;
+  --color-teal-200: #99f6e4;
+  --color-teal-400: #2dd4bf;
+  --color-teal-500: #14b8a6;
+  --color-yellow-400: #facc15;
+  --color-red-300: #fca5a5;
+  --color-red-400: #f87171;
+  --color-sky-400: #38bdf8;
+}
+
+/* maratool's design tokens (public/styles/global.css), so the page around the
+   calculator reads as part of the site it is embedded in. */
+@theme {
+  --color-mt-bg: #f5f4f1;
+  --color-mt-soft: #eeeee9;
+  --color-mt-hover: #e8e7e2;
+  --color-mt-border: #ddddd6;
+  --color-mt-text: #2a2a28;
+  --color-mt-text2: #6b6b63;
+  --color-mt-text3: #a8a8a0;
+  --color-mt-accent: #c4553a;
+  --color-mt-accent-hover: #a8442e;
+}
+
+@theme {
+  --font-sans: Inter, "Inter Fallback", sans-serif;
+  --font-mono: "Fira Mono", Consolas, Menlo, ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    font-size: 16px;
+    color: var(--color-mt-text);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Transparent, so the frame shows the maratool page behind it. */
+  html,
+  body {
+    background: transparent;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+}
+
+.btn-glass {
+  border: 1px solid var(--color-mt-border);
+  background-color: #fff;
+  color: var(--color-mt-text2);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.btn-glass:hover {
+  border-color: var(--color-mt-text3);
+  background-color: var(--color-mt-hover);
+  color: var(--color-mt-text);
+}
+
+.btn-glass:active {
+  transform: scale(0.98);
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--color-mt-soft);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--color-mt-border);
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--color-mt-text3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in,
+  .animate-pulse {
+    animation: none;
+  }
+}

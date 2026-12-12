@@ -1,0 +1,49 @@
+# Number entry rules on the 15C.
+pace 50
+key 1
+key 48    # .
+key 2
+key 3
+key 4
+key 5
+key 6
+key 7
+key 8
+key 9
+key 0
+key 1
+key 2
+key 3
+key 4     # past 10 digits: ignored
+key 36
+wait 30
+key 48
+key 48    # second point ignored
+key 5
+key 16    # CHS while typing
+key 26    # EEX
+key 9
+key 9
+key 36
+wait 30
+key 2
+key 26
+key 16    # EEX then CHS -> negative exponent
+key 9
+key 9
+key 36
+wait 30
+key 1
+key 2
+key 3
+key 35    # <- mid-number
+key 4
+key 40    # result
+wait 30
+key 7     # digit after result lifts the stack
+key 36
+key 8     # digit after ENTER does not lift
+key 20
+wait 30
+key 35    # <- on a result
+wait 30

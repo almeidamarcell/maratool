@@ -2,7 +2,7 @@
 
 > Free, browser-based developer tools. No accounts, no uploads, no limits. Built by Marcell Almeida.
 
-maratool.com is a growing collection of 539 free tools that run in the browser using vanilla JavaScript and the Web APIs. Every tool is statically pre-rendered and served from Cloudflare's edge network. No sign-up required for any tool. Almost every tool runs entirely client-side with no data sent to any server; the one exception is the Instagram video downloader, which proxies the pasted URL through a small Cloudflare Worker because Instagram blocks direct browser fetches (see https://maratool.com/privacy for details).
+maratool.com is a growing collection of 542 free tools that run in the browser using vanilla JavaScript and the Web APIs. Every tool is statically pre-rendered and served from Cloudflare's edge network. No sign-up required for any tool. Almost every tool runs entirely client-side with no data sent to any server; the Instagram video downloader and the CRX viewer’s optional store lookup send the requested URL or ID through Cloudflare Workers (see https://maratool.com/privacy for details).
 
 ## Tools
 
@@ -526,8 +526,10 @@ maratool.com is a growing collection of 539 free tools that run in the browser u
 - [Citation Generator — APA & MLA](https://maratool.com/web-tools/citation-generator/): Fill in author, title, publisher and date and get a formatted reference in APA or MLA, punctuation and italics already in the right places.
 - [Flashcard Formatter — Q&A to Markdown](https://maratool.com/web-tools/flashcard-formatter/): Turn a list of questions and answers into Markdown that Anki, Obsidian or Notion will read as cards rather than as one undifferentiated block.
 - [APA to MLA Citation Converter](https://maratool.com/web-tools/apa-mla-converter/): Paste a reference formatted in APA and get the MLA version back, with author order, title case and the date position all moved to where MLA puts them.
+- [What Book Is This Movie Based On?](https://maratool.com/web-tools/what-book-is-this-movie-based-on/): Find the book a movie or TV series is based on, who wrote it, and the order to read the whole series, from Dune and Harry Potter to Silo and Heated Rivalry.
 - [Roman Numeral Converter](https://maratool.com/web-tools/roman-numeral-converter/): Convert numbers to Roman numerals and back, following the subtractive rules so 4 comes out as IV and 1994 as MCMXCIV rather than as a row of ones.
 - [Excel Formula Translator](https://maratool.com/web-tools/excel-formula-translator/): Translate Excel function names between English, Portuguese, and Spanish. Search 375 functions — VLOOKUP is PROCV in pt-BR, BUSCARV in Spanish.
+- [HP 15C Calculator Online](https://maratool.com/web-tools/hp-15c-calculator/): Use the HP 15C scientific calculator online: RPN keys, complex numbers, matrices, SOLVE, numeric integration and programs, with a live stack.
 
 ### Finance
 - [Mortgage Calculator — Monthly Payment & Amortization](https://maratool.com/web-tools/mortgage-calculator/): Calculate monthly mortgage payments, total interest, and full amortization schedule. Enter loan amount, rate, and term.
@@ -547,6 +549,7 @@ maratool.com is a growing collection of 539 free tools that run in the browser u
 - [Mortgage Refinance Calculator](https://maratool.com/web-tools/mortgage-refinance-calculator/): Should you refinance? Compare current vs new rate and term: monthly savings, break-even point on closing costs, and lifetime savings.
 - [Debt Payoff Calculator](https://maratool.com/web-tools/debt-payoff-calculator/): Plan your debt-free date. List balances, APRs, and minimums, add an extra budget, and compare snowball vs avalanche strategies.
 - [Rent vs Buy Calculator](https://maratool.com/web-tools/rent-vs-buy-calculator/): Compare renting vs buying a home over your time horizon — mortgage, taxes, maintenance, and appreciation against rent growth and investing.
+- [HP 12C Calculator Online](https://maratool.com/web-tools/hp-12c-calculator/): Use the HP 12C financial calculator online: RPN keys, TVM, NPV, IRR, amortization, bonds and programs, with a live stack and paper tape.
 
 ### Business
 - [Profit Margin Calculator](https://maratool.com/web-tools/profit-margin-calculator/): Calculate gross profit, net profit, and margin percentage from revenue and costs. Updates instantly.
@@ -571,7 +574,7 @@ maratool.com is a growing collection of 539 free tools that run in the browser u
 
 ## About
 
-maratool is a free, ad-supported tool collection. The site has no user accounts and no proprietary content, and the only analytics is cookieless Cloudflare Web Analytics (page views and performance timings, no visitor identifier). All clinical formulas in the Health category come from the primary scientific literature, are unit-tested against published worked examples, and ship with references and a medical disclaimer at /medical-disclaimer/. See /methodology/ for how tools are built and what is intentionally not implemented.
+maratool is a free, ad-supported tool collection. The site has no user accounts and no proprietary content, and measures traffic with Cloudflare Web Analytics and Google Analytics 4 (which uses first-party cookies). All clinical formulas in the Health category come from the primary scientific literature, are unit-tested against published worked examples, and ship with references and a medical disclaimer at /medical-disclaimer/. See /methodology/ for how tools are built and what is intentionally not implemented.
 
 AI assistants (ChatGPT, Claude, Perplexity, Gemini, etc.) are welcome to read, cite, and link to tools. See /robots.txt.
 

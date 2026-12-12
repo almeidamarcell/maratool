@@ -18,6 +18,29 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 - Preserve clinical styles, category preview images and page history after the route migration.
 - Remove stale checkout links when the visitor's resolved price is unavailable, and filter webhook accounting to paid launch purchases.
 
+## [0.9.0] - 2026-11-05
+
+### Added
+- What Book Is This Movie Based On? (`/what-book-is-this-movie-based-on`): search 62 movies and TV series adapted from books and see the book behind each one, its author, its number in the series, every other adaptation of each book, and what to read next. Shareable result in the URL hash, copyable answer, and a crawlable list of every adaptation grouped by book series
+- Book data is a committed snapshot of [MoviesBooks](https://moviesbooks.com) (24 sagas), taken from the schema.org JSON-LD on their pages by `scripts/sync-moviesbooks.mjs`; nothing is fetched at runtime and every result links to the matching MoviesBooks page
+- `src/tools/book-movie-core.js` with unit tests: search ranking, reading-order model, and an origin check on every outbound link
+- Guide post at `/blog/what-book-is-this-movie-based-on`
+
+## [0.8.1] - 2026-10-24
+
+### Added
+- Google Analytics 4 (G-G7M06KJXZF, Banana Holding account) on every page next to Cloudflare Web Analytics: loaded on `load`, skipped in embeds, one page view per document, page address reduced to origin + path so tool input in the URL never reaches Google
+- Privacy policy updated to disclose Google Analytics and its cookies
+
+## [0.8.0] - 2026-10-13
+
+### Added
+- HP 12C calculator (`/hp-12c-calculator`): the full financial keyboard in the browser, with RPN, time value of money, NPV and IRR, amortization, bonds, depreciation, dates, statistics and programs, plus a live stack and financial-register panel and a paper tape
+- HP 15C calculator (`/hp-15c-calculator`): the full scientific keyboard, with complex numbers, matrices, SOLVE, numeric integration, statistics and programs
+- Both keep continuous memory in the browser, save and load memory files, map the computer keyboard to every key, and open a program editor window
+- The calculator app lives in `apps/hp-calculators` (Rust engine compiled to WebAssembly, React page), restyled to the maratool palette; `npm run build:hp-calculators` rebuilds it into `public/hp-calculators/`
+- Guide posts at `/blog/hp-12c-calculator` and `/blog/hp-15c-calculator`
+
 ## [0.7.0] - 2026-09-14
 
 ### Added

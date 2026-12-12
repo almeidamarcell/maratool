@@ -1,0 +1,94 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import BlogPostShell from '../../components/BlogPostShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const title = 'maratool took first place on ListYourIdea'
+const description = 'maratool finished first on ListYourIdea in Week 43, October 19–25, 2026, earning a winner badge and a dofollow backlink. Thank you for supporting the launch.'
+const canonical = 'https://maratool.com/blog/listyouridea-week-43-winner'
+const seo = {
+  title: `${title} | maratool`,
+  description,
+  canonical,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description,
+    image: 'https://maratool.com/og-image.png',
+    datePublished: '2026-11-04',
+    dateModified: '2026-11-04',
+    author: { '@type': 'Person', name: 'Marcell Almeida', url: 'https://marcell.com.br' },
+    publisher: {
+      '@type': 'Organization',
+      name: 'maratool',
+      url: 'https://maratool.com',
+      logo: { '@type': 'ImageObject', url: 'https://maratool.com/logo.png' },
+    },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+    url: canonical,
+  },
+  breadcrumbSchema: toBreadcrumbSchema([
+    { label: 'Home', href: '/' },
+    { label: 'Blog', href: '/blog/' },
+    { label: title },
+  ], canonical),
+}
+---
+<Base {...seo}>
+  <Layout>
+    <BlogPostShell
+      title={title}
+      lead="We finished #1 in Week 43, October 19–25, 2026. Thank you to everyone who voted and tried the tools."
+      date="November 4, 2026"
+      dateIso="2026-11-04"
+    >
+      <p>maratool launched on <a href="https://listyouridea.com/maratool" target="_blank" rel="noopener">ListYourIdea</a> on October 19 and ended the week in first place. The launch page now has a small trophy next to the name: &ldquo;#1 of the week.&rdquo; It is nice to see it there.</p>
+
+      <figure class="listyouridea-figure">
+        <a href="https://listyouridea.com/maratool" target="_blank" rel="noopener">
+          <img
+            src="/blog/listyouridea-week-43/launch.png"
+            alt="maratool on ListYourIdea with the #1 of the week winner badge next to its name"
+            width="2806"
+            height="7450"
+            loading="lazy"
+          />
+        </a>
+        <figcaption>The maratool launch page with its Week 43 winner badge.</figcaption>
+      </figure>
+
+      <h2>What comes with first place</h2>
+      <p>The award includes a winner badge and a dofollow backlink to maratool.com. ListYourIdea handles both automatically, so there is nothing extra to submit or claim.</p>
+
+      <p>The launch introduced maratool as a collection of more than 539 free tools you can use in your browser without creating an account. That is the idea behind the site: open a tool, get the result you need, and get on with your day.</p>
+
+      <p>Thanks for giving it a try and for helping other people find it. If you want to share the result, the <a href="https://listyouridea.com/maratool" target="_blank" rel="noopener">maratool launch page on ListYourIdea</a> is ready to send along.</p>
+
+      <p class="blog-footer-note">New to maratool? <a href="/all/">Browse the free browser tools</a> and pick one for whatever you are working on.</p>
+    </BlogPostShell>
+  </Layout>
+</Base>
+
+<style>
+  .listyouridea-figure {
+    margin: 1.5rem 0;
+  }
+  .listyouridea-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 771 / 380;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .listyouridea-figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 13px;
+    color: var(--text-2);
+    line-height: 1.5;
+  }
+</style>

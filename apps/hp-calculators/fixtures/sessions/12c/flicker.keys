@@ -1,0 +1,17 @@
+# Keys pressed while the result display flickers (keyboard disabled 25 ms).
+key 2
+key 36
+key 3
+key 40    # result: flicker starts
+key 4     # buffered
+key 5     # overwrites the buffer
+wait 30
+key 36
+key 0     # buffered 0 (falsy) is dropped by the buffer logic
+wait 30
+key 1
+key 36
+key 9
+wait 10
+key 8
+wait 30

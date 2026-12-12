@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Program editor help</title>
+    <style>body{color:#d0d0d0;background:#212120;max-width:760px;margin:2rem auto 4rem;padding:0 1.25rem;font-family:ui-sans-serif,system-ui,sans-serif;line-height:1.55}h1{color:#fff;margin-bottom:.25rem;font-size:1.6rem}h2{color:#fff;margin-top:1.8rem;font-size:1.1rem}code,kbd{background:#333;border-radius:3px;padding:0 .3em;font-family:ui-monospace,Menlo,monospace}li{margin:.25rem 0}.lead{color:#aaa}</style>
+  </head>
+  <body>
+    <h1>Program editor</h1>
+    <p class="lead">
+      The program editor shows the program stored in the calculator tab that opened it, and lets you change it, run it
+      and follow it step by step. Everything you do here happens on that calculator, and everything the calculator does
+      shows up here.
+    </p>
+
+    <h2>The program listing</h2>
+    <ul>
+      <li>Each line has a step number, its opcode (the key codes, such as <code>44.01</code>) and its mnemonic (the
+        same step in words, such as <code>STO 1</code>).</li>
+      <li>Type a new opcode or mnemonic in either cell. Mnemonics can be typed in any case. A red cell means what you
+        typed is not a valid step yet.</li>
+      <li>When you leave the cell, a valid entry is stored. An invalid one stores the empty step on the 12C; on the 15C,
+        lines past the end of the program are left as they were.</li>
+      <li><kbd>Enter</kbd> and the <kbd>↑</kbd> <kbd>↓</kbd> arrow keys move between lines.</li>
+      <li><strong>+</strong> inserts an empty line at that position and <strong>−</strong> deletes the line.</li>
+      <li>Click a step number to move the calculator's line pointer there. The current line is highlighted.</li>
+    </ul>
+
+    <h2>Running and stepping</h2>
+    <ul>
+      <li><strong>Run/Stop</strong> starts the program from the current line, or stops it while it runs.</li>
+      <li><strong>Step</strong> runs only the current line and moves to the next.</li>
+      <li>The stack, the line pointer, the calculator's status and its registers update as the program runs.</li>
+    </ul>
+
+    <h2>When the listing is read-only</h2>
+    <p>
+      Lines can be changed only while the calculator is in run mode and idle. While it is in program mode, running, or
+      in the middle of a single step, the cells and the + and − buttons are disabled; Run/Stop stays available to stop
+      a running program.
+    </p>
+
+    <h2>Hints</h2>
+    <ul>
+      <li>With <em>Show hints for opcodes</em> checked, editing a cell replaces the register columns with every step
+        that starts with what you typed. Click one to store it.</li>
+      <li>The keypad picture next to it explains the keys: rest the pointer on a key to see what it stores in a
+        program, alone or after a prefix such as <kbd>f</kbd>, <kbd>g</kbd>, <kbd>STO</kbd> or <kbd>RCL</kbd>, and the
+        jump and label forms it starts.</li>
+      <li>Leave the cell to bring the registers back.</li>
+    </ul>
+
+    <h2>If the editor says it lost the calculator</h2>
+    <p>
+      The editor works only while its calculator tab is open, and says so when it loses that tab. If you reload the
+      tab, or restore it after closing it, the editor reconnects on its own. A calculator opened anew is a different
+      calculator: open a new editor from its Program editor button.
+    </p>
+  </body>
+</html>

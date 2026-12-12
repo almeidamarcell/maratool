@@ -1,0 +1,1460 @@
+# Dates: DATE (future, past and fractional offsets; weekday shown), DYS
+# (actual and 30/360), both date modes, two-digit years, years from 5000,
+# Feb 29, invalid dates, daylight-saving changes, DATE in a program.
+pace 50
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 120
+key 2
+key 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 120
+key 2
+key 0
+key 16     # CHS
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1.5
+key 48
+key 5
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1.5
+key 48
+key 5
+key 16     # CHS
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 0     # 0.4
+key 48
+key 4
+key 16     # CHS
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 43     # g
+key 36     # ENTER
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 12.252023
+key 2
+key 48
+key 2
+key 5
+key 2
+key 0
+key 2
+key 3
+key 43     # g
+key 26     # EEX
+key 35     # CLx
+key 34     # XY
+key 43     # g
+key 36     # ENTER
+key 1     # 12.252023
+key 2
+key 48
+key 2
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 43     # g
+key 26     # EEX
+key 35     # CLx
+key 34     # XY
+# 30/360 day-31 rules
+key 1     # 1.312023
+key 48
+key 3
+key 1
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 3     # 3.312023
+key 48
+key 3
+key 1
+key 2
+key 0
+key 2
+key 3
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 1     # 1.302023
+key 48
+key 3
+key 0
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 3     # 3.312023
+key 48
+key 3
+key 1
+key 2
+key 0
+key 2
+key 3
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 1     # 1.292023
+key 48
+key 2
+key 9
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 3     # 3.312023
+key 48
+key 3
+key 1
+key 2
+key 0
+key 2
+key 3
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 3     # 3.312023
+key 48
+key 3
+key 1
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1.312024
+key 48
+key 3
+key 1
+key 2
+key 0
+key 2
+key 4
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 2     # 2.282023
+key 48
+key 2
+key 8
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 3     # 3.012023
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 3
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+# Leap years
+key 2     # 2.282024
+key 48
+key 2
+key 8
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 2     # 2.292024
+key 48
+key 2
+key 9
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 3     # 365
+key 6
+key 5
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 2     # 2.292023
+key 48
+key 2
+key 9
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 2     # 2.292000
+key 48
+key 2
+key 9
+key 2
+key 0
+key 0
+key 0
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 2     # 2.291900
+key 48
+key 2
+key 9
+key 1
+key 9
+key 0
+key 0
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.012000
+key 48
+key 0
+key 1
+key 2
+key 0
+key 0
+key 0
+key 36     # ENTER
+key 1     # 1.012001
+key 48
+key 0
+key 1
+key 2
+key 0
+key 0
+key 1
+key 43     # g
+key 26     # EEX
+key 35     # CLx
+key 1     # 1.011900
+key 48
+key 0
+key 1
+key 1
+key 9
+key 0
+key 0
+key 36     # ENTER
+key 1     # 1.011901
+key 48
+key 0
+key 1
+key 1
+key 9
+key 0
+key 1
+key 43     # g
+key 26     # EEX
+key 35     # CLx
+# Day-month-year mode
+key 43     # g
+key 4     # 4
+key 1     # 15.062023
+key 5
+key 48
+key 0
+key 6
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 120
+key 2
+key 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 15.062023
+key 5
+key 48
+key 0
+key 6
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 2     # 25.122023
+key 5
+key 48
+key 1
+key 2
+key 2
+key 0
+key 2
+key 3
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 2     # 29.022024
+key 9
+key 48
+key 0
+key 2
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 3     # 31.042024
+key 1
+key 48
+key 0
+key 4
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 43     # g
+key 5     # 5
+# Two-digit years map to the 1900s; three-digit years do not
+key 1     # 1.010099
+key 48
+key 0
+key 1
+key 0
+key 0
+key 9
+key 9
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.010099
+key 48
+key 0
+key 1
+key 0
+key 0
+key 9
+key 9
+key 36     # ENTER
+key 1     # 1
+key 16     # CHS
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.010001
+key 48
+key 0
+key 1
+key 0
+key 0
+key 0
+key 1
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.010100
+key 48
+key 0
+key 1
+key 0
+key 1
+key 0
+key 0
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.010100
+key 48
+key 0
+key 1
+key 0
+key 1
+key 0
+key 0
+key 36     # ENTER
+key 1     # 1
+key 16     # CHS
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.010101
+key 48
+key 0
+key 1
+key 0
+key 1
+key 0
+key 1
+key 36     # ENTER
+key 1     # 1.010099
+key 48
+key 0
+key 1
+key 0
+key 0
+key 9
+key 9
+key 43     # g
+key 26     # EEX
+key 35     # CLx
+key 1     # 12.311899
+key 2
+key 48
+key 3
+key 1
+key 1
+key 8
+key 9
+key 9
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+# Years from 5000: the month rounds up
+key 1     # 1.016000
+key 48
+key 0
+key 1
+key 6
+key 0
+key 0
+key 0
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 12.315000
+key 2
+key 48
+key 3
+key 1
+key 5
+key 0
+key 0
+key 0
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 12.314999
+key 2
+key 48
+key 3
+key 1
+key 4
+key 9
+key 9
+key 9
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 12.319999
+key 2
+key 48
+key 3
+key 1
+key 9
+key 9
+key 9
+key 9
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.159999
+key 48
+key 1
+key 5
+key 9
+key 9
+key 9
+key 9
+key 36     # ENTER
+key 1     # 1000
+key 0
+key 0
+key 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 43     # g
+key 4     # 4
+key 1     # 1.016000
+key 48
+key 0
+key 1
+key 6
+key 0
+key 0
+key 0
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.014999
+key 48
+key 0
+key 1
+key 4
+key 9
+key 9
+key 9
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 43     # g
+key 5     # 5
+# Invalid dates
+key 1     # 13.012023
+key 3
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 0     # 0.012023
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.002023
+key 48
+key 0
+key 0
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.322023
+key 48
+key 3
+key 2
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 4     # 4.312023
+key 48
+key 3
+key 1
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.010000
+key 48
+key 0
+key 1
+key 0
+key 0
+key 0
+key 0
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 13.012023
+key 3
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 3
+key 43     # g
+key 26     # EEX
+key 35     # CLx
+key 1     # 13.012023
+key 3
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 43     # g
+key 26     # EEX
+key 35     # CLx
+key 1     # 1.5
+key 48
+key 5
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 16     # CHS
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 16     # CHS
+key 36     # ENTER
+key 1     # 12.252023
+key 2
+key 48
+key 2
+key 5
+key 2
+key 0
+key 2
+key 3
+key 16     # CHS
+key 43     # g
+key 26     # EEX
+key 35     # CLx
+# Rounding of the date digits
+key 6     # 6.1520234
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 4
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.1520235
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 5
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.1599999
+key 48
+key 1
+key 5
+key 9
+key 9
+key 9
+key 9
+key 9
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.159999999
+key 48
+key 1
+key 5
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.0099995
+key 48
+key 0
+key 0
+key 9
+key 9
+key 9
+key 9
+key 5
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+# Huge offsets: past the calendar
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1
+key 26     # EEX
+key 9     # 9
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1
+key 26     # EEX
+key 8     # 8
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 2     # -2e6
+key 16
+key 26
+key 6
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 7     # -7e5
+key 16
+key 26
+key 5
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # -1e8
+key 16
+key 26
+key 8
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 2     # 2e-6
+key 26
+key 6
+key 16
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 1
+key 26     # EEX
+key 9     # 99
+key 9
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+# Daylight-saving changes (US and Europe), spring and autumn
+key 3     # 3.072020
+key 48
+key 0
+key 7
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 3     # 3.082020
+key 48
+key 0
+key 8
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 3     # 3.082020
+key 48
+key 0
+key 8
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 1     # 1
+key 16     # CHS
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 3     # 3.012020
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 4     # 4.012020
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 0
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 3     # 3.292020
+key 48
+key 2
+key 9
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 10.312020
+key 0
+key 48
+key 3
+key 1
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 11.012020
+key 1
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 11.012020
+key 1
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 1     # 1
+key 16     # CHS
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 10.152020
+key 0
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 1     # 11.152020
+key 1
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 0
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 1     # 1.012020
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 7     # 7.012020
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 0
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 7     # 7.012020
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 1     # 1.012021
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 1
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 3     # 3.082020
+key 48
+key 0
+key 8
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 0     # 0.5
+key 48
+key 5
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 11.012020
+key 1
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 0
+key 36     # ENTER
+key 0     # 0.99
+key 48
+key 9
+key 9
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+# Old dates (local mean time before standard time zones)
+key 1     # 11.181883
+key 1
+key 48
+key 1
+key 8
+key 1
+key 8
+key 8
+key 3
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 11.171883
+key 1
+key 48
+key 1
+key 7
+key 1
+key 8
+key 8
+key 3
+key 36     # ENTER
+key 1     # 11.191883
+key 1
+key 48
+key 1
+key 9
+key 1
+key 8
+key 8
+key 3
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 1     # 1.011800
+key 48
+key 0
+key 1
+key 1
+key 8
+key 0
+key 0
+key 36     # ENTER
+key 1     # 1.012000
+key 48
+key 0
+key 1
+key 2
+key 0
+key 0
+key 0
+key 43     # g
+key 26     # EEX
+key 34     # XY
+key 35     # CLx
+key 1     # 1.011800
+key 48
+key 0
+key 1
+key 1
+key 8
+key 0
+key 0
+key 36     # ENTER
+key 7     # 73049
+key 3
+key 0
+key 4
+key 9
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+# The weekday digit through a week
+key 1     # 1.012024
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 0     # 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.012024
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 1     # 1
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.012024
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 2     # 2
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.012024
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 3     # 3
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.012024
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 4     # 4
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.012024
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 5     # 5
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 1     # 1.012024
+key 48
+key 0
+key 1
+key 2
+key 0
+key 2
+key 4
+key 36     # ENTER
+key 6     # 6
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+# The date shown is replaced by the number on the next key
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 120
+key 2
+key 0
+key 43     # g
+key 16     # CHS
+key 35     # CLx
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 120
+key 2
+key 0
+key 43     # g
+key 16     # CHS
+key 3     # 3
+key 40     # +
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 120
+key 2
+key 0
+key 43     # g
+key 16     # CHS
+key 42     # f
+key 9     # 9
+key 42     # f
+key 2     # 2
+# DATE in a running program pauses one second
+key 42     # f
+key 31     # R/S
+key 42     # f
+key 33     # Rv
+key 43     # g
+key 16     # CHS
+key 1     # 1
+key 40     # +
+key 42     # f
+key 31     # R/S
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 120
+key 2
+key 0
+key 31     # R/S
+wait 600
+wait 1500
+key 6     # 6.152023
+key 48
+key 1
+key 5
+key 2
+key 0
+key 2
+key 3
+key 36     # ENTER
+key 1     # 120
+key 2
+key 0
+key 31     # R/S
+wait 600
+key 36
+wait 500
+wait 2000

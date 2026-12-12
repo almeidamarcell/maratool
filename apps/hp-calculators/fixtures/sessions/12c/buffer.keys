@@ -1,0 +1,11 @@
+# A key pressed during the result flicker is buffered (last wins) and runs
+# when the keyboard unlocks.
+pace 50
+key 2
+key 36    # ENTER
+key 3
+pace 0
+key 40    # +  -> 5, flicker starts
+key 4     # buffered
+key 5     # replaces the buffered 4
+wait 30

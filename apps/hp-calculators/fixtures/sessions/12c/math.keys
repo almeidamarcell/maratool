@@ -1,0 +1,438 @@
+# Remaining math: n!, FRAC, INTG, RND, %T, square root, e^x and LN edges.
+pace 50
+key 42     # f
+key 9     # 9
+# Factorials
+key 0     # 0
+key 43     # g
+key 3     # 3
+key 1     # 1
+key 43     # g
+key 3     # 3
+key 5     # 5
+key 43     # g
+key 3     # 3
+key 1     # 10
+key 0
+key 43     # g
+key 3     # 3
+key 2     # 20
+key 0
+key 43     # g
+key 3     # 3
+key 6     # 69
+key 9
+key 43     # g
+key 3     # 3
+key 7     # 70
+key 0
+key 43     # g
+key 3     # 3
+key 1     # 170
+key 7
+key 0
+key 43     # g
+key 3     # 3
+key 2     # 2.5
+key 48
+key 5
+key 43     # g
+key 3     # 3
+key 36
+key 1     # 1
+key 16     # CHS
+key 43     # g
+key 3     # 3
+key 36
+key 6     # 69.5
+key 9
+key 48
+key 5
+key 43     # g
+key 3     # 3
+key 36
+key 1     # 1
+key 26     # EEX
+key 9     # 99
+key 9
+key 43     # g
+key 3     # 3
+key 0     # 0.5
+key 48
+key 5
+key 16     # CHS
+key 43     # g
+key 3     # 3
+key 36
+# FRAC and INTG
+key 2     # 2.75
+key 48
+key 7
+key 5
+key 43     # g
+key 24     # D%
+key 43     # g
+key 36     # ENTER
+key 43     # g
+key 25     # %
+key 2     # 2.75
+key 48
+key 7
+key 5
+key 16     # CHS
+key 43     # g
+key 24     # D%
+key 43     # g
+key 36     # ENTER
+key 43     # g
+key 25     # %
+key 2     # 2.999999999
+key 48
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 43     # g
+key 24     # D%
+key 43     # g
+key 36     # ENTER
+key 43     # g
+key 25     # %
+key 2     # 2.9999999999
+key 48
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 9
+key 43     # g
+key 24     # D%
+key 43     # g
+key 36     # ENTER
+key 43     # g
+key 25     # %
+key 1     # 1.0000000001
+key 48
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 1
+key 43     # g
+key 24     # D%
+key 43     # g
+key 36     # ENTER
+key 43     # g
+key 25     # %
+key 1     # 1
+key 26     # EEX
+key 1     # 15
+key 5
+key 43     # g
+key 24     # D%
+key 43     # g
+key 36     # ENTER
+key 43     # g
+key 25     # %
+key 1     # 1.234567891
+key 48
+key 2
+key 3
+key 4
+key 5
+key 6
+key 7
+key 8
+key 9
+key 1
+key 26     # EEX
+key 9     # 9
+key 43     # g
+key 24     # D%
+key 43     # g
+key 36     # ENTER
+key 43     # g
+key 25     # %
+key 0     # 0
+key 43     # g
+key 24     # D%
+key 43     # g
+key 36     # ENTER
+key 43     # g
+key 25     # %
+key 0     # 0
+key 16     # CHS
+key 43     # g
+key 24     # D%
+key 0     # 0.000000001
+key 48
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 1
+key 43     # g
+key 25     # %
+key 0     # 0.000000001
+key 48
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 1
+key 16     # CHS
+key 43     # g
+key 24     # D%
+key 43     # g
+key 36     # ENTER
+key 43     # g
+key 25     # %
+key 1     # 1
+key 26     # EEX
+key 9     # 99
+key 9
+key 16     # CHS
+key 43     # g
+key 24     # D%
+# RND in FIX and SCI
+key 42     # f
+key 2     # 2
+key 2     # 2.3456
+key 48
+key 3
+key 4
+key 5
+key 6
+key 42     # f
+key 14     # PMT
+key 2     # 2.345
+key 48
+key 3
+key 4
+key 5
+key 42     # f
+key 14     # PMT
+key 2     # 2.355
+key 48
+key 3
+key 5
+key 5
+key 42     # f
+key 14     # PMT
+key 2     # 2.3456
+key 48
+key 3
+key 4
+key 5
+key 6
+key 16     # CHS
+key 42     # f
+key 14     # PMT
+key 42     # f
+key 0     # 0
+key 2     # 2.5
+key 48
+key 5
+key 42     # f
+key 14     # PMT
+key 3     # 3.5
+key 48
+key 5
+key 42     # f
+key 14     # PMT
+key 0     # 0.5
+key 48
+key 5
+key 16     # CHS
+key 42     # f
+key 14     # PMT
+key 42     # f
+key 4     # 4
+key 1     # 1.00005
+key 48
+key 0
+key 0
+key 0
+key 0
+key 5
+key 42     # f
+key 14     # PMT
+key 42     # f
+key 9     # 9
+key 1     # 1.0000000005
+key 48
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 0
+key 5
+key 42     # f
+key 14     # PMT
+key 42     # f
+key 48     # .
+key 2     # 2.3456789123
+key 48
+key 3
+key 4
+key 5
+key 6
+key 7
+key 8
+key 9
+key 1
+key 2
+key 3
+key 42     # f
+key 14     # PMT
+key 1     # 1.23456789125
+key 48
+key 2
+key 3
+key 4
+key 5
+key 6
+key 7
+key 8
+key 9
+key 1
+key 2
+key 5
+key 26     # EEX
+key 5     # 50
+key 0
+key 42     # f
+key 14     # PMT
+key 1     # 1
+key 26     # EEX
+key 9     # 99
+key 9
+key 42     # f
+key 14     # PMT
+key 42     # f
+key 2     # 2
+# Percent of total
+key 2     # 200
+key 0
+key 0
+key 36     # ENTER
+key 5     # 50
+key 0
+key 23     # %T
+key 0     # 0
+key 36     # ENTER
+key 5     # 50
+key 0
+key 23     # %T
+key 36
+key 2     # 200
+key 0
+key 0
+key 36     # ENTER
+key 0     # 0
+key 23     # %T
+key 2     # 200
+key 0
+key 0
+key 16     # CHS
+key 36     # ENTER
+key 5     # 50
+key 0
+key 23     # %T
+key 1     # 1
+key 26     # EEX
+key 9     # 99
+key 9
+key 36     # ENTER
+key 1     # 1
+key 26     # EEX
+key 9     # 99
+key 9
+key 23     # %T
+# Square root, e^x, LN
+key 2     # 2
+key 43     # g
+key 21     # yx
+key 0     # 0
+key 43     # g
+key 21     # yx
+key 4     # 4
+key 16     # CHS
+key 43     # g
+key 21     # yx
+key 36
+key 1     # 1
+key 43     # g
+key 22     # 1/x
+key 0     # 0
+key 43     # g
+key 22     # 1/x
+key 2     # 231
+key 3
+key 1
+key 43     # g
+key 22     # 1/x
+key 2     # 231
+key 3
+key 1
+key 16     # CHS
+key 43     # g
+key 22     # 1/x
+key 1     # 1
+key 26     # EEX
+key 3     # 3
+key 16     # CHS
+key 43     # g
+key 22     # 1/x
+key 1     # 1
+key 43     # g
+key 23     # %T
+key 0     # 0
+key 43     # g
+key 23     # %T
+key 36
+key 1     # 1
+key 16     # CHS
+key 43     # g
+key 23     # %T
+key 36
+key 1     # 1
+key 26     # EEX
+key 9     # 99
+key 9
+key 43     # g
+key 23     # %T
+key 1     # 1
+key 26     # EEX
+key 9     # 99
+key 9
+key 16     # CHS
+key 43     # g
+key 23     # %T

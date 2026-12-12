@@ -1,0 +1,26 @@
+# Values beyond the display range on the 15C (flag 9 blinks the display).
+pace 50
+key 1
+key 26
+key 9
+key 9
+key 36
+key 1
+key 0
+key 20    # 1e99 x 10 -> stored above the display maximum
+wait 30
+wait 1000
+key 1
+key 26
+key 9
+key 9
+key 16
+key 36
+key 1
+key 26
+key 9
+key 10    # 1e-99 / 1e9 -> underflow
+wait 30
+key 36
+key 20    # multiply huge values
+wait 30

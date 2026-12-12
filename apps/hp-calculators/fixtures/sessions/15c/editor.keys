@@ -1,0 +1,151 @@
+# The program editor's commands on the 15C, where the program grows and
+# shrinks: poke appends just past the end (also with an invalid opcode),
+# insert and delete change the size, the pointer stays inside the program,
+# and every command is refused while the calculator is in program mode,
+# running, or waiting to run a step. Listings of malformed steps loaded from
+# memory files, and a full program memory.
+pace 50
+
+# An empty program refuses everything but appending at line 1 (editor_edges).
+editor ins 1
+editor del 1
+editor set_ip 1
+editor poke 2 01
+editor poke 0 01
+editor poke 1 42.21.11
+editor poke 2 01
+editor poke 3 40
+editor poke 4 22.11
+editor poke 6 31
+# Invalid opcodes: unchanged inside the program; just past the end the
+# program still grows by a 0 step.
+editor poke 2 abc
+editor poke 2 22.16
+editor poke 2 43.31
+editor poke 5 nope
+editor del 5
+editor poke 5 43.32
+editor poke 5 50
+editor del 5
+# Insert and delete inside, at the last line, and past it.
+editor ins 2
+editor del 2
+editor ins 4
+editor del 4
+editor ins 5
+editor del 5
+editor del 6
+editor ins 0
+editor del 0
+editor poke 448 01
+editor poke -2 01
+# The line pointer stays in the program.
+editor set_ip 5
+editor set_ip 4
+editor set_ip 0
+editor set_ip -1
+editor set_ip 2
+
+# Run/stop: LBL A, 1, +, GTO A counts up.
+editor runstop
+wait 400
+editor poke 2 02
+editor ins 2
+editor del 2
+editor set_ip 1
+editor sst
+wait 200
+editor runstop
+wait 300
+# Single steps.
+editor set_ip 0
+editor sst
+wait 100
+editor sst
+wait 100
+editor sst
+wait 100
+editor sst
+wait 100
+editor sst
+wait 100
+
+# Program mode refuses everything.
+key 43
+key 31
+editor poke 2 02
+editor poke 5 02
+editor ins 2
+editor del 2
+editor set_ip 1
+editor runstop
+editor sst
+wait 200
+key 43
+key 31
+
+# SST from the keyboard waits for the next key; the editor stops it.
+key 21
+editor poke 2 02
+editor sst
+editor runstop
+wait 200
+
+# A subroutine and RTN, run from the editor.
+editor set_ip 0
+editor poke 4 32.12
+editor poke 5 31
+editor poke 6 42.21.12
+editor poke 7 43.32
+editor set_ip 0
+editor runstop
+wait 1000
+# A missing label stops with an error; run/stop while the error shows
+# leaves the program waiting for the error to go, and stops it again.
+editor poke 6 42.21.13
+editor set_ip 0
+editor runstop
+wait 600
+editor runstop
+wait 300
+editor runstop
+wait 100
+key 35
+wait 100
+
+# Deleting every line.
+editor del 1
+editor del 1
+editor del 1
+editor del 1
+editor del 1
+editor del 1
+editor del 1
+editor del 1
+editor set_ip 0
+
+# Malformed steps from memory files, listed and edited.
+load malformed_00.txt
+editor set_ip 1
+load malformed_02.txt
+editor ins 1
+load malformed_04.txt
+editor del 1
+load malformed_08.txt
+editor poke 2 01
+load malformed_21.txt
+editor set_ip 0
+
+# A full program memory: inserting drops the last line, appending is refused.
+load full_program.txt
+editor poke 448 01
+editor poke 447 40
+editor ins 3
+editor del 447
+editor poke 447 36
+editor del 1
+editor set_ip 446
+editor sst
+wait 100
+load sample.txt
+editor set_ip 0

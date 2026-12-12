@@ -1,0 +1,133 @@
+# Simple interest: 360-day interest in X, principal in Y, 365-day interest
+# in Z (R-down x<>y shows it).
+pace 50
+key 6     # 60
+key 0
+key 11     # n
+key 7     # 7
+key 12     # i
+key 4     # 450
+key 5
+key 0
+key 16     # CHS
+key 13     # PV
+key 42     # f
+key 12     # i
+key 33     # Rv
+key 34     # XY
+key 40     # +
+key 42     # f
+key 9     # 9
+key 42     # f
+key 12     # i
+key 33     # Rv
+key 34     # XY
+key 33     # Rv
+key 33     # Rv
+# Positive PV, fractional days, zero days
+key 42     # f
+key 2     # 2
+key 42     # f
+key 34     # XY
+key 4     # 45.5
+key 5
+key 48
+key 5
+key 11     # n
+key 1     # 12.25
+key 2
+key 48
+key 2
+key 5
+key 12     # i
+key 1     # 10000
+key 0
+key 0
+key 0
+key 0
+key 13     # PV
+key 42     # f
+key 12     # i
+key 33     # Rv
+key 34     # XY
+key 0     # 0
+key 11     # n
+key 42     # f
+key 12     # i
+key 33     # Rv
+key 34     # XY
+# Negative and zero rates, large values
+key 3     # 365
+key 6
+key 5
+key 11     # n
+key 5     # 5
+key 16     # CHS
+key 12     # i
+key 1     # 1000
+key 0
+key 0
+key 0
+key 16     # CHS
+key 13     # PV
+key 42     # f
+key 12     # i
+key 33     # Rv
+key 34     # XY
+key 0     # 0
+key 12     # i
+key 42     # f
+key 12     # i
+key 1     # 1
+key 26     # EEX
+key 6     # 6
+key 11     # n
+key 1     # 1
+key 26     # EEX
+key 3     # 3
+key 12     # i
+key 1     # 1
+key 26     # EEX
+key 9     # 90
+key 0
+key 13     # PV
+key 42     # f
+key 12     # i
+key 33     # Rv
+key 34     # XY
+# The stack lifts three times
+key 1     # 1
+key 36     # ENTER
+key 2     # 2
+key 36     # ENTER
+key 3     # 3
+key 36     # ENTER
+key 4     # 4
+key 42     # f
+key 12     # i
+key 33     # Rv
+key 33     # Rv
+key 33     # Rv
+# INT inside a program
+key 42     # f
+key 31     # R/S
+key 42     # f
+key 33     # Rv
+key 42     # f
+key 12     # i
+key 42     # f
+key 31     # R/S
+key 6     # 60
+key 0
+key 11     # n
+key 7     # 7
+key 12     # i
+key 4     # 450
+key 5
+key 0
+key 16     # CHS
+key 13     # PV
+key 31     # R/S
+wait 800
+key 33     # Rv
+key 34     # XY

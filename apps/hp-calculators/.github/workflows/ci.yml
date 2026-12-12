@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  engine:
+    # The fixtures' math tables come from macOS arm64; the WebAssembly replay
+    # checks them against the runtime's own math and needs the same platform.
+    runs-on: macos-latest
+    env:
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo clippy -p rpn-wasm --target wasm32-unknown-unknown -- -D warnings
+      - run: cargo test --workspace
+      - uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          # Pinned: other versions download an optimizer that rejects the
+          # WebAssembly current Rust produces.
+          version: v0.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+      - name: Replay fixtures through WebAssembly
+        run: |
+          wasm-pack build crates/rpn-wasm --target nodejs --out-dir ../../tools/.wasm --release
+          node tools/replay-wasm.mjs --strict
+      - name: "dates_across_dst: timezone fixtures through WebAssembly"
+        run: |
+          TZ=America/New_York node tools/replay-wasm.mjs --strict --tz-fixtures
+          # UTC+14: local noon falls on a different UTC day, and historical
+          # offset changes alter some day counts.
+          TZ=Pacific/Kiritimati node tools/replay-wasm.mjs --strict --tz-fixtures
+      - name: Tool tests
+        working-directory: tools
+        run: node --test test/
+
+  web:
+    runs-on: macos-latest
+    env:
+      TZ: UTC
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - uses: jetli/wasm-pack-action@v0.4.0
+        with:
+          # Pinned: other versions download an optimizer that rejects the
+          # WebAssembly current Rust produces.
+          version: v0.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - working-directory: web
+        run: |
+          npm ci
+          npm run build:wasm
+          npm test
+          npm run build
+          npx playwright install --with-deps chromium
+          npm run e2e
