@@ -34,7 +34,7 @@ import {
   refund,
   formatPrice,
   storeIsLive,
-  storeLinks,
+  listings,
 } from '../data/extension'
 import { resolvePrice } from '../lib/extension-core.js'
 
@@ -98,7 +98,7 @@ const faqSchema = {
 
 const seo = {
   title: 'maratool extension — screenshots, video speed, tabs | maratool',
-  description: 'Full-page screenshots, video speed on any player, and tab cleanup you can undo. The maratool extension runs entirely in your browser. One payment, no subscription.',
+  description: 'Preview the maratool browser extension for full-page screenshots, video speed and tab cleanup. Browse free web tools you can use today without an account.',
   canonical: 'https://maratool.com/',
   schema: {
     '@context': 'https://schema.org',
@@ -114,13 +114,6 @@ const seo = {
       '@type': 'Organization',
       name: 'maratool',
       url: 'https://maratool.com',
-    },
-    offers: {
-      '@type': 'Offer',
-      price: String(initial.amount),
-      priceCurrency: pricing.currency,
-      availability: 'https://schema.org/PreOrder',
-      url: 'https://maratool.com/extension/pricing/',
     },
   },
 }
@@ -151,7 +144,7 @@ const seo = {
       <div class="mt-hero-scrim" aria-hidden="true"></div>
 
       <div class="ext-wrap ext-hero-inner">
-        <p class="ext-kicker">plugin for your browser <span class="ext-version">{version}</span></p>
+        <p class="ext-kicker">Browser extension preview <span class="ext-version">{version}</span></p>
         <h1 class="ext-display ext-hero-h1">
           One single plugin. <em>Bigger possibilities.</em>
         </h1>
@@ -161,17 +154,17 @@ const seo = {
         </p>
         <div class="ext-cta-row">
           <a class="ext-btn ext-btn-solid" href="/extension/pricing/"
-            >Buy the lifetime licence &middot;<span data-ext-price>{formatPrice(initial.amount)}</span></a
+            >Preview pricing &middot;<span data-ext-price>{formatPrice(initial.amount)}</span></a
           >
           {storeIsLive ? (
-            <a class="ext-btn ext-btn-out" href={storeLinks.chrome || storeLinks.firefox}>Add to your browser, free</a>
+            listings.map(({ browser, href }) => (<a class="ext-btn ext-btn-out" href={href}>Add to {browser}, free</a>))
           ) : (
-            <a class="ext-btn ext-btn-out" href="#pricing">See what the free tier includes</a>
+            <a class="ext-btn ext-btn-out" href="/web-tools/">Browse {toolCount} free web tools</a>
           )}
         </div>
         <p class="ext-launch-line" id="ext-launch-line">
           <span class="ext-launch-dot" aria-hidden="true"></span>
-          <span>Launch price, <s>{formatPrice(initial.list)}</s> afterwards<span id="ext-launch-count"></span></span>
+          <span>Checkout opens at launch<span id="ext-launch-count"></span></span>
         </p>
       </div>
 
@@ -203,7 +196,7 @@ const seo = {
         <p class="ext-kicker">What it does today</p>
         <h2 class="ext-display ext-h2">
           {capitalise(numberWord(headlineCount))} tools. {capitalise(numberWord(features.length))} of them are
-          {' '}<em class="mt-hl">why people install it.</em>
+          {' '}<em class="mt-hl">worth a closer look.</em>
         </h2>
         <p class="ext-lede">Every one of them runs on the page in front of you.</p>
       </div>
@@ -292,7 +285,7 @@ const seo = {
         </p>
         <div class="ext-cta-row ext-cta-centre">
           <a class="ext-btn ext-btn-cream" href="/extension/pricing/"
-            >Get the lifetime licence &middot;<span data-ext-price>{formatPrice(initial.amount)}</span></a
+            >View lifetime plan &middot;<span data-ext-price>{formatPrice(initial.amount)}</span></a
           >
         </div>
         <p class="ext-note-ink ext-closing-note">{browsers.join(' · ')}</p>
@@ -766,7 +759,7 @@ const seo = {
     color: #e7e5e4;
     text-shadow: 0 1px 8px #000c;
   }
-  .ext-launch-line s { color: #ffffff66; }
+  .ext-launch-line[hidden] { display: none; }
   .ext-launch-dot {
     width: 8px;
     height: 8px;

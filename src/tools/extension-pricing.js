@@ -125,7 +125,7 @@ export function renderCounter(price) {
   // disappears rather than turning into a "sold out" badge: the offer simply
   // ended, and announcing it is manufactured urgency for a price nobody can
   // still get.
-  if (price.launchRemaining === null || !price.launchOpen) {
+  if (price.launchRemaining === null || price.kind !== 'launch') {
     wrap.setAttribute('data-empty', '')
     document.getElementById('ext-scarcity-track').hidden = true
     for (const id of ['ext-scarcity-label', 'ext-scarcity-left', 'ext-scarcity-claimed']) {
@@ -154,14 +154,10 @@ export function renderLaunchLine(price) {
   const count = document.getElementById('ext-launch-count')
   if (!line || !count) return
 
-  // The hero renders "Launch price, $49 afterwards" because that is true
-  // before anything is known. Once the count says otherwise, the sentence has
-  // to stop claiming a price the visitor cannot have.
-  if (!price.launchOpen) {
-    line.hidden = true
-    return
-  }
-  if (price.launchRemaining === null) return
+  // A lower regional price applies even after the launch window closes.
+  line.hidden = price.kind !== 'launch'
+  count.textContent = ''
+  if (line.hidden || price.launchRemaining === null) return
   count.textContent = ' · ' + price.launchRemaining + ' of ' + price.launchCap + ' launch copies left'
 }
 

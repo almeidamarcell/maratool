@@ -27,7 +27,7 @@ const ROOT = resolve(import.meta.dirname, '..')
 // test below keeps this fixture honest against the real markup.
 const FIXTURE = `
   <p class="ext-launch-line" id="ext-launch-line">
-    Launch price, <s>$49</s> afterwards<span id="ext-launch-count"></span>
+    Checkout opens at launch<span id="ext-launch-count"></span>
   </p>
   <div id="ext-regional" hidden><span id="ext-regional-detail">generic</span></div>
   <b id="ext-price-amount">$19</b>
@@ -144,6 +144,16 @@ describe('the regional sentence says what actually applied', () => {
     render('IN', { claimed: 0, cap: 300 })
     expect($('ext-regional-detail').textContent).toContain('and it is the one you pay')
     expect($('ext-price-amount').textContent).toBe('$15')
+  })
+
+  test('the lower regional price never shows launch scarcity', () => {
+    render('US', { claimed: 217 })
+    render('IN', { claimed: 217 })
+    expect($('ext-launch-line').hidden).toBe(true)
+    expect($('ext-launch-count').textContent).toBe('')
+    expect($('ext-scarcity-track').hidden).toBe(true)
+    render('BR', null)
+    expect($('ext-launch-line').hidden).toBe(false)
   })
 
   test('band 2 after launch falls back to the regional price', () => {

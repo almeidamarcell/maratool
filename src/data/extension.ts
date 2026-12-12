@@ -132,7 +132,8 @@ export const features: ExtensionFeature[] = [
 export const alsoIncluded: string[] = [
   'Picture-in-picture',
   'Save a video the page offers',
-  'Dark mode per site',
+  'Light and dark themes per site',
+  'Social media blocking',
   'Design panel with undo',
   'Export an element as HTML and CSS',
   'Extract a table to CSV, JSON or XLSX',
@@ -150,8 +151,8 @@ export const roadmap: string[] = ['Watch and repeat']
 
 export const browsers = ['Chrome', 'Firefox', 'Edge', 'Brave', 'Arc', 'Opera', 'Vivaldi']
 
-/** Shown in the hero kicker. Read from the extension repo's package.json (`almeidamarcell/maraplugin`) at each release. */
-export const version = '0.24.3'
+/** Shown in the hero kicker. Read from the extension repo's package.json (`almeidamarcell/maratool-plugin`) at each release. */
+export const version = '0.29.0'
 
 export const pricing = {
   currency: 'USD',
@@ -175,8 +176,7 @@ export const pricing = {
 
 /**
  * Web-store listings. Empty on purpose: the extension repo's own STORE-LISTING.md
- * records that no submission has happened, and the single-purpose question
- * around Tab Cleaner is unsettled. While these are empty the free tier's
+ * records that no submission has happened, and the listing is still a draft. While these are empty the free tier's
  * button says the listing is in preparation instead of offering an "Add to
  * Chrome" that goes nowhere. Paste a URL here and the button turns into one.
  */
@@ -185,7 +185,13 @@ export const storeLinks: Record<'chrome' | 'firefox', string> = {
   firefox: '',
 }
 
-export const storeIsLive = Object.values(storeLinks).some(Boolean)
+// Show each published store explicitly, including when only one has approved us.
+export const listings = [
+  { browser: 'Chrome', href: storeLinks.chrome },
+  { browser: 'Firefox', href: storeLinks.firefox },
+].filter(listing => listing.href)
+
+export const storeIsLive = listings.length > 0
 
 /**
  * Stripe Payment Links, keyed by the resolved USD amount — one link per price

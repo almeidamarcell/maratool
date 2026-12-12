@@ -186,10 +186,10 @@ describe('nothing was added to the 553 tool pages', () => {
   // D5. The whole argument for a product-first home is that tool-page traffic
   // does not exist yet; adding a conversion layer there anyway would spend the
   // ad inventory that does.
-  test('Topbar shows the buy button on the home only', () => {
+  test('Topbar links directly to web tools from the home', () => {
     const topbar = read('src/components/Topbar.astro')
     expect(topbar).toMatch(/const isHome = path === '\/'/)
-    expect(topbar).toMatch(/\{isHome && \(/)
+    expect(topbar).toMatch(/\{isHome && \([\s\S]*?href="\/web-tools\/">Web tools<\/a>/)
   })
 
   test('ToolShell and AdColumn are untouched by the storefront', () => {
@@ -247,6 +247,22 @@ describe('nothing claims to be purchasable before it is', () => {
     const card = read('src/components/ExtensionPricing.astro')
     expect(card).toMatch(/\{storeIsLive \?/)
     if (!storeIsLive) expect(card).toMatch(/Store listing in preparation/)
+  })
+
+  test('the preview makes no purchase or preorder offer in the generated pages', () => {
+    if (Object.values(paymentLinks).some(Boolean)) return
+    for (const path of ['', 'extension/pricing/', ...features.map(f => `extension/${f.key}/`)]) {
+      const file = `dist/${path}index.html`
+      if (!existsSync(resolve(ROOT, file))) continue
+      const html = read(file)
+      expect(html.match(/schema.org\/PreOrder|Buy the lifetime licence|href="https:\/\/buy.stripe.com/g), file).toBeNull()
+    }
+  })
+
+  test('each install link names the browser it opens', () => {
+    for (const file of ['src/pages/index.astro', 'src/pages/extension/[feature].astro', 'src/components/ExtensionPricing.astro']) {
+      expect(read(file)).toContain('href={href}>Add to {browser}, free')
+    }
   })
 
   test('the changelog copy is present and not empty', () => {

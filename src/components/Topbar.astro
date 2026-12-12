@@ -1,26 +1,16 @@
 ---
-// The Pricing link is the only change the 553 tool pages see. The buy button
-// is home-only on purpose: a visitor who landed on /apgar-score/ came for a
-// clinical score, and a licence button in the chrome of that page is noise on
-// a page whose value is reading as having no agenda.
-import { pricing, formatPrice } from '../data/extension'
-import { resolvePrice } from '../lib/extension-core.js'
 import Logo from './Logo.astro'
 
 // Three modes, because the site is two products sharing one chrome.
 //
-//   home (/)            the extension storefront. No search field: the home
-//                       sells one thing and a tool search competes with it.
-//   tools (/web-tools/*) the directory and all 538 tool pages. Nav points at
+//   home (/)            the extension preview with a direct link to the directory.
+//   tools (/web-tools/*) the directory and all tool pages. Nav points at
 //                       tools, the logo goes back to /web-tools/ rather than
 //                       to the storefront, and the CTA points AT the home.
 //   default             blog, about, legal, hubs. Unchanged.
 const path = Astro.url.pathname
 const isHome = path === '/'
 const isTools = path === '/web-tools' || path.startsWith('/web-tools/')
-// Band 1, launch open — the same server-rendered default as the pricing card.
-// src/tools/extension-pricing.js rewrites it once /api/geo answers.
-const initialPrice = resolvePrice(pricing, null, undefined).amount
 ---
 <header class="topbar">
   {!isHome && (
@@ -77,9 +67,7 @@ const initialPrice = resolvePrice(pricing, null, undefined).amount
   </button>
   )}
   {isHome && (
-    <a class="topbar-buy" href="/extension/pricing/">
-      Buy <span class="topbar-buy-price" data-ext-price>{formatPrice(initialPrice)}</span>
-    </a>
+    <a class="topbar-buy" href="/web-tools/">Web tools</a>
   )}
   {isTools && (
     <a class="topbar-buy topbar-plugin" href="/">Meet the plugin</a>

@@ -18,7 +18,7 @@ import {
   formatPrice,
   checkoutUrl,
   paymentLinks,
-  storeLinks,
+  listings,
   storeIsLive,
   refund,
   freePromises,
@@ -77,7 +77,7 @@ const clientData = { pricing, paymentLinks }
       </div>
 
       {storeIsLive ? (
-        <a class="ext-btn-out" href={storeLinks.chrome || storeLinks.firefox}>Add to your browser, free</a>
+        listings.map(({ browser, href }) => (<a class="ext-btn-out" href={href}>Add to {browser}, free</a>))
       ) : (
         <p class="ext-btn-pending">Store listing in preparation</p>
       )}
@@ -138,11 +138,10 @@ const clientData = { pricing, paymentLinks }
       </svg>
     </span>
     <p class="ext-delivery-copy">
-      <strong>Your key arrives the moment you pay.</strong>
+      <strong>Extension preview</strong>
       <span>
-        The licence key is on screen as soon as the payment clears, and in your email. It installs
-        directly today, and through the web stores the moment the listings are live.{' '}
-        <a href="/extension/license/">Already bought?</a>
+        Store listings and checkout are in preparation. You can use the
+        <a href="/web-tools/">free web tools</a> now without installing anything.
       </span>
     </p>
     <span class="ext-delivery-guarantee">{refund.days}-day <a href="/refund/">money back guarantee</a></span>
@@ -182,6 +181,7 @@ const clientData = { pricing, paymentLinks }
   }
 
   /* Fixed height so the country sentence cannot shift the card when it lands. */
+  .ext-regional[hidden] { display: none; }
   .ext-regional {
     display: flex;
     gap: 12px;

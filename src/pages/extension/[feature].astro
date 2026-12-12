@@ -12,14 +12,11 @@ import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import { tools, toolUrl } from '../../data/tools'
 import {
   features,
-  pricing,
   browsers,
   version,
-  formatPrice,
   storeIsLive,
-  storeLinks,
+  listings,
 } from '../../data/extension'
-import { resolvePrice } from '../../lib/extension-core.js'
 import ExtensionStyles from '../../components/ExtensionStyles.astro'
 
 export function getStaticPaths() {
@@ -27,7 +24,6 @@ export function getStaticPaths() {
 }
 
 const { feature } = Astro.props
-const initial = resolvePrice(pricing, null, undefined)
 
 const related = feature.relatedTools
   .map(slug => tools.find(t => t.slug === slug && t.live))
@@ -49,13 +45,6 @@ const seo = {
     softwareVersion: version,
     image: `https://maratool.com${feature.image.src}`,
     description: feature.summary,
-    offers: {
-      '@type': 'Offer',
-      price: String(initial.amount),
-      priceCurrency: pricing.currency,
-      availability: 'https://schema.org/PreOrder',
-      url: 'https://maratool.com/extension/pricing/',
-    },
   },
 }
 ---
@@ -74,7 +63,7 @@ const seo = {
   <ExtensionStyles />
   <Layout scope="page">
     <div class="ext-page">
-      <p class="ext-kicker">maratool extension <span class="ext-version">{version}</span></p>
+      <p class="ext-kicker">Extension preview <span class="ext-version">{version}</span></p>
       <h1 class="ext-page-h1">{feature.h1}</h1>
       <p class="ext-page-lede">{feature.summary}</p>
 
@@ -108,12 +97,12 @@ const seo = {
         </ul>
         <div class="ext-hero-cta">
           <a class="ext-btn-solid ext-btn-inline" href="/extension/pricing/"
-            >Buy the lifetime licence &middot;<span data-ext-price>{formatPrice(initial.amount)}</span></a
+            >Compare plans</a
           >
           {storeIsLive ? (
-            <a class="ext-btn-out ext-btn-inline" href={storeLinks.chrome || storeLinks.firefox}>Add to your browser, free</a>
+            listings.map(({ browser, href }) => (<a class="ext-btn-out ext-btn-inline" href={href}>Add to {browser}, free</a>))
           ) : (
-            <a class="ext-btn-out ext-btn-inline" href="/extension/pricing/">See the full pricing</a>
+            <a class="ext-btn-out ext-btn-inline" href="/web-tools/">Browse free web tools</a>
           )}
         </div>
       </section>

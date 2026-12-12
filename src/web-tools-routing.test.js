@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import worker from '../public/_worker.js'
 import { tools, toolUrl } from './data/tools.ts'
 
 const root = resolve(import.meta.dirname, '..')
@@ -16,7 +17,27 @@ describe('web tool route migration', () => {
     for (const tool of live) for (const from of [`/${tool.slug}`, `/${tool.slug}/`]) {
       expect(redirects.get(from), from).toEqual({ to: toolUrl(tool.slug), status: '301' })
     }
-    expect(redirects.get('/exercises/*')).toEqual({ to: '/web-tools/exercises/:splat', status: '301' })
+    expect(redirects.has('/exercises/*')).toBe(false)
+  })
+
+  test.each(['barbell-squat', 'muscle/chest/', 'category/strength/2', 'licenses/'])(
+    'migrates exercise page %s with its query string', async path => {
+      const url = 'https://maratool.com/exercises/' + path + '?embed=1'
+      const res = await worker.fetch(new Request(url), {})
+      expect(res.status).toBe(301)
+      expect(res.headers.get('location')).toBe(
+        'https://maratool.com/web-tools/exercises/' + path.replace(/\/?$/, '/') + '?embed=1',
+      )
+    },
+  )
+
+  test('keeps exercise search, photos, illustrations and credits on their original paths', async () => {
+    const ASSETS = { fetch: req => new Response(req.url) }
+    for (const file of ['browse-index.json', 'NOTICE.md', 'photos/Barbell_Squat__0.jpg', 'svg/0001-tension.svg']) {
+      const url = 'https://maratool.com/exercises/' + file
+      const res = await worker.fetch(new Request(url), { ASSETS })
+      expect(await res.text()).toBe(url)
+    }
   })
 
   test('static redirects precede wildcards and fit the separate Pages limits', () => {

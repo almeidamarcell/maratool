@@ -1,5 +1,34 @@
 # Changelog
 
+## 0.29.0 — 2026-12-12
+
+Block selected social sites from Settings or the toolbar. A blocked page shows a
+Back to work screen with an option to unblock the site and return to the same URL.
+
+## 0.28.0 — 2026-11-29
+
+Choose a light or dark theme for each site, or restore its original appearance.
+Full-page screenshots now support pages that scroll inside a panel. Live video
+calls no longer show playback speed controls.
+
+## 0.27.0 — 2026-09-30
+
+Open Picture-in-Picture from the YouTube player or the extension toolbar.
+
+## 0.26.1 — 2026-09-24
+
+Fixed duplicate speed controls after hovering over a YouTube video preview.
+
+## 0.26.0 — 2026-09-23
+
+The welcome page and toolbar now explain how to grant site access for video
+speed controls. Permission changes apply to players in embedded frames too.
+
+## 0.25.0 — 2026-09-22
+
+Edit a capture, annotate a pasted image, take a timed screenshot, capture a
+window or screen, or extract text from a selected region.
+
 ## 0.24.3 — 2026-09-19
 
 Fixes two sets of speed controls appearing on one video.

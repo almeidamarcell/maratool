@@ -644,6 +644,10 @@ describe('Cloudflare Web Analytics beacon', () => {
     expect(about, 'gen-llms.mjs no longer emits an About paragraph').not.toBeNull()
     expect(about[1], 'the generated About paragraph still claims no analytics').not.toMatch(/no analytics/i)
     const llms = readFileSync(LLMS_PATH, 'utf-8')
+    for (const copy of [privacy, llms]) {
+      expect(copy).toContain('Google Analytics 4')
+      expect(copy).toContain('first-party')
+    }
     expect(llms.includes(about[1]), 'public/llms.txt is stale — run `npm run gen:llms` and commit it').toBe(true)
   })
 

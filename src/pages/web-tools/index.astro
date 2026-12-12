@@ -121,7 +121,7 @@ const faqSchema = {
       name: 'Is my data safe?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. Almost every tool on maratool runs entirely in your browser — your files and text stay on your device and nothing is uploaded to any server. The one exception is the Instagram video downloader, which has to proxy through a small server because Instagram blocks direct browser fetches. The privacy policy explains exactly what that one tool does.'
+        text: 'Yes. Almost every tool on maratool runs entirely in your browser — your files and text stay on your device and nothing is uploaded to any server. The Instagram downloader and optional CRX store lookup send a URL or extension ID to a server. See the privacy policy for details.'
       }
     },
     {
@@ -283,7 +283,7 @@ const itemListSchema = {
     <section style="margin-top: 3rem;">
       <h2>Why maratool?</h2>
       <p style="color: var(--text-2); line-height: 1.7; margin-top: 0.75rem; max-width: 560px;">
-        No sign-ups. No "free tier" limits. maratool runs {liveTools.length} tools directly in your browser. Your files stay on your device. Results appear instantly. The one tool that needs a server is the <a href="/web-tools/instagram-video-downloader/" style="color: var(--accent);">Instagram video downloader</a>, because Instagram blocks direct browser fetches; the <a href="/privacy/" style="color: var(--accent);">privacy page</a> explains exactly what it does.
+        No sign-ups. No "free tier" limits. maratool runs {liveTools.length} tools directly in your browser. Your files stay on your device. Results appear instantly. The <a href="/privacy/" style="color: var(--accent);">privacy page</a> explains which lookups contact a server.
       </p>
       <p style="color: var(--text-2); line-height: 1.7; margin-top: 0.75rem; max-width: 560px;">
         These are free and always will be. The thing that costs money is the <a href="/" style="color: var(--accent);">browser extension</a>, which does the same jobs on the page you are already on instead of on a file you upload.
@@ -298,7 +298,7 @@ const itemListSchema = {
       </div>
       <div class="faq-item">
         <h3 class="faq-question">Is my data safe?</h3>
-        <p class="faq-answer">Yes. Almost every tool runs entirely in your browser using JavaScript. Your files and text stay on your device and nothing is uploaded. The one exception is the <a href="/web-tools/instagram-video-downloader/" class="about-link">Instagram video downloader</a>, which has to proxy through a small server because Instagram blocks direct browser fetches. The <a href="/privacy/" class="about-link">privacy policy</a> documents it in detail.</p>
+        <p class="faq-answer">Yes. Almost every tool runs entirely in your browser using JavaScript. Your files and text stay on your device and nothing is uploaded. The <a href="/web-tools/instagram-video-downloader/" class="about-link">Instagram downloader</a> and optional <a href="/web-tools/crx-viewer/" class="about-link">CRX store lookup</a> send a URL or extension ID to a server. See the <a href="/privacy/" class="about-link">privacy policy</a> for details.</p>
       </div>
       <div class="faq-item">
         <h3 class="faq-question">Do I need to create an account?</h3>

@@ -31,8 +31,7 @@ const slugs = loadTools({ caller: 'gen-tool-redirects' })
   .map(t => t.slug)
   .sort()
 
-// `exercises` owns a subtree (/exercises/category/..., /level/..., /muscle/...),
-// so it needs a splat as well as the bare page.
+// The Worker handles exercise subpages so the index and media stay at /exercises/.
 const lines = [
   BEGIN,
   '# Tool pages moved from /<slug>/ to /web-tools/<slug>/ (October 2026) so the',

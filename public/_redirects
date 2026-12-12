@@ -1134,4 +1134,4 @@
 
 # Wildcards MUST follow every static redirect (Pages has a separate 100-rule budget).
 /compare/* /vs/:splat 301
-/exercises/* /web-tools/exercises/:splat 301
+# Exercise pages share a prefix with static files. _worker.js redirects only page paths.

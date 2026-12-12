@@ -210,6 +210,13 @@ export default {
         : json({ error: "method not allowed" }, { status: 405 });
     }
 
+    // A Pages wildcard would redirect the search index, photos and SVGs too.
+    // Exercise detail and hub routes consist entirely of slug segments.
+    if (/^\/exercises\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\/?$/.test(url.pathname)) {
+      url.pathname = "/web-tools" + url.pathname.replace(/\/?$/, "/");
+      return Response.redirect(url.href, 301);
+    }
+
     const response = await env.ASSETS.fetch(request);
 
     if (!isEmbedRequest(url)) {

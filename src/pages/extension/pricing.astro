@@ -9,9 +9,7 @@ import Layout from '../../components/Layout.astro'
 import ExtensionPricing from '../../components/ExtensionPricing.astro'
 import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
 import { pricing, browsers, refund, features, version, formatPrice } from '../../data/extension'
-import { resolvePrice } from '../../lib/extension-core.js'
 
-const initial = resolvePrice(pricing, null, undefined)
 
 const bandRows = Object.entries(pricing.bands).map(([id, band]) => ({
   id: Number(id),
@@ -26,7 +24,7 @@ const faq = [
   },
   {
     q: 'What exactly do I get?',
-    a: 'A licence key. It unlocks every feature in the extension on your own browsers, on every machine you use it on. It arrives on screen as soon as the payment clears and again by email.',
+    a: 'A licence key. It unlocks every feature in the extension on your own browsers, on every machine you use it on. We plan to show the key after payment and send a copy by email.',
   },
   {
     q: 'Can I use it on more than one computer?',
@@ -70,13 +68,6 @@ const seo = {
     softwareVersion: version,
     image: 'https://maratool.com/img/extension/capture-studio.jpg',
     description: 'Browser extension for screenshots, video speed and tab cleanup. Free tier with stated limits, one lifetime purchase to unlock everything.',
-    offers: {
-      '@type': 'Offer',
-      price: String(initial.amount),
-      priceCurrency: pricing.currency,
-      availability: 'https://schema.org/PreOrder',
-      url: 'https://maratool.com/extension/pricing/',
-    },
   },
 }
 ---
@@ -93,8 +84,7 @@ const seo = {
     <div class="ext-page">
       <h1 class="ext-page-h1">Extension pricing</h1>
       <p class="ext-page-lede">
-        One free tier with limits you can read before installing, and one payment that removes
-        them. No subscription, no seat count, no account.
+        This is a preview of the free and lifetime plans. Store downloads and checkout are not open yet.
       </p>
 
       <ExtensionPricing headingLevel={2} id="plans" />
@@ -102,9 +92,7 @@ const seo = {
       <section class="ext-page-section">
         <h2>Regional pricing</h2>
         <p>
-          The same licence costs different amounts in different places, because the same amount of
-          money is not the same amount of money. The band is decided by where the request comes
-          from, and the price you see on the card above already has it applied.
+          We use the country of your request to show a regional price. If we cannot determine your country, the preview shows the standard launch price.
         </p>
         <table class="ext-band-table">
           <thead>
