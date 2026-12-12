@@ -43,7 +43,7 @@ describe('site integration', () => {
   })
 
   test('no exercise page links omit the trailing slash', () => {
-    const detail = read('src/pages/exercises/[slug].astro')
+    const detail = read('src/pages/web-tools/exercises/[slug].astro')
     expect(detail).not.toMatch(/href="\/exercises"/)
   })
 })

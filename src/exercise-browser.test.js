@@ -7,12 +7,12 @@ import { resolve } from 'path'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = p => readFileSync(resolve(ROOT, p), 'utf-8')
-const page = read('src/pages/exercises/index.astro')
+const page = read('src/pages/web-tools/exercises/index.astro')
 const js = read('src/tools/exercise-browser.js')
 
 describe('exercise browser page', () => {
   test('does not inline the full dataset — it fetches the lean index', () => {
-    expect(page).not.toContain("from '../../data/exercises/exercises.json'")
+    expect(page).not.toContain("from '../../../data/exercises/exercises.json'")
     expect(js).toContain('/exercises/browse-index.json')
   })
 
@@ -22,7 +22,7 @@ describe('exercise browser page', () => {
 
   test('uses global styles and a non-module tool script', () => {
     expect(page).toContain('<style is:global>')
-    expect(page).toContain('src="../../tools/exercise-browser.js"')
+    expect(page).toContain('src="../../../tools/exercise-browser.js"')
     expect(page).not.toMatch(/type="module"[^>]*tools\//)
   })
 
@@ -37,7 +37,7 @@ describe('exercise browser page', () => {
     expect(page).toContain("'@type': 'CollectionPage'")
     // No trailing slash: house convention across every tool page — Base.astro
     // normalises it, and the registry-wide canonical invariant expects this form.
-    expect(page).toContain("canonical: 'https://maratool.com/exercises'")
+    expect(page).toContain("canonical: 'https://maratool.com/web-tools/exercises'")
   })
 
   test('ships the tool-page contract: a How to use block and FAQPage schema', () => {
@@ -53,7 +53,7 @@ describe('exercise browser page', () => {
   test('links every hub as a real anchor with a trailing slash', () => {
     // The facet sidebar is checkboxes, which emit no crawlable links, so the
     // category and level hubs were reachable only through the sitemap.
-    for (const base of ['/exercises/muscle/', '/exercises/equipment/', '/exercises/category/', '/exercises/level/']) {
+    for (const base of ['/web-tools/exercises/muscle/', '/web-tools/exercises/equipment/', '/web-tools/exercises/category/', '/web-tools/exercises/level/']) {
       expect(page).toContain(`base: '${base}'`)
     }
     expect(page).toContain("href={`${g.base}${v.value.replace(/ /g, '-')}/`}")
@@ -148,7 +148,7 @@ describe('exercise-browser.js — behaviour', () => {
     await flush()
 
     const hrefs = [...document.querySelectorAll('#ex-results .exb-card')].map(a => a.getAttribute('href'))
-    expect(hrefs).toContain('/exercises/barbell-squat/')
+    expect(hrefs).toContain('/web-tools/exercises/barbell-squat/')
     for (const h of hrefs) expect(h.endsWith('/')).toBe(true)
   })
 
@@ -302,7 +302,7 @@ describe('exercise-browser.js — behaviour', () => {
   })
 
   test('prefills the search box from a ?q= URL param — the ⌘K palette\'s "see all" link relies on this', async () => {
-    window.history.pushState({}, '', '/exercises/?q=curl')
+    window.history.pushState({}, '', '/web-tools/exercises/?q=curl')
     mount()
     stubFetch(RECORDS)
     await loadScriptFresh()

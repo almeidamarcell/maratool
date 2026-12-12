@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Merge Audio Files Online | maratool',
+  description: 'Merge audio files online. Combine MP3, WAV, or OGG tracks into a single file in the order you choose, then download it. Runs in your browser, no upload.',
+  canonical: 'https://maratool.com/web-tools/merge-audio',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Merge Audio Files Online',
+    url: 'https://maratool.com/web-tools/merge-audio',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Merge audio files online. Combine MP3, WAV, or OGG tracks into a single file in the order you choose, then download it. Runs in your browser, no upload.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Is silence added between tracks?', acceptedAnswer: { '@type': 'Answer', text: 'No. The files are joined end to end exactly as they are, so if you want a gap, add it to the source files before merging.' } },
+      { '@type': 'Question', name: 'Can I mix formats in one merge?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. MP3, WAV and OGG can be queued together and are decoded to a common format before being written out as one file.' } },
+      { '@type': 'Question', name: 'Does it re-encode everything?', acceptedAnswer: { '@type': 'Answer', text: 'The output is a single encode, so tracks that were already compressed go through one more pass. Merge from the highest quality sources you have.' } },
+      { '@type': 'Question', name: 'What if the tracks have different volumes?', acceptedAnswer: { '@type': 'Answer', text: 'They keep their own levels, so a quiet file stays quiet next to a loud one. Even them out with the boost volume tool before merging.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the MP3, WAV or OGG files.',
+  'Drag them into the order you want.',
+  'Click Process and download the single track.',
+]
+
+const faq = [
+  { q: 'Is silence added between tracks?', a: 'No. The files are joined end to end exactly as they are, so if you want a gap, add it to the source files before merging.' },
+  { q: 'Can I mix formats in one merge?', a: 'Yes. MP3, WAV and OGG can be queued together and are decoded to a common format before being written out as one file.' },
+  { q: 'Does it re-encode everything?', a: 'The output is a single encode, so tracks that were already compressed go through one more pass. Merge from the highest quality sources you have.' },
+  { q: 'What if the tracks have different volumes?', a: 'They keep their own levels, so a quiet file stays quiet next to a loud one. Even them out with the boost volume tool before merging.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Audio', href: '/converter/audio' },
+  { label: 'Merge Audio Files Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="merge-audio" name="Merge Audio Files Online" description="Line up MP3, WAV, or OGG tracks in whatever order you want and stitch them into a single file with no silence dropped in between." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="merge-audio">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="merge-audio"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/merge-audio.js"></script>

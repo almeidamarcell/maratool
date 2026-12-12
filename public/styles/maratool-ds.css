@@ -1,0 +1,284 @@
+/* ============================================================================
+   maratool design system — v2 ("Frame")
+
+   White canvas, stone neutrals, dotted construction lines, deep-ink slabs,
+   lime action. Source: Claude Design handoff "Maratool new design",
+   ds/maratool-ds.css.
+
+   Loaded LAST in Base.astro, after global/layout/tools/discovery, because the
+   `legacy remap` block below re-points the old tokens (--bg, --text, --accent,
+   --font…) at the new ones. That is what carries the system onto the 538 tool
+   pages without editing 538 files: they keep asking for var(--accent) and now
+   get the green instead of the terracotta. Load it earlier and global.css's
+   :root wins and nothing changes.
+
+   The @import for the two faces that lived at the top of the handoff file is
+   deliberately NOT here. An @import inside a linked stylesheet is a serialised
+   second round-trip the browser cannot start until this file has parsed; the
+   faces are a <link> in Base.astro instead so both requests go out together.
+   ========================================================================= */
+
+:root {
+  --mt-bg: #ffffff;
+  --mt-surface: #fafaf9;
+  --mt-paper: #f5f5f4;
+  --mt-fg: #1c1917;
+  --mt-muted: #57534e;
+  --mt-muted-2: #78716c;
+  --mt-faint: #a8a29e;
+  --mt-border: #e0dedb;
+  --mt-border-strong: #bfbab4;
+  --mt-dash: #e7e5e4;
+  --mt-hatch: #968f8540;
+  --mt-ink: #0e1a12;
+  --mt-ink-2: #16291b;
+  --mt-ink-3: #22442a;
+  --mt-on-ink: #ffffff;
+  --mt-on-ink-2: #b4aea7;
+  --mt-ink-line: #ffffff26;
+  --mt-lime: #c4ee6c;
+  --mt-lime-hover: #b3e350;
+  --mt-lime-ring: #c4ee6c4d;
+  --mt-green: #1f8f45;
+  --mt-green-text: #17733a;
+  --mt-green-soft: #1f8f4514;
+  --mt-warn: #c2620a;
+  --mt-danger: #d92d20;
+  --mt-font: 'Albert Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --mt-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --mt-r-sm: 6px;
+  --mt-r: 8px;
+  --mt-r-lg: 12px;
+  --mt-r-xl: 16px;
+  --mt-gutter: clamp(12px, 3vw, 40px);
+  --mt-frame: min(calc(100vw - 2 * var(--mt-gutter)), 1200px);
+  --mt-inset: clamp(18px, 3vw, 40px);
+  --mt-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --mt-slab:
+    radial-gradient(90% 65% at 50% 125%, var(--mt-ink-3) 0%, var(--mt-ink-2) 45%, transparent 80%),
+    radial-gradient(45% 30% at 85% 112%, #c4ee6c30 0%, transparent 70%),
+    var(--mt-ink);
+
+  /* legacy remap — see header */
+  --bg: var(--mt-bg);
+  --bg-soft: var(--mt-surface);
+  --bg-hover: var(--mt-paper);
+  --border: var(--mt-border);
+  --text: var(--mt-fg);
+  --text-2: var(--mt-muted);
+  --text-3: var(--mt-muted-2);
+  --accent: var(--mt-green-text);
+  --accent-hover: #125c2e;
+  --radius: var(--mt-r);
+  --font: var(--mt-font);
+  --font-heading: var(--mt-font);
+  --font-mono: var(--mt-mono);
+  --topbar-height: 64px;
+}
+
+body {
+  font-family: var(--mt-font);
+  color: var(--mt-fg);
+  background: var(--mt-bg);
+}
+::selection { background: #c4ee6c80; color: var(--mt-fg); }
+a { color: var(--mt-green-text); }
+a:hover { color: #125c2e; }
+
+/* global.css sets the display face on h1/h2 and a 400 weight that belonged to
+   Instrument Serif. Albert Sans at 400 reads as unset body copy at hero size,
+   so the headings take the system's own display treatment. */
+h1, h2 {
+  font-family: var(--mt-font);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- primitives ---------- */
+.mt-frame {
+  position: relative;
+  width: var(--mt-frame);
+  margin: 0 auto;
+  border-left: 1px dotted var(--mt-border);
+  border-right: 1px dotted var(--mt-border);
+}
+.mt-band {
+  border-top: 1px dotted var(--mt-border);
+  border-bottom: 1px dotted var(--mt-border);
+  height: 56px;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  background: var(--mt-bg);
+}
+.mt-band-inner {
+  position: relative;
+  width: var(--mt-frame);
+  height: 100%;
+  border-left: 1px dotted var(--mt-border);
+  border-right: 1px dotted var(--mt-border);
+  background-image: repeating-linear-gradient(45deg, transparent 0 9px, var(--mt-hatch) 9px 10px);
+}
+.mt-band-inner::before,
+.mt-band-inner::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: var(--mt-bg);
+  border: 1px solid var(--mt-border-strong);
+}
+.mt-band-inner::before { top: -1px; left: 0; transform: translate(-50%, -50%); }
+.mt-band-inner::after { bottom: -1px; right: 0; transform: translate(50%, 50%); }
+@media (max-width: 640px) { .mt-band { height: 40px; } }
+
+.mt-kicker {
+  font: 700 13px/1 var(--mt-font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--mt-green-text);
+}
+.mt-display {
+  font-family: var(--mt-font);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.mt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: var(--mt-r);
+  border: 1px solid transparent;
+  font: 700 16px/1 var(--mt-font);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition: box-shadow 0.2s, background-color 0.2s, transform 0.16s;
+}
+.mt-btn:active { transform: scale(0.98); }
+.mt-btn-primary,
+.mt-btn-primary:visited { background: var(--mt-lime); color: var(--mt-ink); }
+.mt-btn-primary:hover {
+  background: var(--mt-lime-hover);
+  color: var(--mt-ink);
+  box-shadow: 0 0 0 4px var(--mt-lime-ring);
+}
+.mt-btn-secondary,
+.mt-btn-secondary:visited {
+  background: transparent;
+  color: var(--mt-fg);
+  border: 1px dotted var(--mt-border-strong);
+}
+.mt-btn-secondary:hover { color: var(--mt-fg); box-shadow: 0 0 0 4px #1c191712; }
+.mt-btn-ghost-dark,
+.mt-btn-ghost-dark:visited { background: transparent; color: #fff; border-color: #ffffff59; }
+.mt-btn-ghost-dark:hover { color: #fff; box-shadow: 0 0 0 4px #ffffff24; }
+.mt-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: var(--mt-r-sm);
+  border: 1px dotted var(--mt-border-strong);
+  background: var(--mt-surface);
+  color: var(--mt-muted);
+  font: 600 13px/1.2 var(--mt-font);
+}
+.mt-card {
+  background: var(--mt-bg);
+  border: 1px dotted var(--mt-border-strong);
+  border-radius: var(--mt-r-lg);
+}
+.mt-slab { background: var(--mt-slab); color: var(--mt-on-ink); }
+
+/* ---------- site chrome (shared by every page) ---------- */
+.topbar {
+  height: var(--topbar-height);
+  background: #ffffffdb;
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px dotted var(--mt-border);
+  box-shadow: none;
+}
+.topbar.mt-scrolled { background: #ffffffe6; box-shadow: 0 8px 24px -16px #1c191733; }
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mt-logo, #111);
+  text-decoration: none;
+}
+.topbar-logo:hover { color: var(--mt-logo, #111); opacity: 0.8; }
+.topbar-logo img { display: none; }
+.mt-logo-mark { width: auto; aspect-ratio: 100/61; height: 1.05em; flex: none; display: block; }
+.topbar-logo .mt-logo {
+  height: 24px;
+  width: auto;
+  aspect-ratio: 974/160;
+  display: block;
+  fill: currentColor;
+}
+.mt-logo-word {
+  font-family: var(--mt-font);
+  font-style: italic;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.topbar-logo .mt-logo-word { font-size: 22px; }
+.topbar-nav-link {
+  color: var(--mt-muted);
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.topbar-nav-link:hover {
+  color: var(--mt-green-text);
+  border-bottom-color: var(--mt-green);
+  background: transparent;
+}
+.topbar-nav-link.active { color: var(--mt-green-text); background: transparent; }
+.topbar-search-trigger {
+  background: var(--mt-surface);
+  border: 1px dotted var(--mt-border-strong);
+  border-radius: var(--mt-r);
+  color: var(--mt-muted-2);
+}
+.topbar-search-trigger:hover { background: var(--mt-paper); }
+.search-kbd {
+  font-family: var(--mt-mono);
+  background: var(--mt-bg);
+  border: 1px solid var(--mt-border);
+  border-radius: 4px;
+}
+.topbar-buy,
+.topbar-buy:visited {
+  background: var(--mt-lime);
+  color: var(--mt-ink);
+  border-radius: var(--mt-r);
+  font-weight: 700;
+  transition: box-shadow 0.2s, background-color 0.2s;
+}
+.topbar-buy:hover {
+  background: var(--mt-lime-hover);
+  color: var(--mt-ink);
+  box-shadow: 0 0 0 4px var(--mt-lime-ring);
+}
+@media (max-width: 600px) {
+  /* Keep navigation and tool search inside narrow viewports. The extension
+     remains reachable through the shared footer. */
+  .topbar-plugin { display: none; }
+}
+.footer {
+  background: var(--mt-bg);
+  border-top: 1px dotted var(--mt-border);
+  color: var(--mt-muted);
+}
+.footer-nav-link { color: var(--mt-muted); }
+.footer-nav-link:hover { color: var(--mt-green-text); }

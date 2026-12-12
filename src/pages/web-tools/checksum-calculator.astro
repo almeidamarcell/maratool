@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Checksum Calculator — SHA-256 & More | maratool',
+  description: 'Calculate SHA-256, SHA-1, SHA-512, and MD5 checksums for files or text to verify integrity. Free checksum calculator in your browser, no upload.',
+  canonical: 'https://maratool.com/web-tools/checksum-calculator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Checksum Calculator — SHA-256 & More',
+    url: 'https://maratool.com/web-tools/checksum-calculator',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Calculate SHA-256, SHA-1, SHA-512, and MD5 checksums for files or text to verify integrity. Free checksum calculator in your browser, no upload.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Security', item: 'https://maratool.com/developer/security' },
+      { '@type': 'ListItem', position: 4, name: 'Checksum Calculator — SHA-256 & More', item: 'https://maratool.com/web-tools/checksum-calculator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Which algorithm should I compare against?', acceptedAnswer: { '@type': 'Answer', text: 'Whichever the publisher listed. SHA-256 is the current default; MD5 and SHA-1 still appear on older download pages and are fine for detecting corruption.' } },
+      { '@type': 'Question', name: 'Is MD5 still safe to use?', acceptedAnswer: { '@type': 'Answer', text: 'For spotting a truncated or corrupted download, yes. For proving a file was not tampered with, no, since MD5 collisions are cheap to produce.' } },
+      { '@type': 'Question', name: 'Does the file leave my machine?', acceptedAnswer: { '@type': 'Answer', text: 'No. The digest is computed in the page with the Web Crypto API, so a large or confidential file is never uploaded anywhere.' } },
+      { '@type': 'Question', name: 'Why does my checksum not match?', acceptedAnswer: { '@type': 'Answer', text: 'Most often an interrupted download, or comparing against the checksum of a different release. Re-download and check you are on the right version line.' } },
+]
+  }
+}
+
+const howTo = [
+  'Drop a file or paste text.',
+  'Read the MD5, SHA-1, SHA-256 and SHA-512 digests.',
+  'Compare against the published checksum.',
+]
+const faq = [
+  { q: 'Which algorithm should I compare against?', a: 'Whichever the publisher listed. SHA-256 is the current default; MD5 and SHA-1 still appear on older download pages and are fine for detecting corruption.' },
+  { q: 'Is MD5 still safe to use?', a: 'For spotting a truncated or corrupted download, yes. For proving a file was not tampered with, no, since MD5 collisions are cheap to produce.' },
+  { q: 'Does the file leave my machine?', a: 'No. The digest is computed in the page with the Web Crypto API, so a large or confidential file is never uploaded anywhere.' },
+  { q: 'Why does my checksum not match?', a: 'Most often an interrupted download, or comparing against the checksum of a different release. Re-download and check you are on the right version line.' },
+]
+const relatedTools = [{ slug: 'hash-generator', name: 'hash-generator' }, { slug: 'hmac-generator', name: 'hmac-generator' }, { slug: 'hash-compare', name: 'Compare Two Hashes Online' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Security', href: '/developer/security' },
+  { label: 'Checksum Calculator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="checksum-calculator" name="Checksum Calculator — SHA-256 & More" description="Hash a file or a string with MD5, SHA-1, SHA-256 or SHA-512 and compare it against a published checksum to confirm the download arrived intact." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="checksum">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/checksum-calculator.js"></script>

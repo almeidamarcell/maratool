@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'WebP Animation Maker Online | maratool',
+  description: 'Build an animated WebP from a set of images. Set frame delay, loop count, and quality, then download — free and runs entirely in your browser.',
+  canonical: 'https://maratool.com/web-tools/webp-maker',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'WebP Animation Maker Online',
+    url: 'https://maratool.com/web-tools/webp-maker',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Build an animated WebP from a set of images. Set frame delay, loop count, and quality, then download — free and runs entirely in your browser.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why build a WebP instead of a GIF?', acceptedAnswer: { '@type': 'Answer', text: 'Smaller files and full color. The same sequence typically lands under half the size, and gradients do not band the way a 256-color palette makes them.' } },
+      { '@type': 'Question', name: 'Does it loop forever?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, the output is written to loop endlessly, which is what an inline animation almost always wants.' } },
+      { '@type': 'Question', name: 'What frame delay should I use?', acceptedAnswer: { '@type': 'Answer', text: '100 milliseconds gives 10 fps and reads as smooth for most content. Drop to 40 for fluid motion, or push past 200 for a slideshow feel.' } },
+      { '@type': 'Question', name: 'Should the images be the same size?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. The canvas is set by the first frame and the rest are fitted to it, so mismatched dimensions produce scaling you did not ask for.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the images that make up the animation.',
+  'Set the frame delay.',
+  'Download the looping animated WebP.',
+]
+
+const faq = [
+  { q: 'Why build a WebP instead of a GIF?', a: 'Smaller files and full color. The same sequence typically lands under half the size, and gradients do not band the way a 256-color palette makes them.' },
+  { q: 'Does it loop forever?', a: 'Yes, the output is written to loop endlessly, which is what an inline animation almost always wants.' },
+  { q: 'What frame delay should I use?', a: '100 milliseconds gives 10 fps and reads as smooth for most content. Drop to 40 for fluid motion, or push past 200 for a slideshow feel.' },
+  { q: 'Should the images be the same size?', a: 'Yes. The canvas is set by the first frame and the rest are fitted to it, so mismatched dimensions produce scaling you did not ask for.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Animated', href: '/image/animated' },
+  { label: 'WebP Animation Maker Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="webp-maker" name="WebP Animation Maker Online" description="Turn a stack of images into an endlessly looping animated WebP at the frame delay you choose, and land a much smaller file than the same GIF." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="webp-maker">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="webp-maker"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/webp-maker.js"></script>

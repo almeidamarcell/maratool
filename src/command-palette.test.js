@@ -82,7 +82,7 @@ function rowNames() {
 }
 
 function exerciseRows() {
-  return [...document.querySelectorAll('#cmd-results a.cmd-row[href^="/exercises/"]:not(.cmd-row-more)')]
+  return [...document.querySelectorAll('#cmd-results a.cmd-row[href^="/web-tools/exercises/"]:not(.cmd-row-more)')]
 }
 
 function typeQuery(q) {
@@ -119,7 +119,7 @@ describe('command-palette.js — source contract', () => {
   })
 
   test('exercise rows link to /exercises/{slug}/ with a trailing slash', () => {
-    expect(js).toContain('href="/exercises/\' + ex.slug + \'/"')
+    expect(js).toContain('href="/web-tools/exercises/\' + ex.slug + \'/"')
   })
 
   test('contains no hardcoded misspelling — typo tolerance must be a general algorithm, not a word list', () => {
@@ -187,7 +187,7 @@ describe('command-palette.js — exercise search (behavioural, real data)', () =
     expect(exerciseRows().length).toBeLessThanOrEqual(20)
     const seeAll = document.querySelector('.cmd-row-more')
     expect(seeAll).not.toBeNull()
-    expect(seeAll.getAttribute('href')).toBe('/exercises/?q=barbell')
+    expect(seeAll.getAttribute('href')).toBe('/web-tools/exercises/?q=barbell')
     expect(seeAll.textContent).toMatch(/see all \d+/i)
   })
 
@@ -196,7 +196,7 @@ describe('command-palette.js — exercise search (behavioural, real data)', () =
     const hrefs = exerciseRows().map(a => a.getAttribute('href'))
     expect(hrefs.length).toBeGreaterThan(0)
     for (const h of hrefs) {
-      expect(h.startsWith('/exercises/')).toBe(true)
+      expect(h.startsWith('/web-tools/exercises/')).toBe(true)
       expect(h.endsWith('/')).toBe(true)
     }
   })
@@ -248,8 +248,8 @@ describe('command-palette.js — tools vs exercises (behavioural)', () => {
     await openAndSearch('barbell') // matches the Barbell Plate Calculator tool AND many exercises
     const results = document.getElementById('cmd-results')
     const allRows = [...results.querySelectorAll('.cmd-row')]
-    const firstToolIdx = allRows.findIndex(r => r.getAttribute('href') === '/barbell-plate-calculator/')
-    const firstExerciseIdx = allRows.findIndex(r => (r.getAttribute('href') || '').indexOf('/exercises/') === 0)
+    const firstToolIdx = allRows.findIndex(r => r.getAttribute('href') === '/web-tools/barbell-plate-calculator/')
+    const firstExerciseIdx = allRows.findIndex(r => (r.getAttribute('href') || '').indexOf('/web-tools/exercises/') === 0)
     expect(firstToolIdx).toBeGreaterThanOrEqual(0)
     expect(firstExerciseIdx).toBeGreaterThan(firstToolIdx)
   })
@@ -294,7 +294,7 @@ describe('command-palette.js — keyboard behaviour across both groups', () => {
     document.getElementById('cmd-input').dispatchEvent(
       new KeyboardEvent('keydown', { key: 'Enter', metaKey: true, bubbles: true })
     )
-    expect(openSpy).toHaveBeenCalledWith('/barbell-plate-calculator/', '_blank')
+    expect(openSpy).toHaveBeenCalledWith('/web-tools/barbell-plate-calculator/', '_blank')
   })
 
   test('Escape closes the palette', async () => {

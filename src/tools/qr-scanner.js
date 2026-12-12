@@ -243,7 +243,7 @@ import { detectPayloadType, parseWifi, safeHref, pickDecodeScale } from './qr-sc
     if (!file) return
     showError('')
     if (isHeic(file)) {
-      showError(null, 'That looks like an iPhone HEIC photo. Convert it first with the <a href="/heic-to-jpg/">HEIC to JPG</a> tool, then scan the result.')
+      showError(null, 'That looks like an iPhone HEIC photo. Convert it first with the <a href="/web-tools/heic-to-jpg/">HEIC to JPG</a> tool, then scan the result.')
       return
     }
     if (!looksLikeImage(file)) {
@@ -345,7 +345,7 @@ import { detectPayloadType, parseWifi, safeHref, pickDecodeScale } from './qr-sc
     showError('')
     if (isEmbed) {
       setCamMsg('')
-      showError(null, 'Camera scanning needs the full page. <a href="/qr-code-scanner/" target="_blank" rel="noopener">Open the QR scanner</a> to use your camera.')
+      showError(null, 'Camera scanning needs the full page. <a href="/web-tools/qr-code-scanner/" target="_blank" rel="noopener">Open the QR scanner</a> to use your camera.')
       return
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'HTTP Request Builder — Raw & cURL | maratool',
+  description: 'Build HTTP requests online — compose method, URL, headers, and body, then copy the raw request or a ready-to-run cURL command. Free, in your browser.',
+  canonical: 'https://maratool.com/web-tools/http-request-builder',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'HTTP Request Builder — Raw & cURL',
+    url: 'https://maratool.com/web-tools/http-request-builder',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Build HTTP requests online — compose method, URL, headers, and body, then copy the raw request or a ready-to-run cURL command. Free, in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'API', item: 'https://maratool.com/developer/api' },
+      { '@type': 'ListItem', position: 4, name: 'HTTP Request Builder — Raw & cURL', item: 'https://maratool.com/web-tools/http-request-builder' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why produce a raw HTTP message?', acceptedAnswer: { '@type': 'Answer', text: 'Because it is what actually goes over the wire. Reading it is the quickest way to spot a missing header or a body that is not shaped the way you assumed.' } },
+      { '@type': 'Question', name: 'Can I paste the cURL command straight into a terminal?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, it comes out escaped and ready to run. It is also the format most API docs and bug reports expect when someone asks you to reproduce a call.' } },
+      { '@type': 'Question', name: 'Does it send the request?', acceptedAnswer: { '@type': 'Answer', text: 'No, it only builds it. That keeps credentials you type here out of any network call this page could make.' } },
+      { '@type': 'Question', name: 'How do I add authentication?', acceptedAnswer: { '@type': 'Answer', text: 'As a header, usually Authorization with a Bearer token. Build it here, then move the token to an environment variable before the command goes anywhere shared.' } },
+]
+  }
+}
+
+const howTo = [
+  'Pick the method and enter the URL.',
+  'Add headers and a request body.',
+  'Copy the raw request or the cURL command.',
+]
+const faq = [
+  { q: 'Why produce a raw HTTP message?', a: 'Because it is what actually goes over the wire. Reading it is the quickest way to spot a missing header or a body that is not shaped the way you assumed.' },
+  { q: 'Can I paste the cURL command straight into a terminal?', a: 'Yes, it comes out escaped and ready to run. It is also the format most API docs and bug reports expect when someone asks you to reproduce a call.' },
+  { q: 'Does it send the request?', a: 'No, it only builds it. That keeps credentials you type here out of any network call this page could make.' },
+  { q: 'How do I add authentication?', a: 'As a header, usually Authorization with a Bearer token. Build it here, then move the token to an environment variable before the command goes anywhere shared.' },
+]
+const relatedTools = [{ slug: 'curl-generator', name: 'curl-generator' }, { slug: 'curl-to-fetch', name: 'curl-to-fetch' }, { slug: 'postman-collection-generator', name: 'postman-collection-generator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'API', href: '/developer/api' },
+  { label: 'HTTP Request Builder' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="http-request-builder" name="HTTP Request Builder — Raw & cURL" description="Assemble a request from method, URL, headers and body, then take it away as a raw HTTP message or as a cURL command ready to paste in a terminal." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="http-request">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/http-request-builder.js"></script>

@@ -1,31 +1,16 @@
 ---
+// v2 ("Frame"): the oversized "maravillosa" wordmark and the GitHub badge on
+// the copyright line are gone — the repo link moved into the nav row as
+// "Open source web tools", which is what the link actually leads to.
 ---
 <footer class="footer">
   <div class="footer-left">
     <p class="footer-copy">
-      © {new Date().getFullYear()} maratool.com — Free &amp; open source
-      <span class="footer-sep" aria-hidden="true">·</span>
-      <a
-        href="https://github.com/almeidamarcell/maratool"
-        target="_blank"
-        rel="noopener"
-        class="footer-source-link"
-        aria-label="View source on GitHub"
-      >
-        <svg
-          class="footer-source-icon"
-          width="13"
-          height="13"
-          viewBox="0 0 16 16"
-          fill="currentColor"
-          aria-hidden="true"
-        >
-          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/>
-        </svg>
-        <span>GitHub</span>
-      </a>
+      © {new Date().getFullYear()} maratool.com — The only plugin you need for your browser
     </p>
     <nav class="footer-nav" aria-label="Site links">
+      <a href="/web-tools/" class="footer-nav-link">Web tools</a>
+      <a href="/extension/pricing/" class="footer-nav-link">Pricing</a>
       <a href="/blog/" class="footer-nav-link">Blog</a>
       <a href="/about/" class="footer-nav-link">About</a>
       <a href="/contact/" class="footer-nav-link">Contact</a>
@@ -33,6 +18,13 @@
       <a href="/medical-disclaimer/" class="footer-nav-link">Medical disclaimer</a>
       <a href="/privacy/" class="footer-nav-link">Privacy</a>
       <a href="/terms/" class="footer-nav-link">Terms</a>
+      <a href="/refund/" class="footer-nav-link">Refund</a>
+      <a
+        href="https://github.com/almeidamarcell/maratool"
+        class="footer-nav-link"
+        target="_blank"
+        rel="noopener"
+      >Open source web tools</a>
     </nav>
   </div>
   <div class="footer-badge">
@@ -40,5 +32,4 @@
       <img src="https://codehype.ai/badges/maratool.svg?variant=find-us&v=20" alt="Featured on CodeHype" width="180" height="65" loading="lazy" decoding="async" style="display:inline-block;border:0;width:100%;max-width:180px;height:auto;max-height:65px;" />
     </a>
   </div>
-  <div class="footer-wordmark" aria-hidden="true">maravillosa</div>
 </footer>

@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Transpose CSV Online | maratool',
+  description: 'Transpose CSV online — swap rows and columns in one click. Paste or upload a CSV and download the flipped table instantly. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/csv-transpose',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Transpose CSV Online',
+    url: 'https://maratool.com/web-tools/csv-transpose',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Transpose CSV online — swap rows and columns in one click. Paste or upload a CSV and download the flipped table instantly. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Converter', item: 'https://maratool.com/converter' },
+      { '@type': 'ListItem', position: 3, name: 'CSV', item: 'https://maratool.com/converter/csv' },
+      { '@type': 'ListItem', position: 4, name: 'Transpose CSV Online', item: 'https://maratool.com/web-tools/csv-transpose' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What does transposing actually do?', acceptedAnswer: { '@type': 'Answer', text: 'Turns the first row into the first column and vice versa, so a table that ran wide across the page now runs down it.' } },
+      { '@type': 'Question', name: 'When do I need this?', acceptedAnswer: { '@type': 'Answer', text: 'Most often when a report exports periods as columns and your chart or import expects one row per period. Flipping is quicker than rebuilding the export.' } },
+      { '@type': 'Question', name: 'What if rows have different lengths?', acceptedAnswer: { '@type': 'Answer', text: 'Short rows are padded, so the result is rectangular. Check the ragged edge afterwards, since it usually means the source had a parsing problem.' } },
+      { '@type': 'Question', name: 'Does it handle a header row?', acceptedAnswer: { '@type': 'Answer', text: 'The header becomes the first column after the flip, which is normally what you want. Remove it beforehand if the target expects headerless data.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste the CSV you want rotated.',
+  'The transposed output appears alongside.',
+  'Copy the flipped data.',
+]
+const faq = [
+  { q: 'What does transposing actually do?', a: 'Turns the first row into the first column and vice versa, so a table that ran wide across the page now runs down it.' },
+  { q: 'When do I need this?', a: 'Most often when a report exports periods as columns and your chart or import expects one row per period. Flipping is quicker than rebuilding the export.' },
+  { q: 'What if rows have different lengths?', a: 'Short rows are padded, so the result is rectangular. Check the ragged edge afterwards, since it usually means the source had a parsing problem.' },
+  { q: 'Does it handle a header row?', a: 'The header becomes the first column after the flip, which is normally what you want. Remove it beforehand if the target expects headerless data.' },
+]
+const relatedTools = [{ slug: 'csv-cleaner', name: 'csv-cleaner' }, { slug: 'csv-merge', name: 'csv-merge' }, { slug: 'csv-split', name: 'csv-split' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'CSV', href: '/converter/csv' },
+  { label: 'Transpose CSV Online' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="csv-transpose" name="Transpose CSV Online" description="Flip rows into columns and columns into rows, for when data arrives the wrong way round for the chart or the import you need it for." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:480px;">
+        <label class="tool-label" for="w4-in">Input</label>
+        <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>
+        <div class="tool-output-header" style="margin-top:1rem;"><span class="tool-output-label">Output</span><button type="button" class="tool-copy-btn" id="w4-copy">Copy</button></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/csv-transpose.js"></script>

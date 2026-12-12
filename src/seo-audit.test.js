@@ -7,14 +7,15 @@ function readSrc(relPath) {
   return readFileSync(resolve(import.meta.dirname, '..', relPath), 'utf-8')
 }
 
-// Most tool pages are a flat file (src/pages/<slug>.astro). A few — like the
-// exercises browser — are directory routes (src/pages/<slug>/index.astro).
+// Most tool pages are a flat file (src/pages/web-tools/<slug>.astro). A few —
+// like the exercises browser — are directory routes
+// (src/pages/web-tools/<slug>/index.astro).
 // Fall back to the directory form so those aren't skipped by this audit.
 function readToolPage(slug) {
   try {
-    return readSrc(`src/pages/${slug}.astro`)
+    return readSrc(`src/pages/web-tools/${slug}.astro`)
   } catch {
-    return readSrc(`src/pages/${slug}/index.astro`)
+    return readSrc(`src/pages/web-tools/${slug}/index.astro`)
   }
 }
 
@@ -126,10 +127,20 @@ describe('SEO audit — Group 2: High Impact', () => {
   })
 
   test('homepage has FAQ section and schema', () => {
+    // Was pinned to the literal heading "Frequently asked questions", which
+    // made a copy edit look like a missing FAQ. Assert the two things that
+    // actually matter to Google instead: rendered Q&A markup, and a FAQPage
+    // whose question count matches it.
     const homepage = readSrc('src/pages/index.astro')
     expect(homepage).toContain('FAQPage')
     expect(homepage).toContain('faqSchema')
-    expect(homepage).toContain('Frequently asked questions')
+    expect(homepage, 'homepage renders no faq-question markup').toContain('faq-question')
+    expect(homepage, 'homepage renders no faq-answer markup').toContain('faq-answer')
+
+    // The questions come from one array that feeds both the markup and the
+    // schema, so counting `q:` entries counts both.
+    const questions = homepage.match(/^\s*q: /gm) ?? []
+    expect(questions.length, 'homepage FAQ has fewer than 4 questions').toBeGreaterThanOrEqual(4)
   })
 })
 

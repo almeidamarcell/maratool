@@ -2,7 +2,7 @@ import { byMuscle, equipmentLabel } from './index'
 import type { Exercise } from './index'
 
 /**
- * Body copy for `/exercises/{slug}/`.
+ * Body copy for `/web-tools/exercises/{slug}/`.
  *
  * The 1,035 detail pages used to be the how-to steps and nothing else — a
  * median of 184 words in the article body, 661 pages under 200. That is the
@@ -472,7 +472,7 @@ export function exerciseDetailContent(ex: Exercise): ExerciseDetailContent {
   const linked = [...ex.primaryMuscles, ...ex.secondaryMuscles.slice(0, 4)]
   const muscleLinks = [...new Set(linked)]
     .filter(m => byMuscle[m])
-    .map(m => ({ label: cap(m), href: `/exercises/muscle/${slugify(m)}/` }))
+    .map(m => ({ label: cap(m), href: `/web-tools/exercises/muscle/${slugify(m)}/` }))
 
   const movementKey = `${ex.force ?? 'null'}|${ex.mechanic ?? 'null'}`
   const movement = [MOVEMENT[movementKey], CATEGORY[ex.category]].filter(Boolean) as string[]
@@ -482,7 +482,7 @@ export function exerciseDetailContent(ex: Exercise): ExerciseDetailContent {
   // "No equipment listed" is noise next to prose, so it is left off.
   const equipmentLinks = ex.equipment
     .filter(e => e !== 'other')
-    .map(e => ({ label: cap(e), href: `/exercises/equipment/${slugify(e)}/` }))
+    .map(e => ({ label: cap(e), href: `/web-tools/exercises/equipment/${slugify(e)}/` }))
 
   const alternatives = equipmentAlternatives(ex)
   const alternativesLead =
@@ -497,9 +497,9 @@ export function exerciseDetailContent(ex: Exercise): ExerciseDetailContent {
     level = {
       note: LEVEL[ex.level],
       label: cap(ex.level),
-      href: `/exercises/level/${slugify(ex.level)}/`,
+      href: `/web-tools/exercises/level/${slugify(ex.level)}/`,
       muscle: primary,
-      muscleHref: `/exercises/muscle/${slugify(primary)}/`,
+      muscleHref: `/web-tools/exercises/muscle/${slugify(primary)}/`,
       sameLevel: group.filter(g => g.level === ex.level).length,
       muscleTotal: group.length,
     }

@@ -31,7 +31,7 @@ const seo = {
     hasPart: liveSubTools.map((tool: { name: string; slug: string }) => ({
       '@type': 'SoftwareApplication',
       name: tool.name,
-      url: `https://maratool.com/${tool.slug}`,
+      url: `https://maratool.com/web-tools/${tool.slug}`,
     })),
     mainEntity: buildToolItemList(liveSubTools, `${sub} Education Calculators`),
   },

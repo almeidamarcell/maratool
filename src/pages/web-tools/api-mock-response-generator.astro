@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'API Mock JSON Response Generator | maratool',
+  description: 'Generate mock JSON API responses for testing and prototyping. Define fields and types, then copy realistic fake data instantly. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/api-mock-response-generator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'API Mock JSON Response Generator',
+    url: 'https://maratool.com/web-tools/api-mock-response-generator',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Generate mock JSON API responses for testing and prototyping. Define fields and types, then copy realistic fake data instantly. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'API', item: 'https://maratool.com/developer/api' },
+      { '@type': 'ListItem', position: 4, name: 'API Mock JSON Response Generator', item: 'https://maratool.com/web-tools/api-mock-response-generator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why mock a response at all?', acceptedAnswer: { '@type': 'Answer', text: 'So front-end work can start before the endpoint exists, and so tests have a fixed payload instead of depending on whatever the real service returns that day.' } },
+      { '@type': 'Question', name: 'Is the generated data realistic?', acceptedAnswer: { '@type': 'Answer', text: 'It is shaped correctly with plausible values. It is not drawn from real records, which is the point: a fixture should never carry production data.' } },
+      { '@type': 'Question', name: 'Can I get a list rather than one object?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, ask for an array and the same shape is repeated with varying values, which is what you want for testing a table or a paginated view.' } },
+      { '@type': 'Question', name: 'Where do I put the output?', acceptedAnswer: { '@type': 'Answer', text: 'Into a fixture file, a mock server such as json-server or MSW, or straight into a test as an inline constant.' } },
+]
+  }
+}
+
+const howTo = [
+  'Describe the fields and shape you want.',
+  'A JSON response body is generated.',
+  'Copy it into your mock server or fixture.',
+]
+const faq = [
+  { q: 'Why mock a response at all?', a: 'So front-end work can start before the endpoint exists, and so tests have a fixed payload instead of depending on whatever the real service returns that day.' },
+  { q: 'Is the generated data realistic?', a: 'It is shaped correctly with plausible values. It is not drawn from real records, which is the point: a fixture should never carry production data.' },
+  { q: 'Can I get a list rather than one object?', a: 'Yes, ask for an array and the same shape is repeated with varying values, which is what you want for testing a table or a paginated view.' },
+  { q: 'Where do I put the output?', a: 'Into a fixture file, a mock server such as json-server or MSW, or straight into a test as an inline constant.' },
+]
+const relatedTools = [{ slug: 'json-schema-validator', name: 'json-schema-validator' }, { slug: 'json-schema-generator', name: 'JSON Schema Generator from JSON' }, { slug: 'postman-collection-generator', name: 'postman-collection-generator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'API', href: '/developer/api' },
+  { label: 'API Mock JSON Response Generator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="api-mock-response-generator" name="API Mock JSON Response Generator" description="Describe the shape you want and get a JSON response body to point a client at, so front-end work can start before the real endpoint exists." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="mock-response">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/api-mock-response-generator.js"></script>

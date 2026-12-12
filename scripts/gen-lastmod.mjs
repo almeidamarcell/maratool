@@ -26,9 +26,14 @@ const lastmodBySlug = {}
 const undated = []
 
 for (const tool of liveTools) {
-  // A few tools are directory routes (src/pages/<slug>/index.astro); keying
-  // only on the flat form silently dated those with the clock.
+  // Tool pages live under src/pages/web-tools/ since October 2026. A few are
+  // directory routes (<slug>/index.astro); keying only on the flat form
+  // silently dated those with the clock. The two pre-move paths stay in the
+  // lookup because loadPageLastMod still carries history for anything that
+  // has not been rebuilt since.
   const date =
+    pageDates.get(`src/pages/web-tools/${tool.slug}.astro`) ||
+    pageDates.get(`src/pages/web-tools/${tool.slug}/index.astro`) ||
     pageDates.get(`src/pages/${tool.slug}.astro`) ||
     pageDates.get(`src/pages/${tool.slug}/index.astro`)
   if (!date) undated.push(tool.slug)

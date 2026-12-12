@@ -109,13 +109,13 @@ describe('P0.6 — _redirects file fixes broken slugs', () => {
   test('color-picker redirects to color-converter with 301', () => {
     if (!srcExists('public/_redirects')) return
     const redirects = readSrc('public/_redirects')
-    expect(redirects).toMatch(/\/color-picker\s+\/color-converter\s+301/)
+    expect(redirects).toMatch(/\/color-picker\s+\/web-tools\/color-converter\s+301/)
   })
 
   test('pdf-merger redirects to pdf-merge-split with 301', () => {
     if (!srcExists('public/_redirects')) return
     const redirects = readSrc('public/_redirects')
-    expect(redirects).toMatch(/\/pdf-merger\s+\/pdf-merge-split\s+301/)
+    expect(redirects).toMatch(/\/pdf-merger\s+\/web-tools\/pdf-merge-split\s+301/)
   })
 })
 

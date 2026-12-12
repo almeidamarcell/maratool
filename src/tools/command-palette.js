@@ -250,7 +250,7 @@
   }
 
   function renderRow(tool, idx, query) {
-    return '<a class="cmd-row" href="/' + tool.slug + '/" data-index="' + idx + '" data-slug="' + tool.slug + '">' +
+    return '<a class="cmd-row" href="/web-tools/' + tool.slug + '/" data-index="' + idx + '" data-slug="' + tool.slug + '">' +
       '<span class="cmd-row-emoji">' + escapeHtml(tool.emoji) + '</span>' +
       '<span class="cmd-row-body">' +
         '<span class="cmd-row-name">' + highlight(tool.name, query) + '</span>' +
@@ -262,7 +262,7 @@
 
   function renderExerciseRow(ex, idx, query) {
     var sub = [cap(ex.primaryMuscles[0] || ''), cap(ex.equipment[0] || '')].filter(Boolean).join(' · ')
-    return '<a class="cmd-row" href="/exercises/' + ex.slug + '/" data-index="' + idx + '" data-slug="' + ex.slug + '">' +
+    return '<a class="cmd-row" href="/web-tools/exercises/' + ex.slug + '/" data-index="' + idx + '" data-slug="' + ex.slug + '">' +
       '<span class="cmd-row-emoji" aria-hidden="true">🏋️</span>' +
       '<span class="cmd-row-body">' +
         '<span class="cmd-row-name">' + highlight(ex.name, query) + '</span>' +
@@ -334,7 +334,7 @@
         currentResults.push(shown[e])
       }
       if (exerciseHits.length > shown.length) {
-        html += '<a class="cmd-row cmd-row-more" href="/exercises/?q=' + encodeURIComponent(query) + '" data-index="' + currentResults.length + '">' +
+        html += '<a class="cmd-row cmd-row-more" href="/web-tools/exercises/?q=' + encodeURIComponent(query) + '" data-index="' + currentResults.length + '">' +
           '<span class="cmd-row-emoji" aria-hidden="true">→</span>' +
           '<span class="cmd-row-body"><span class="cmd-row-name">See all ' + exerciseHits.length + ' matches in the Exercise Database</span></span>' +
         '</a>'

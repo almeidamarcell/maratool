@@ -46,7 +46,7 @@ const seo = {
       date="August 15, 2026"
       dateIso="2026-08-15"
     >
-      <p>Cropping is a two-second job that turns into a ten-minute one when the tool insists on a fixed shape or hides the pixel values behind a drag handle. The <a href="/crop-image/">image cropper</a> gives you a selection rectangle you can drag anywhere, plus the four numbers behind it.</p>
+      <p>Cropping is a two-second job that turns into a ten-minute one when the tool insists on a fixed shape or hides the pixel values behind a drag handle. The <a href="/web-tools/crop-image/">image cropper</a> gives you a selection rectangle you can drag anywhere, plus the four numbers behind it.</p>
 
       <BlogToolEmbed slug="crop-image" title="Try it — drop a photo and drag a selection" height={680} />
 
@@ -63,17 +63,17 @@ const seo = {
 
       <h2>Ratio locks, and when to skip them</h2>
       <p>Pick 1:1, 4:3, 16:9, or 3:2 and the box keeps that shape while you drag a corner. Free mode lets the rectangle be any shape at all.</p>
-      <p>The ratio lock is for output that has to fit a slot: a square avatar, a 16:9 video thumbnail, a 3:2 print. If you already know the platform, <a href="/social-media-cropper/">the social media cropper</a> carries the current dimensions for Instagram, Threads, Bluesky, and the rest, so you do not have to look them up. Use free mode when the subject decides the shape rather than the destination, which covers most photo work.</p>
+      <p>The ratio lock is for output that has to fit a slot: a square avatar, a 16:9 video thumbnail, a 3:2 print. If you already know the platform, <a href="/web-tools/social-media-cropper/">the social media cropper</a> carries the current dimensions for Instagram, Threads, Bluesky, and the rest, so you do not have to look them up. Use free mode when the subject decides the shape rather than the destination, which covers most photo work.</p>
 
       <h2>Cropping does not degrade the pixels you keep</h2>
       <p>The kept region is copied one to one onto a new canvas, with no scaling or resampling in between. The only quality question is the format you save to. PNG stores the crop exactly as it came out. JPEG and WebP re-encode it once, which is invisible at normal quality settings but does accumulate if you crop the same photo four times in a row. PNG is the default here for that reason.</p>
-      <p>If the crop still comes out larger than you want, run it through the <a href="/resize-image/">resizer</a> or the <a href="/image-compressor/">compressor</a> afterwards.</p>
+      <p>If the crop still comes out larger than you want, run it through the <a href="/web-tools/resize-image/">resizer</a> or the <a href="/web-tools/image-compressor/">compressor</a> afterwards.</p>
 
       <h2>Where the file goes</h2>
       <p>Nowhere. The browser reads the file, decodes it, and draws the selected region onto a canvas element, and the download comes off that canvas in memory. There is no upload step anywhere in the code. Worth knowing if what you are about to crop is an ID or a medical scan.</p>
 
       <hr class="blog-divider" />
-      <p class="blog-footer-note">The <a href="/crop-image/">image cropper</a> is free, has no watermark, and needs no sign-up. More image tools at <a href="/image/">maratool.com/image</a>.</p>
+      <p class="blog-footer-note">The <a href="/web-tools/crop-image/">image cropper</a> is free, has no watermark, and needs no sign-up. More image tools at <a href="/image/">maratool.com/image</a>.</p>
     </BlogPostShell>
   </Layout>
 </Base>

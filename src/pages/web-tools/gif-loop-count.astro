@@ -1,0 +1,93 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Change GIF Loop Count Online | maratool',
+  description: 'Change the loop count of a GIF online. Make an animated GIF loop forever, play once, or repeat a set number of times, then download. No upload needed.',
+  canonical: 'https://maratool.com/web-tools/gif-loop-count',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Change GIF Loop Count Online',
+    url: 'https://maratool.com/web-tools/gif-loop-count',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Change the loop count of a GIF online. Make an animated GIF loop forever, play once, or repeat a set number of times, then download. No upload needed.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What does a loop count of 0 mean?', acceptedAnswer: { '@type': 'Answer', text: 'Infinite. It is the value in the Netscape application extension block that tells a player to keep repeating, and it is the default most GIF encoders write.' } },
+      { '@type': 'Question', name: 'How do I make a GIF play only once?', acceptedAnswer: { '@type': 'Answer', text: 'Enter 1. The animation runs through a single time and stops on the last frame, which is how a reveal or a punchline usually wants to end.' } },
+      { '@type': 'Question', name: 'Do all players honor the count?', acceptedAnswer: { '@type': 'Answer', text: 'Browsers do. Some chat clients and preview panes restart the animation on their own schedule and ignore the block entirely, so treat it as a strong hint.' } },
+      { '@type': 'Question', name: 'Is anything re-encoded?', acceptedAnswer: { '@type': 'Answer', text: 'No. Only the header block that carries the count is rewritten, so the frames and their timing come out byte for byte as they went in.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the GIF whose repeat count you want to change.',
+  'Enter a loop count, 0 for infinite and 1 to play once.',
+  'Click Process and download the GIF.',
+]
+
+const faq = [
+  { q: 'What does a loop count of 0 mean?', a: 'Infinite. It is the value in the Netscape application extension block that tells a player to keep repeating, and it is the default most GIF encoders write.' },
+  { q: 'How do I make a GIF play only once?', a: 'Enter 1. The animation runs through a single time and stops on the last frame, which is how a reveal or a punchline usually wants to end.' },
+  { q: 'Do all players honor the count?', a: 'Browsers do. Some chat clients and preview panes restart the animation on their own schedule and ignore the block entirely, so treat it as a strong hint.' },
+  { q: 'Is anything re-encoded?', a: 'No. Only the header block that carries the count is rewritten, so the frames and their timing come out byte for byte as they went in.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Animated', href: '/image/animated' },
+  { label: 'Change GIF Loop Count Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="gif-loop-count" name="Change GIF Loop Count Online" description="Set how many times an animated GIF repeats before it stops. Enter 0 to loop forever, 1 to play once and freeze, or any count in between." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;">
+        <div class="ga-dropzone tool-dropzone" id="ga-dropzone">
+          <input type="file" id="ga-file-input" accept="image/gif" hidden />
+          <p>Drop a GIF or click to upload</p>
+        </div>
+        <div id="ga-settings" hidden>
+          <img id="ga-preview" alt="Preview" style="max-width:100%;max-height:200px;" />
+                    <label class="tool-label" for="ga-loopCount">Loop count (0 = infinite)</label>
+          <input class="tool-input" id="ga-loopCount" type="number" data-ga-opt="loopCount" value="0" />
+          <button type="button" class="tool-btn" id="ga-process" style="margin-top:1rem;">Process GIF</button>
+        </div>
+        <div id="ga-progress" class="tool-progress" hidden>
+          <p id="ga-progress-text" class="tool-progress-text">Processing...</p>
+          <div class="tool-progress-bar"><div id="ga-progress-fill" class="tool-progress-fill"></div></div>
+          <p id="ga-progress-detail" class="tool-progress-detail"></p>
+        </div>
+        <div id="ga-result" hidden>
+          <img id="ga-result-img" alt="Result" style="max-width:100%;" />
+          <button type="button" class="tool-btn" id="ga-download" style="margin-top:1rem;">Download</button>
+        </div>
+        <p id="ga-error" class="tool-error" hidden><span id="ga-error-text"></span></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/gif-loop-count.js"></script>

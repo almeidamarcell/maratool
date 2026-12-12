@@ -1,0 +1,83 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'YAML Validator Online | maratool',
+  description: 'Validate YAML syntax and catch indentation errors, bad anchors, and duplicate keys with line numbers. Free validator that runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/yaml-validator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'YAML Validator Online',
+    url: 'https://maratool.com/web-tools/yaml-validator',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Validate YAML syntax and catch indentation errors, bad anchors, and duplicate keys with line numbers. Free validator that runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Data', item: 'https://maratool.com/developer/data' },
+      { '@type': 'ListItem', position: 4, name: 'YAML Validator Online', item: 'https://maratool.com/web-tools/yaml-validator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Why are tabs a problem in YAML?', acceptedAnswer: { '@type': 'Answer', text: 'The spec forbids them for indentation. An editor that inserts a tab produces a file that looks correctly aligned and fails to parse, which is the classic YAML afternoon.' } },
+      { '@type': 'Question', name: 'Why did my value become true?', acceptedAnswer: { '@type': 'Answer', text: 'YAML 1.1 reads yes, no, on and off as booleans. A country code of NO and a version number of 1.10 are both famous casualties. Quote anything ambiguous.' } },
+      { '@type': 'Question', name: 'What is the difference between a list and a map here?', acceptedAnswer: { '@type': 'Answer', text: 'A dash starts a list item; a key with a colon starts a map entry. Mixing them at the same indentation level is the other common parse failure.' } },
+      { '@type': 'Question', name: 'Does valid YAML mean my config is correct?', acceptedAnswer: { '@type': 'Answer', text: 'Only that it parses. Whether the keys are the ones your tool expects is a schema question this does not answer.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste the YAML you want checked.',
+  'Read the parse result or the error position.',
+  'Fix the indentation and re-check.',
+]
+const faq = [
+  { q: 'Why are tabs a problem in YAML?', a: 'The spec forbids them for indentation. An editor that inserts a tab produces a file that looks correctly aligned and fails to parse, which is the classic YAML afternoon.' },
+  { q: 'Why did my value become true?', a: 'YAML 1.1 reads yes, no, on and off as booleans. A country code of NO and a version number of 1.10 are both famous casualties. Quote anything ambiguous.' },
+  { q: 'What is the difference between a list and a map here?', a: 'A dash starts a list item; a key with a colon starts a map entry. Mixing them at the same indentation level is the other common parse failure.' },
+  { q: 'Does valid YAML mean my config is correct?', a: 'Only that it parses. Whether the keys are the ones your tool expects is a schema question this does not answer.' },
+]
+const relatedTools = [{ slug: 'yaml-to-json', name: 'yaml-to-json' }, { slug: 'json-formatter', name: 'json-formatter' }, { slug: 'toml-converter', name: 'TOML to JSON Converter' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Data', href: '/developer/data' },
+  { label: 'YAML Validator Online' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="yaml-validator" name="YAML Validator Online" description="Check YAML parses, and catch the indentation and tab errors that make a config file fail at deploy time rather than at the moment you saved it." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:480px;">
+        <label class="tool-label" for="w4-in">Input</label>
+        <textarea id="w4-in" class="tool-textarea" rows="10" placeholder="Paste content here"></textarea>
+        <div class="tool-output-header" style="margin-top:1rem;"><span class="tool-output-label">Output</span><button type="button" class="tool-copy-btn" id="w4-copy">Copy</button></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/yaml-validator.js"></script>

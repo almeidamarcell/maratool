@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Video Stabilizer Online | maratool',
+  description: 'Reduce camera shake in handheld video footage online. Adjust smoothing strength, preview the result, and export — free, nothing is uploaded to a server.',
+  canonical: 'https://maratool.com/web-tools/video-stabilizer',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Video Stabilizer Online',
+    url: 'https://maratool.com/web-tools/video-stabilizer',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Reduce camera shake in handheld video footage online. Adjust smoothing strength, preview the result, and export — free, nothing is uploaded to a server.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How does stabilisation work?', acceptedAnswer: { '@type': 'Answer', text: 'Motion is tracked between frames to estimate how the camera moved, then each frame is shifted along a smoothed version of that path so the jitter cancels out.' } },
+      { '@type': 'Question', name: 'Why does the picture get slightly cropped?', acceptedAnswer: { '@type': 'Answer', text: 'Because shifting a frame exposes empty edges. Zooming in a little hides them, which is why stabilised footage is always a touch tighter than the original.' } },
+      { '@type': 'Question', name: 'Why does it take two passes?', acceptedAnswer: { '@type': 'Answer', text: 'The first pass measures the motion across the whole clip, the second applies the correction. The path cannot be smoothed until the whole trajectory is known.' } },
+      { '@type': 'Question', name: 'What footage will it not fix?', acceptedAnswer: { '@type': 'Answer', text: 'Rolling shutter wobble and motion blur. Both are baked into the pixels of each frame, and no amount of repositioning removes them.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the shaky handheld clip.',
+  'Click Process and wait for the motion analysis.',
+  'Download the stabilised MP4.',
+]
+
+const faq = [
+  { q: 'How does stabilisation work?', a: 'Motion is tracked between frames to estimate how the camera moved, then each frame is shifted along a smoothed version of that path so the jitter cancels out.' },
+  { q: 'Why does the picture get slightly cropped?', a: 'Because shifting a frame exposes empty edges. Zooming in a little hides them, which is why stabilised footage is always a touch tighter than the original.' },
+  { q: 'Why does it take two passes?', a: 'The first pass measures the motion across the whole clip, the second applies the correction. The path cannot be smoothed until the whole trajectory is known.' },
+  { q: 'What footage will it not fix?', a: 'Rolling shutter wobble and motion blur. Both are baked into the pixels of each frame, and no amount of repositioning removes them.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Video', href: '/converter/video' },
+  { label: 'Video Stabilizer Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="video-stabilizer" name="Video Stabilizer Online" description="Take the jitter out of handheld footage. Motion is tracked across frames and the clip is re-rendered along a steadier path, no tripod required." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="video-stabilizer">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="video-stabilizer"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/video-stabilizer.js"></script>

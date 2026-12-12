@@ -1,0 +1,92 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Video to JPG — Extract Frame | maratool',
+  description: 'Extract frames from a video as JPG images. Grab a single screenshot or export every frame at a set interval — free, runs entirely in your browser.',
+  canonical: 'https://maratool.com/web-tools/video-to-jpg',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Video to JPG',
+    url: 'https://maratool.com/web-tools/video-to-jpg',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Extract frames from a video as JPG images. Grab a single screenshot or export every frame at a set interval — free, runs entirely in your browser.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Should I use JPG or PNG for a frame?', acceptedAnswer: { '@type': 'Answer', text: 'JPG if the frame is photographic and you want a small file. PNG if there is text, a chart or an overlay in shot, where JPG artefacts show around the edges.' } },
+      { '@type': 'Question', name: 'How do I export a whole sequence?', acceptedAnswer: { '@type': 'Answer', text: 'Set an interval instead of a single timestamp and a frame is taken at each step, numbered in order, rather than just one still.' } },
+      { '@type': 'Question', name: 'Does it re-compress the frame?', acceptedAnswer: { '@type': 'Answer', text: 'Yes, once, into JPG. The frame came out of a compressed video, so there is a second lossy pass. PNG avoids it if that matters.' } },
+      { '@type': 'Question', name: 'Can I pull the thumbnail a platform picked?', acceptedAnswer: { '@type': 'Answer', text: 'No, that is chosen by the platform, not stored in your file. Scrub to the moment you want and export that instead.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the video you want a still from.',
+  'Enter the timestamp, or set an interval for a sequence.',
+  'Download the JPG or the whole set.',
+]
+
+const faq = [
+  { q: 'Should I use JPG or PNG for a frame?', a: 'JPG if the frame is photographic and you want a small file. PNG if there is text, a chart or an overlay in shot, where JPG artefacts show around the edges.' },
+  { q: 'How do I export a whole sequence?', a: 'Set an interval instead of a single timestamp and a frame is taken at each step, numbered in order, rather than just one still.' },
+  { q: 'Does it re-compress the frame?', a: 'Yes, once, into JPG. The frame came out of a compressed video, so there is a second lossy pass. PNG avoids it if that matters.' },
+  { q: 'Can I pull the thumbnail a platform picked?', a: 'No, that is chosen by the platform, not stored in your file. Scrub to the moment you want and export that instead.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Converter', href: '/converter' },
+  { label: 'Video', href: '/converter/video' },
+  { label: 'Video to JPG' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="video-to-jpg" name="Video to JPG — Extract Frame" description="Video to JPG. Free, runs in your browser — no upload to servers." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;">
+        <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
+          <input type="file" id="ef-file-input" accept="video/mp4,video/webm,video/quicktime,audio/mpeg,audio/wav" hidden />
+          <p>Drop a file or click to upload</p>
+        </div>
+        <div id="ef-settings" hidden>
+                    <label class="tool-label">Timestamp (s)</label>
+          <input class="tool-input" type="number" data-ef-opt="atSeconds" value="0" />
+          <button type="button" class="tool-btn" id="ef-process" style="margin-top:1rem;">Process</button>
+        </div>
+        <div id="ef-progress" class="tool-progress" hidden>
+          <p id="ef-progress-text" class="tool-progress-text">Loading...</p>
+          <div class="tool-progress-bar"><div id="ef-progress-fill" class="tool-progress-fill"></div></div>
+          <p id="ef-progress-detail" class="tool-progress-detail"></p>
+        </div>
+        <div id="ef-result" hidden>
+          <img id="ef-result-media" alt="Result" style="max-width:100%;" />
+          <button type="button" class="tool-btn" id="ef-download" style="margin-top:1rem;">Download</button>
+        </div>
+        <p id="ef-error" class="tool-error" hidden><span id="ef-error-text"></span></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/video-to-jpg.js"></script>

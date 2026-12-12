@@ -1,14 +1,13 @@
 # maratool
 
-A collection of free, browser-based developer, design, and productivity
-tools. All tools run entirely client-side — no uploads, no accounts, no
-cross-site tracking. Page views are counted by cookieless Cloudflare Web
-Analytics (no cookie, no visitor ID, path only), and ads are served by
-AdSense (eventually, because currently there is no AdSense). The
-[privacy policy](https://maratool.com/privacy) spells out every
-third-party request the site makes.
+[Browse the free web tools](https://maratool.com/web-tools/) for development,
+design and everyday tasks. The [homepage](https://maratool.com/) previews the
+browser extension. Store downloads and payments are still in preparation.
 
-Live at **[maratool.com](https://maratool.com)**.
+Most tools run locally without an account. The Instagram downloader and the
+CRX viewer's optional store lookup send a URL or ID through Cloudflare Workers.
+The [privacy policy](https://maratool.com/privacy/) covers these requests,
+Cloudflare Web Analytics and the first-party cookies used by Google Analytics 4.
 
 ## Why this exists
 
@@ -25,16 +24,7 @@ people want. So this is the alternative: a growing pile of small
 browser-only tools where the math is right, your data stays on your
 machine, and nothing is uploaded anywhere.
 
-> **One honest exception.** The Instagram video downloader at
-> `/instagram-video-downloader` is the only tool that talks to a server.
-> Your browser sends the Instagram URL you paste to a small Cloudflare
-> Worker in [`worker/`](./worker), which proxies the request to a
-> third-party Instagram API. This is required because Instagram blocks
-> direct fetches from the browser. The [privacy policy](https://maratool.com/privacy)
-> documents exactly what that one tool does. Every other tool on the
-> site is fully client-side.
-
-![maratool homepage — sidebar with categories and a tool card grid](./public/blog/open-source/homepage.png)
+![Original maratool homepage — sidebar with categories and a tool card grid](./public/blog/open-source/homepage.png)
 
 It used to be just for me. Now the source is here, and contributions
 are open. The full story is on the blog:
@@ -92,13 +82,14 @@ upstream commits are in `src/data/exercises/EXERCISES_SOURCE.md`.
 - **Styling:** Plain CSS + CSS variables
 - **Tool logic:** Vanilla JS in `src/tools/`
 - **Hosting:** Cloudflare Pages (static)
-- **Analytics:** Cloudflare Web Analytics beacon, injected in `src/layouts/Base.astro`
+- **Analytics:** Cloudflare Web Analytics and Google Analytics 4, injected in `src/layouts/Base.astro`
 - **Instagram media worker:** Cloudflare Worker in `worker/`
 
 ## Local development
 
 ```sh
-npm install
+nvm use          # Node version in .nvmrc
+npm ci
 npm run dev      # http://localhost:4321
 ```
 
@@ -117,6 +108,8 @@ npm test
 
 ## Deployment
 
+See the [release checklist](docs/release-0.10.0.md) for local Pages checks and rollback.
+
 Production runs on Cloudflare Pages. Every merge to `main` triggers an
 automatic build and deploy — usually live on
 [maratool.com](https://maratool.com) within 1–2 minutes.
@@ -129,7 +122,7 @@ Cloudflare Pages is what we use because it is free and global.
 
 ### Instagram media tool
 
-The `/instagram` tool depends on a separate Cloudflare Worker in
+The `/web-tools/instagram-video-downloader/` tool depends on a separate Cloudflare Worker in
 `worker/`. To self-host that tool you need:
 
 1. A Cloudflare account.

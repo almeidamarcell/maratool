@@ -46,7 +46,7 @@ const seo = {
       date="August 15, 2026"
       dateIso="2026-08-15"
     >
-      <p>You AirDrop a few photos to a Windows laptop and the Photos app shrugs at them. Attach one to a support ticket and the reviewer writes back that the file will not open. The culprit is HEIC, and the <a href="/heic-to-jpg/">HEIC to JPG converter</a> turns those files into something every piece of software on earth already reads.</p>
+      <p>You AirDrop a few photos to a Windows laptop and the Photos app shrugs at them. Attach one to a support ticket and the reviewer writes back that the file will not open. The culprit is HEIC, and the <a href="/web-tools/heic-to-jpg/">HEIC to JPG converter</a> turns those files into something every piece of software on earth already reads.</p>
 
       <BlogToolEmbed slug="heic-to-jpg" title="Try it — drop your .heic photos" height={620} />
 
@@ -67,17 +67,17 @@ const seo = {
       <ul>
         <li>EXIF metadata is dropped. Camera model, lens, and GPS coordinates do not carry over, which is usually a bonus when the photo is headed somewhere public.</li>
         <li>Rotation is baked in. The orientation flag is applied while decoding, so the JPEG is right way up on any viewer.</li>
-        <li>Live Photo motion is gone. A Live Photo stores a short video alongside the still, and only the still is converted. To keep the movement, use the <a href="/livephoto-to-gif/">Live Photo to GIF</a> tool instead.</li>
+        <li>Live Photo motion is gone. A Live Photo stores a short video alongside the still, and only the still is converted. To keep the movement, use the <a href="/web-tools/livephoto-to-gif/">Live Photo to GIF</a> tool instead.</li>
         <li>Depth and Portrait mode data disappear, along with any HDR gain map.</li>
       </ul>
-      <p>File size usually goes up. A 2 MB HEIC often lands somewhere between 3 and 5 MB as JPEG at 85% quality, because JPEG is simply an older and less efficient codec. Drag the slider down to about 70% if the size matters more than the last few percent of detail, or run the result through the <a href="/image-compressor/">image compressor</a>.</p>
+      <p>File size usually goes up. A 2 MB HEIC often lands somewhere between 3 and 5 MB as JPEG at 85% quality, because JPEG is simply an older and less efficient codec. Drag the slider down to about 70% if the size matters more than the last few percent of detail, or run the result through the <a href="/web-tools/image-compressor/">image compressor</a>.</p>
 
       <h2>Nothing leaves your device</h2>
       <p>The HEIC decoder is a WebAssembly build of libheif that gets fetched the first time you convert, roughly 2.7 MB, then cached. After that the work happens on your own CPU. Photos are never uploaded, which matters more than usual here since camera roll files tend to carry location data and faces.</p>
       <p>Decoding is genuinely slow compared to a JPEG. A 12 megapixel photo takes a second or two per file, and a batch of thirty will keep the tab busy for a minute. The progress bar names the file it is on so you can tell the difference between working and stuck.</p>
 
       <hr class="blog-divider" />
-      <p class="blog-footer-note">The <a href="/heic-to-jpg/">HEIC to JPG converter</a> is free and runs offline once the page and decoder have loaded. More image tools at <a href="/image/">maratool.com/image</a>.</p>
+      <p class="blog-footer-note">The <a href="/web-tools/heic-to-jpg/">HEIC to JPG converter</a> is free and runs offline once the page and decoder have loaded. More image tools at <a href="/image/">maratool.com/image</a>.</p>
     </BlogPostShell>
   </Layout>
 </Base>

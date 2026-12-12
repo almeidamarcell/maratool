@@ -5,7 +5,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
-const builtPage = join(__dirname, '../../../dist/bmi-calculator/index.html')
+const builtPage = join(__dirname, '../../../dist/web-tools/bmi-calculator/index.html')
 // Needs a prior `npm run build`; skip (don't fail) when dist/ is absent.
 const hasBuild = existsSync(builtPage)
 const builtHtml = hasBuild ? readFileSync(builtPage, 'utf8') : ''

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Shipping Cost Calculator | maratool',
+  description: 'Estimate shipping cost from weight, dimensions, and destination zone, including dimensional weight. Free shipping calculator that runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/shipping-calculator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Shipping Cost Calculator',
+    url: 'https://maratool.com/web-tools/shipping-calculator',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Estimate shipping cost from weight, dimensions, and destination zone, including dimensional weight. Free shipping calculator that runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Business', item: 'https://maratool.com/business' },
+      { '@type': 'ListItem', position: 3, name: 'Pricing', item: 'https://maratool.com/business/pricing' },
+      { '@type': 'ListItem', position: 4, name: 'Shipping Cost Calculator', item: 'https://maratool.com/web-tools/shipping-calculator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What is dimensional weight?', acceptedAnswer: { '@type': 'Answer', text: 'A billed weight derived from the box size rather than the scale. Carriers charge on whichever is greater, so a light bulky parcel costs like a heavy one.' } },
+      { '@type': 'Question', name: 'How is dimensional weight worked out?', acceptedAnswer: { '@type': 'Answer', text: 'Length times width times height, divided by a divisor the carrier publishes. The divisor differs between carriers and between domestic and international services.' } },
+      { '@type': 'Question', name: 'Why is my quote different from the carrier\'s?', acceptedAnswer: { '@type': 'Answer', text: 'Fuel surcharges, residential delivery fees and customs handling all get added at booking. Treat this as a planning figure rather than a final price.' } },
+      { '@type': 'Question', name: 'How do I cut shipping cost?', acceptedAnswer: { '@type': 'Answer', text: 'Use a smaller box. Because of dimensional weight, taking two centimetres off every side often saves more than removing packaging weight.' } },
+]
+  }
+}
+
+const howTo = [
+  'Enter the parcel weight and dimensions.',
+  'Pick the destination.',
+  'Read the estimated cost, dimensional weight included.',
+]
+const faq = [
+  { q: 'What is dimensional weight?', a: 'A billed weight derived from the box size rather than the scale. Carriers charge on whichever is greater, so a light bulky parcel costs like a heavy one.' },
+  { q: 'How is dimensional weight worked out?', a: 'Length times width times height, divided by a divisor the carrier publishes. The divisor differs between carriers and between domestic and international services.' },
+  { q: 'Why is my quote different from the carrier\'s?', a: 'Fuel surcharges, residential delivery fees and customs handling all get added at booking. Treat this as a planning figure rather than a final price.' },
+  { q: 'How do I cut shipping cost?', a: 'Use a smaller box. Because of dimensional weight, taking two centimetres off every side often saves more than removing packaging weight.' },
+]
+const relatedTools = [{ slug: 'amazon-fee-calculator', name: 'amazon-fee-calculator' }, { slug: 'etsy-fee-calculator', name: 'etsy-fee-calculator' }, { slug: 'shopify-discount-calculator', name: 'shopify-discount-calculator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Business', href: '/business' },
+  { label: 'Pricing', href: '/business/pricing' },
+  { label: 'Shipping Cost Calculator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="shipping-calculator" name="Shipping Cost Calculator" description="Estimate a shipping charge from weight, dimensions and destination, including the dimensional weight carriers bill when a box is light but bulky." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="shipping">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/shipping-calculator.js"></script>

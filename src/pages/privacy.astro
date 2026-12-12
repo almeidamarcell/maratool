@@ -4,7 +4,7 @@ import Layout from '../components/Layout.astro'
 
 const seo = {
   title: 'Privacy policy — maratool',
-  description: 'maratool collects no personal data. Tools run in your browser, page views are measured with Cloudflare Web Analytics and Google Analytics, and tool input is never sent to us.',
+  description: 'Learn how maratool processes files in your browser, which tools contact a server, and how Cloudflare Web Analytics and Google Analytics measure traffic.',
   canonical: 'https://maratool.com/privacy',
   schema: {
     '@context': 'https://schema.org',
@@ -27,18 +27,20 @@ const seo = {
   <Layout>
     <article class="trust-page">
       <header class="trust-header">
-        <p class="trust-eyebrow">Last updated 2026-10-24</p>
+        <p class="trust-eyebrow">Last updated 2026-12-12</p>
         <h1 class="trust-title">Privacy policy</h1>
         <p class="trust-lead">maratool is built around a single principle: your data should not leave your device. This page explains what that means in practice, and the narrow exceptions.</p>
       </header>
 
       <div class="trust-body">
         <h2>What we collect, and what we don&rsquo;t</h2>
-        <p>maratool does not have user accounts. There is nothing to sign up for, nothing to log into, and no profile data to leak. There is no PostHog, no Mixpanel, no Plausible, no Fathom. Four third parties do get a request on every page: Cloudflare Web Analytics, Google Analytics, the feedback button, and Google Fonts (the Inter and Instrument Serif web fonts, served from <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>). Google Analytics sets first-party cookies; the others set none. The analytics and feedback scripts are described below.</p>
+        <p>You can use maratool without an account. Our pages can load Cloudflare Web Analytics, Google Analytics, the feedback button, and Google Fonts (the Albert Sans and JetBrains Mono web fonts, served from <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>). Google Analytics sets first-party cookies; the others set none. The analytics and feedback scripts are described below.</p>
         <p>Almost every tool runs entirely in your browser using JavaScript and the standard Web APIs (Web Crypto, DOMParser, FileReader, Canvas, etc.). Inputs you type or files you drop into a tool stay on your device. For these tools, there is no server-side processing of any input.</p>
 
-        <h2>The one tool that talks to a server: Instagram video downloader</h2>
-        <p>The <a href="/instagram-video-downloader/">Instagram video downloader</a> is the only tool on the site that talks to a server. When you paste an Instagram URL, your browser sends that URL to a small <a href="https://github.com/almeidamarcell/maratool/tree/main/worker" target="_blank" rel="noopener">Cloudflare Worker</a> in this same repository. The worker then calls a third-party Instagram API to fetch the video — RapidAPI&rsquo;s <code>instagram120</code> by default, with public fallbacks to cobalt.tools and kohi if that fails. This indirection is required because Instagram blocks direct fetches from the browser.</p>
+        <h2>Tools that contact a server</h2>
+        <p>The <a href="/web-tools/crx-viewer/">CRX viewer</a> opens local files on your device. If you request an extension from a store instead, a Cloudflare Worker receives the extension ID or URL and fetches the archive for you.</p>
+        <p>To show regional pricing, the website requests a country code from Cloudflare through <code>/api/geo</code>. It does not ask for your exact location.</p>
+        <p>The <a href="/web-tools/instagram-video-downloader/">Instagram video downloader</a> needs a public Instagram URL. When you paste one, your browser sends that URL to a small <a href="https://github.com/almeidamarcell/maratool/tree/main/worker" target="_blank" rel="noopener">Cloudflare Worker</a> in this same repository. The worker then calls a third-party Instagram API to fetch the video — RapidAPI&rsquo;s <code>instagram120</code> by default, with public fallbacks to cobalt.tools and kohi if that fails. This indirection is required because Instagram blocks direct fetches from the browser.</p>
         <p>The worker source is in <code>worker/src/index.js</code> on GitHub. It does not write request data to any database, KV, or analytics. It does emit an error message to Cloudflare logs if the upstream API call fails, and Cloudflare itself records standard infrastructure access logs (timestamp, requesting IP, URL path) that the project does not control. The Instagram URL you paste is also visible to whichever upstream API ends up serving the request (RapidAPI, cobalt.tools, or kohi). If you would rather not share that, skip this tool.</p>
 
         <h2>What is stored locally in your browser</h2>

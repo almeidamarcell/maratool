@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'CSR Generator — RSA Key Pair | maratool',
+  description: 'Generate a certificate signing request (CSR) with an RSA key pair in your browser. Keys never leave your device. Free CSR generator with no upload.',
+  canonical: 'https://maratool.com/web-tools/csr-generator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'CSR Generator — RSA Key Pair',
+    url: 'https://maratool.com/web-tools/csr-generator',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Generate a certificate signing request (CSR) with an RSA key pair in your browser. Keys never leave your device. Free CSR generator with no upload.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Security', item: 'https://maratool.com/developer/security' },
+      { '@type': 'ListItem', position: 4, name: 'CSR Generator — RSA Key Pair', item: 'https://maratool.com/web-tools/csr-generator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Does my private key leave the browser?', acceptedAnswer: { '@type': 'Answer', text: 'No. The key pair is generated in the page with the Web Crypto API and never transmitted, which is the only safe way to do this on a web page.' } },
+      { '@type': 'Question', name: 'What key size should I pick?', acceptedAnswer: { '@type': 'Answer', text: '2048 bits is the current minimum and what most certificate authorities accept. 4096 is stronger and slower, and is worth it for a long-lived root.' } },
+      { '@type': 'Question', name: 'What goes in the common name?', acceptedAnswer: { '@type': 'Answer', text: 'The fully qualified domain the certificate is for, such as www.example.com. Additional names belong in the subject alternative name list.' } },
+      { '@type': 'Question', name: 'What do I do with the two outputs?', acceptedAnswer: { '@type': 'Answer', text: 'Send the CSR to your certificate authority and keep the private key on the server that will use it. Losing the key means starting over.' } },
+]
+  }
+}
+
+const howTo = [
+  'Fill in common name, organisation and country.',
+  'Generate the RSA key pair and CSR.',
+  'Save the private key, then send the CSR to your CA.',
+]
+const faq = [
+  { q: 'Does my private key leave the browser?', a: 'No. The key pair is generated in the page with the Web Crypto API and never transmitted, which is the only safe way to do this on a web page.' },
+  { q: 'What key size should I pick?', a: '2048 bits is the current minimum and what most certificate authorities accept. 4096 is stronger and slower, and is worth it for a long-lived root.' },
+  { q: 'What goes in the common name?', a: 'The fully qualified domain the certificate is for, such as www.example.com. Additional names belong in the subject alternative name list.' },
+  { q: 'What do I do with the two outputs?', a: 'Send the CSR to your certificate authority and keep the private key on the server that will use it. Losing the key means starting over.' },
+]
+const relatedTools = [{ slug: 'pem-decoder', name: 'PEM Decoder — Parse PEM Blocks' }, { slug: 'ssl-certificate-decoder', name: 'SSL Certificate Decoder — Paste PEM' }, { slug: 'api-key-generator', name: 'api-key-generator' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Security', href: '/developer/security' },
+  { label: 'CSR Generator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="csr-generator" name="CSR Generator — RSA Key Pair" description="Generate an RSA key pair and the matching certificate signing request in your browser, with the private key never leaving the page." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="csr-generator">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/csr-generator.js"></script>

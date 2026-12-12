@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'CSS Grid Generator | maratool',
+  description: 'Generate CSS grid layout code visually. Set columns, rows, and gaps, then copy the container and item CSS. Free grid generator, no sign-up needed.',
+  canonical: 'https://maratool.com/web-tools/css-grid-generator',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'CSS Grid Generator',
+    url: 'https://maratool.com/web-tools/css-grid-generator',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Generate CSS grid layout code visually. Set columns, rows, and gaps, then copy the container and item CSS. Free grid generator, no sign-up needed.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'Web', item: 'https://maratool.com/developer/web' },
+      { '@type': 'ListItem', position: 4, name: 'CSS Grid Generator', item: 'https://maratool.com/web-tools/css-grid-generator' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'What is the fr unit?', acceptedAnswer: { '@type': 'Answer', text: 'A fraction of the leftover space. Three columns at 1fr each split the row evenly, and 2fr 1fr gives the first column twice the remainder of the second.' } },
+      { '@type': 'Question', name: 'When should I use minmax?', acceptedAnswer: { '@type': 'Answer', text: 'When a track needs a floor and a ceiling, such as minmax(200px, 1fr) for a column that never goes narrower than 200 pixels but still grows.' } },
+      { '@type': 'Question', name: 'Grid or flexbox?', acceptedAnswer: { '@type': 'Answer', text: 'Grid when you are laying out in two dimensions at once. Flexbox when content flows along a single axis and you want it to wrap naturally.' } },
+      { '@type': 'Question', name: 'Does the generated CSS need prefixes?', acceptedAnswer: { '@type': 'Answer', text: 'No. Every browser in current use supports unprefixed CSS grid; the old -ms- syntax only matters if you still support Internet Explorer.' } },
+]
+  }
+}
+
+const howTo = [
+  'Set the number of columns, rows and the gap.',
+  'Adjust the track sizes in the preview.',
+  'Copy the generated grid CSS.',
+]
+const faq = [
+  { q: 'What is the fr unit?', a: 'A fraction of the leftover space. Three columns at 1fr each split the row evenly, and 2fr 1fr gives the first column twice the remainder of the second.' },
+  { q: 'When should I use minmax?', a: 'When a track needs a floor and a ceiling, such as minmax(200px, 1fr) for a column that never goes narrower than 200 pixels but still grows.' },
+  { q: 'Grid or flexbox?', a: 'Grid when you are laying out in two dimensions at once. Flexbox when content flows along a single axis and you want it to wrap naturally.' },
+  { q: 'Does the generated CSS need prefixes?', a: 'No. Every browser in current use supports unprefixed CSS grid; the old -ms- syntax only matters if you still support Internet Explorer.' },
+]
+const relatedTools = [{ slug: 'flexbox-generator', name: 'Flexbox CSS Generator' }, { slug: 'css-minifier', name: 'css-minifier' }, { slug: 'px-to-rem', name: 'px-to-rem' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'Web', href: '/developer/web' },
+  { label: 'CSS Grid Generator' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="css-grid-generator" name="CSS Grid Generator" description="Set columns, rows and gap visually and copy the grid-template-columns and grid-template-rows rules straight into your stylesheet." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="css-grid">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/css-grid-generator.js"></script>

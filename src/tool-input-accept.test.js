@@ -9,7 +9,7 @@ import { readFileSync, readdirSync } from 'fs'
 import { resolve } from 'path'
 
 const ROOT = resolve(import.meta.dirname, '..')
-const PAGES = resolve(ROOT, 'src/pages')
+const PAGES = resolve(ROOT, 'src/pages/web-tools')
 
 // A source token is satisfied by any of these substrings in the accept string.
 // Formats with no dedicated MIME type, or that legitimately take anything of a

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+
+const seo = {
+  title: 'Convert MongoDB JSON to SQL | maratool',
+  description: 'Convert MongoDB JSON to SQL statements online. Paste documents or queries and get equivalent SQL to copy instantly. Free, runs in your browser.',
+  canonical: 'https://maratool.com/web-tools/mongo-to-sql',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Convert MongoDB JSON to SQL',
+    url: 'https://maratool.com/web-tools/mongo-to-sql',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert MongoDB JSON to SQL statements online. Paste documents or queries and get equivalent SQL to copy instantly. Free, runs in your browser.',
+  },
+  breadcrumbSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://maratool.com' },
+      { '@type': 'ListItem', position: 2, name: 'Developer', item: 'https://maratool.com/developer' },
+      { '@type': 'ListItem', position: 3, name: 'SQL', item: 'https://maratool.com/developer/sql' },
+      { '@type': 'ListItem', position: 4, name: 'Convert MongoDB JSON to SQL', item: 'https://maratool.com/web-tools/mongo-to-sql' },
+    ],
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How do nested documents become columns?', acceptedAnswer: { '@type': 'Answer', text: 'They are flattened into dotted or underscored column names, since a relational table has no nested type. Deeply nested data usually wants its own table instead.' } },
+      { '@type': 'Question', name: 'What happens to arrays?', acceptedAnswer: { '@type': 'Answer', text: 'There is no clean single-table answer. Short arrays can be serialised into one column; anything you need to query belongs in a child table with a foreign key.' } },
+      { '@type': 'Question', name: 'What about documents with different fields?', acceptedAnswer: { '@type': 'Answer', text: 'That is the real difficulty in this migration. The union of all fields becomes the column list, and documents missing a field get NULL.' } },
+      { '@type': 'Question', name: 'Does it handle ObjectId and dates?', acceptedAnswer: { '@type': 'Answer', text: 'ObjectId becomes a string column and BSON dates become SQL timestamps, which are the mappings almost every migration ends up choosing.' } },
+]
+  }
+}
+
+const howTo = [
+  'Paste the MongoDB documents.',
+  'Review how nested fields map to columns.',
+  'Copy the SQL output.',
+]
+const faq = [
+  { q: 'How do nested documents become columns?', a: 'They are flattened into dotted or underscored column names, since a relational table has no nested type. Deeply nested data usually wants its own table instead.' },
+  { q: 'What happens to arrays?', a: 'There is no clean single-table answer. Short arrays can be serialised into one column; anything you need to query belongs in a child table with a foreign key.' },
+  { q: 'What about documents with different fields?', a: 'That is the real difficulty in this migration. The union of all fields becomes the column list, and documents missing a field get NULL.' },
+  { q: 'Does it handle ObjectId and dates?', a: 'ObjectId becomes a string column and BSON dates become SQL timestamps, which are the mappings almost every migration ends up choosing.' },
+]
+const relatedTools = [{ slug: 'csv-to-sql', name: 'Convert CSV to SQL INSERT Statements' }, { slug: 'sql-insert-generator', name: 'sql-insert-generator' }, { slug: 'json-formatter', name: 'json-formatter' }]
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Developer', href: '/developer' },
+  { label: 'SQL', href: '/developer/sql' },
+  { label: 'Convert MongoDB JSON to SQL' },
+]
+---
+<Base {...seo}>
+  <Layout>
+    <ToolShell slug="mongo-to-sql" name="Convert MongoDB JSON to SQL" description="Translate MongoDB documents into relational rows, mapping nested fields to columns so a collection can be loaded into a SQL table." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:360px;" data-w4-ui="mongo-sql">
+        <div id="w4-root"></div>
+        <pre id="w4-out" class="tool-output" style="min-height:120px;white-space:pre-wrap;margin-top:1rem;"></pre>
+        <p id="w4-err" class="tool-error" hidden></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .calc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .calc-field { margin-bottom: 0.75rem; }
+  .calc-select { max-width: 100%; }
+  .diff-add { background: #e6ffed; }
+  .diff-remove { background: #ffeef0; }
+  @media (max-width: 600px) { .calc-row { grid-template-columns: 1fr; } }
+</style>
+<script src="../../tools/mongo-to-sql.js"></script>

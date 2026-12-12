@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'PDF to JPG Converter Online | maratool',
+  description: 'Convert PDF pages to JPG images online. Render each page at the size you need and download pages one by one or all at once. Free, no upload required.',
+  canonical: 'https://maratool.com/web-tools/pdf-to-jpg',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'PDF to JPG Converter Online',
+    url: 'https://maratool.com/web-tools/pdf-to-jpg',
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert PDF pages to JPG images online. Render each page at the size you need and download pages one by one or all at once. Free, no upload required.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'Do I get one file or one per page?', acceptedAnswer: { '@type': 'Answer', text: 'One JPG per page, numbered in document order, so you can pick out the pages you need rather than splitting a combined image afterwards.' } },
+      { '@type': 'Question', name: 'Why is text a bit soft?', acceptedAnswer: { '@type': 'Answer', text: 'JPG is lossy and smears hard edges, which is exactly what type is made of. For pages with text or line art, PDF to PNG keeps the edges crisp.' } },
+      { '@type': 'Question', name: 'Can I choose the resolution?', acceptedAnswer: { '@type': 'Answer', text: 'Pages render at a fixed scale chosen to stay readable without producing enormous files. For print resolution, export PNG and resample it afterwards.' } },
+      { '@type': 'Question', name: 'Does it work on a scanned PDF?', acceptedAnswer: { '@type': 'Answer', text: 'Yes. A scan is already images inside a PDF wrapper, so the render just hands those pages back as JPGs.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the PDF whose pages you need as images.',
+  'Type a page range, or leave it blank for every page.',
+  'Save the pages as separate JPG files.',
+]
+
+const faq = [
+  { q: 'Do I get one file or one per page?', a: 'One JPG per page, numbered in document order, so you can pick out the pages you need rather than splitting a combined image afterwards.' },
+  { q: 'Why is text a bit soft?', a: 'JPG is lossy and smears hard edges, which is exactly what type is made of. For pages with text or line art, PDF to PNG keeps the edges crisp.' },
+  { q: 'Can I choose the resolution?', a: 'Pages render at a fixed scale chosen to stay readable without producing enormous files. For print resolution, export PNG and resample it afterwards.' },
+  { q: 'Does it work on a scanned PDF?', a: 'Yes. A scan is already images inside a PDF wrapper, so the render just hands those pages back as JPGs.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'PDF', href: '/' },
+  { label: 'Extract', href: '/' },
+  { label: 'PDF to JPG Converter Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="pdf-to-jpg" name="PDF to JPG Converter Online" description="Render document pages as JPG images. Type a page range or leave the box blank for everything, then save the pages as separate files." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;" data-ui="pdf-to-jpg">
+        <p class="tool-hint">Upload a file to get started. Processing runs entirely in your browser.</p>
+        <div id="ez-root" data-slug="pdf-to-jpg"></div>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/pdf-to-jpg.js"></script>

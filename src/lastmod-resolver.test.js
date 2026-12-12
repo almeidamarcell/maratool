@@ -100,6 +100,32 @@ describe('isShallowRepo', () => {
 })
 
 describe('loadPageLastMod', () => {
+  test('preserves history through a committed web-tools move and dates later edits', () => {
+    const git = (args, date) => execFileSync('git', args, {
+      cwd: root, stdio: 'ignore',
+      env: { ...process.env, ...(date ? { GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date } : {}) },
+    })
+    git(['init', '-q'])
+    git(['config', 'user.email', 'test@example.com'])
+    git(['config', 'user.name', 'Test'])
+    git(['config', 'commit.gpgsign', 'false'])
+    write('src/pages/alpha.astro', 'Original alpha content\nhttps://maratool.com/alpha/\n')
+    write('src/pages/beta.astro', 'Original beta content\n')
+    git(['add', '-A'])
+    git(['commit', '-qm', 'original tools'], '2026-05-01T12:00:00Z')
+    mkdirSync(resolve(root, 'src/pages/web-tools'))
+    git(['mv', 'src/pages/alpha.astro', 'src/pages/web-tools/alpha.astro'])
+    git(['mv', 'src/pages/beta.astro', 'src/pages/web-tools/beta.astro'])
+    git(['commit', '-qm', 'move routes'], '2026-09-01T12:00:00Z')
+    write('src/pages/web-tools/alpha.astro', 'Original alpha content\nhttps://maratool.com/web-tools/alpha/\n')
+    write('src/pages/web-tools/beta.astro', 'Updated beta content\n')
+    git(['add', '-A'])
+    git(['commit', '-qm', 'edit beta'], '2026-09-20T12:00:00Z')
+    const dates = loadPageLastMod(root)
+    expect(dates.get('src/pages/web-tools/alpha.astro')).toBe('2026-05-01')
+    expect(dates.get('src/pages/web-tools/beta.astro')).toBe('2026-09-20')
+  })
+
   test('uses the committed snapshot when git history is unreadable', () => {
     write('src/pages/base64.astro', '')
     write('src/pages/jwt-decoder.astro', '')
@@ -133,11 +159,11 @@ describe('loadPageLastMod', () => {
   })
 
   test('walks nested page directories', () => {
-    write('src/pages/exercises/index.astro', '')
+    write('src/pages/web-tools/exercises/index.astro', '')
     write('src/pages/vs/[category]/[pair].astro', '')
     snapshot({})
     const dates = loadPageLastMod(root)
-    expect(dates.has('src/pages/exercises/index.astro')).toBe(true)
+    expect(dates.has('src/pages/web-tools/exercises/index.astro')).toBe(true)
     expect(dates.has('src/pages/vs/[category]/[pair].astro')).toBe(true)
   })
 
@@ -150,16 +176,16 @@ describe('createPageLastModResolver', () => {
   function seed() {
     write('src/pages/index.astro', '')
     write('src/pages/qr-code-generator.astro', '')
-    write('src/pages/exercises/index.astro', '')
-    write('src/pages/exercises/[slug].astro', '')
-    write('src/pages/exercises/muscle/[muscle]/[...page].astro', '')
+    write('src/pages/web-tools/exercises/index.astro', '')
+    write('src/pages/web-tools/exercises/[slug].astro', '')
+    write('src/pages/web-tools/exercises/muscle/[muscle]/[...page].astro', '')
     write('src/pages/vs/[category]/[pair].astro', '')
     snapshot({
       'src/pages/index.astro': '2026-08-12',
       'src/pages/qr-code-generator.astro': '2026-07-31',
-      'src/pages/exercises/index.astro': '2026-06-01',
-      'src/pages/exercises/[slug].astro': '2026-08-18',
-      'src/pages/exercises/muscle/[muscle]/[...page].astro': '2026-08-18',
+      'src/pages/web-tools/exercises/index.astro': '2026-06-01',
+      'src/pages/web-tools/exercises/[slug].astro': '2026-08-18',
+      'src/pages/web-tools/exercises/muscle/[muscle]/[...page].astro': '2026-08-18',
       'src/pages/vs/[category]/[pair].astro': '2026-08-12',
     })
     return createPageLastModResolver(root)
@@ -174,17 +200,17 @@ describe('createPageLastModResolver', () => {
   })
 
   test('resolves a directory route via its index file', () => {
-    expect(seed()('/exercises/')).toBe('2026-06-01')
+    expect(seed()('/web-tools/exercises/')).toBe('2026-06-01')
   })
 
   test('dates dynamic routes from the route file that generates them', () => {
     const r = seed()
-    expect(r('/exercises/barbell-squat/')).toBe('2026-08-18')
+    expect(r('/web-tools/exercises/barbell-squat/')).toBe('2026-08-18')
     expect(r('/vs/developer/json-vs-yaml/')).toBe('2026-08-12')
   })
 
   test('resolves a rest-parameter route across extra segments', () => {
-    expect(seed()('/exercises/muscle/chest/2/')).toBe('2026-08-18')
+    expect(seed()('/web-tools/exercises/muscle/chest/2/')).toBe('2026-08-18')
   })
 
   test('falls back to the newest known date, never the clock', () => {
@@ -198,6 +224,6 @@ describe('createPageLastModResolver', () => {
 
   test('does not let a dynamic route shadow a real page file', () => {
     // /exercises/ has its own index.astro and must win over [slug].astro.
-    expect(seed()('/exercises/')).not.toBe('2026-08-18')
+    expect(seed()('/web-tools/exercises/')).not.toBe('2026-08-18')
   })
 })

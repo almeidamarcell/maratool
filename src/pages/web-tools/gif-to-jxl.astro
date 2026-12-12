@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ToolShell from '../../components/ToolShell.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+
+const seo = {
+  title: 'Convert GIF to JXL Online | maratool',
+  description: 'Convert GIF to JXL online — turn animated GIFs into smaller, modern JPEG XL files. Drop a GIF and download the converted result. No upload, no watermark.',
+  canonical: 'https://maratool.com/web-tools/gif-to-jxl',
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: 'Convert GIF to JXL Online',
+    url: 'https://maratool.com/web-tools/gif-to-jxl',
+    applicationCategory: 'MultimediaApplication',
+    operatingSystem: 'Any',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    description: 'Convert GIF to JXL online — turn animated GIFs into smaller, modern JPEG XL files. Drop a GIF and download the converted result. No upload, no watermark.',
+  },
+  faqSchema: {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      { '@type': 'Question', name: 'How much smaller is JPEG XL?', acceptedAnswer: { '@type': 'Answer', text: 'Commonly several times smaller than the same GIF, because JXL has modern entropy coding and is not stuck with a 256-color palette per frame.' } },
+      { '@type': 'Question', name: 'Can browsers display JXL?', acceptedAnswer: { '@type': 'Answer', text: 'Safari does. Chrome and Firefox need a flag or do not support it at all, so JXL is a storage and archive format today rather than something to put on a page.' } },
+      { '@type': 'Question', name: 'Is the conversion lossless?', acceptedAnswer: { '@type': 'Answer', text: 'The color already lost to GIF quantisation is not recovered, but the encode preserves what the GIF holds rather than throwing more away.' } },
+      { '@type': 'Question', name: 'What should I use for the web instead?', acceptedAnswer: { '@type': 'Answer', text: 'MP4 for anything long, or WebP if you need a single animated image file that every current browser will render.' } },
+    ],
+  },
+}
+
+const howTo = [
+  'Drop the GIF you want stored as JPEG XL.',
+  'Wait for the JPEG XL encode.',
+  'Download the .jxl file.',
+]
+
+const faq = [
+  { q: 'How much smaller is JPEG XL?', a: 'Commonly several times smaller than the same GIF, because JXL has modern entropy coding and is not stuck with a 256-color palette per frame.' },
+  { q: 'Can browsers display JXL?', a: 'Safari does. Chrome and Firefox need a flag or do not support it at all, so JXL is a storage and archive format today rather than something to put on a page.' },
+  { q: 'Is the conversion lossless?', a: 'The color already lost to GIF quantisation is not recovered, but the encode preserves what the GIF holds rather than throwing more away.' },
+  { q: 'What should I use for the web instead?', a: 'MP4 for anything long, or WebP if you need a single animated image file that every current browser will render.' },
+]
+
+const relatedTools = [
+  { slug: 'gif-maker', name: 'GIF Maker' },
+  { slug: 'gif-compressor', name: 'GIF Compressor' },
+  { slug: 'video-to-gif', name: 'Video to GIF' },
+]
+
+const breadcrumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Image', href: '/image' },
+  { label: 'Animated', href: '/image/animated' },
+  { label: 'Convert GIF to JXL Online' },
+]
+---
+<Base {...seo} breadcrumbSchema={toBreadcrumbSchema(breadcrumbs, seo.canonical)}>
+  <Layout>
+    <ToolShell slug="gif-to-jxl" name="Convert GIF to JXL Online" description="Swap an animated GIF for a JPEG XL that carries the same picture in far fewer bytes. Drop the file in, wait for the encode, take the result." howTo={howTo} faq={faq} relatedTools={relatedTools} breadcrumbs={breadcrumbs}>
+      <div class="tool-container" style="min-height:420px;">
+        <div class="ef-dropzone tool-dropzone" id="ef-dropzone">
+          <input type="file" id="ef-file-input" accept="image/gif" hidden />
+          <p>Drop a file or click to upload</p>
+        </div>
+        <div id="ef-settings" hidden>
+          
+          <button type="button" class="tool-btn" id="ef-process" style="margin-top:1rem;">Process</button>
+        </div>
+        <div id="ef-progress" class="tool-progress" hidden>
+          <p id="ef-progress-text" class="tool-progress-text">Loading...</p>
+          <div class="tool-progress-bar"><div id="ef-progress-fill" class="tool-progress-fill"></div></div>
+          <p id="ef-progress-detail" class="tool-progress-detail"></p>
+        </div>
+        <div id="ef-result" hidden>
+          <img id="ef-result-media" alt="Result" style="max-width:100%;" />
+          <button type="button" class="tool-btn" id="ef-download" style="margin-top:1rem;">Download</button>
+        </div>
+        <p id="ef-error" class="tool-error" hidden><span id="ef-error-text"></span></p>
+      </div>
+    </ToolShell>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ga-dropzone, .ef-dropzone { border: 2px dashed var(--border); border-radius: var(--radius); padding: 2rem; text-align: center; cursor: pointer; }
+  .ga-dropzone:hover, .ef-dropzone:hover { background: var(--bg-hover); }
+</style>
+
+<script src="../../tools/gif-to-jxl.js"></script>

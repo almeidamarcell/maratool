@@ -1,0 +1,231 @@
+---
+// The chrome every extension page shares: the kicker, the two buttons, and
+// the article layout used by /extension/* and /refund/.
+//
+// It is a component rather than a stylesheet in public/styles/ because these
+// rules belong to six pages, not to the site — Base.astro already loads five
+// stylesheets on every one of the 2,100 pages and none of them needs this.
+// Astro emits the block once per page that imports it, directly or through
+// ExtensionPricing.
+//
+// is:global, not scoped: src/tools/extension-pricing.js writes into this
+// markup, and JS-created or JS-modified elements never carry the
+// [data-astro-cid-*] attribute a scoped block selects on.
+---
+<style is:global>
+  .ext-kicker {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .ext-version {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 500;
+    color: var(--text-3);
+    margin-left: 0.5rem;
+  }
+  .ext-h2 {
+    font-size: 1.625rem;
+    letter-spacing: -0.03em;
+    font-weight: 700;
+    margin-top: 0.375rem;
+  }
+
+  /* ---- buttons ---- */
+  .ext-btn-solid,
+  .ext-btn-out,
+  .ext-btn-pending {
+    display: block;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: var(--radius);
+    margin-top: 1.125rem;
+    text-decoration: none;
+  }
+  .ext-btn-solid {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.8125rem;
+    transition: background 0.12s ease;
+  }
+  .ext-btn-solid:visited {
+    color: #fff;
+  }
+  .ext-btn-solid:hover {
+    background: var(--accent-hover);
+    color: #fff;
+  }
+  .ext-btn-out {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    padding: 0.75rem;
+    transition: background 0.12s ease;
+  }
+  .ext-btn-out:visited {
+    color: var(--text);
+  }
+  .ext-btn-out:hover {
+    background: var(--bg-hover);
+  }
+  .ext-btn-pending {
+    border: 1px dashed var(--border);
+    color: var(--text-3);
+    padding: 0.75rem;
+    font-weight: 500;
+    cursor: default;
+  }
+  .ext-btn-pending-primary {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .ext-btn-inline {
+    display: inline-block;
+    margin-top: 0;
+    padding: 0.8125rem 1.375rem;
+  }
+  .ext-hero-cta {
+    display: flex;
+    gap: 0.625rem;
+    flex-wrap: wrap;
+    margin-top: 1.625rem;
+  }
+
+  /* ---- article layout for /extension/* and /refund/ ---- */
+  .ext-page {
+    max-width: 920px;
+    padding: 2.5rem 2rem 4rem;
+  }
+  .ext-page-h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-top: 0.375rem;
+  }
+  .ext-page-lede {
+    color: var(--text-2);
+    line-height: 1.7;
+    margin: 0.75rem 0 1.75rem;
+    max-width: 60ch;
+  }
+  .ext-page-section {
+    margin-top: 3rem;
+  }
+  .ext-page-section h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.75rem;
+  }
+  .ext-page-section p {
+    color: var(--text-2);
+    line-height: 1.7;
+    max-width: 68ch;
+  }
+  .ext-page-section p + p {
+    margin-top: 0.75rem;
+  }
+  .ext-page-list {
+    list-style: none;
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .ext-page-list li {
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.6;
+    padding-left: 1rem;
+    border-left: 2px solid var(--border);
+  }
+  .ext-page-list li b {
+    color: var(--text);
+  }
+  .ext-page-list a {
+    color: var(--accent);
+  }
+  .ext-steps {
+    margin: 0.75rem 0 0 1.125rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .ext-steps li {
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.65;
+    padding-left: 0.25rem;
+  }
+  .ext-page-note {
+    margin-top: 1rem;
+    font-size: 12.5px;
+    color: var(--text-3);
+    line-height: 1.65;
+  }
+  .ext-page-note a {
+    color: var(--accent);
+  }
+  .ext-page-note a + a::before {
+    content: ' · ';
+    color: var(--text-3);
+  }
+  .ext-feature-hero {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 760px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    margin-top: 0.5rem;
+  }
+  .ext-band-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 13px;
+  }
+  .ext-band-table th,
+  .ext-band-table td {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .ext-band-table th {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+    font-weight: 600;
+  }
+  .ext-band-id,
+  .ext-band-price {
+    font-family: var(--font-mono);
+    white-space: nowrap;
+  }
+  .ext-band-where {
+    color: var(--text-2);
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 760px) {
+    .ext-page {
+      padding: 1.5rem 1.25rem 3rem;
+    }
+    .ext-page-h1 {
+      font-size: 1.625rem;
+    }
+    .ext-h2 {
+      font-size: 1.375rem;
+    }
+  }
+</style>

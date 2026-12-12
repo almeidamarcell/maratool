@@ -3,7 +3,7 @@ interface Props {
   slug: string
 }
 const { slug } = Astro.props
-const embedUrl = `https://maratool.com/${slug}?embed=1`
+const embedUrl = `https://maratool.com/web-tools/${slug}?embed=1`
 const snippet = `<iframe src="${embedUrl}" width="100%" height="500" style="border:1px solid #e8e8e4;border-radius:10px;" loading="lazy"></iframe>`
 ---
 <button class="embed-trigger copy-btn" aria-label="Embed this tool">

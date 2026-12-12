@@ -4,6 +4,23 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.10.0] - 2026-12-12
+
+### Added
+- Extension storefront, feature pages, regional pricing preview, changelog, licence recovery fallback and refund page.
+- Shared Frame design system and a dedicated `/web-tools/` directory for 542 free tools.
+- A Cloudflare Pages smoke test for redirects, embeds, exercise media and regional pricing (`npm run check:pages`).
+
+### Changed
+- Move tool pages under `/web-tools/` and permanently redirect their old URLs, including exercise detail routes.
+- Update navigation, embeds, structured data, tool citations and sitemap handling for the migrated routes.
+
+### Fixed
+- Keep the exercise search index, photos and illustrations available at their original URLs.
+- Label the extension as a preview, remove preorder markup and hide launch scarcity when regional pricing wins.
+- Preserve clinical styles, category preview images and page history after the route migration.
+- Remove stale checkout links when the visitor's resolved price is unavailable, and filter webhook accounting to paid launch purchases.
+
 ## [0.9.0] - 2026-11-05
 
 ### Added

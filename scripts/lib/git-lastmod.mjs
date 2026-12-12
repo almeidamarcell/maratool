@@ -30,20 +30,49 @@ export function buildLastModMap(root) {
   if (cache.has(root)) return cache.get(root)
   const map = new Map()
   try {
-    const out = execSync('git log --format=%x01%aI --name-only -- src/pages', {
+    const out = execSync('git log --format=%x01%aI --patch --find-renames -- src/pages', {
       encoding: 'utf-8',
       stdio: ['pipe', 'pipe', 'ignore'],
       cwd: root,
       maxBuffer: 128 * 1024 * 1024,
     })
     let currentDate = null
+    let change = null
+    const movedTargets = new Map()
+    function finishChange() {
+      if (!change || !currentDate) return
+      const { oldPath, path, removed, added } = change
+      if (path === oldPath.replace(/^src\/pages\//, 'src/pages/web-tools/')) {
+        // Follow the directory migration without stamping every tool with
+        // its move date. A later content edit still wins (newest first).
+        movedTargets.set(oldPath, path)
+        return
+      }
+      const normalize = lines => lines.map(line => line.replaceAll('/web-tools/', '/')).join('\n')
+      // Updating canonical/schema/embed URLs after the move is still routing
+      // maintenance. It must not replace a tool's actual content date.
+      if (removed.length && normalize(removed) === normalize(added)) return
+      if (change.deleted) return
+      if (!map.has(path)) map.set(path, currentDate)
+      const moved = movedTargets.get(path)
+      if (moved && !map.has(moved)) map.set(moved, currentDate)
+    }
     for (const line of out.split('\n')) {
       if (line.charCodeAt(0) === 1) {
+        finishChange()
+        change = null
         currentDate = line.slice(1).split('T')[0]
-      } else if (line && currentDate && !map.has(line)) {
-        map.set(line, currentDate)
+      } else if (line.startsWith('diff --git ')) {
+        finishChange()
+        const paths = line.match(/^diff --git a\/(.+) b\/(.+)$/)
+        change = paths ? { oldPath: paths[1], path: paths[2], removed: [], added: [], deleted: false } : null
+      } else if (change) {
+        if (line.startsWith('deleted file mode')) change.deleted = true
+        else if (line.startsWith('-') && !line.startsWith('---')) change.removed.push(line.slice(1))
+        else if (line.startsWith('+') && !line.startsWith('+++')) change.added.push(line.slice(1))
       }
     }
+    finishChange()
   } catch (err) {
     // Not a git checkout (e.g. tarball deploy) — callers fall back per-file.
     // A buffer overflow is NOT that, and silently zeroing every lastmod would
@@ -52,6 +81,21 @@ export function buildLastModMap(root) {
       console.warn('git-lastmod: git log exceeded maxBuffer — lastmod falls back to build date')
     }
   }
+
+  // Follow the October 2026 move of the tool pages into src/pages/web-tools/.
+  // `git log --name-only` reports the path a commit touched, so a page that
+  // moved has no history under its new path and would fall back to the build
+  // date — all 538 of them stamped with whatever day the deploy ran, which is
+  // the exact failure the header above exists to prevent. The old path keeps
+  // its full history (the move does not rewrite it), so inherit from it.
+  // A page edited since the move already has its own entry and is untouched,
+  // because the map is first-seen-wins and newest commits come first.
+  for (const [path, date] of [...map]) {
+    if (path.startsWith('src/pages/web-tools/')) continue
+    const moved = path.replace(/^src\/pages\//, 'src/pages/web-tools/')
+    if (!map.has(moved)) map.set(moved, date)
+  }
+
   cache.set(root, map)
   return map
 }
