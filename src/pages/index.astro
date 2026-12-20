@@ -35,6 +35,7 @@ import {
   formatPrice,
   storeIsLive,
   listings,
+  trialDays,
 } from '../data/extension'
 
 const liveTools = tools.filter(t => t.live)
@@ -69,8 +70,8 @@ const faq = [
     a: 'maratool is the only plugin you need for your browser. It does on the page you are already on what the web tools do on a file you upload. Capture a page, change a video’s speed, close the tabs you stopped using, measure and inspect what you are looking at.',
   },
   {
-    q: 'What are the free tier’s limits?',
-    a: `The free tier gives you ${features.map(f => f.free.toLowerCase()).join(', ')}. The lifetime licence removes those limits and unlocks the rest. These are stated limits, published so you can decide before installing.`,
+    q: 'What is free, and what needs the licence?',
+    a: `Every new install gets every tool for ${trialDays} days. After that, screenshots, video speed, picture-in-picture and the page ruler stay free, with no limits. The other tools need the lifetime licence. Switching a tool off and undoing its changes always works, licensed or not.`,
   },
   {
     q: 'Is it really a one-time payment?',

@@ -1,5 +1,11 @@
 // Single source of truth for everything the extension storefront prints:
-// the feature list, the stated free-tier limits, and the static price fallback.
+// the feature list, what stays free after the trial, and the static price
+// fallback.
+//
+// The free/licensed split mirrors the extension's own gate
+// (packages/core/entitlement-gate.ts in almeidamarcell/maratool-plugin): a
+// reverse trial, every tool for `trialDays`, then a free core with no limits.
+// There are no quotas, so this file must not print any.
 //
 // The sale itself belongs to the licensing service at license.maratool.com
 // (almeidamarcell/maratool-plugin, services/licensing): it picks the price
@@ -25,10 +31,10 @@ export interface ExtensionFeature {
   summary: string
   /** Second sentence: the part that is not obvious from the name. */
   detail: string
-  /** What the free tier gives you. A stated limit, not an enforced guarantee. */
-  free: string
-  /** What Lifetime removes. */
-  lifetime: string
+  /** True when the tool needs the licence once the trial ends. */
+  licensed: boolean
+  /** What happens after the trial, lower-case: it follows "After that —". No quotas: there are none. */
+  access: string
   /** `fit` is how the shot sits in the card's 150px box; portrait shots need contain.
    *  `position` is object-position for the cover crop, carried over from the
    *  framing the designer set on each slot in the handoff. */
@@ -55,8 +61,8 @@ export const features: ExtensionFeature[] = [
       'Capture the visible area, a region you drag, or the whole page stitched at full resolution.',
     detail:
       'The editor opens locally with crop, PNG and JPEG export, and the original stays recoverable for 24 hours.',
-    free: '10 full-page captures a day',
-    lifetime: 'Unlimited captures, at whatever size the page turns out to be',
+    licensed: false,
+    access: 'free, with no limits: every capture mode, the editor and text extraction',
     // capture-studio.jpg is the same frame at 1200px, kept alongside for
     // schema.org `image` only: seo-invariants.test.js requires PNG/JPG there,
     // and a crawler is the one consumer of this image that is not a browser.
@@ -84,8 +90,8 @@ export const features: ExtensionFeature[] = [
       'Set the playback rate of any video or audio element from the toolbar, a keyboard shortcut, or a control that sits on the player itself.',
     detail:
       'The rate is remembered per site and offered next time rather than imposed, and the control follows the video into fullscreen and back.',
-    free: 'Playback up to 2×',
-    lifetime: 'Up to 16×, with per-site memory and a configurable step',
+    licensed: false,
+    access: 'free, with no limits: every speed, plus per-site “always show”',
     image: {
       src: '/img/extension/speed-controls.webp',
       width: 762,
@@ -109,8 +115,8 @@ export const features: ExtensionFeature[] = [
       'Closes tabs you have not touched for a period you choose, from one minute to a year, and keeps a list so you can reopen any of them.',
     detail:
       'It never touches the tab you are on, a pinned tab, one playing sound, the last tab in a window, or a site you excluded.',
-    free: 'One rule, no exclusions',
-    lifetime: 'Unlimited rules, per-site exclusions and full recovery history',
+    licensed: true,
+    access: 'it needs the licence',
     image: {
       src: '/img/extension/popup.webp',
       width: 762,
@@ -134,7 +140,6 @@ export const features: ExtensionFeature[] = [
  */
 export const alsoIncluded: string[] = [
   'Picture-in-picture',
-  'Save a video the page offers',
   'Light and dark themes per site',
   'Social media blocking',
   'Design panel with undo',
@@ -148,6 +153,40 @@ export const alsoIncluded: string[] = [
   'JavaScript toggle per site',
   'Redirect tracer',
 ]
+
+/** Every new install gets every tool for this many days, no licence needed. */
+export const trialDays = 7
+
+/** Free after the trial, with no limits. Mirrors FREE_CORE in the extension's gate.
+ *  The home FAQ names these four in prose; change it too. */
+export const freeCore: { name: string; detail?: string }[] = [
+  { name: 'Screenshots', detail: 'every capture mode, the editor and text extraction' },
+  { name: 'Video speed', detail: 'every speed, plus per-site “always show”' },
+  { name: 'Picture-in-picture' },
+  { name: 'Page ruler' },
+]
+
+/** Need the licence once the trial ends. Named as `alsoIncluded` names them. */
+export const licensedTools: string[] = [
+  'Tab Cleaner',
+  'Cookie dialog refusal',
+  'Light and dark themes per site',
+  'Maps and View image on Google',
+  'JavaScript toggle per site',
+  'Redirect tracer',
+  'Social media blocking',
+  'Typography swap',
+  'Site stack, with the evidence',
+  'Extract a table to CSV, JSON or XLSX',
+  'Export an element as HTML and CSS',
+  'Design panel with undo',
+]
+
+/** Browsers one key can be active in at the same time. The licensing service enforces it. */
+export const activationLimit = 3
+
+/** Where a buyer writes about a key: lost, never arrived, or stuck on an old machine. */
+export const supportEmail = 'support@maratool.com'
 
 /** Designed but not built. Never printed as if it ships. */
 export const roadmap: string[] = ['Watch and repeat']
@@ -163,7 +202,9 @@ export const licensing = {
   buyUrl: 'https://license.maratool.com/buy',
   /** JSON, CORS *. Read from the visitor's browser only: see extension-pricing.js. */
   offerUrl: 'https://license.maratool.com/v1/offer',
-  /** Lost-key recovery: a form that re-sends every key bought with an address. */
+  /** Lost-key recovery: a form that re-sends every key bought with an address.
+   *  E-mail delivery is not reliable for every address yet, so every page that
+   *  links here also names `supportEmail`. */
   recoverUrl: 'https://license.maratool.com/recover',
 } as const
 
@@ -209,13 +250,14 @@ export function formatPrice(minor: number, currency: string = fallbackPrice.curr
 
 export const refund = { days: 7 }
 
-/** Free-tier promises that are not per-feature. */
+/** Free-plan promises that are not per-tool. */
 export const freePromises = [
   'No account, and nothing is uploaded',
-  'Every tool that needs no site access works everywhere',
+  'Switching a tool off and undoing its changes always works',
 ]
 
 export const lifetimePromises = [
+  `One key, active in up to ${activationLimit} browsers at a time`,
   'Every future tool, at no extra cost',
   `Works in ${browsers.slice(0, 3).join(', ')} and every other Chromium browser`,
   `${refund.days}-day money back guarantee`,

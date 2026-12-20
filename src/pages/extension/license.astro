@@ -10,17 +10,17 @@ import Base from '../../layouts/Base.astro'
 import Layout from '../../components/Layout.astro'
 import ExtensionStyles from '../../components/ExtensionStyles.astro'
 import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
-import { refund, licensing } from '../../data/extension'
+import { refund, licensing, trialDays, activationLimit, supportEmail } from '../../data/extension'
 
 /** Licensing-service endpoint that re-sends a key. Empty = form disabled. */
 const RESEND_ENDPOINT = licensing.recoverUrl
-const SUPPORT_EMAIL = 'maratool@marcell.com.br'
+const SUPPORT_EMAIL = supportEmail
 
 const canonical = 'https://maratool.com/extension/license'
 
 const seo = {
   title: 'Recover your extension licence key | maratool',
-  description: 'Lost the email with your maratool extension licence key? Ask for it again here with the address you paid with, and it will be re-sent to that same address.',
+  description: 'Lost your maratool extension licence key? Ask for it again here with the address you paid with, and it will be re-sent to that same address.',
   canonical,
   schema: {
     '@context': 'https://schema.org',
@@ -66,6 +66,10 @@ const seo = {
             placeholder="you@example.com"
           />
           <button class="ext-btn-solid" type="submit">Send my key</button>
+          <p class="ext-page-note">
+            If no email arrives within a few minutes, write to
+            {' '}<a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+          </p>
         </form>
       ) : (
         <div class="ext-license-form">
@@ -88,8 +92,14 @@ const seo = {
       <section class="ext-page-section">
         <h2>What a licence key is</h2>
         <p>
-          A single code that unlocks every feature in the extension. You paste it into the extension
-          once per browser. It is not an account, it has no password, and it does not expire.
+          A single code that keeps every tool in the extension working after the {trialDays}-day trial.
+          It is shown on screen when the payment clears, so save it then. You paste it into the
+          extension once per browser. It is not an account, it has no password, and it does not expire.
+        </p>
+        <p>
+          One key is active in up to {activationLimit} browsers at a time. To move it to a new machine,
+          open the License section in the extension’s settings and free a slot, including one held by
+          another browser.
         </p>
         <p>
           If you bought by mistake or changed your mind, the <a href="/refund/">{refund.days}-day

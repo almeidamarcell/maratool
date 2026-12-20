@@ -4,6 +4,16 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.11.1] - 2026-12-20
+
+### Fixed
+- The extension pages describe the reverse trial the extension actually runs: every tool for 7 days on a new install, then screenshots, video speed, picture-in-picture and the page ruler stay free with no limits, and the other tools need the licence. The invented free-tier quotas (10 captures a day, 2× speed, one Tab Cleaner rule) are gone.
+- One licence key is active in up to 3 browsers at a time, with slots freed from the extension's settings. The pricing page no longer says there is no device limit.
+- The licence key is shown on screen at checkout; the site no longer promises an e-mailed copy. Lost keys point to the recovery page and support@maratool.com, and the recovery page says to write in if no e-mail arrives within a few minutes.
+
+### Removed
+- "Save a video the page offers" from the list of included tools: it is not in the first store version.
+
 ## [0.11.0] - 2026-12-20
 
 ### Changed

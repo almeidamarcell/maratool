@@ -322,3 +322,50 @@ function pricingVersion() {
   const src = read('src/data/extension.ts')
   return { version: src.match(/export const version = '([^']+)'/)[1] }
 }
+
+describe('the storefront says what the extension does', () => {
+  // The extension is a reverse trial (every tool for trialDays, then a free
+  // core with no limits), one key runs in a fixed number of browsers, and the
+  // key is shown on screen at checkout. The site once printed daily quotas,
+  // "no device limit" and "a copy is sent to your email", none of which the
+  // extension or the licensing service ever did.
+  const { alsoIncluded, freeCore, licensedTools, trialDays, activationLimit } = extensionData
+  const COPY_FILES = [...STOREFRONT_FILES, 'src/data/extension.ts', 'src/pages/refund.astro']
+
+  test('every advertised tool is either free after the trial or part of the licence', () => {
+    const free = new Set(freeCore.map(t => t.name))
+    const paid = new Set(licensedTools)
+    const advertised = [...features.map(f => f.name), ...alsoIncluded]
+    const unsorted = advertised.filter(name => free.has(name) === paid.has(name))
+    expect(unsorted, `in neither list, or in both: ${unsorted.join(', ')}`).toEqual([])
+    const unknown = [...free, ...paid].filter(name => !advertised.includes(name))
+    expect(unknown, `listed but not advertised: ${unknown.join(', ')}`).toEqual([])
+    for (const f of features) expect(f.licensed, f.key).toBe(paid.has(f.name))
+  })
+
+  test('the trial and the activation limit match the extension', () => {
+    expect(trialDays).toBe(7)
+    expect(activationLimit).toBe(3)
+  })
+
+  test('no quota, device or e-mail promise the product does not keep', () => {
+    const offenders = []
+    for (const file of COPY_FILES) {
+      for (const pattern of [
+        /captures a day/i,
+        /up to \d+×/,
+        /\bone rule\b/i,
+        /no device limit/i,
+        /no seat counter/i,
+        /sent to your email/i,
+        /copy is sent/i,
+        /the email your licence key came in/i,
+        /stated limits/i,
+        /save a video/i,
+      ]) {
+        if (pattern.test(read(file))) offenders.push(`${file}: ${pattern}`)
+      }
+    }
+    expect(offenders, offenders.join('\n')).toEqual([])
+  })
+})

@@ -16,6 +16,7 @@ import {
   version,
   storeIsLive,
   listings,
+  trialDays,
 } from '../../data/extension'
 import ExtensionStyles from '../../components/ExtensionStyles.astro'
 
@@ -90,10 +91,13 @@ const seo = {
       </section>
 
       <section class="ext-page-section">
-        <h2>Free tier, and what the licence removes</h2>
+        <h2>{feature.licensed ? 'Part of the licence' : 'Free, with no limits'}</h2>
         <ul class="ext-page-list">
-          <li><b>Free</b> — {feature.free}.</li>
-          <li><b>Lifetime</b> — {feature.lifetime}.</li>
+          <li><b>First {trialDays} days</b> — every tool, this one included, on every new install.</li>
+          <li><b>After that</b> — {feature.access}.</li>
+          {feature.licensed && (
+            <li><b>Without a licence</b> — switching it off and undoing its changes still works.</li>
+          )}
         </ul>
         <div class="ext-hero-cta">
           <a class="ext-btn-solid ext-btn-inline" href="/extension/pricing/"
