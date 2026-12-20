@@ -1,16 +1,19 @@
 // Single source of truth for everything the extension storefront prints:
-// prices, the launch cap, the regional bands, the feature list and the stated
-// free-tier limits.
+// the feature list, the stated free-tier limits, and the static price fallback.
+//
+// The sale itself belongs to the licensing service at license.maratool.com
+// (almeidamarcell/maratool-plugin, services/licensing): it picks the price
+// tier from the visitor's country, holds the only count of the 300 founders
+// seats, and runs the Stripe checkout. This site links to it and, in the
+// visitor's browser, reads its /v1/offer to show the live price. Nothing here
+// computes a regional price or counts a sale.
 //
 // Nothing under src/pages/extension/, index.astro, Topbar.astro or
 // ExtensionPricing.astro may write a price literal — src/extension-pages.test.js
 // fails if one appears. A price that lives in two places drifts, and the one
 // that drifts is always the one a buyer screenshots.
-//
-// scripts/gen-extension-worker.mjs mirrors the `pricing` object below into
-// public/extension-bands.js so public/_worker.js can answer /api/geo without
-// importing TypeScript. Generated, committed, never hand-edited — same pattern
-// as llms.txt.
+
+import { formatMoney } from '../lib/extension-offer.js'
 
 export interface ExtensionFeature {
   /** URL segment under /extension/ when the feature has its own page. */
@@ -154,24 +157,30 @@ export const browsers = ['Chrome', 'Firefox', 'Edge', 'Brave', 'Arc', 'Opera', '
 /** Shown in the hero kicker. Read from the extension repo's package.json (`almeidamarcell/maratool-plugin`) at each release. */
 export const version = '0.29.0'
 
-export const pricing = {
-  currency: 'USD',
-  list: 49,
-  launch: { price: 19, cap: 300 },
-  bands: {
-    1: {
-      off: 0,
-      countries: ['US', 'CA', 'GB', 'IE', 'DE', 'FR', 'NL', 'SE', 'NO', 'DK', 'FI', 'CH', 'AT', 'BE', 'AU', 'NZ', 'JP', 'SG'],
-    },
-    2: {
-      off: 0.5,
-      countries: ['BR', 'MX', 'AR', 'CL', 'CO', 'PL', 'CZ', 'HU', 'PT', 'GR', 'TR', 'ZA', 'MY', 'TH'],
-    },
-    3: {
-      off: 0.7,
-      countries: ['IN', 'ID', 'PH', 'VN', 'PK', 'BD', 'NG', 'KE', 'EG', 'UA'],
-    },
-  },
+/** The licensing service's public endpoints. Buy buttons are plain links. */
+export const licensing = {
+  /** Picks the price server-side, reserves a founders seat, 303s to Stripe. */
+  buyUrl: 'https://license.maratool.com/buy',
+  /** JSON, CORS *. Read from the visitor's browser only: see extension-pricing.js. */
+  offerUrl: 'https://license.maratool.com/v1/offer',
+  /** Lost-key recovery: a form that re-sends every key bought with an address. */
+  recoverUrl: 'https://license.maratool.com/recover',
+} as const
+
+/**
+ * What the page says when /v1/offer cannot be read: no JS, a crawler, or the
+ * service answering an error. These are the base-tier USD prices the service
+ * charges; regional prices are lower and only the service knows them.
+ * Amounts are minor units, like the /v1/offer response.
+ *
+ * `foundersCap` is copy ("N of 300"), not a counter. The count of seats left
+ * exists only in the licensing service.
+ */
+export const fallbackPrice = {
+  currency: 'usd',
+  founders: 2900,
+  regular: 4900,
+  foundersCap: 300,
 } as const
 
 /**
@@ -193,21 +202,9 @@ export const listings = [
 
 export const storeIsLive = listings.length > 0
 
-/**
- * Stripe Payment Links, keyed by the resolved USD amount — one link per price
- * the bands and the launch cap can produce. Empty until the links exist in
- * the Stripe dashboard; while a key is missing the pricing block says
- * checkout is not open yet instead of rendering a button that goes nowhere.
- */
-export const paymentLinks: Record<number, string> = {}
-
-export function checkoutUrl(amount: number): string | null {
-  return paymentLinks[amount] || null
-}
-
-/** The only place an amount becomes a string. */
-export function formatPrice(amount: number): string {
-  return `$${amount}`
+/** The only place an amount becomes a string. Minor units, as /v1/offer sends them. */
+export function formatPrice(minor: number, currency: string = fallbackPrice.currency): string {
+  return formatMoney(minor, currency)
 }
 
 export const refund = { days: 7 }

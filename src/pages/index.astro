@@ -30,21 +30,21 @@ import {
   roadmap,
   browsers,
   version,
-  pricing,
+  fallbackPrice,
   refund,
   formatPrice,
   storeIsLive,
   listings,
 } from '../data/extension'
-import { resolvePrice } from '../lib/extension-core.js'
 
 const liveTools = tools.filter(t => t.live)
 const toolCount = liveTools.length
 
-// Band 1, launch open, counter unknown. src/tools/extension-pricing.js
-// replaces both once /api/geo and /api/launch-count answer; if they do not,
-// this is what ships, and it contains no number nobody can verify.
-const initial = resolvePrice(pricing, null, undefined)
+// The static fallback: base-tier founders price, no seat count.
+// src/tools/extension-pricing.js replaces the price and fills the count once
+// license.maratool.com/v1/offer answers; if it does not, this is what ships,
+// and it contains no number nobody can verify.
+const foundersPrice = formatPrice(fallbackPrice.founders)
 
 const everything = [...features.map(f => f.name), ...alsoIncluded]
 // The ticker. Rendered twice in the markup so the loop has no seam.
@@ -74,7 +74,7 @@ const faq = [
   },
   {
     q: 'Is it really a one-time payment?',
-    a: `Yes. One payment for the licence, no subscription and no renewal. Updates are included for as long as the extension exists, and the launch price is capped at ${pricing.launch.cap} copies before it goes to the list price.`,
+    a: `Yes. One payment for the licence, no subscription and no renewal. Updates are included for as long as the extension exists. The founders price is limited to the first ${fallbackPrice.foundersCap} licences, then the regular price applies.`,
   },
   {
     q: 'Which browsers does it work in?',
@@ -154,7 +154,7 @@ const seo = {
         </p>
         <div class="ext-cta-row">
           <a class="ext-btn ext-btn-solid" href="/extension/pricing/"
-            >Preview pricing &middot;<span data-ext-price>{formatPrice(initial.amount)}</span></a
+            >Lifetime licence &middot;<span data-ext-price>{foundersPrice}</span></a
           >
           {storeIsLive ? (
             listings.map(({ browser, href }) => (<a class="ext-btn ext-btn-out" href={href}>Add to {browser}, free</a>))
@@ -164,7 +164,7 @@ const seo = {
         </div>
         <p class="ext-launch-line" id="ext-launch-line">
           <span class="ext-launch-dot" aria-hidden="true"></span>
-          <span>Checkout opens at launch<span id="ext-launch-count"></span></span>
+          <span>Founders price for the first {fallbackPrice.foundersCap} licences<span id="ext-launch-count"></span></span>
         </p>
       </div>
 
@@ -285,7 +285,7 @@ const seo = {
         </p>
         <div class="ext-cta-row ext-cta-centre">
           <a class="ext-btn ext-btn-cream" href="/extension/pricing/"
-            >View lifetime plan &middot;<span data-ext-price>{formatPrice(initial.amount)}</span></a
+            >View lifetime plan &middot;<span data-ext-price>{foundersPrice}</span></a
           >
         </div>
         <p class="ext-note-ink ext-closing-note">{browsers.join(' · ')}</p>

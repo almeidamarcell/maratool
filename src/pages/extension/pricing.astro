@@ -8,14 +8,10 @@ import Base from '../../layouts/Base.astro'
 import Layout from '../../components/Layout.astro'
 import ExtensionPricing from '../../components/ExtensionPricing.astro'
 import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
-import { pricing, browsers, refund, features, version, formatPrice } from '../../data/extension'
+import { browsers, refund, features, version, formatPrice, fallbackPrice, licensing } from '../../data/extension'
 
-
-const bandRows = Object.entries(pricing.bands).map(([id, band]) => ({
-  id: Number(id),
-  countries: band.countries,
-  price: Math.round(pricing.list * (1 - band.off)),
-}))
+const founders = formatPrice(fallbackPrice.founders)
+const regular = formatPrice(fallbackPrice.regular)
 
 const faq = [
   {
@@ -24,15 +20,15 @@ const faq = [
   },
   {
     q: 'What exactly do I get?',
-    a: 'A licence key. It unlocks every feature in the extension on your own browsers, on every machine you use it on. We plan to show the key after payment and send a copy by email.',
+    a: 'A licence key. It unlocks every feature in the extension on your own browsers, on every machine you use it on. The key is shown on screen when the payment clears and a copy is sent to your email.',
   },
   {
     q: 'Can I use it on more than one computer?',
     a: 'Yes. The licence is per person, not per machine. There is no seat counter and no device limit in this pricing.',
   },
   {
-    q: 'Do the launch price and the regional price stack?',
-    a: `No, and that is deliberate. Both are worked out from the ${pricing.currency} list price, and you pay the lower of the two. The label above the button says which one applied.`,
+    q: 'What is the founders price?',
+    a: `The first ${fallbackPrice.foundersCap} licences sold, worldwide, are sold at the founders price: ${founders} in most countries, against a regular ${regular}. Every regional price has a founders and a regular version too. The count above the button is the real number left.`,
   },
   {
     q: 'What happens when the extension reaches the web stores?',
@@ -56,7 +52,7 @@ const faqSchema = {
 
 const seo = {
   title: 'Extension pricing — free tier and lifetime licence | maratool',
-  description: 'What the free tier of the maratool extension includes, what the one-time lifetime licence unlocks, how the launch price and regional pricing work, and the refund terms.',
+  description: 'What the free tier of the maratool extension includes, what the one-time lifetime licence unlocks, how founders and regional pricing work, and the refund terms.',
   canonical: 'https://maratool.com/extension/pricing',
   schema: {
     '@context': 'https://schema.org',
@@ -84,7 +80,8 @@ const seo = {
     <div class="ext-page">
       <h1 class="ext-page-h1">Extension pricing</h1>
       <p class="ext-page-lede">
-        This is a preview of the free and lifetime plans. Store downloads and checkout are not open yet.
+        A free tier with stated limits, and one lifetime licence that removes them. Store listings are
+        in preparation.
       </p>
 
       <ExtensionPricing headingLevel={2} id="plans" />
@@ -92,26 +89,16 @@ const seo = {
       <section class="ext-page-section">
         <h2>Regional pricing</h2>
         <p>
-          We use the country of your request to show a regional price. If we cannot determine your country, the preview shows the standard launch price.
+          The price follows purchasing power. When you click buy, our licensing service reads the
+          country of your request from Cloudflare and picks one of three regional prices; it does not
+          ask for your exact location. The card above shows the price for where you are as soon as the
+          service answers. If it cannot, the card shows the standard {founders} founders price, and
+          checkout still charges your regional price.
         </p>
-        <table class="ext-band-table">
-          <thead>
-            <tr><th>Band</th><th>Price after launch</th><th>Where</th></tr>
-          </thead>
-          <tbody>
-            {bandRows.map(row => (
-              <tr>
-                <td class="ext-band-id">{row.id}</td>
-                <td class="ext-band-price">{formatPrice(row.price)}</td>
-                <td class="ext-band-where">{row.countries.join(' · ')}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
         <p class="ext-page-note">
-          Any country not listed is band 1. During the launch the launch price applies wherever it
-          is the lower of the two, which is why a band 2 visitor sees no extra regional saving
-          until the launch ends. The two discounts never combine.
+          Visitors in Brazil pay the regional price in Brazilian reais. Everyone else pays in US
+          dollars. The founders and regional prices never combine on top of each other: each region
+          has its own founders price.
         </p>
       </section>
 
@@ -140,7 +127,7 @@ const seo = {
 
       <p class="ext-page-note">
         <a href="/extension/changelog/">Changelog</a>
-        <a href="/extension/license/">Recover a licence key</a>
+        <a href={licensing.recoverUrl}>Recover a licence key</a>
         <a href="/refund/">Refund policy</a>
       </p>
     </div>

@@ -1,164 +1,126 @@
-// Turns the server-rendered pricing card (band 1, launch price, no counter)
-// into the one that applies to the visitor in front of it.
+// Turns the server-rendered Lifetime card (static US$ fallback, no seat
+// count) into the offer that applies to the visitor in front of it.
 //
-// Two fetches, both optional:
-//   /api/geo          → country and band, so the regional price can win
-//   /api/launch-count → how many launch copies are actually gone
+// One fetch, from the visitor's browser: GET license.maratool.com/v1/offer.
+// The licensing service reads the country from its own Cloudflare edge, so
+// this cannot happen at build time (that would price the build machine's
+// country) or through this site's worker. The URL comes from the page's JSON
+// block, which takes it from src/data/extension.ts.
 //
-// If either fails nothing is invented. The card keeps the launch price it was
-// rendered with, the counter row stays empty, and the regional line keeps its
-// generic sentence. A scarcity counter that guesses is a dark pattern, and a
-// regional banner that promises a discount nobody gets is the same thing with
-// better manners.
-//
-// The price arithmetic is not repeated here — resolvePrice is the same module
-// public/_worker.js uses, so the page and the edge can never disagree.
+// If the fetch fails, times out, or answers anything that is not the contract
+// (the service returns 500 while its Stripe secrets are being set), nothing is
+// invented: the card keeps the static fallback it was rendered with, the seat
+// row stays empty, and the buy button still works, because /buy prices the
+// visitor server-side whatever this page shows.
 
-import { resolvePrice } from '../lib/extension-core.js'
+import { parseOffer, describeOffer } from '../lib/extension-offer.js'
 
-/** Country names for the bands we price for. Anything else shows its code. */
-const COUNTRY_NAMES = {
-  AR: 'Argentina', AT: 'Austria', AU: 'Australia', BD: 'Bangladesh', BE: 'Belgium',
-  BR: 'Brazil', CA: 'Canada', CH: 'Switzerland', CL: 'Chile', CO: 'Colombia',
-  CZ: 'Czechia', DE: 'Germany', DK: 'Denmark', EG: 'Egypt', FI: 'Finland',
-  FR: 'France', GB: 'the UK', GR: 'Greece', HU: 'Hungary', ID: 'Indonesia',
-  IE: 'Ireland', IN: 'India', JP: 'Japan', KE: 'Kenya', MX: 'Mexico',
-  MY: 'Malaysia', NG: 'Nigeria', NL: 'the Netherlands', NO: 'Norway', NZ: 'New Zealand',
-  PH: 'the Philippines', PK: 'Pakistan', PL: 'Poland', PT: 'Portugal', SE: 'Sweden',
-  SG: 'Singapore', TH: 'Thailand', TR: 'Türkiye', UA: 'Ukraine', US: 'the US',
-  VN: 'Vietnam', ZA: 'South Africa',
-}
+const FETCH_TIMEOUT_MS = 6000
 
-function money(amount) {
-  return '$' + amount
-}
-
-function countryName(code) {
-  return COUNTRY_NAMES[code] || code
-}
-
-async function getJSON(path) {
+async function fetchOffer(url) {
   try {
-    const res = await fetch(path, { headers: { accept: 'application/json' } })
+    const signal = typeof AbortSignal !== 'undefined' && AbortSignal.timeout
+      ? AbortSignal.timeout(FETCH_TIMEOUT_MS)
+      : undefined
+    const res = await fetch(url, {
+      headers: { accept: 'application/json' },
+      credentials: 'omit',
+      signal,
+    })
     if (!res.ok) return null
-    return await res.json()
+    return parseOffer(await res.json())
   } catch (e) {
     return null
   }
 }
 
-export function renderPrice(price, links) {
-  const amountEl = document.getElementById('ext-price-amount')
-  const wasEl = document.getElementById('ext-price-was')
-  let buyEl = document.getElementById('ext-buy')
-  if (!amountEl) return
+/**
+ * Write a parsed offer into the card and the hero. Exported for
+ * src/extension-pricing-ui.test.js.
+ *
+ * @param {NonNullable<ReturnType<typeof parseOffer>>} offer
+ * @param {{ foundersCap: number }} data
+ */
+export function renderOffer(offer, data) {
+  const view = describeOffer(offer, data.foundersCap)
+  const $ = id => document.getElementById(id)
 
-  amountEl.textContent = money(price.amount)
+  const amountEl = $('ext-price-amount')
+  if (amountEl) amountEl.textContent = view.price
 
-  // Striking through the list price only says something when it is higher.
-  if (price.amount < price.list) {
-    wasEl.textContent = money(price.list)
-    wasEl.hidden = false
-  } else {
-    wasEl.hidden = true
+  const wasEl = $('ext-price-was')
+  if (wasEl) {
+    wasEl.textContent = view.was || ''
+    wasEl.hidden = !view.was
   }
 
-  if (!buyEl) return
-  const href = links[price.amount]
-  if (href) {
-    if (buyEl.tagName !== 'A') {
-      const link = document.createElement('a')
-      link.id = buyEl.id
-      link.setAttribute('data-ext-buy', '')
-      buyEl.replaceWith(link)
-      buyEl = link
-    }
-    buyEl.className = 'ext-btn-solid'
-    buyEl.removeAttribute('aria-disabled')
-    buyEl.href = href
-    buyEl.textContent = 'Get it for ' + money(price.amount) + ' ›'
-  } else {
-    // A price we have no Payment Link for must not keep the previous link:
-    // that would charge a different amount than the one on screen.
-    buyEl.removeAttribute('href')
-    buyEl.setAttribute('aria-disabled', 'true')
-    buyEl.className = 'ext-btn-pending ext-btn-pending-primary'
-    buyEl.textContent = 'Checkout opens at launch'
+  const noteEl = $('ext-price-note')
+  if (noteEl) {
+    noteEl.textContent = offer.offer === 'founders'
+      ? (view.was ? 'Founders price, then ' + view.was + '.' : 'Founders price.')
+      : ''
   }
+
+  const buyEl = $('ext-buy')
+  if (buyEl) buyEl.textContent = view.buyLabel + ' ›'
 
   for (const el of document.querySelectorAll('[data-ext-price]')) {
-    el.textContent = money(price.amount)
+    el.textContent = view.price
   }
+
+  renderRegional(offer)
+  renderSeats(view)
+  renderFoundersLine(offer, view)
 }
 
-export function renderRegional(price, country) {
-  const detail = document.getElementById('ext-regional-detail')
-  if (!detail) return
+function renderRegional(offer) {
   const wrap = document.getElementById('ext-regional')
-
-  // Band 1 pays the list price, so there is no regional sentence to make. The
-  // row ships hidden (see ExtensionPricing.astro) and stays that way.
-  if (price.band === 1 || !country) {
-    detail.textContent = 'The price below is the one that applies where you are.'
-    if (wrap) wrap.hidden = true
+  const detail = document.getElementById('ext-regional-detail')
+  if (!wrap || !detail) return
+  // Base tier pays the base price: there is nothing country-specific to say.
+  if (offer.tier === 'base') {
+    wrap.hidden = true
     return
   }
-
-  if (wrap) wrap.hidden = false
-  const where = countryName(country)
-  if (price.kind === 'regional') {
-    detail.textContent =
-      'The regional price for ' + where + ' is ' + money(price.regional) + ', and it is the one you pay.'
-  } else {
-    // Launch price already beats the regional one. Saying "claim your
-    // discount" here would promise something that is not being applied.
-    detail.textContent =
-      'The regional price for ' + where + ' is ' + money(price.regional) +
-      '. The launch price is lower, so that is what you pay; the regional price takes over when the launch ends.'
-  }
+  detail.textContent = offer.currency === 'brl'
+    ? 'This is the regional price for where you are, charged in Brazilian reais.'
+    : 'This is the regional price for where you are.'
+  wrap.hidden = false
 }
 
-export function renderCounter(price) {
+function renderSeats(view) {
   const wrap = document.getElementById('ext-scarcity')
   if (!wrap) return
-  // No number, no counter. Ever. And once the copies are gone the launch UI
-  // disappears rather than turning into a "sold out" badge: the offer simply
-  // ended, and announcing it is manufactured urgency for a price nobody can
-  // still get.
-  if (price.launchRemaining === null || price.kind !== 'launch') {
+  const label = document.getElementById('ext-scarcity-label')
+  const left = document.getElementById('ext-scarcity-left')
+  const track = document.getElementById('ext-scarcity-track')
+
+  // No number, no row. Once the founders seats are gone the row disappears
+  // rather than turning into a "sold out" badge: the offer simply ended.
+  if (view.seatsLeft === null) {
     wrap.setAttribute('data-empty', '')
-    document.getElementById('ext-scarcity-track').hidden = true
-    for (const id of ['ext-scarcity-label', 'ext-scarcity-left', 'ext-scarcity-claimed']) {
-      document.getElementById(id).textContent = ''
-    }
+    label.textContent = ''
+    left.textContent = ''
+    track.hidden = true
     return
   }
 
-  const claimed = price.launchCap - price.launchRemaining
-  document.getElementById('ext-scarcity-label').textContent =
-    'Launch price for the first ' + price.launchCap + ' copies'
-  document.getElementById('ext-scarcity-left').textContent = price.launchRemaining + ' left'
-  document.getElementById('ext-scarcity-claimed').textContent =
-    claimed + ' of ' + price.launchCap + ' claimed'
-
-  const track = document.getElementById('ext-scarcity-track')
+  label.textContent = view.seatsLeft
+  left.textContent = view.was ? 'then ' + view.was : ''
   track.hidden = false
-  document.getElementById('ext-scarcity-fill').style.width =
-    Math.min(100, Math.round((claimed / price.launchCap) * 100)) + '%'
-
+  document.getElementById('ext-scarcity-fill').style.width = view.claimedShare + '%'
   wrap.removeAttribute('data-empty')
 }
 
-export function renderLaunchLine(price) {
+function renderFoundersLine(offer, view) {
   const line = document.getElementById('ext-launch-line')
   const count = document.getElementById('ext-launch-count')
   if (!line || !count) return
-
-  // A lower regional price applies even after the launch window closes.
-  line.hidden = price.kind !== 'launch'
-  count.textContent = ''
-  if (line.hidden || price.launchRemaining === null) return
-  count.textContent = ' · ' + price.launchRemaining + ' of ' + price.launchCap + ' launch copies left'
+  line.hidden = offer.offer !== 'founders'
+  // The line itself already says "the first N"; the count adds how many remain.
+  count.textContent = !line.hidden && offer.foundersRemaining !== null
+    ? ' · ' + offer.foundersRemaining + ' left'
+    : ''
 }
 
 export async function init() {
@@ -171,20 +133,12 @@ export async function init() {
   } catch (e) {
     return
   }
+  if (!data || !data.offerUrl) return
 
-  const [geo, count] = await Promise.all([getJSON('/api/geo'), getJSON('/api/launch-count')])
-  const country = geo && geo.country ? geo.country : null
-  const price = resolvePrice(data.pricing, country, count)
-
-  renderPrice(price, data.paymentLinks || {})
-  renderRegional(price, country)
-  renderCounter(price)
-  renderLaunchLine(price)
+  const offer = await fetchOffer(data.offerUrl)
+  if (offer) renderOffer(offer, data)
 }
 
-// Exported above so src/extension-pricing-ui.test.js can drive them against a
-// jsdom fixture: the states that matter (no counter, launch over, band 3 wins)
-// are exactly the ones nobody sees in a browser until they are already live.
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init)

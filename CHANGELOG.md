@@ -4,6 +4,17 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.11.0] - 2026-12-20
+
+### Changed
+- Buying the extension now goes through the licensing service: the buy button is a plain link to `license.maratool.com/buy`, which picks the regional price, reserves one of the 300 founders licences and opens Stripe Checkout.
+- The pricing card reads the visitor's own offer from `license.maratool.com/v1/offer` in the browser and shows the live price (in reais for Brazil), the regional line and "N of 300 founders licences left". When the service cannot be reached it shows the static US$29 founders / US$49 regular fallback and the buy link still works.
+- Lost-key recovery links to `license.maratool.com/recover`, next to the buy button and on `/extension/license/`, whose form is now live.
+- Pricing, refund and privacy pages describe founders and regional pricing as the licensing service applies them.
+
+### Removed
+- The site's own extension storefront backend: `/api/geo`, `/api/launch-count` and `/api/stripe-webhook` in the Pages worker, the KV launch counter, Stripe webhook filtering, the empty Payment Links config, the price-band table and the generated `public/extension-bands.js` / `public/extension-core.js`.
+
 ## [0.10.1] - 2026-12-20
 
 ### Removed

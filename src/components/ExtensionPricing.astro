@@ -2,22 +2,25 @@
 // The Free / Lifetime card. Identical on the home and on /extension/pricing/,
 // so it lives here rather than in either page.
 //
-// Server-rendered state is the launch price at band 1, which is what a crawler
-// and a JS-less visitor see. src/tools/extension-pricing.js then asks
-// /api/geo and /api/launch-count and rewrites the amount, the label, the
-// regional line and the counter.
+// Server-rendered state is the static fallback from src/data/extension.ts
+// (base-tier founders price, regular price struck through, no seat count),
+// which is what a crawler, a JS-less visitor and anyone whose request to the
+// licensing service fails will see. src/tools/extension-pricing.js then reads
+// license.maratool.com/v1/offer from the visitor's browser and rewrites the
+// amount, the regional line and the seat count.
 //
-// Two rules this component exists to keep:
+// Three rules this component exists to keep:
 //   - No price literal. Everything comes from src/data/extension.ts.
 //   - No invented counter. The "N of 300 left" row renders only from a real
-//     number the endpoint returned; if the fetch fails it stays empty and the
-//     launch line degrades to the price alone.
+//     number the licensing service returned; if the fetch fails it stays empty.
+//   - The buy button is a plain link to the licensing service's /buy, which
+//     prices the visitor and reserves the seat server-side. It works with or
+//     without the live price on screen.
 import {
-  pricing,
   features,
   formatPrice,
-  checkoutUrl,
-  paymentLinks,
+  fallbackPrice,
+  licensing,
   listings,
   storeIsLive,
   refund,
@@ -25,7 +28,6 @@ import {
   lifetimePromises,
   browsers,
 } from '../data/extension'
-import { resolvePrice } from '../lib/extension-core.js'
 import ExtensionStyles from './ExtensionStyles.astro'
 
 interface Props {
@@ -36,12 +38,11 @@ interface Props {
 const { headingLevel = 2, id = 'pricing' } = Astro.props
 const Heading = `h${headingLevel}` as 'h2' | 'h3'
 
-// Band 1, launch open, counter unknown — the honest default before any fetch.
-const initial = resolvePrice(pricing, null, undefined)
-const checkout = checkoutUrl(initial.amount)
+const founders = formatPrice(fallbackPrice.founders)
+const regular = formatPrice(fallbackPrice.regular)
 
-// Everything the browser needs to redo this for the real country and count.
-const clientData = { pricing, paymentLinks }
+// Everything the browser needs to ask for the visitor's own offer.
+const clientData = { offerUrl: licensing.offerUrl, foundersCap: fallbackPrice.foundersCap }
 ---
 <ExtensionStyles />
 <section class="ext-pricing" id={id} data-ext-pricing>
@@ -51,12 +52,11 @@ const clientData = { pricing, paymentLinks }
     <p class="ext-pricing-sub">No subscription, no account, and free updates for as long as it exists.</p>
   </div>
 
-  <!-- Regional line. Hidden until there is something country-specific to say,
-       per the v2 design: at band 1 the sentence was "the price below is the one
-       that applies where you are", which is a row of furniture that tells a
-       buyer nothing. renderRegional() in src/tools/extension-pricing.js
-       un-hides it for bands 2 and 3, where the number really is different.
-       Rendered either way so the markup and the copy stay in one place. -->
+  <!-- Regional line. Hidden until there is something country-specific to say:
+       renderOffer() in src/tools/extension-pricing.js un-hides it when the
+       licensing service prices the visitor in its mid or PPP tier, where the
+       number really is different. Rendered either way so the markup and the
+       copy stay in one place. -->
   <div class="ext-regional" id="ext-regional" hidden>
     <span class="ext-regional-mark" aria-hidden="true">◐</span>
     <p class="ext-regional-copy">
@@ -95,13 +95,16 @@ const clientData = { pricing, paymentLinks }
       <p class="ext-plan-lede">One payment. No subscription, no account, and no upsell inside the extension.</p>
 
       <div class="ext-price">
-        <b class="ext-price-amount" id="ext-price-amount">{formatPrice(initial.amount)}</b>
-        <s class="ext-price-was" id="ext-price-was">{formatPrice(initial.list)}</s>
+        <b class="ext-price-amount" id="ext-price-amount">{founders}</b>
+        <s class="ext-price-was" id="ext-price-was">{regular}</s>
         <i class="ext-price-unit">one-time</i>
       </div>
+      <p class="ext-price-note" id="ext-price-note">
+        Founders price for the first {fallbackPrice.foundersCap} licences, then {regular}. Lower in some countries.
+      </p>
 
-      <!-- Reserved whether or not a counter ever arrives: an empty block here
-           is invisible, a block that appears late moves the button. -->
+      <!-- Reserved whether or not a seat count ever arrives: an empty block
+           here is invisible, a block that appears late moves the button. -->
       <div class="ext-scarcity" id="ext-scarcity" data-empty>
         <div class="ext-scarcity-row">
           <span class="ext-scarcity-label" id="ext-scarcity-label"></span>
@@ -110,18 +113,14 @@ const clientData = { pricing, paymentLinks }
         <div class="ext-scarcity-track" id="ext-scarcity-track" hidden>
           <i class="ext-scarcity-fill" id="ext-scarcity-fill"></i>
         </div>
-        <p class="ext-scarcity-claimed" id="ext-scarcity-claimed"></p>
       </div>
 
-      {checkout ? (
-        <a class="ext-btn-solid" id="ext-buy" href={checkout} data-ext-buy
-          >Get it for {formatPrice(initial.amount)} &rsaquo;</a
-        >
-      ) : (
-        <p class="ext-btn-pending ext-btn-pending-primary" id="ext-buy" data-ext-buy>
-          Checkout opens at launch
-        </p>
-      )}
+      <a class="ext-btn-solid" id="ext-buy" href={licensing.buyUrl} data-ext-buy
+        >Buy the lifetime licence &rsaquo;</a
+      >
+      <p class="ext-recover">
+        Already bought? <a href={licensing.recoverUrl}>Recover a lost licence key</a>
+      </p>
 
       <ul class="ext-ticks">
         {features.map(f => (<li>{f.lifetime}</li>))}
@@ -138,10 +137,11 @@ const clientData = { pricing, paymentLinks }
       </svg>
     </span>
     <p class="ext-delivery-copy">
-      <strong>Extension preview</strong>
+      <strong>Your key, right after payment</strong>
       <span>
-        Store listings and checkout are in preparation. You can use the
-        <a href="/web-tools/">free web tools</a> now without installing anything.
+        Checkout runs on Stripe. The licence key is shown when the payment clears and sent to
+        your email. Store listings are in preparation; the{' '}
+        <a href="/web-tools/">free web tools</a> work now without installing anything.
       </span>
     </p>
     <span class="ext-delivery-guarantee">{refund.days}-day <a href="/refund/">money back guarantee</a></span>
@@ -234,11 +234,19 @@ const clientData = { pricing, paymentLinks }
   .ext-price-was { font-family: var(--font-mono); font-size: 22px; color: var(--text-3); }
   .ext-price-unit { font-style: normal; font-size: 13px; font-weight: 600; color: var(--text-2); }
 
-  /* Reserved whether or not a counter ever arrives: empty space here is
-     invisible, a block that appears late moves the button. */
-  .ext-scarcity { min-height: 56px; margin-top: 18px; }
-  .ext-scarcity[data-empty] .ext-scarcity-row,
-  .ext-scarcity[data-empty] .ext-scarcity-claimed { visibility: hidden; }
+  /* Both of these are rewritten from /v1/offer after load, so both reserve
+     their height: empty space here is invisible, a block that appears late
+     moves the button. */
+  .ext-price-note {
+    min-height: 22px;
+    margin-top: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+  .ext-scarcity { min-height: 36px; margin-top: 14px; }
+  .ext-scarcity[data-empty] .ext-scarcity-row { visibility: hidden; }
   .ext-scarcity-row {
     display: flex;
     justify-content: space-between;
@@ -256,12 +264,6 @@ const clientData = { pricing, paymentLinks }
     margin-top: 8px;
   }
   .ext-scarcity-fill { display: block; height: 100%; background: var(--cat-image); }
-  .ext-scarcity-claimed {
-    font-size: 12px;
-    color: var(--text-3);
-    margin-top: 7px;
-    font-family: var(--font-mono);
-  }
 
   .ext-btn-solid,
   .ext-btn-out,
@@ -290,7 +292,14 @@ const clientData = { pricing, paymentLinks }
     font-weight: 600;
     cursor: default;
   }
-  .ext-pricing .ext-btn-pending-primary { border-color: var(--accent); color: var(--accent); }
+  .ext-recover {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-2);
+  }
+  .ext-recover a { color: var(--accent); font-weight: 700; }
 
   .ext-ticks {
     list-style: none;
@@ -419,11 +428,23 @@ const clientData = { pricing, paymentLinks }
     border-radius: var(--mt-r);
     color: var(--mt-muted-2);
   }
-  .ext-pricing .ext-btn-pending-primary {
+  /* The buy button keeps the ink-and-lime slab the v2 design gave the
+     primary CTA while it was still a pending placeholder. */
+  .ext-pricing .ext-btn-solid,
+  .ext-pricing .ext-btn-solid:visited {
     background: var(--mt-ink);
     border: 1px solid var(--mt-ink);
+    border-radius: var(--mt-r);
     color: var(--mt-lime);
   }
+  .ext-pricing .ext-btn-solid:hover {
+    background: var(--mt-ink);
+    color: var(--mt-lime);
+    box-shadow: 0 0 0 4px var(--mt-lime-ring);
+  }
+  .ext-price-note { color: var(--mt-muted); font-weight: 500; }
+  .ext-recover { color: var(--mt-muted); font-weight: 500; }
+  .ext-recover a { color: var(--mt-green-text); }
   .ext-ticks li::before { background: var(--mt-green); }
   .ext-ticks-muted li::before { background: var(--mt-faint); }
   .ext-delivery {

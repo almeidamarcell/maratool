@@ -10,8 +10,9 @@
 import { describe, test, expect } from 'vitest'
 import { readFileSync, existsSync, readdirSync } from 'fs'
 import { resolve } from 'path'
-import { features, pricing, storeIsLive, paymentLinks } from './data/extension.ts'
-import { resolvePrice } from './lib/extension-core.js'
+import * as extensionData from './data/extension.ts'
+
+const { features, storeIsLive, licensing } = extensionData
 
 const ROOT = resolve(import.meta.dirname, '..')
 const read = rel => readFileSync(resolve(ROOT, rel), 'utf-8')
@@ -100,9 +101,10 @@ describe('the home is the product page', () => {
     }
   })
 
-  test('the launch counter has no number in the markup', () => {
-    // It renders only from /api/launch-count. A hardcoded or drifting counter
-    // is a dark pattern on a site whose pitch is that nothing about it is fake.
+  test('the founders seat count has no number in the markup', () => {
+    // It renders only from license.maratool.com/v1/offer. A hardcoded or
+    // drifting counter is a dark pattern on a site whose pitch is that nothing
+    // about it is fake.
     const counterSlot = home.match(/id="ext-launch-count"[^>]*>([^<]*)</)
     expect(counterSlot, 'the launch-count slot is gone from the home').not.toBeNull()
     expect(counterSlot[1].trim()).toBe('')
@@ -112,16 +114,17 @@ describe('the home is the product page', () => {
 describe('the pricing card', () => {
   const card = read('src/components/ExtensionPricing.astro')
 
-  test('the counter and the progress bar start empty', () => {
+  test('the seat count and the progress bar start empty', () => {
     expect(card).toMatch(/id="ext-scarcity-label"><\/span>/)
-    expect(card).toMatch(/id="ext-scarcity-claimed"><\/p>/)
+    expect(card).toMatch(/id="ext-scarcity-left"><\/span>/)
     expect(card).toMatch(/id="ext-scarcity-track"[^>]*\bhidden\b/)
   })
 
-  test('the region that fills in late has a reserved height', () => {
-    // Zero CLS is a repo-wide rule and this card has two JS-filled regions.
+  test('the regions that fill in late have a reserved height', () => {
+    // Zero CLS is a repo-wide rule and this card has three JS-filled regions.
     expect(card).toMatch(/\.ext-scarcity\s*\{[^}]*min-height:/)
     expect(card).toMatch(/\.ext-regional\s*\{[^}]*min-height:/)
+    expect(card).toMatch(/\.ext-price-note\s*\{[^}]*min-height:/)
   })
 
   test('it is shared by the home and the pricing page, not copied', () => {
@@ -227,19 +230,63 @@ describe('the bare /extension/ URL does not become a second landing page', () =>
   })
 })
 
-describe('nothing claims to be purchasable before it is', () => {
-  // Both of these are one config edit away from live. Until then the pages
-  // have to say so rather than render a button that goes nowhere — which is
-  // also the state the tests should lock, so turning them on is deliberate.
-  test('a missing Payment Link leaves the CTA in its pending state', () => {
-    const initial = resolvePrice(pricing, null, undefined)
-    const card = read('src/components/ExtensionPricing.astro')
-    expect(card).toMatch(/\{checkout \?/)
-    expect(card).toMatch(/Checkout opens at launch/)
-    if (!paymentLinks[initial.amount]) {
-      expect(card, 'the pending branch was removed while no Payment Link exists').toMatch(
-        /ext-btn-pending-primary/,
-      )
+describe('the purchase goes through the licensing service', () => {
+  // license.maratool.com prices the visitor from its own edge, holds the only
+  // count of the 300 founders seats and runs the Stripe checkout. This site
+  // links to it and reads /v1/offer from the browser; it must not grow a
+  // second price table, counter or checkout of its own.
+  const card = read('src/components/ExtensionPricing.astro')
+
+  test('the buy button is a plain link to /buy', () => {
+    expect(licensing.buyUrl).toBe('https://license.maratool.com/buy')
+    expect(card).toMatch(/<a class="ext-btn-solid" id="ext-buy" href=\{licensing\.buyUrl\}/)
+  })
+
+  test('lost-key recovery is linked next to the buy button', () => {
+    expect(licensing.recoverUrl).toBe('https://license.maratool.com/recover')
+    const buy = card.indexOf('id="ext-buy"')
+    const recover = card.indexOf('href={licensing.recoverUrl}')
+    expect(recover, 'no recovery link in the card').toBeGreaterThan(-1)
+    expect(Math.abs(recover - buy), 'the recovery link drifted away from the buy button').toBeLessThan(400)
+    expect(read('src/pages/extension/license.astro')).toMatch(/RESEND_ENDPOINT = licensing\.recoverUrl/)
+  })
+
+  test('the site keeps no price table, Payment Link or seat counter of its own', () => {
+    for (const name of ['pricing', 'paymentLinks', 'checkoutUrl']) {
+      expect(extensionData, `src/data/extension.ts still exports \`${name}\``).not.toHaveProperty(name)
+    }
+    const offenders = []
+    for (const file of [...STOREFRONT_FILES, 'src/data/extension.ts', 'src/tools/extension-pricing.js', 'public/_worker.js']) {
+      const src = read(file)
+      for (const pattern of [/buy\.stripe\.com/, /\/api\/geo/, /\/api\/launch-count/, /\/api\/stripe-webhook/, /maratool_offer/, /extension_launch/]) {
+        if (pattern.test(src)) offenders.push(`${file}: ${pattern}`)
+      }
+    }
+    expect(offenders, offenders.join('\n')).toEqual([])
+    for (const gone of ['src/lib/extension-core.js', 'public/extension-core.js', 'public/extension-bands.js', 'scripts/gen-extension-worker.mjs']) {
+      expect(existsSync(resolve(ROOT, gone)), `${gone} came back`).toBe(false)
+    }
+  })
+
+  test('the offer is read from the browser, never at build time', () => {
+    // The service picks the tier from the requester's country. Fetched at
+    // build time it would price the build machine's country for everyone.
+    for (const file of STOREFRONT_FILES) {
+      const frontmatter = read(file).split(/^---$/m)[1] ?? ''
+      expect(frontmatter, `${file} fetches during the build`).not.toMatch(/\bfetch\(/)
+    }
+    expect(read('src/tools/extension-pricing.js')).toMatch(/fetch\(url/)
+    expect(card).toMatch(/offerUrl: licensing\.offerUrl/)
+  })
+
+  test('the built pages link to /buy and to no Stripe page directly', () => {
+    for (const path of ['', 'extension/pricing/']) {
+      const file = `dist/${path}index.html`
+      if (!existsSync(resolve(ROOT, file))) continue
+      const html = read(file)
+      expect(html, file).toContain('href="https://license.maratool.com/buy"')
+      expect(html, file).toContain('href="https://license.maratool.com/recover"')
+      expect(html.match(/schema.org\/PreOrder|buy\.stripe\.com/g), file).toBeNull()
     }
   })
 
@@ -247,16 +294,6 @@ describe('nothing claims to be purchasable before it is', () => {
     const card = read('src/components/ExtensionPricing.astro')
     expect(card).toMatch(/\{storeIsLive \?/)
     if (!storeIsLive) expect(card).toMatch(/Store listing in preparation/)
-  })
-
-  test('the preview makes no purchase or preorder offer in the generated pages', () => {
-    if (Object.values(paymentLinks).some(Boolean)) return
-    for (const path of ['', 'extension/pricing/', ...features.map(f => `extension/${f.key}/`)]) {
-      const file = `dist/${path}index.html`
-      if (!existsSync(resolve(ROOT, file))) continue
-      const html = read(file)
-      expect(html.match(/schema.org\/PreOrder|Buy the lifetime licence|href="https:\/\/buy.stripe.com/g), file).toBeNull()
-    }
   })
 
   test('each install link names the browser it opens', () => {
