@@ -127,7 +127,7 @@ const clientData = { offerUrl: licensing.offerUrl, foundersCap: fallbackPrice.fo
       </p>
 
       <ul class="ext-ticks">
-        <li><b>Every tool after the trial,</b> including {licensedTools.join(', ')}</li>
+        <li><span><b>Every tool, after the trial too:</b> {licensedTools.join(' · ')}</span></li>
         {lifetimePromises.map(p => (<li>{p}</li>))}
       </ul>
     </div>
