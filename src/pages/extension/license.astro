@@ -1,20 +1,19 @@
 ---
 // "Already bought? Get your key again."
 //
-// The delivery strip on the pricing card links here, so this page has to
-// exist before the first sale rather than after the first person loses their
-// email. The licensing service that reissues a key lives in the extension
-// repository and has no public endpoint yet, so the form ships disabled with
-// an email fallback that works today. When the endpoint exists, set
-// RESEND_ENDPOINT and the form turns on.
+// The form posts straight to the licensing service's recovery endpoint
+// (license.maratool.com/recover, from src/data/extension.ts), which re-sends
+// every active key bought with that address and answers the same way whether
+// or not the address bought anything. The service also serves its own copy of
+// this form at the same URL; the pricing card links there directly.
 import Base from '../../layouts/Base.astro'
 import Layout from '../../components/Layout.astro'
 import ExtensionStyles from '../../components/ExtensionStyles.astro'
 import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
-import { refund } from '../../data/extension'
+import { refund, licensing } from '../../data/extension'
 
 /** Licensing-service endpoint that re-sends a key. Empty = form disabled. */
-const RESEND_ENDPOINT = ''
+const RESEND_ENDPOINT = licensing.recoverUrl
 const SUPPORT_EMAIL = 'maratool@marcell.com.br'
 
 const canonical = 'https://maratool.com/extension/license'

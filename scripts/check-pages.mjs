@@ -51,7 +51,4 @@ for (const path of ['/exercises/' + index[0].slug + '/', '/exercises/category/st
   assert.equal(embed.headers.has('x-frame-options'), false)
   assert.match(embed.headers.get('content-security-policy'), /frame-ancestors \*/)
 }
-const geo = await check('/api/geo', 200, 'GET')
-assert.match(geo.headers.get('cache-control'), /no-store/)
-assert.ok([1, 2, 3].includes((await geo.json()).band))
-console.log('Verified storefront, calculator frames, exercise assets, embeds and regional pricing API')
+console.log('Verified storefront, calculator frames, exercise assets and embeds')

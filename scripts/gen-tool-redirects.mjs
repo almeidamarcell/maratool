@@ -2,7 +2,7 @@
 // (/<slug>/) to its home under /web-tools/<slug>/.
 //
 // Generated, committed, never hand-edited — same pattern as llms.txt and
-// public/extension-bands.js. It rewrites only the region between the two
+// palette-tools.json. It rewrites only the region between the two
 // markers in public/_redirects; everything outside them is hand-maintained
 // (the /compare/ → /vs/ history, the merged e-commerce hubs, misspelled
 // slugs) and is left exactly as found.

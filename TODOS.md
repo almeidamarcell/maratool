@@ -6,19 +6,18 @@ Real open items, pulled from the README's "Contributing" section and open GitHub
 
 - **[#104](https://github.com/almeidamarcell/maratool/issues/104) — PDF to PPT converter with editable elements (client-side).** Fully-specced feature: drop a PDF, get an editable `.pptx` (text boxes, image objects, native shapes for simple vectors), 100% in-browser via CDN-loaded `pdfjs-dist` + `PptxGenJS`, with an OCR fallback (Tesseract.js) for scanned PDFs. See the issue body for the full design (conversion pipeline, file list, SEO plan, acceptance criteria).
 
-## Extension storefront — before it can take money
+## Extension storefront
 
-The storefront ships as a preview. Payment activation needs the following
-configuration and backend work. Until these land, the pricing block says so on the page rather than rendering a
-button that goes nowhere.
+Purchases go through the licensing service at `license.maratool.com`
+(`services/licensing` in `almeidamarcell/maratool-plugin`). It picks the price
+from the visitor's country, holds the only count of the 300 founders seats,
+runs the Stripe checkout and its webhook, and re-sends lost keys. This site
+links to `/buy` and `/recover` and reads `/v1/offer` from the visitor's
+browser. Do not add a price table, counter or webhook back here.
 
-- **Stripe Payment Links.** `paymentLinks` in `src/data/extension.ts` is empty, so every buy button reads "Checkout opens at launch". Needs one link per price the bands and the launch cap can produce (currently $19, $49, $25, $15).
-- **Launch enforcement and atomic accounting (required before selling).** KV is eventually consistent, so concurrent webhook deliveries can lose increments or count a session twice. Replace the receipt/counter writes with an atomic store and enforce the shared 300-copy cap server-side, including already-open or shared Payment Links. The current UI counter does not deactivate a Stripe link. Keep `paymentLinks` empty until this is verified.
-- **Stripe webhook filtering.** Launch Payment Links must copy `metadata.maratool_offer=extension_launch` into Checkout Sessions, sell exactly one licence, and deliver both `checkout.session.completed` and `checkout.session.async_payment_succeeded`. Only live, paid, one-time sessions with that marker count; test, unpaid and unrelated purchases are ignored.
-- **KV namespace + webhook secret.** `/api/launch-count` and `/api/stripe-webhook` in `public/_worker.js` need the `EXTENSION` KV binding and the `STRIPE_WEBHOOK_SECRET` secret. Without them the launch counter simply does not render — never a fake number.
-- **Store listings.** `storeLinks` is empty because the extension has not been submitted (see `docs/STORE-LISTING.md` in `almeidamarcell/maratool-plugin`, including media downloads and the single-purpose review). The free tier's button reads "Store listing in preparation" until a URL is pasted in.
-- **Licence lifecycle.** Implement and verify issuing a key after payment, delivery by email, activation in the extension, free-tier limits, recovery and revocation after refunds. Verify one licence per successful payment across retries. Update the preview copy, pricing FAQ, support and refund pages together when these flows are live.
-- **Licence re-send endpoint.** `RESEND_ENDPOINT` in `src/pages/extension/license.astro` is empty, so the form is disabled behind a `mailto:` fallback.
+- **Verify the live purchase end to end.** `/v1/offer` answered 500 on 2026-12-20 while the service's Stripe secrets were being set, so the card has only been seen in its static fallback (US$29 founders / US$49). Once it answers 200: check the card shows the live price, the regional line for a mid/PPP country (Brazil in reais), and "N of 300 founders licences left"; then make one real purchase through `/buy` and a key recovery through `/recover`.
+- **Delete the old storefront's leftovers in the accounts.** Removed from code in 0.11.0, still to delete by hand if they exist: the `EXTENSION` KV binding and the `STRIPE_WEBHOOK_SECRET` secret on the Cloudflare Pages project that serves maratool.com, the KV namespace behind that binding, any Stripe webhook endpoint pointing at `https://maratool.com/api/stripe-webhook`, and any Stripe Payment Links carrying `metadata.maratool_offer=extension_launch`.
+- **Store listings.** `storeLinks` is empty because the extension has not been submitted (see `docs/STORE-LISTING.md` in `almeidamarcell/maratool-plugin`, including media downloads and the single-purpose review). The free tier's button reads "Store listing in preparation" until a URL is pasted in. Checkout is open before the listings are, so a buyer gets a key for an extension they cannot install from a store yet; the delivery strip on the pricing card says so.
 - **Changelog.** Summarize the public changes from the extension changelog in `src/data/extension-changelog.md` and bump `version` in `src/data/extension.ts` at each release; `npm test` fails if the two disagree.
 
 ## Security
