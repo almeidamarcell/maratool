@@ -16,6 +16,9 @@ import {
   version,
   storeIsLive,
   listings,
+  trialDays,
+  freeCore,
+  licensedTools,
 } from '../../data/extension'
 import ExtensionStyles from '../../components/ExtensionStyles.astro'
 
@@ -28,6 +31,16 @@ const { feature } = Astro.props
 const related = feature.relatedTools
   .map(slug => tools.find(t => t.slug === slug && t.live))
   .filter(Boolean)
+
+// What stays free and what needs the licence, from the same lists the pricing
+// card prints. A tool can be in both: free up to a point, licensed beyond it.
+const freePart = freeCore.find(t => t.name === feature.name)
+const licensedPart = licensedTools.find(t => t.name === feature.name)
+const accessHeading = !licensedPart
+  ? 'Free after the trial'
+  : !freePart
+    ? 'Part of the licence'
+    : 'Free, with more in the licence'
 
 const canonical = `https://maratool.com/extension/${feature.key}`
 
@@ -90,10 +103,18 @@ const seo = {
       </section>
 
       <section class="ext-page-section">
-        <h2>Free tier, and what the licence removes</h2>
+        <h2>{accessHeading}</h2>
         <ul class="ext-page-list">
-          <li><b>Free</b> — {feature.free}.</li>
-          <li><b>Lifetime</b> — {feature.lifetime}.</li>
+          <li><b>First {trialDays} days</b> — all of it, on every new install.</li>
+          {freePart && (
+            <li><b>Free after that</b> — {freePart.detail ?? 'all of it'}.</li>
+          )}
+          {licensedPart && (
+            <li><b>With the licence</b> — {licensedPart.detail && freePart ? licensedPart.detail : 'all of it'}.</li>
+          )}
+          {licensedPart && (
+            <li><b>Without a licence</b> — switching it off and undoing its changes still works.</li>
+          )}
         </ul>
         <div class="ext-hero-cta">
           <a class="ext-btn-solid ext-btn-inline" href="/extension/pricing/"

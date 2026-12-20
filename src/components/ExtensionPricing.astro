@@ -17,7 +17,6 @@
 //     prices the visitor and reserves the seat server-side. It works with or
 //     without the live price on screen.
 import {
-  features,
   formatPrice,
   fallbackPrice,
   licensing,
@@ -27,6 +26,10 @@ import {
   freePromises,
   lifetimePromises,
   browsers,
+  trialDays,
+  freeCore,
+  licensedTools,
+  supportEmail,
 } from '../data/extension'
 import ExtensionStyles from './ExtensionStyles.astro'
 
@@ -70,7 +73,7 @@ const clientData = { offerUrl: licensing.offerUrl, foundersCap: fallbackPrice.fo
   <div class="ext-plans">
     <div class="ext-plan">
       <h3 class="ext-plan-name">Free</h3>
-      <p class="ext-plan-lede">Install it and use it, inside stated limits.</p>
+      <p class="ext-plan-lede">Every tool for {trialDays} days. After that, the basics stay free, for good.</p>
       <div class="ext-price">
         <b class="ext-price-amount">{formatPrice(0)}</b>
         <i class="ext-price-unit">forever</i>
@@ -83,8 +86,9 @@ const clientData = { offerUrl: licensing.offerUrl, foundersCap: fallbackPrice.fo
       )}
 
       <ul class="ext-ticks ext-ticks-muted">
-        {features.map(f => (
-          <li><b>{f.name}:</b> {f.free}</li>
+        <li><b>First {trialDays} days:</b> every tool, no licence needed</li>
+        {freeCore.map(t => (
+          <li>{t.detail ? (<><b>{t.name}:</b> {t.detail}</>) : (<b>{t.name}</b>)}</li>
         ))}
         {freePromises.map(p => (<li>{p}</li>))}
       </ul>
@@ -123,7 +127,10 @@ const clientData = { offerUrl: licensing.offerUrl, foundersCap: fallbackPrice.fo
       </p>
 
       <ul class="ext-ticks">
-        {features.map(f => (<li>{f.lifetime}</li>))}
+        <li><b>Every tool, after the trial too</b></li>
+        {licensedTools.map(t => (
+          <li>{t.detail ? (<><b>{t.name}:</b> {t.detail}</>) : (<b>{t.name}</b>)}</li>
+        ))}
         {lifetimePromises.map(p => (<li>{p}</li>))}
       </ul>
     </div>
@@ -139,8 +146,9 @@ const clientData = { offerUrl: licensing.offerUrl, foundersCap: fallbackPrice.fo
     <p class="ext-delivery-copy">
       <strong>Your key, right after payment</strong>
       <span>
-        Checkout runs on Stripe. The licence key is shown when the payment clears and sent to
-        your email. Store listings are in preparation; the{' '}
+        Checkout runs on Stripe. The licence key is shown on screen when the payment clears, so
+        save it then. Lost it? Use <a href={licensing.recoverUrl}>key recovery</a> or write to{' '}
+        <a href={`mailto:${supportEmail}`}>{supportEmail}</a>. Store listings are in preparation; the{' '}
         <a href="/web-tools/">free web tools</a> work now without installing anything.
       </span>
     </p>
@@ -148,8 +156,8 @@ const clientData = { offerUrl: licensing.offerUrl, foundersCap: fallbackPrice.fo
   </div>
 
   <p class="ext-fineprint">
-    Free-tier limits are what the extension is designed to offer, stated here so you can decide
-    before installing. Works in {browsers.join(', ')}.
+    No daily quotas or counters on either plan: what is free stays free, and the licence unlocks the rest.
+    Works in {browsers.join(', ')}.
   </p>
 
   <script type="application/json" id="ext-pricing-data" set:html={JSON.stringify(clientData)} />

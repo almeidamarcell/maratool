@@ -8,7 +8,20 @@ import Base from '../../layouts/Base.astro'
 import Layout from '../../components/Layout.astro'
 import ExtensionPricing from '../../components/ExtensionPricing.astro'
 import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
-import { browsers, refund, features, version, formatPrice, fallbackPrice, licensing } from '../../data/extension'
+import {
+  browsers,
+  refund,
+  version,
+  formatPrice,
+  fallbackPrice,
+  licensing,
+  trialDays,
+  freeCore,
+  licensedTools,
+  activationLimit,
+  supportEmail,
+  speed,
+} from '../../data/extension'
 
 const founders = formatPrice(fallbackPrice.founders)
 const regular = formatPrice(fallbackPrice.regular)
@@ -20,11 +33,11 @@ const faq = [
   },
   {
     q: 'What exactly do I get?',
-    a: 'A licence key. It unlocks every feature in the extension on your own browsers, on every machine you use it on. The key is shown on screen when the payment clears and a copy is sent to your email.',
+    a: `A licence key. It keeps every tool in the extension working after the ${trialDays}-day trial, in up to ${activationLimit} browsers at a time. The key is shown on screen when the payment clears, so save it then. If you lose it, use the recovery page at license.maratool.com/recover or write to ${supportEmail}.`,
   },
   {
     q: 'Can I use it on more than one computer?',
-    a: 'Yes. The licence is per person, not per machine. There is no seat counter and no device limit in this pricing.',
+    a: `Yes. One key is active in up to ${activationLimit} browsers at a time, on one machine or several. Moving to a new machine is self-serve: the License section in the extension’s settings frees a slot, including one held by another browser.`,
   },
   {
     q: 'What is the founders price?',
@@ -63,7 +76,7 @@ const seo = {
     operatingSystem: browsers.join(', '),
     softwareVersion: version,
     image: 'https://maratool.com/img/extension/capture-studio.jpg',
-    description: 'Browser extension for screenshots, video speed and tab cleanup. Free tier with stated limits, one lifetime purchase to unlock everything.',
+    description: `Browser extension for focus and time in the browser: video speed, Picture-in-Picture, Tab Cleaner, social media blocks and screenshots. Every tool free for ${trialDays} days, the basics free after that, one lifetime purchase to unlock everything.`,
   },
 }
 ---
@@ -80,8 +93,9 @@ const seo = {
     <div class="ext-page">
       <h1 class="ext-page-h1">Extension pricing</h1>
       <p class="ext-page-lede">
-        A free tier with stated limits, and one lifetime licence that removes them. Store listings are
-        in preparation.
+        Every tool free for {trialDays} days. After that, screenshots of what is on screen, video speed
+        up to {speed.freeMax}× and Picture-in-Picture stay free, and one lifetime licence keeps the rest.
+        Store listings are in preparation.
       </p>
 
       <ExtensionPricing headingLevel={2} id="plans" />
@@ -97,21 +111,31 @@ const seo = {
         </p>
         <p class="ext-page-note">
           Visitors in Brazil pay the regional price in Brazilian reais. Everyone else pays in US
-          dollars. The founders and regional prices never combine on top of each other: each region
+          dollars, which your bank may convert to your own currency. The founders and regional prices never combine on top of each other: each region
           has its own founders price.
         </p>
       </section>
 
       <section class="ext-page-section">
-        <h2>What the free tier actually gives you</h2>
+        <h2>What stays free, and what the licence keeps</h2>
+        <p>
+          Every new install gets every tool for {trialDays} days. After that, these stay free, for
+          good:
+        </p>
         <ul class="ext-page-list">
-          {features.map(f => (
-            <li><b>{f.name}</b> — {f.free}. Lifetime: {f.lifetime.toLowerCase()}.</li>
+          {freeCore.map(t => (
+            <li>{t.detail ? (<><b>{t.name}</b> — {t.detail}.</>) : (<b>{t.name}</b>)}</li>
+          ))}
+        </ul>
+        <p>The rest needs the licence once the trial ends:</p>
+        <ul class="ext-page-list">
+          {licensedTools.map(t => (
+            <li>{t.detail ? (<><b>{t.name}</b> — {t.detail}.</>) : (<b>{t.name}</b>)}</li>
           ))}
         </ul>
         <p class="ext-page-note">
-          These are the limits the extension is designed around. They are published so you can
-          decide before installing, not enforced by anything on this website.
+          There are no daily quotas or counters. Switching a tool off and undoing its changes always
+          works, licensed or not.
         </p>
       </section>
 

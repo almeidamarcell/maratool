@@ -35,6 +35,8 @@ import {
   formatPrice,
   storeIsLive,
   listings,
+  trialDays,
+  speed,
 } from '../data/extension'
 
 const liveTools = tools.filter(t => t.live)
@@ -50,9 +52,9 @@ const everything = [...features.map(f => f.name), ...alsoIncluded]
 // The ticker. Rendered twice in the markup so the loop has no seam.
 const marquee = everything.join('  ✦  ')
 
-// The copy counts the tools out loud in three places. Spelling the numbers
-// from the arrays rather than typing them means adding a fourteenth entry to
-// `alsoIncluded` cannot leave the page claiming thirteen.
+// The copy counts the tools out loud in several places. Spelling the numbers
+// from the arrays rather than typing them means adding a sixth tool cannot
+// leave the page claiming five.
 const NUMBER_WORDS = [
   'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine',
   'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen',
@@ -66,11 +68,11 @@ const restCount = alsoIncluded.length
 const faq = [
   {
     q: 'What is the extension?',
-    a: 'maratool is the only plugin you need for your browser. It does on the page you are already on what the web tools do on a file you upload. Capture a page, change a video’s speed, close the tabs you stopped using, measure and inspect what you are looking at.',
+    a: `A browser extension about focus and time. It has ${numberWord(headlineCount)} tools: change a video’s speed, pop a video out into Picture-in-Picture, close the tabs you stopped using, block the social sites you choose, and take screenshots. Everything runs on your machine and nothing is uploaded.`,
   },
   {
-    q: 'What are the free tier’s limits?',
-    a: `The free tier gives you ${features.map(f => f.free.toLowerCase()).join(', ')}. The lifetime licence removes those limits and unlocks the rest. These are stated limits, published so you can decide before installing.`,
+    q: 'What is free, and what needs the licence?',
+    a: `Every new install gets every tool for ${trialDays} days. After that, Picture-in-Picture, video speed up to ${speed.freeMax}× and screenshots of the visible area or a selected region (saved as PNG or JPEG, copied, or saved as PDF) stay free. The lifetime licence keeps the rest: speeds up to ${speed.max}×, Tab Cleaner, social media blocks, full-page screenshots, the capture editor and text extraction. Switching a tool off and undoing its changes always works, licensed or not.`,
   },
   {
     q: 'Is it really a one-time payment?',
@@ -98,7 +100,7 @@ const faqSchema = {
 
 const seo = {
   title: 'maratool extension — screenshots, video speed, tabs | maratool',
-  description: 'Preview the maratool browser extension for full-page screenshots, video speed and tab cleanup. Browse free web tools you can use today without an account.',
+  description: 'Preview the maratool extension for focus and time: video speed, Picture-in-Picture, Tab Cleaner, social media blocks and screenshots. Plus free web tools.',
   canonical: 'https://maratool.com/',
   schema: {
     '@context': 'https://schema.org',
@@ -109,7 +111,7 @@ const seo = {
     operatingSystem: 'Chrome, Firefox, Edge, Brave, Opera, Vivaldi',
     softwareVersion: version,
     image: 'https://maratool.com/img/extension/capture-studio.jpg',
-    description: 'A browser extension for full-page screenshots, video speed control, tab cleanup, page measurement and element export. Runs locally, uploads nothing.',
+    description: 'A browser extension for focus and time: video speed, Picture-in-Picture, Tab Cleaner, social media blocks and screenshots. Runs locally, uploads nothing.',
     publisher: {
       '@type': 'Organization',
       name: 'maratool',
@@ -146,11 +148,11 @@ const seo = {
       <div class="ext-wrap ext-hero-inner">
         <p class="ext-kicker">Browser extension preview <span class="ext-version">{version}</span></p>
         <h1 class="ext-display ext-hero-h1">
-          One single plugin. <em>Bigger possibilities.</em>
+          One small plugin. <em>More focus.</em>
         </h1>
         <p class="ext-hero-lede">
-          Full-page screenshots, video speed on any player, tab cleanup you can undo, and
-          {' '}{numberWord(restCount)} more tools.
+          Video speed on any player, Picture-in-Picture, tab cleanup you can undo, social media
+          blocks and screenshots: {numberWord(headlineCount)} tools for focus and time in the browser.
         </p>
         <div class="ext-cta-row">
           <a class="ext-btn ext-btn-solid" href="/extension/pricing/"
@@ -235,7 +237,7 @@ const seo = {
     <section class="ext-band ext-band-ink">
       <div class="ext-wrap">
         <p class="ext-kicker ext-kicker-ink">The rest of the box</p>
-        <h2 class="ext-display ext-h2">{capitalise(numberWord(restCount))} more, at no extra price.</h2>
+        <h2 class="ext-display ext-h2">{capitalise(numberWord(restCount))} more in the same extension.</h2>
         <p class="ext-lede ext-lede-ink">
           Shipped and working today. Each one gets a page of its own as it earns it, not before.
         </p>
