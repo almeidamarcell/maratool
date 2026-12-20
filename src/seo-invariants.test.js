@@ -571,8 +571,7 @@ describe('Cloudflare Web Analytics beacon', () => {
   const BEACON_HOST = 'static.cloudflareinsights.com'
 
   // The `{CF_BEACON_TOKEN && (...)}` expression only, so nothing below can be
-  // satisfied by the marapulse widget block above it, which carries the same
-  // ?embed=1 guard.
+  // satisfied by another ?embed=1-guarded block elsewhere in the layout.
   const beaconBlock = codeOnly(blockAfter(base, '{CF_BEACON_TOKEN &&', '(', ')') ?? '')
 
   test('Base.astro ships a real, non-placeholder beacon token', () => {

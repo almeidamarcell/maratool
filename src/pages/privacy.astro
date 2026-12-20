@@ -27,14 +27,14 @@ const seo = {
   <Layout>
     <article class="trust-page">
       <header class="trust-header">
-        <p class="trust-eyebrow">Last updated 2026-12-12</p>
+        <p class="trust-eyebrow">Last updated 2026-12-20</p>
         <h1 class="trust-title">Privacy policy</h1>
         <p class="trust-lead">maratool is built around a single principle: your data should not leave your device. This page explains what that means in practice, and the narrow exceptions.</p>
       </header>
 
       <div class="trust-body">
         <h2>What we collect, and what we don&rsquo;t</h2>
-        <p>You can use maratool without an account. Our pages can load Cloudflare Web Analytics, Google Analytics, the feedback button, and Google Fonts (the Albert Sans and JetBrains Mono web fonts, served from <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>). Google Analytics sets first-party cookies; the others set none. The analytics and feedback scripts are described below.</p>
+        <p>You can use maratool without an account. Our pages can load Cloudflare Web Analytics, Google Analytics, and Google Fonts (the Albert Sans and JetBrains Mono web fonts, served from <code>fonts.googleapis.com</code> and <code>fonts.gstatic.com</code>). Google Analytics sets first-party cookies; the others set none. The analytics scripts are described below.</p>
         <p>Almost every tool runs entirely in your browser using JavaScript and the standard Web APIs (Web Crypto, DOMParser, FileReader, Canvas, etc.). Inputs you type or files you drop into a tool stay on your device. For these tools, there is no server-side processing of any input.</p>
 
         <h2>Tools that contact a server</h2>
@@ -69,9 +69,6 @@ const seo = {
           <li><strong>Your tool input is not in it</strong> &mdash; we send the page address reduced to the path, with the query string and the <code>#</code> fragment removed before anything reaches Google.</li>
         </ul>
         <p>A tool embedded inside a blog post is not counted a second time by either service.</p>
-
-        <h2>Feedback button</h2>
-        <p>The feedback button in the corner of every page is loaded from <a href="https://marapulse.com" target="_blank" rel="noopener noreferrer">marapulse.com</a>. Fetching it tells that host your IP address, user-agent, and which page you were on, the same as fetching any other file. It sets no cookie and writes nothing to <code>localStorage</code>. Opening it loads the feedback form in an iframe from the same host; nothing is sent until you submit it.</p>
 
         <h2>Ads</h2>
         <p>maratool is supported by ads served via Google AdSense. AdSense uses cookies and similar technologies to serve and measure ads. This is the one place on the site where cross-site tracking can occur. Google’s use of advertising cookies is governed by the <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Google Privacy &amp; Terms — Advertising</a> policy. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.</p>
