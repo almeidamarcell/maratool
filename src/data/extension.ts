@@ -174,7 +174,7 @@ export const licensedTools: { name: string; detail?: string }[] = [
 export const activationLimit = 3
 
 /** Where a buyer writes about a key: lost, never arrived, or stuck on an old machine. */
-export const supportEmail = 'support@maratool.com'
+export const supportEmail = 'maratool@marcell.com.br'
 
 /** Designed but not built. Never printed as if it ships. */
 export const roadmap: string[] = ['Watch and repeat']

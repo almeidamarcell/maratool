@@ -12,7 +12,7 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 ### Fixed
 - One licence key is active in up to 3 browsers at a time, with slots freed from the extension's settings. The pricing page no longer says there is no device limit.
-- The licence key is shown on screen at checkout; the site no longer promises an e-mailed copy. Lost keys point to the recovery page and support@maratool.com, and the recovery page says to write in if no e-mail arrives within a few minutes.
+- The licence key is shown on screen at checkout; the site no longer promises an e-mailed copy. Lost keys point to the recovery page and maratool@marcell.com.br, the same address as refunds, and the recovery page says to write in if no e-mail arrives within a few minutes.
 - The invented free-tier quotas (10 captures a day, one Tab Cleaner rule, "stated limits") are gone.
 
 ### Removed
