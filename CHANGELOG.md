@@ -4,6 +4,11 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.10.1] - 2026-12-20
+
+### Removed
+- The "Featured on CodeHype" badge from the site footer.
+
 ## [0.10.0] - 2026-12-12
 
 ### Added
