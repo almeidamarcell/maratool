@@ -73,7 +73,7 @@ const clientData = { offerUrl: licensing.offerUrl, foundersCap: fallbackPrice.fo
   <div class="ext-plans">
     <div class="ext-plan">
       <h3 class="ext-plan-name">Free</h3>
-      <p class="ext-plan-lede">Every tool for {trialDays} days. After that, the free core stays free, with no limits.</p>
+      <p class="ext-plan-lede">Every tool for {trialDays} days. After that, the basics stay free, for good.</p>
       <div class="ext-price">
         <b class="ext-price-amount">{formatPrice(0)}</b>
         <i class="ext-price-unit">forever</i>
@@ -127,7 +127,10 @@ const clientData = { offerUrl: licensing.offerUrl, foundersCap: fallbackPrice.fo
       </p>
 
       <ul class="ext-ticks">
-        <li><span><b>Every tool, after the trial too:</b> {licensedTools.join(' · ')}</span></li>
+        <li><b>Every tool, after the trial too</b></li>
+        {licensedTools.map(t => (
+          <li>{t.detail ? (<><b>{t.name}:</b> {t.detail}</>) : (<b>{t.name}</b>)}</li>
+        ))}
         {lifetimePromises.map(p => (<li>{p}</li>))}
       </ul>
     </div>
@@ -153,7 +156,7 @@ const clientData = { offerUrl: licensing.offerUrl, foundersCap: fallbackPrice.fo
   </div>
 
   <p class="ext-fineprint">
-    No quotas on either plan: a tool is either free after the trial or part of the licence.
+    No daily quotas or counters on either plan: what is free stays free, and the licence unlocks the rest.
     Works in {browsers.join(', ')}.
   </p>
 

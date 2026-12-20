@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro'
 import { toBreadcrumbSchema } from '../lib/breadcrumb-schema'
 import Layout from '../components/Layout.astro'
+import { trialDays } from '../data/extension'
 
 const seo = {
   title: 'About — maratool',
@@ -46,7 +47,7 @@ const seo = {
       <p class="about-body">It used to be just for me. Today the source is on GitHub and contributions are open. <a href="/blog/may-2026-open-source/" class="about-link">The full story is on the blog</a>.</p>
 
       <h2 class="about-section">Two things, one name</h2>
-      <p class="about-body">All web tools on maratool.com are free to use without an account. <a href="/extension/pricing/" class="about-link">maratool for Chrome and Firefox</a> is a browser extension for working directly on the page you are viewing. The extension is in preview. We plan to offer a free tier and a lifetime licence.</p>
+      <p class="about-body">All web tools on maratool.com are free to use without an account. <a href="/extension/pricing/" class="about-link">maratool for Chrome and Firefox</a> is a browser extension about focus and time in the browser: video speed, Picture-in-Picture, Tab Cleaner, social media blocks and screenshots. The extension is in preview. Every tool is free for {trialDays} days, the basics stay free after that, and a lifetime licence unlocks the rest.</p>
 
       <h2 class="about-section">Open source</h2>
       <p class="about-body">The project is source-available under the <a href="https://github.com/almeidamarcell/maratool/blob/main/LICENSE" target="_blank" rel="noopener" class="about-link">O&rsquo;Saasy License</a> (MIT plus a clause preventing third parties from offering it back as a competing hosted SaaS). You can fork it, run it yourself, and send PRs at <a href="https://github.com/almeidamarcell/maratool" target="_blank" rel="noopener" class="about-link">github.com/almeidamarcell/maratool</a>. The health calculators in particular need clinicians to help maintain them.</p>

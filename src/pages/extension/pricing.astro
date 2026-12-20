@@ -20,6 +20,7 @@ import {
   licensedTools,
   activationLimit,
   supportEmail,
+  speed,
 } from '../../data/extension'
 
 const founders = formatPrice(fallbackPrice.founders)
@@ -75,7 +76,7 @@ const seo = {
     operatingSystem: browsers.join(', '),
     softwareVersion: version,
     image: 'https://maratool.com/img/extension/capture-studio.jpg',
-    description: `Browser extension for screenshots, video speed and tab cleanup. Every tool free for ${trialDays} days, a free core after that, one lifetime purchase to unlock everything.`,
+    description: `Browser extension for focus and time in the browser: video speed, Picture-in-Picture, Tab Cleaner, social media blocks and screenshots. Every tool free for ${trialDays} days, the basics free after that, one lifetime purchase to unlock everything.`,
   },
 }
 ---
@@ -92,8 +93,9 @@ const seo = {
     <div class="ext-page">
       <h1 class="ext-page-h1">Extension pricing</h1>
       <p class="ext-page-lede">
-        Every tool free for {trialDays} days, a free core with no limits after that, and one lifetime
-        licence for the rest. Store listings are in preparation.
+        Every tool free for {trialDays} days. After that, screenshots of what is on screen, video speed
+        up to {speed.freeMax}× and Picture-in-Picture stay free, and one lifetime licence keeps the rest.
+        Store listings are in preparation.
       </p>
 
       <ExtensionPricing headingLevel={2} id="plans" />
@@ -117,21 +119,23 @@ const seo = {
       <section class="ext-page-section">
         <h2>What stays free, and what the licence keeps</h2>
         <p>
-          Every new install gets every tool for {trialDays} days. After that, these stay free, with no
-          limits:
+          Every new install gets every tool for {trialDays} days. After that, these stay free, for
+          good:
         </p>
         <ul class="ext-page-list">
           {freeCore.map(t => (
             <li>{t.detail ? (<><b>{t.name}</b> — {t.detail}.</>) : (<b>{t.name}</b>)}</li>
           ))}
         </ul>
-        <p>The other tools need the licence once the trial ends:</p>
+        <p>The rest needs the licence once the trial ends:</p>
         <ul class="ext-page-list">
-          {licensedTools.map(name => (<li>{name}</li>))}
+          {licensedTools.map(t => (
+            <li>{t.detail ? (<><b>{t.name}</b> — {t.detail}.</>) : (<b>{t.name}</b>)}</li>
+          ))}
         </ul>
         <p class="ext-page-note">
-          There are no quotas: a tool is either free or part of the licence. Switching a tool off and
-          undoing its changes always works, licensed or not.
+          There are no daily quotas or counters. Switching a tool off and undoing its changes always
+          works, licensed or not.
         </p>
       </section>
 

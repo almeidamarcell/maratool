@@ -1,6 +1,6 @@
 {
   "src/pages/404.astro": "2026-10-02",
-  "src/pages/about.astro": "2026-12-12",
+  "src/pages/about.astro": "2026-12-20",
   "src/pages/all.astro": "2026-10-02",
   "src/pages/blog/ab-test-calculator.astro": "2026-09-07",
   "src/pages/blog/absorbed-dose-converter.astro": "2026-09-07",
@@ -340,7 +340,7 @@
   "src/pages/education.astro": "2026-08-12",
   "src/pages/education/[subcategory].astro": "2026-06-28",
   "src/pages/extension/[feature].astro": "2026-12-20",
-  "src/pages/extension/changelog.astro": "2026-12-12",
+  "src/pages/extension/changelog.astro": "2026-12-20",
   "src/pages/extension/license.astro": "2026-12-20",
   "src/pages/extension/pricing.astro": "2026-12-20",
   "src/pages/finance.astro": "2026-08-12",

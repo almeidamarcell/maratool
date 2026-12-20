@@ -6,13 +6,17 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 ## [0.11.1] - 2026-12-20
 
+### Changed
+- The extension pages describe the smaller, focused extension: five tools for focus and time in the browser (video speed, Picture-in-Picture, Tab Cleaner, social media blocks and screenshots). The home's hero, tool counts, ticker, FAQ, meta description and JSON-LD, the pricing page, the changelog page description, the about page and the footer tagline (no longer "the only plugin you need") follow.
+- The free-vs-licence comparison follows the new reverse trial: every tool for 7 days on a new install, then screenshots of the visible area or a selected region (PNG, JPEG, copy or PDF), video speed up to 2× and Picture-in-Picture stay free. The lifetime licence adds speeds above 2× (up to 16×) with always-visible controls on chosen sites, Tab Cleaner, social media blocks, full-page screenshots, the capture editor, text extraction and delayed, screen or window and imported-image captures. Each feature page says which part of its tool is free and which needs the licence.
+
 ### Fixed
-- The extension pages describe the reverse trial the extension actually runs: every tool for 7 days on a new install, then screenshots, video speed, picture-in-picture and the page ruler stay free with no limits, and the other tools need the licence. The invented free-tier quotas (10 captures a day, 2× speed, one Tab Cleaner rule) are gone.
 - One licence key is active in up to 3 browsers at a time, with slots freed from the extension's settings. The pricing page no longer says there is no device limit.
 - The licence key is shown on screen at checkout; the site no longer promises an e-mailed copy. Lost keys point to the recovery page and support@maratool.com, and the recovery page says to write in if no e-mail arrives within a few minutes.
+- The invented free-tier quotas (10 captures a day, one Tab Cleaner rule, "stated limits") are gone.
 
 ### Removed
-- "Save a video the page offers" from the list of included tools: it is not in the first store version.
+- From the extension's tool list: the redirect tracer, page ruler, design panel, element export, table extraction, typography swap, site stack, page themes, cookie dialog refusal, JavaScript toggle, Google extras and video saving. They are not in the current Maratool extension and are coming as extensions of their own.
 
 ## [0.11.0] - 2026-12-20
 
