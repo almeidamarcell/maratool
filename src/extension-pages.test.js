@@ -433,3 +433,35 @@ describe('the storefront says what the extension does', () => {
     expect(offenders, offenders.join('\n')).toEqual([])
   })
 })
+
+describe('the extension has its own privacy policy', () => {
+  // The store listings need a public privacy-policy URL for the extension, and
+  // /privacy/ covers the website. The page restates docs/PRIVACY.md from
+  // almeidamarcell/maratool-plugin.
+  const file = 'src/pages/extension/privacy.astro'
+
+  test('/extension/privacy/ is a page', () => {
+    expect(existsSync(resolve(ROOT, file))).toBe(true)
+  })
+
+  test('it names the contact address and the licensing service', () => {
+    const page = read(file)
+    expect(page).toContain('maratool@marcell.com.br')
+    expect(page).toContain('license.maratool.com')
+    expect(page).toMatch(/Last updated: \{LAST_UPDATED\}/)
+  })
+
+  test('the pricing footer and the website policy link to it', () => {
+    expect(read('src/pages/extension/pricing.astro')).toContain('href="/extension/privacy/"')
+    expect(read('src/pages/privacy.astro')).toContain('href="/extension/privacy/"')
+  })
+
+  test('the built page carries the policy', () => {
+    const dist = resolve(ROOT, 'dist/extension/privacy/index.html')
+    if (!existsSync(dist)) return
+    const html = readFileSync(dist, 'utf-8')
+    expect(html).toContain('maratool@marcell.com.br')
+    expect(html).toContain('license.maratool.com')
+    expect(html).toContain('Last updated: 2026-12-21')
+  })
+})
