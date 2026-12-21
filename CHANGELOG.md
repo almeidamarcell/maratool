@@ -4,6 +4,14 @@ All notable changes to this project. Format: [X.Y.Z] - YYYY-MM-DD.
 
 <!-- reconstructed from merged PRs on 2026-09-08 by /standardize -->
 
+## [0.12.0] - 2026-12-21
+
+### Added
+- `/extension/privacy/`: the browser extension's own privacy policy, for the store listings. It restates the extension's policy for the current tools (video speed, Picture-in-Picture, Tab Cleaner, social media blocks and screenshots): what is stored on the device and for how long, what the licensing service at `license.maratool.com` and Stripe receive, the permissions asked for and when, and how to delete the data. Publisher Maravilhosa Holding, contact maratool@marcell.com.br.
+
+### Changed
+- The extension pages' footer links (pricing, licence recovery, changelog, feature pages) and the refund page link to the extension privacy policy, and the website's `/privacy/` page points extension users to it.
+
 ## [0.11.1] - 2026-12-20
 
 ### Changed

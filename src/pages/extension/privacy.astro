@@ -1,0 +1,326 @@
+---
+// The extension's privacy policy, for the store listings and for anyone who
+// installs it. /privacy/ covers the website; this page covers the extension.
+//
+// Source of truth: docs/PRIVACY.md in almeidamarcell/maratool-plugin. This page
+// restates the same facts for a public reader, without repo paths. When that
+// file changes, change this page and its "Last updated" line with it.
+import Base from '../../layouts/Base.astro'
+import Layout from '../../components/Layout.astro'
+import ExtensionStyles from '../../components/ExtensionStyles.astro'
+import { toBreadcrumbSchema } from '../../lib/breadcrumb-schema'
+import { licensing } from '../../data/extension'
+
+const PRIVACY_EMAIL = 'maratool@marcell.com.br'
+const LAST_UPDATED = '2026-12-21'
+const canonical = 'https://maratool.com/extension/privacy'
+
+const seo = {
+  title: 'Extension privacy policy | maratool',
+  description: 'What the maratool browser extension stores on your device, what it sends to its licensing service, which permissions it asks for and how to delete your data.',
+  canonical,
+  schema: {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: 'Maratool extension privacy policy',
+    url: `${canonical}/`,
+    description: 'Privacy policy for the maratool browser extension: local storage, the licensing service, permissions and deletion.',
+    dateModified: LAST_UPDATED,
+  },
+}
+---
+<Base
+  {...seo}
+  scope="page"
+  breadcrumbSchema={toBreadcrumbSchema(
+    [
+      { label: 'Home', href: '/' },
+      { label: 'Extension', href: '/extension/pricing/' },
+      { label: 'Privacy' },
+    ],
+    canonical,
+  )}
+>
+  <ExtensionStyles />
+  <Layout scope="page">
+    <div class="ext-page ext-privacy">
+      <p class="ext-kicker">Last updated: {LAST_UPDATED}</p>
+      <h1 class="ext-page-h1">Extension privacy policy</h1>
+      <p class="ext-page-lede">
+        What the Maratool browser extension stores, what it sends and where. It covers the current
+        extension: video speed, Picture-in-Picture, Tab Cleaner, social media blocks and
+        screenshots. The website has <a href="/privacy/">its own privacy policy</a>.
+      </p>
+
+      <section class="ext-page-section">
+        <h2>In short</h2>
+        <p>
+          Maratool does not send browsing content or telemetry to a server. It has no account
+          system, advertising or analytics. The only server it talks to is its own licensing service,
+          <code>license.maratool.com</code>, for the licence, as described below.
+        </p>
+        <p>
+          Tools that were in earlier versions and are not in the current extension are not covered
+          here. If they ship again, they will carry their own disclosures.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Trial and licence</h2>
+        <p>
+          A new install starts a seven-day trial. The extension keeps a random install ID and the
+          install date in its local storage; neither is sent anywhere until you activate a licence.
+          Whether the trial or a licence is active is decided on your device, from that date and the
+          signed entitlement. The capture page and the speed controls ask the extension&rsquo;s own
+          background for the answer, and nothing is sent to decide it.
+        </p>
+        <p>
+          Activating sends the licence key you paste, that install ID and a label such as
+          &ldquo;Chrome on macOS&rdquo; to <code>license.maratool.com</code>. The service answers
+          with a signed entitlement that the extension stores locally and renews about once a day;
+          the renewal sends only that entitlement. Nothing about the pages you visit, your tabs,
+          captures or settings is ever part of these requests. Deactivating sends the entitlement so
+          the service can free the slot.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Buying a licence</h2>
+        <p>
+          Buying happens on Stripe&rsquo;s Checkout page, not in the extension. Stripe receives your
+          payment details. Maratool&rsquo;s licensing service receives from Stripe your email address,
+          the amount, the currency and the country of the card, and stores them with the licence so it
+          can send and recover your key and handle refunds.
+        </p>
+        <p>
+          To choose a price for your country, the service reads the country Cloudflare derives from
+          your IP address; it stores that country, never the address. To stop one visitor from holding
+          many founders&rsquo; places at once, it keeps a keyed hash of the IP address with each open
+          reservation. Licence keys are stored encrypted.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Screenshots</h2>
+        <p>
+          The extension accesses a page for a capture only when you invoke it through its toolbar
+          button or keyboard shortcut. A temporary helper on the page selects a rectangle or scrolls
+          the page. It restores the page&rsquo;s position and the style changes it made when the
+          capture finishes, fails or is cancelled. Switching to another website stops the capture.
+          Selecting the capture editor while a capture is in progress returns you to the source page.
+        </p>
+        <p>
+          Compressed original image tiles, preview images, page titles, capture modes and timestamps
+          are stored in the extension&rsquo;s local IndexedDB for up to 24 hours. Expired records are
+          deleted the next time you open the extension&rsquo;s workspace or settings; no background
+          alarm is requested just for cleanup. A capture tab can stay visible in memory until you
+          close it. Annotations, crops and images you add in the editor are stored with the capture in
+          the same local IndexedDB and expire with it after 24 hours.
+        </p>
+        <p>
+          <b>Extract text</b> runs Tesseract.js inside the extension. Its engine and its English and
+          Portuguese language data ship in the package and are never fetched from the network; the
+          image is read in the capture tab and the text stays there until you copy it.
+          <b>Screen or window</b> capture uses the browser&rsquo;s own share picker: you choose what to
+          share, one still frame is taken, and sharing stops at once. An image you paste or choose is
+          read from that paste or file only; the extension holds no clipboard permission. Delayed
+          capture counts down on the toolbar button and adds nothing to the page.
+        </p>
+        <p>
+          Source addresses and capture-job details are kept in the extension&rsquo;s session storage,
+          so a capture request stays tied to the tab it started in and survives a restart of the
+          extension&rsquo;s background worker. They are not synced. They disappear when the browser
+          session ends, and old records are also pruned when you start later captures. PNG and JPEG
+          exports contain pixels, not embedded source addresses or capture-job details.
+        </p>
+        <p>
+          Region captures keep only the selected pixels, not the rest of the visible page. Copy image
+          is attempted only when you click it; some browsers refuse it, and downloading remains
+          available.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Video speed</h2>
+        <p>
+          Video speed reads and writes the playback rate of the media elements on the page you invoke
+          it on. It does not read media content, subtitles, titles or stream addresses, and it stores
+          none of them. When you choose a speed, the origin of that website (for example
+          <code>https://www.youtube.com</code>, never the full address or the video you watched) and
+          the rate are saved in extension local storage so the shortcut can offer that speed there
+          again. At most 300 origins are kept, oldest first, and choosing normal speed removes the
+          entry. Settings &rarr; Forget remembered sites deletes all of them; turning off per-site
+          memory stops new ones. Speed settings themselves are in local extension storage and are not
+          synced.
+        </p>
+        <p>
+          The speed controls are set to appear on every video by default. That needs access to every
+          site, and a browser only grants site access when you click, so nothing is granted at
+          installation. Installing opens a Maratool page whose one button asks for it, once, and not if
+          the access is already held; the toolbar offers the same button at the head of its video
+          section. Until you press one of them, the controls appear only where you invoke Maratool. The
+          toolbar and Settings say which of those two states you are in, rather than reading as on
+          while nothing happens.
+        </p>
+        <p>
+          The page script reads the media elements on the page to place a control over each player. It
+          does not read page content, subtitles, titles or stream addresses, and it sends nothing
+          anywhere. Switching a site off keeps the controls off there; the list of sites you switched
+          off is in extension local storage, bounded, never synced, and visible and clearable in
+          Settings. Switching the whole thing off in Settings hands the every-site access back to the
+          browser, unless something still switched on depends on it, including a single site you
+          switched the controls on for.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Picture-in-Picture</h2>
+        <p>
+          Picture-in-Picture runs only when you press its button, and only on the tab you are looking
+          at. It reads the size, readiness and playing state of the video elements on that page to
+          choose which one to pop out. It does not read page content, titles or stream addresses, and
+          it stores none of them. The only thing kept is which tab a floating window came from, in
+          session storage, so the toolbar can offer to put it back; that is gone when the browser
+          closes.
+        </p>
+        <p>
+          On YouTube, the page script that shows the speed controls also puts a Picture-in-Picture
+          button in the player bar. Pressing it acts on that player and nothing else. Wherever that
+          script runs, it tells Maratool when a video in the tab goes into or out of
+          Picture-in-Picture, and that is all it sends: yes or no, with no address or title. It is used
+          only to keep the record above up to date.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Tab Cleaner</h2>
+        <p>
+          Tab Cleaner is off until you switch it on, and until then Maratool has no permission to see
+          your tabs at all. Switching it on asks your browser for the <code>tabs</code> and
+          <code>alarms</code> permissions, which let it read the address and title of your open tabs
+          and close them. They do not give access to what is on those pages, and Maratool does not ask
+          for that access.
+        </p>
+        <p>While it is on, three things are stored on your device:</p>
+        <ul class="ext-page-list">
+          <li>
+            <b>Tabs it closed</b>: the address and title, so you can reopen them. In extension local
+            storage, the most recent sixty, cleared by Clear this list, and never synced.
+          </li>
+          <li>
+            <b>When each tab was last used, and any snooze you set</b>: in session storage, which the
+            browser empties when it closes, because a tab number means nothing after that.
+          </li>
+          <li>
+            <b>Your excluded sites and settings</b>: in extension local storage.
+          </li>
+        </ul>
+        <p>
+          No browsing history is read, no page content, and no addresses of tabs it did not close.
+        </p>
+        <p>
+          The closed list shows each site&rsquo;s address beside the title, not its icon. Fetching a
+          favicon when you open Settings would tell that site&rsquo;s server you are there, which is
+          not a trade this extension makes for a nicer list.
+        </p>
+        <p>
+          Switching Tab Cleaner off gives the permissions back to the browser, so it stops being able
+          to see your tabs at all.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Social media blocks</h2>
+        <p>
+          Social media blocks keep one list in extension local storage: which of the ten sites in the
+          catalogue are blocked. Nothing about your visits is stored or counted. The page script runs
+          only on the sites you blocked, reads only the address of the page being opened, and passes
+          it to Maratool&rsquo;s block screen in that screen&rsquo;s own address, so Unblock can
+          return you to it; that address never leaves the browser.
+        </p>
+        <p>
+          The block screen is web-accessible to the catalogue&rsquo;s domains, which means those sites
+          can tell that Maratool is installed. It gives them no access to anything.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Permissions</h2>
+        <p>
+          At install the extension requests <code>activeTab</code>, <code>scripting</code> and
+          <code>storage</code>, and nothing else. <code>tabs</code> and <code>alarms</code> are
+          optional and requested only when you switch Tab Cleaner on; a social site&rsquo;s domains
+          only when you block it; access to a single site only when you pin its speed controls there,
+          or, for one full-page capture, the site whose frame holds the page&rsquo;s content. Access to
+          every site is optional too: the page the install opens asks for it because the speed
+          controls are on by default. The extension holds no site access at installation, and nothing
+          is granted without a click. It does not request cookies, history, clipboard reading or
+          microphone permission.
+        </p>
+        <p>
+          Site access is one grant the browser keeps for the whole extension, and several features
+          can stand on the same part of it. So when a feature is switched off, Maratool gives back only
+          the access that nothing still switched on depends on. Access to every site counts as depended
+          on while any single site is switched on in any feature, because a browser asked for a site it
+          already covers does not record that site separately. Settings lists which features use
+          access to every site.
+        </p>
+        <p>
+          An install updated from an earlier version that had tools the current extension no longer
+          includes keeps those tools&rsquo; stored settings, unread. The content scripts they
+          registered are unregistered, and the site access they held is handed back unless the speed
+          controls or a social block still use it.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Deleting your data</h2>
+        <p>
+          Settings &rarr; Delete all local captures removes stored original images. Close open
+          previews to release their in-memory images. Uninstalling removes extension storage.
+          Downloaded files remain on your device until you delete them.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>What is not built</h2>
+        <p>
+          Saving to a cloud or making a share link is not built; it is on the roadmap as something to
+          study. Later external export features will need an updated disclosure before release. They
+          are not in the current extension.
+        </p>
+      </section>
+
+      <section class="ext-page-section">
+        <h2>Who publishes it, and contact</h2>
+        <p>
+          The Maratool extension is published by Maravilhosa Holding, which operates maratool.com.
+          Questions about privacy: <a href={`mailto:${PRIVACY_EMAIL}`}>maratool@marcell.com.br</a>.
+        </p>
+      </section>
+
+      <p class="ext-page-note">
+        <a href="/extension/pricing/">Pricing</a>
+        <a href={licensing.recoverUrl}>Recover a licence key</a>
+        <a href="/refund/">Refund policy</a>
+        <a href="/privacy/">Website privacy</a>
+      </p>
+    </div>
+  </Layout>
+</Base>
+
+<style is:global>
+  .ext-privacy .ext-page-lede a,
+  .ext-privacy .ext-page-section a {
+    color: var(--accent);
+  }
+  .ext-privacy .ext-page-section code {
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: var(--text);
+  }
+</style>
